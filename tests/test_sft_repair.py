@@ -1,5 +1,7 @@
 """Tests for repaired invasion labels, summary targets, and truncation."""
 
+import json
+
 from data.extract import extract_report
 from data.generate_summaries import render_summary, summary_example
 from data.ceoa_summary_filter import summary_matches_extractor
@@ -10,6 +12,7 @@ from data.generate_summary_preferences import (
     rejected_summary,
 )
 from data.summary_consistency import summary_omits_documented_field
+from evaluation.score_colab_ablations import score_ablation_suite
 from training.fit_sequences import compact_report_body, fit_prompt
 
 
@@ -176,6 +179,53 @@ def test_summary_preference_includes_numeric_hallucination_hard_negative():
     corrupted = rejected_numeric_hallucination(chosen, report_text, payload)
     assert corrupted is not None
     bad_summary, field = corrupted
+    assert bad_summary is not None
     assert field == "tumor_size"
     assert "3.5 cm" in bad_summary
     assert "3.5" not in report_text
+
+
+def test_score_ablation_suite_writes_json_and_markdown(tmp_path):
+    report_text = "FINAL DIAGNOSIS: Breast, right: Invasive ductal carcinoma, grade 2. Tumor size: 2.3 cm."
+    extraction = extract_report(report_text)[0].model_dump(mode="json")
+    summary = render_summary(extraction)
+    prompts_path = tmp_path / "prompts.jsonl"
+    prompts_path.write_text(
+        json.dumps(
+            {
+                "report_id": "R1",
+                "patient_id": "TCGA-AA-0001",
+                "task": "summarization",
+                "prompt": f"Summarize.\n\nReport:\n{report_text}",
+                "reference": {"extraction": extraction, "summary": summary},
+                "text": report_text,
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    run_dir = tmp_path / "suite" / "qwen15_sft"
+    run_dir.mkdir(parents=True)
+    (run_dir / "predictions.jsonl").write_text(
+        json.dumps(
+            {
+                "report_id": "R1",
+                "task": "summarization",
+                "patient_id": "TCGA-AA-0001",
+                "prompt": "p",
+                "reference": {"extraction": extraction, "summary": summary},
+                "output": summary,
+                "error": None,
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    out_json = tmp_path / "ablation_report.json"
+    out_md = tmp_path / "ablation_report.md"
+    report = score_ablation_suite(prompts_path, tmp_path / "suite", out_json, out_md)
+    assert "qwen15_sft" in report["systems"]
+    assert report["systems"]["qwen15_sft"]["n_scored"] == 1
+    assert out_json.exists() and out_md.exists()
+    md_text = out_md.read_text(encoding="utf-8")
+    assert "| `qwen15_sft` | 1 |" in md_text

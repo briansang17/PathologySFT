@@ -137,7 +137,8 @@ A short smoke test uses `--limit 3`. The resolved parameters are snapshotted to 
 
 For GPU training beyond the 16 GB Apple M1 (4,096-token context, `all-linear` LoRA rank 16, larger 3B–7B / MedGemma models, and native TRL `DPOTrainer`), use `src/training/colab_train_sft_dpo.py` with `configs/colab_gpu_train.yaml` or open the Colab notebook directly:
 
-- **Open in Colab:** https://colab.research.google.com/github/briansang17/PathologySFT/blob/main/notebooks/colab_train_sft_dpo.ipynb
+- **Open single-run notebook in Colab:** https://colab.research.google.com/github/briansang17/PathologySFT/blob/main/notebooks/colab_train_sft_dpo.ipynb
+- **Open 3-SLM + ablation suite in Colab:** https://colab.research.google.com/github/briansang17/PathologySFT/blob/main/notebooks/colab_ablation_suite.ipynb
 - **Official CLI (`google-colab-cli`):**
   ```bash
   pip install google-colab-cli

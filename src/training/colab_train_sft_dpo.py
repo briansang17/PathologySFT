@@ -122,13 +122,17 @@ def run_sft(args: argparse.Namespace) -> Path:
     train_ds = Dataset.from_list([to_sft_record(r) for r in train_rows])
     valid_ds = Dataset.from_list([to_sft_record(r) for r in valid_rows]) if valid_rows else None
 
+    target_modules: str | list[str] = args.target_modules
+    if "," in target_modules:
+        target_modules = [m.strip() for m in target_modules.split(",") if m.strip()]
+
     lora_config = LoraConfig(
         r=args.lora_r,
         lora_alpha=args.lora_alpha,
         lora_dropout=args.lora_dropout,
         bias="none",
         task_type="CAUSAL_LM",
-        target_modules="all-linear",
+        target_modules=target_modules,
     )
 
     use_bf16 = str(dtype) == "torch.bfloat16"
@@ -188,8 +192,14 @@ def run_dpo(args: argparse.Namespace, sft_adapter_dir: Path) -> Path:
     dpo_out = Path(args.output_dir) / "dpo_adapter"
     dpo_out.mkdir(parents=True, exist_ok=True)
 
-    train_rows = load_jsonl(args.dpo_train, limit=args.limit)
-    valid_rows = load_jsonl(args.dpo_valid, limit=max(1, args.limit // 5) if args.limit else 0)
+    train_rows = load_jsonl(args.dpo_train)
+    valid_rows = load_jsonl(args.dpo_valid)
+    if args.dpo_filter == "omission_only":
+        train_rows = [r for r in train_rows if str(r.get("perturbation", "")).startswith("false_not_documented:")]
+        valid_rows = [r for r in valid_rows if str(r.get("perturbation", "")).startswith("false_not_documented:")]
+    if args.limit:
+        train_rows = train_rows[: args.limit]
+        valid_rows = valid_rows[: max(1, args.limit // 5)]
 
     model, tokenizer, dtype = _load_model_and_tokenizer(args.model, args.load_in_4bit, use_bf16=True)
     if args.load_in_4bit:
@@ -259,7 +269,7 @@ def run_predict(args: argparse.Namespace, adapter_dir: Path | None) -> Path:
     import torch
     from peft import PeftModel
 
-    out_path = Path(args.output_dir) / "predictions.jsonl"
+    out_path = Path(args.predict_output) if args.predict_output else Path(args.output_dir) / "predictions.jsonl"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     rows = load_jsonl(args.predict_prompts, limit=args.limit)
 
@@ -326,12 +336,16 @@ def build_parser(defaults: dict[str, Any] | None = None) -> argparse.ArgumentPar
     parser.add_argument("--dpo-valid", default="data/preferences_ceoa_summary/valid.jsonl")
     parser.add_argument("--predict-prompts", default="results/predictions/internal_test_summaries.jsonl")
     parser.add_argument("--sft-adapter-dir", default=None, help="Existing SFT adapter when running --stage dpo or predict.")
+    parser.add_argument("--predict-adapter", default=None, help="Adapter path for --stage predict (use 'none' for zero-shot base).")
+    parser.add_argument("--predict-output", default=None, help="Explicit output JSONL path for --stage predict.")
     parser.add_argument("--output-dir", default="outputs/colab_gemma3_4b")
     parser.add_argument("--max-seq-length", type=int, default=int(defaults.get("max_seq_length", 4096)))
     parser.add_argument("--load-in-4bit", action=argparse.BooleanOptionalAction, default=bool(defaults.get("load_in_4bit", True)))
     parser.add_argument("--lora-r", type=int, default=int(lora.get("r", 16)))
     parser.add_argument("--lora-alpha", type=int, default=int(lora.get("lora_alpha", 32)))
     parser.add_argument("--lora-dropout", type=float, default=float(lora.get("lora_dropout", 0.05)))
+    parser.add_argument("--target-modules", default=str(lora.get("target_modules", "all-linear")), help="'all-linear' or comma-separated list e.g. 'q_proj,v_proj'.")
+    parser.add_argument("--dpo-filter", choices=["all", "omission_only"], default="all")
     parser.add_argument("--sft-batch-size", type=int, default=int(sft.get("per_device_train_batch_size", 2)))
     parser.add_argument("--dpo-batch-size", type=int, default=int(dpo.get("per_device_train_batch_size", 1)))
     parser.add_argument("--grad-accum", type=int, default=int(sft.get("gradient_accumulation_steps", 8)))
@@ -362,6 +376,8 @@ def main() -> None:
     if args.stage in {"dpo", "all"}:
         final_adapter = run_dpo(args, sft_dir)
     if args.stage in {"predict", "all"}:
+        if args.predict_adapter is not None:
+            final_adapter = None if args.predict_adapter.strip().lower() in {"", "none"} else Path(args.predict_adapter)
         run_predict(args, final_adapter)
 
 
