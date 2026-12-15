@@ -133,6 +133,27 @@ HF_HUB_OFFLINE=1 PYTHONPATH=src \
 
 A short smoke test uses `--limit 3`. The resolved parameters are snapshotted to `results/ceoa_audit_resolved_config.yaml`. Per-report audits go to `results/predictions/ceoa_audit/`, and the comparison metrics go to `results/metrics/ceoa_audit.json`.
 
+## Google Colab GPU & `google-colab-cli`
+
+For GPU training beyond the 16 GB Apple M1 (4,096-token context, `all-linear` LoRA rank 16, larger 3B–7B / MedGemma models, and native TRL `DPOTrainer`), use `src/training/colab_train_sft_dpo.py` with `configs/colab_gpu_train.yaml` or open the Colab notebook directly:
+
+- **Open in Colab:** https://colab.research.google.com/github/briansang17/PathologySFT/blob/main/notebooks/colab_train_sft_dpo.ipynb
+- **Official CLI (`google-colab-cli`):**
+  ```bash
+  pip install google-colab-cli
+  colab run --gpu A100 python src/training/colab_train_sft_dpo.py \
+    --config configs/colab_gpu_train.yaml \
+    --stage all \
+    --sft-train data/processed/mlx/multitask_repaired/train.jsonl \
+    --sft-valid data/processed/mlx/multitask_repaired/valid.jsonl \
+    --dpo-train data/preferences_ceoa_summary/train.jsonl \
+    --dpo-valid data/preferences_ceoa_summary/valid.jsonl \
+    --predict-prompts results/predictions/internal_test_summaries.jsonl \
+    --output-dir outputs/gemma3_4b_sft_dpo
+  ```
+
+Keep private TCGA JSONL splits in Google Drive or remote Colab storage rather than committing them to git. Summary preference generation (`src/data/generate_summary_preferences.py`) now builds both `false_not_documented` omissions and `unsupported_number` numeric-hallucination hard negatives.
+
 ## Layout
 
 `configs/` stores the parameters. `src/data/` ingests reports and builds tasks. `src/training/` wraps MLX-LM LoRA and the separate DPO trainer. `src/evaluation/` scores extraction, QA, summaries, uncertainty, and the external benchmark without using another LLM as a judge. `tests/` holds the unit tests. `reports/technical_report.md` is the research write-up.

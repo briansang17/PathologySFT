@@ -3,7 +3,12 @@
 from data.extract import extract_report
 from data.generate_summaries import render_summary, summary_example
 from data.ceoa_summary_filter import summary_matches_extractor
-from data.generate_summary_preferences import preference_record, rejected_summary
+from data.generate_summary_preferences import (
+    preference_record,
+    preference_records,
+    rejected_numeric_hallucination,
+    rejected_summary,
+)
 from data.summary_consistency import summary_omits_documented_field
 from training.fit_sequences import compact_report_body, fit_prompt
 
@@ -145,3 +150,32 @@ def test_summary_preference_rejects_false_not_documented():
     example, summary_reject = summary_example(report, "train", 42)
     assert summary_reject is None
     assert "Not documented: lymphovascular_invasion" not in example.completion
+
+
+def test_summary_preference_includes_numeric_hallucination_hard_negative():
+    report_text = """
+    FINAL DIAGNOSIS: Breast, right:
+    Invasive ductal carcinoma, histologic grade 2.
+    Tumor size: 2.3 cm in greatest dimension.
+    NEGATIVE FOR LYMPHVASCULAR INVASION.
+    11 LYMPH NODES ARE NEGATIVE FOR TUMOR.
+    """
+    report = {
+        "report_id": "R_NUM",
+        "patient_id": "TCGA-AA-0002",
+        "text_sha256": "def",
+        "text_normalized": report_text,
+    }
+    records, reject = preference_records(report, 42)
+    assert reject is None
+    perturbations = {row["perturbation"] for row in records}
+    assert any(p.startswith("false_not_documented:") for p in perturbations)
+    assert any(p.startswith("unsupported_number:") for p in perturbations)
+    payload = extract_report(report_text)[0].model_dump(mode="json")
+    chosen = render_summary(payload)
+    corrupted = rejected_numeric_hallucination(chosen, report_text, payload)
+    assert corrupted is not None
+    bad_summary, field = corrupted
+    assert field == "tumor_size"
+    assert "3.5 cm" in bad_summary
+    assert "3.5" not in report_text

@@ -1,0 +1,51 @@
+# GPU training configuration for Google Colab (L4 24GB / A100 40-80GB) or google-colab-cli.
+# Uses PyTorch + Hugging Face TRL (SFTTrainer / DPOTrainer) + PEFT on the same JSONL
+# datasets produced by PathologySFT. Keep private TCGA JSONL files in Google Drive, not git.
+#
+# Alternative models to benchmark:
+#   - google/gemma-3-4b-it        (recommended general upgrade)
+#   - google/medgemma-4b-it       (medical-domain pretraining)
+#   - Qwen/Qwen2.5-3B-Instruct    (or Qwen/Qwen2.5-7B-Instruct on A100)
+#   - google/gemma-3-1b-it        (apples-to-apples scale comparison with M1 runs)
+
+model: google/gemma-3-4b-it
+load_in_4bit: true
+max_seq_length: 4096
+seed: 42
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: all-linear
+
+sft:
+  learning_rate: 1.0e-4
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.05
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 8
+  num_train_epochs: 1.0
+  bf16: true
+  eval_steps: 50
+  save_steps: 100
+  logging_steps: 10
+
+dpo:
+  beta: 0.1
+  learning_rate: 5.0e-6
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.05
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 8
+  num_train_epochs: 1.0
+  bf16: true
+  eval_steps: 50
+  save_steps: 100
+  logging_steps: 10
+
+predict:
+  max_new_tokens: 160
+  temperature: 0.0

@@ -66,6 +66,110 @@ def rejected_summary(chosen: str, field: str) -> str | None:
     return "\n".join(kept)
 
 
+def rejected_numeric_hallucination(chosen: str, report_text: str, payload: dict) -> tuple[str, str] | None:
+    """Corrupt one documented numeric field in chosen without matching report_text."""
+    lowered = report_text.lower()
+    lines = chosen.splitlines()
+
+    size = payload.get("tumor_size") or {}
+    if size.get("status") == "present" and size.get("value") is not None:
+        orig_val = float(size["value"])
+        unit = size.get("unit") or "cm"
+        fake_val = round(orig_val + 1.2, 1)
+        fake_str = f"{fake_val:g}"
+        old_line = f"Tumor size: {size['value']} {unit}."
+        new_line = f"Tumor size: {fake_str} {unit}."
+        if fake_str not in lowered and any(line == old_line for line in lines):
+            return "\n".join(new_line if line == old_line else line for line in lines), "tumor_size"
+
+    positive = payload.get("lymph_nodes_positive") or {}
+    examined = payload.get("lymph_nodes_examined") or {}
+    if positive.get("status") in {"present", "absent"} and examined.get("status") == "present":
+        orig_pos = 0 if positive["status"] == "absent" else int(positive["value"])
+        orig_exam = int(examined["value"])
+        old_line = f"Lymph nodes: {orig_pos} positive out of {orig_exam} examined."
+        if orig_pos == 0 and orig_exam >= 2:
+            fake_pos, fake_exam = 2, orig_exam
+        elif orig_pos + 1 <= orig_exam:
+            fake_pos, fake_exam = orig_pos + 1, orig_exam
+        else:
+            fake_pos, fake_exam = orig_pos + 1, orig_exam + 1
+        new_line = f"Lymph nodes: {fake_pos} positive out of {fake_exam} examined."
+        if f"{fake_pos}/{fake_exam}" not in lowered and f"{fake_pos} of {fake_exam}" not in lowered and any(line == old_line for line in lines):
+            return "\n".join(new_line if line == old_line else line for line in lines), "lymph_nodes_positive"
+
+    grade = payload.get("histologic_grade") or {}
+    if grade.get("status") == "present" and str(grade.get("value")) in {"1", "2", "3"}:
+        orig_grade = str(grade["value"])
+        fake_grade = {"1": "3", "2": "3", "3": "1"}[orig_grade]
+        old_line = f"Histologic grade: {orig_grade}."
+        new_line = f"Histologic grade: {fake_grade}."
+        if f"grade {fake_grade}" not in lowered and any(line == old_line for line in lines):
+            return "\n".join(new_line if line == old_line else line for line in lines), "histologic_grade"
+
+    return None
+
+
+def preference_records(report: dict, seed: int) -> tuple[list[dict], dict | None]:
+    """Create omission and numeric-hallucination summary preference pairs for one report."""
+    extraction, rules = extract_report(report["text_normalized"])
+    unsupported = evidence_supported(extraction, report["text_normalized"])
+    if unsupported:
+        return [], {"report_id": report["report_id"], "reason": "evidence_not_in_report", "fields": unsupported}
+    payload = extraction.model_dump(mode="json")
+    chosen = render_summary(payload)
+    if summary_omits_documented_field(report["text_normalized"], chosen):
+        return [], {"report_id": report["report_id"], "reason": "chosen_still_omits_documented_field"}
+
+    prompt = summary_prompt(report["text_normalized"])
+    records: list[dict] = []
+
+    for field in PUNISH_FIELDS:
+        if payload[field]["status"] not in {"present", "absent"}:
+            continue
+        candidate = rejected_summary(chosen, field)
+        if candidate and candidate != chosen:
+            records.append(
+                {
+                    "prompt": prompt,
+                    "chosen": chosen,
+                    "rejected": candidate,
+                    "perturbation": f"false_not_documented:{field}",
+                    "report_id": report["report_id"],
+                    "patient_id": report["patient_id"],
+                    "text_sha256": report["text_sha256"],
+                    "task": "summarization",
+                    "provenance": provenance("generate_summary_preferences", rules + [f"omit.{field}"], report, seed),
+                    "project_version": PROJECT_VERSION,
+                    "annotation_status": "machine_generated_unverified",
+                }
+            )
+            break
+
+    numeric_corrupt = rejected_numeric_hallucination(chosen, report["text_normalized"], payload)
+    if numeric_corrupt is not None:
+        bad_summary, bad_field = numeric_corrupt
+        records.append(
+            {
+                "prompt": prompt,
+                "chosen": chosen,
+                "rejected": bad_summary,
+                "perturbation": f"unsupported_number:{bad_field}",
+                "report_id": report["report_id"],
+                "patient_id": report["patient_id"],
+                "text_sha256": report["text_sha256"],
+                "task": "summarization",
+                "provenance": provenance("generate_summary_preferences", rules + [f"hallucinate.{bad_field}"], report, seed),
+                "project_version": PROJECT_VERSION,
+                "annotation_status": "machine_generated_unverified",
+            }
+        )
+
+    if not records:
+        return [], {"report_id": report["report_id"], "reason": "no_documented_field_to_corrupt"}
+    return records, None
+
+
 def preference_record(report: dict, seed: int) -> tuple[dict | None, dict | None]:
     """Create one audited summary preference pair."""
     extraction, rules = extract_report(report["text_normalized"])
@@ -137,13 +241,18 @@ def generate_summary_preferences(config: dict) -> dict:
                     counts["rejected"] += 1
                     reject_handle.write(json.dumps({"report_id": split_row["report_id"], "reason": "missing_manifest"}) + "\n")
                     continue
-                record, reject = preference_record(report, int(config.get("seed", 42)))
-                if record is None:
+                records, reject = preference_records(report, int(config.get("seed", 42)))
+                if not records:
                     counts["rejected"] += 1
                     reject_handle.write(json.dumps(reject) + "\n")
                     continue
-                handles[split_name].write(json.dumps(record, ensure_ascii=False) + "\n")
-                counts[split_name] += 1
+                for record in records:
+                    if split_name == "train" and counts["train"] >= max_train:
+                        break
+                    if split_name == "validation" and counts["validation"] >= max_validation:
+                        break
+                    handles[split_name].write(json.dumps(record, ensure_ascii=False) + "\n")
+                    counts[split_name] += 1
     finally:
         for handle in handles.values():
             handle.close()

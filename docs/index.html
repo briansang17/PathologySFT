@@ -166,6 +166,7 @@
       <a href="#results">Results</a>
       <a href="#ceoa">CEOA Auditor</a>
       <a href="#layout">Layout &amp; Commands</a>
+      <a href="#colab">Colab GPU &amp; CLI</a>
       <a href="#open">Open Work</a>
       <span class="sep">|</span>
       <a href="results.html">Detailed results</a>
@@ -375,6 +376,25 @@ python -m training.train_sft --config configs/sft_gemma3_ceoa.yaml --execute
 # Two-phase DPO (next planned run)
 python -m training.train_dpo --config configs/dpo_gemma3_ceoa.yaml --phase cache-reference --execute
 python -m training.train_dpo --config configs/dpo_gemma3_ceoa.yaml --phase train --execute</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="colab">
+      <h2>Google Colab GPU &amp; <code>google-colab-cli</code></h2>
+      <p>To lift the 16 GB M1 constraints (extending context from <code>1,024</code> to <code>4,096</code> tokens, adapting <code>all-linear</code> LoRA layers at rank 16, scaling to 4B/MedGemma models, and running TRL DPO against both omissions and numeric hallucinations), use the GPU trainer <code>src/training/colab_train_sft_dpo.py</code> with <code>configs/colab_gpu_train.yaml</code>.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Browser notebook</h3>
+          <p>Launch the pre-wired notebook on an L4 or A100 GPU with Google Drive checkpointing:</p>
+          <p><a href="https://colab.research.google.com/github/briansang17/PathologySFT/blob/main/notebooks/colab_train_sft_dpo.ipynb">Open <code>colab_train_sft_dpo.ipynb</code> in Google Colab</a></p>
+          <p class="muted">Keep private TCGA JSONL splits in Google Drive, never in git.</p>
+        </div>
+        <div class="card">
+          <h3>Terminal workflow (<code>google-colab-cli</code>)</h3>
+          <pre>pip install google-colab-cli
+colab run --gpu A100 python src/training/colab_train_sft_dpo.py \
+  --config configs/colab_gpu_train.yaml --stage all</pre>
         </div>
       </div>
     </section>
