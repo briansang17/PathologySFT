@@ -1,0 +1,22 @@
+# Internal-test summary comparison for Gemma base, original SFT, and repaired SFT.
+# References are repaired rule labels, not clinician gold. TCGA-242 is not used.
+# Generation stays off unless --execute is passed. Load Gemma and CEOA separately.
+seed: 42
+model: mlx-community/gemma-3-1b-it-qat-4bit
+temperature: 0.0
+summary_max_tokens: 160
+size_tolerance_cm: 0.15
+source_jsonl: data/processed/mlx/multitask_gemma_ceoa_1024/test.jsonl
+prompts_path: results/predictions/internal_test_summaries.jsonl
+predictions_dir: results/predictions
+metrics_path: results/metrics/internal_test_summaries.json
+config_snapshot: results/internal_test_summaries_resolved_config.yaml
+systems:
+  - name: gemma_base
+    model: mlx-community/gemma-3-1b-it-qat-4bit
+  - name: gemma_sft
+    model: mlx-community/gemma-3-1b-it-qat-4bit
+    adapter_path: adapters/e1_gemma3
+  - name: gemma_sft_ceoa
+    model: mlx-community/gemma-3-1b-it-qat-4bit
+    adapter_path: adapters/e1_gemma3_ceoa

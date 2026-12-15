@@ -1,0 +1,11 @@
+variant,split,auroc,auprc,f1,macro_f1,ece,precision_at_5,recall_at_5,precision_at_10,recall_at_10
+Frozen BioClinicalBERT (Text-Only),test,0.9624,0.9796,0.9306,0.892,0.05,0.9367,0.8189,0.7152,0.999
+Frozen BioClinicalBERT (Text-Only),heldout_cancer,0.9497,0.9747,0.9138,0.8741,0.0454,0.9481,0.7418,0.7429,0.994
+Frozen BioClinicalBERT (+Section/Pos/Polarity),test,0.9858,0.9936,0.9505,0.9142,0.0445,0.9483,0.8284,0.716,1.0
+Frozen BioClinicalBERT (+Section/Pos/Polarity),heldout_cancer,0.9742,0.9877,0.944,0.9044,0.0343,0.9635,0.7542,0.7429,0.9937
+Frozen BioClinicalBERT (+Full Context),test,0.9989,0.9995,0.9924,0.9879,0.0401,0.955,0.8355,0.716,1.0
+Frozen BioClinicalBERT (+Full Context),heldout_cancer,0.9981,0.9987,0.9921,0.9876,0.0404,0.9731,0.762,0.7487,1.0
+Frozen PubMedBERT (Text-Only),test,0.9635,0.9812,0.9388,0.9006,0.0333,0.9367,0.8196,0.7144,0.9982
+Frozen PubMedBERT (+Full Context),test,0.999,0.9995,0.9924,0.9878,0.0362,0.955,0.8355,0.716,1.0
+Partial Fine-Tuned BioClinicalBERT (Top-2 Layers + Sec/Pos/Pol),test,0.9559,0.9765,0.922,0.8546,0.0803,0.9317,0.8146,0.7152,0.9991
+Partial Fine-Tuned BioClinicalBERT (Top-2 Layers + Sec/Pos/Pol),heldout_cancer,0.9631,0.9833,0.9192,0.8558,0.0993,0.9558,0.7473,0.7429,0.9938

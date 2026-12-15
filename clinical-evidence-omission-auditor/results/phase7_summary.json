@@ -1,0 +1,28 @@
+{
+  "phase": "phase7_combined_experiments_and_ablations",
+  "experiment_b_comparison_csv": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/results/experiment_b_model_comparison.csv",
+  "experiment_d_polarity_csv": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/results/experiment_d_polarity_breakdown.csv",
+  "experiment_f_generalization_csv": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/results/experiment_f_cross_cancer_generalization.csv",
+  "experiment_g_ablation_csv": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/results/experiment_g_ablation.csv",
+  "experiment_h_efficiency_csv": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/results/experiment_h_efficiency.csv",
+  "inspectable_eval_predictions_csv": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/results/inspectable_eval_250_predictions.csv",
+  "efficiency": {
+    "benchmark_reports": 25,
+    "avg_sentences_per_report": 60.9,
+    "model_a_salience_params": 108540272,
+    "model_b_coverage_params": 22714756,
+    "model_c_prioritizer": "LightGBM (250 trees, depth<=6)",
+    "total_neural_params": 131255028,
+    "total_neural_params_millions": 131.26,
+    "avg_cpu_latency_ms_per_report": 3009.2,
+    "p95_cpu_latency_ms_per_report": 6139.2,
+    "avg_cpu_latency_ms_per_sentence": 49.4,
+    "peak_rss_mb": 1553.2,
+    "storage_model_a_mb": 414.15,
+    "storage_model_b_mb": 86.68,
+    "storage_model_c_mb": 0.989,
+    "total_model_storage_mb": 501.82,
+    "ceoa_api_cost_per_report_usd": 0.0,
+    "llm_api_estimated_cost_per_report_usd": 0.000188
+  }
+}

@@ -1,0 +1,15 @@
+# Evaluation parameters. Model inference is a separate, explicit step.
+seed: 42
+model: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+secondary_model: mlx-community/Qwen2.5-0.5B-Instruct-4bit
+max_tokens: 512
+temperature: 0.0
+batch_size: 1
+predictions_dir: results/predictions
+metrics_dir: results/metrics
+benchmark_zip: data/raw/tcga242.zip
+manifest_path: data/processed/manifest.jsonl
+overlap_report_path: data/processed/overlap_report.json
+internal_test_jsonl: data/processed/mlx/multitask/test.jsonl
+size_tolerance_cm: 0.15
+audit_sample_size: 50

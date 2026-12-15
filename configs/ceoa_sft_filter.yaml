@@ -1,0 +1,30 @@
+# Filter repaired summarization targets with CEOA silver labels.
+# Train and validation only. TCGA-242 is not used.
+seed: 42
+ceoa_root: clinical-evidence-omission-auditor
+ceoa_config: clinical-evidence-omission-auditor/configs/default_config.yaml
+manifest_path: data/processed/manifest.jsonl
+source_dir: data/processed/mlx/multitask_gemma_repaired_1024
+output_dir: data/processed/mlx/multitask_gemma_ceoa_1024
+splits:
+  - train
+  - valid
+drop_if_contradicted: true
+critical_finding_types:
+  - Lymphovascular invasion
+  - Lymph node involvement
+  - Margin status
+  - Tumor grade
+  - Tumor size
+  - Diagnosis
+missing_field_tokens:
+  Lymphovascular invasion: lymphovascular_invasion
+  Lymph node involvement: lymph_nodes_positive
+  Margin status: margins
+  Tumor grade: histologic_grade
+  Tumor size: tumor_size
+  Diagnosis: histology
+limit: 0
+score_batch_reports: 32
+metrics_path: results/metrics/ceoa_sft_filter.json
+config_snapshot: results/ceoa_sft_filter_resolved_config.yaml

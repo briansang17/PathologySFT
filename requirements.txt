@@ -1,0 +1,13 @@
+# Pinned from the local Apple M1 environment used to develop PathologySFT.
+# Install into a Python 3.11 virtual environment. Training extras come from mlx-lm[train].
+mlx==0.32.5
+mlx-lm==0.32.2
+datasets==5.2.0
+pandas==3.1.2
+pydantic==2.14.4
+scikit-learn==1.9.1
+pytest==9.2.0
+matplotlib==3.11.2
+tqdm==4.70.1
+pyyaml==6.0.4
+psutil==7.2.2

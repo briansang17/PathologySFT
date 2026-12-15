@@ -1,0 +1,22 @@
+# Summary-omission DPO from the repaired Gemma SFT adapter.
+# Chosen summaries state documented findings. Rejected summaries mark those
+# findings as not documented. TCGA-242 is not used.
+experiment: e3_dpo_gemma3_ceoa
+model: mlx-community/gemma-3-1b-it-qat-4bit
+sft_adapter_path: adapters/e1_gemma3_ceoa
+adapter_path: adapters/e3_dpo_gemma3_ceoa
+preference_dir: data/preferences_ceoa_summary
+reference_cache: data/preferences_ceoa_summary/reference_logps.jsonl
+max_seq_length: 1024
+batch_size: 1
+grad_accumulation_steps: 4
+learning_rate: 1.0e-5
+beta: 0.1
+epochs: 1
+num_layers: 8
+lora_rank: 8
+lora_dropout: 0.0
+lora_scale: 20.0
+grad_checkpoint: true
+seed: 42
+optimizer: adamw

@@ -1,0 +1,13 @@
+# Gemma 1B corrects only the fields the rules still miss.
+# A correction is kept when its quotation is copied from the report.
+# TCGA-242 is the exam. These prompts are not training data.
+seed: 42
+model: mlx-community/gemma-3-1b-it-qat-4bit
+max_tokens: 12
+temperature: 0.0
+batch_size: 1
+size_tolerance_cm: 0.15
+benchmark_zip: data/raw/tcga242.zip
+metrics_dir: results/metrics
+prompts_path: results/predictions/tcga242_repair_prompts.jsonl
+predictions_path: results/predictions/tcga242_repair_gemma.jsonl

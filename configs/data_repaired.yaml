@@ -1,0 +1,41 @@
+# Rebuild SFT tasks after the invasion, node, and laterality label repair.
+# Writes a new MLX directory so the original multitask files stay in place.
+# TCGA-242 remains an exam and is not a training source.
+seed: 42
+project_version: "0.1.0"
+
+raw_reports_csv: data/raw/TCGA_Reports.csv.zip
+csv_member: TCGA_Reports.csv
+filename_column: patient_filename
+text_column: text
+cancer_type_csv: data/raw/tcga_patient_to_cancer_type.csv
+benchmark_zip: data/raw/tcga242.zip
+
+manifest_path: data/processed/manifest.jsonl
+ingest_log_path: data/processed/ingest_log.jsonl
+overlap_report_path: data/processed/overlap_report.json
+splits_path: data/processed/splits.jsonl
+split_summary_path: data/processed/split_summary.json
+
+min_chars: 40
+train_ratio: 0.70
+val_ratio: 0.15
+test_ratio: 0.15
+held_out_cancer_types:
+  - THCA
+exclude_benchmark_overlap: true
+
+target_train_examples: 4000
+max_examples_cap: 10000
+task_proportions:
+  extraction: 0.30
+  qa: 0.20
+  summarization: 0.35
+  uncertainty: 0.15
+max_questions_per_report: 4
+audit_sample_size: 50
+output_dir: data/processed
+mlx_multitask_dir: multitask_repaired
+preference_dir: data/preferences_ceoa
+max_preference_pairs: 2000
+summary_preference_dir: data/preferences_ceoa_summary

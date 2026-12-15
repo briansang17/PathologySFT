@@ -1,0 +1,2 @@
+benchmark_reports,avg_sentences_per_report,model_a_salience_params,model_b_coverage_params,model_c_prioritizer,total_neural_params,total_neural_params_millions,avg_cpu_latency_ms_per_report,p95_cpu_latency_ms_per_report,avg_cpu_latency_ms_per_sentence,peak_rss_mb,storage_model_a_mb,storage_model_b_mb,storage_model_c_mb,total_model_storage_mb,ceoa_api_cost_per_report_usd,llm_api_estimated_cost_per_report_usd
+25,60.9,108540272,22714756,"LightGBM (250 trees, depth<=6)",131255028,131.26,3009.2,6139.2,49.4,1553.2,414.15,86.68,0.989,501.82,0.0,0.000188

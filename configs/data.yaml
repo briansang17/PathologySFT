@@ -1,0 +1,65 @@
+# Data preparation parameters. Raw reports are local only and are gitignored.
+seed: 42
+project_version: "0.1.0"
+
+raw_reports_csv: data/raw/TCGA_Reports.csv.zip
+csv_member: TCGA_Reports.csv
+filename_column: patient_filename
+text_column: text
+cancer_type_csv: data/raw/tcga_patient_to_cancer_type.csv
+benchmark_zip: data/raw/tcga242.zip
+
+manifest_path: data/processed/manifest.jsonl
+ingest_log_path: data/processed/ingest_log.jsonl
+overlap_report_path: data/processed/overlap_report.json
+splits_path: data/processed/splits.jsonl
+split_summary_path: data/processed/split_summary.json
+
+min_chars: 40
+train_ratio: 0.70
+val_ratio: 0.15
+test_ratio: 0.15
+# Patients with this TCGA project code are removed from train/validation/test.
+held_out_cancer_types:
+  - THCA
+exclude_benchmark_overlap: true
+
+target_train_examples: 4000
+max_examples_cap: 10000
+task_proportions:
+  extraction: 0.40
+  qa: 0.25
+  summarization: 0.20
+  uncertainty: 0.15
+max_questions_per_report: 4
+audit_sample_size: 50
+output_dir: data/processed
+preference_dir: data/preferences
+max_preference_pairs: 2000
+
+# Optional corpora. None of these enter training, validation, or the TCGA-242 exam.
+optional_sources:
+  pubmedqa:
+    requested_hub_id: bigbio/pubmed_qa
+    hub_id: qiaojin/PubMedQA
+    local_dir: data/raw/supplementary/pubmedqa
+    downloaded: true
+    role: supplementary
+    # datasets 5.2.0 rejects the BigBio loading script, so the author mirror was saved.
+    rows:
+      pqa_labeled: 1000
+      pqa_unlabeled: 61249
+      pqa_artificial: 211269
+  medqa:
+    hub_id: awinml/medqa
+    config: questions
+    skipped_config: corpus
+    local_dir: data/raw/supplementary/medqa
+    downloaded: true
+    role: supplementary
+    rows: 12723
+  mimic_iv_note:
+    url: https://physionet.org/content/mimic-iv-note/2.2/
+    downloaded: false
+    role: not_required
+    # PhysioNet credentialed access and a signed data-use agreement are required.

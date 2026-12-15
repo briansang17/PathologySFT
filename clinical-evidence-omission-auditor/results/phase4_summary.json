@@ -1,0 +1,136 @@
+{
+  "phase": "phase4_salience_classifier",
+  "selected_downstream_variant": "partial_finetuned_bioclinical",
+  "bio_clinical_bert_params": 108310272,
+  "pubmed_bert_params": 109482240,
+  "checkpoint_dir_mb": 446.91,
+  "peak_rss_mb": 817.4,
+  "variants": {
+    "frozen_bioclinical_text_only": {
+      "test": {
+        "auroc": 0.9624,
+        "auprc": 0.9796,
+        "f1": 0.9306,
+        "macro_f1": 0.892,
+        "ece": 0.05,
+        "precision_at_5": 0.9367,
+        "recall_at_5": 0.8189,
+        "precision_at_10": 0.7152,
+        "recall_at_10": 0.999
+      },
+      "heldout_cancer": {
+        "auroc": 0.9497,
+        "auprc": 0.9747,
+        "f1": 0.9138,
+        "macro_f1": 0.8741,
+        "ece": 0.0454,
+        "precision_at_5": 0.9481,
+        "recall_at_5": 0.7418,
+        "precision_at_10": 0.7429,
+        "recall_at_10": 0.994
+      }
+    },
+    "frozen_bioclinical_ctx_no_ft": {
+      "test": {
+        "auroc": 0.9858,
+        "auprc": 0.9936,
+        "f1": 0.9505,
+        "macro_f1": 0.9142,
+        "ece": 0.0445,
+        "precision_at_5": 0.9483,
+        "recall_at_5": 0.8284,
+        "precision_at_10": 0.716,
+        "recall_at_10": 1.0
+      },
+      "heldout_cancer": {
+        "auroc": 0.9742,
+        "auprc": 0.9877,
+        "f1": 0.944,
+        "macro_f1": 0.9044,
+        "ece": 0.0343,
+        "precision_at_5": 0.9635,
+        "recall_at_5": 0.7542,
+        "precision_at_10": 0.7429,
+        "recall_at_10": 0.9937
+      }
+    },
+    "frozen_bioclinical_full": {
+      "test": {
+        "auroc": 0.9989,
+        "auprc": 0.9995,
+        "f1": 0.9924,
+        "macro_f1": 0.9879,
+        "ece": 0.0401,
+        "precision_at_5": 0.955,
+        "recall_at_5": 0.8355,
+        "precision_at_10": 0.716,
+        "recall_at_10": 1.0
+      },
+      "heldout_cancer": {
+        "auroc": 0.9981,
+        "auprc": 0.9987,
+        "f1": 0.9921,
+        "macro_f1": 0.9876,
+        "ece": 0.0404,
+        "precision_at_5": 0.9731,
+        "recall_at_5": 0.762,
+        "precision_at_10": 0.7487,
+        "recall_at_10": 1.0
+      }
+    },
+    "frozen_pubmedbert_text_only": {
+      "test": {
+        "auroc": 0.9635,
+        "auprc": 0.9812,
+        "f1": 0.9388,
+        "macro_f1": 0.9006,
+        "ece": 0.0333,
+        "precision_at_5": 0.9367,
+        "recall_at_5": 0.8196,
+        "precision_at_10": 0.7144,
+        "recall_at_10": 0.9982
+      },
+      "backbone_params": 109482240
+    },
+    "frozen_pubmedbert_full": {
+      "test": {
+        "auroc": 0.999,
+        "auprc": 0.9995,
+        "f1": 0.9924,
+        "macro_f1": 0.9878,
+        "ece": 0.0362,
+        "precision_at_5": 0.955,
+        "recall_at_5": 0.8355,
+        "precision_at_10": 0.716,
+        "recall_at_10": 1.0
+      }
+    },
+    "partial_finetuned_bioclinical": {
+      "test": {
+        "auroc": 0.9559,
+        "auprc": 0.9765,
+        "f1": 0.922,
+        "macro_f1": 0.8546,
+        "ece": 0.0803,
+        "precision_at_5": 0.9317,
+        "recall_at_5": 0.8146,
+        "precision_at_10": 0.7152,
+        "recall_at_10": 0.9991
+      },
+      "heldout_cancer": {
+        "auroc": 0.9631,
+        "auprc": 0.9833,
+        "f1": 0.9192,
+        "macro_f1": 0.8558,
+        "ece": 0.0993,
+        "precision_at_5": 0.9558,
+        "recall_at_5": 0.7473,
+        "precision_at_10": 0.7429,
+        "recall_at_10": 0.9938
+      },
+      "train_seconds": 338.2,
+      "checkpoint": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/checkpoints/salience_model/salience_partial_finetuned.pt"
+    }
+  },
+  "csv_path": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/results/phase4_salience.csv"
+}

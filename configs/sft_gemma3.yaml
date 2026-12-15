@@ -1,0 +1,34 @@
+# Gemma 3 1B is the primary LoRA run. Same budget as the Qwen config:
+# 4-bit, rank 8, batch 1, sequence 1024. Prompts are fitted with the
+# Gemma tokenizer before training.
+experiment: e1_gemma3
+model: mlx-community/gemma-3-1b-it-qat-4bit
+data: data/processed/mlx/multitask_gemma_1024
+adapter_path: adapters/e1_gemma3
+epochs: 1
+tasks:
+  - extraction
+  - qa
+  - summarization
+  - uncertainty
+mlx:
+  train: true
+  fine_tune_type: lora
+  optimizer: adamw
+  mask_prompt: true
+  num_layers: 8
+  batch_size: 1
+  learning_rate: 2.0e-5
+  grad_accumulation_steps: 4
+  max_seq_length: 1024
+  grad_checkpoint: true
+  clear_cache_threshold: 2147483648
+  steps_per_report: 10
+  steps_per_eval: 50
+  save_every: 100
+  val_batches: 25
+  seed: 42
+  lora_parameters:
+    rank: 8
+    dropout: 0.0
+    scale: 20.0

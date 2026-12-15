@@ -1,0 +1,3 @@
+split,macro_f1,accuracy,ece,exact_match_recall,paraphrase_recall,paraphrase_false_omission_rate,contradiction_f1,negative_findings_macro_f1,negative_omission_recall,f1_fully_covered,f1_partially_covered,f1_not_covered,f1_contradicted
+test,0.8187,0.8336,0.0538,1.0,0.9018,0.0982,0.7667,0.8193,0.6825,0.9492,0.7718,0.787,0.7667
+heldout_cancer_test,0.7593,0.7732,0.0931,1.0,0.8451,0.1549,0.7059,0.7549,0.597,0.9352,0.6931,0.7031,0.7059

@@ -1,0 +1,12 @@
+# Choice tasks for a small Gemma model, base and fine-tuned.
+# The model picks a span that is already in the report. TCGA-242 is the exam.
+seed: 42
+model: mlx-community/gemma-3-1b-it-qat-4bit
+adapter_path: adapters/e1_gemma3
+max_tokens: 12
+temperature: 0.0
+batch_size: 1
+size_tolerance_cm: 0.15
+benchmark_zip: data/raw/tcga242.zip
+metrics_dir: results/metrics
+prompts_dir: results/predictions

@@ -1,0 +1,30 @@
+# Pipeline debug config for the 0.5B model. Not an E1 result.
+experiment: debug_0.5b
+model: mlx-community/Qwen2.5-0.5B-Instruct-4bit
+data: data/processed/mlx/multitask
+adapter_path: adapters/debug_0.5b
+epochs: 1
+max_iters: 2
+tasks:
+  - extraction
+mlx:
+  train: true
+  fine_tune_type: lora
+  optimizer: adamw
+  mask_prompt: true
+  num_layers: 4
+  batch_size: 1
+  learning_rate: 2.0e-5
+  grad_accumulation_steps: 1
+  max_seq_length: 512
+  grad_checkpoint: true
+  clear_cache_threshold: 2147483648
+  steps_per_report: 1
+  steps_per_eval: 2
+  save_every: 2
+  val_batches: 1
+  seed: 42
+  lora_parameters:
+    rank: 8
+    dropout: 0.0
+    scale: 20.0

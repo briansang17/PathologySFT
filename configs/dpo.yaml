@@ -1,0 +1,22 @@
+# E3 preference optimization, initialized from the E1 adapter when that adapter exists.
+# mlx-lm 0.32.2 has no DPO command. train_dpo.py implements DPO with one resident
+# 4-bit model and cached reference log-probabilities. It does not run SFT in place of DPO.
+experiment: e3_dpo
+model: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+sft_adapter_path: adapters/e1_multitask
+adapter_path: adapters/e3_dpo
+preference_dir: data/preferences
+reference_cache: data/preferences/reference_logps.jsonl
+max_seq_length: 512
+batch_size: 1
+grad_accumulation_steps: 4
+learning_rate: 1.0e-5
+beta: 0.1
+epochs: 1
+num_layers: 8
+lora_rank: 8
+lora_dropout: 0.0
+lora_scale: 20.0
+grad_checkpoint: true
+seed: 42
+optimizer: adamw

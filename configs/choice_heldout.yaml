@@ -1,0 +1,15 @@
+# Line-choice exam on the internal test split.
+# These reports were not in train or validation. The target is the same
+# line-number rule used in training, so this is a generalization check.
+# TCGA-242 remains the human exam and is not read here.
+seed: 42
+model: mlx-community/gemma-3-1b-it-qat-4bit
+adapter_path: adapters/e1_gemma3_choice
+max_tokens: 12
+temperature: 0.0
+split: test
+manifest_path: data/processed/manifest.jsonl
+splits_path: data/processed/splits.jsonl
+prompts_path: results/predictions/internal_test_choice.jsonl
+predictions_path: results/predictions/internal_test_choice_gemma_choice.jsonl
+metrics_path: results/metrics/internal_test_choice.json

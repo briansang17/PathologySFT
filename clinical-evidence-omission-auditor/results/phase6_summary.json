@@ -1,0 +1,236 @@
+{
+  "phase": "phase6_omission_prioritization",
+  "model_type": "LightGBM",
+  "train_seconds": 0.31,
+  "checkpoint_path": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/checkpoints/prioritization_model/prioritizer_lgbm.pkl",
+  "checkpoint_dir_mb": 0.989,
+  "peak_rss_mb": 430.2,
+  "top_feature_importances": {
+    "finding_type_id": 0.1187,
+    "cov_p_full": 0.1156,
+    "salience_x_issue": 0.1004,
+    "cov_p_contradicted": 0.0761,
+    "salience_x_not_covered": 0.0674,
+    "salience_prob": 0.0603,
+    "cov_p_issue": 0.0553,
+    "cov_entropy": 0.0497,
+    "cov_p_not_covered": 0.0487,
+    "clinical_weight": 0.0472,
+    "relative_position": 0.0431,
+    "salience_x_contradicted": 0.0406,
+    "sentence_word_len": 0.0375,
+    "cov_p_partial": 0.037,
+    "salience_conf": 0.0248,
+    "cov_confidence": 0.0233,
+    "section_id": 0.0167,
+    "is_uncertain_finding": 0.0137,
+    "is_biomarker": 0.0122,
+    "polarity_id": 0.0071,
+    "is_negative_finding": 0.0046,
+    "is_core_staging_or_margin": 0.0,
+    "has_numeric_measurement": 0.0
+  },
+  "splits": {
+    "test": {
+      "omission_ranking_metrics": {
+        "auroc": 0.9789,
+        "auprc": 0.9675,
+        "macro_f1": 0.9627,
+        "binary_f1": 0.9602,
+        "paraphrase_fpr": 0.1043,
+        "negative_finding_recall": 0.9716,
+        "ece": 0.0427,
+        "precision_at_5": 0.7333,
+        "recall_at_5": 0.9463,
+        "precision_at_10": 0.4767,
+        "recall_at_10": 1.0,
+        "ndcg_at_5": 0.9469,
+        "ndcg_at_10": 0.9613,
+        "spearman_rho": 0.8566,
+        "ece_omission_prob": 0.0117
+      },
+      "severity_classification_metrics": {
+        "macro_f1": 0.8367,
+        "accuracy": 0.8991,
+        "per_class": {
+          "None": {
+            "precision": 0.9802,
+            "recall": 0.9561,
+            "f1": 0.968,
+            "support": 570
+          },
+          "Low": {
+            "precision": 0.7568,
+            "recall": 0.875,
+            "f1": 0.8116,
+            "support": 64
+          },
+          "Moderate": {
+            "precision": 0.7941,
+            "recall": 0.675,
+            "f1": 0.7297,
+            "support": 80
+          },
+          "High": {
+            "precision": 0.8558,
+            "recall": 0.8018,
+            "f1": 0.8279,
+            "support": 111
+          },
+          "Critical": {
+            "precision": 0.8072,
+            "recall": 0.8894,
+            "f1": 0.8463,
+            "support": 226
+          }
+        },
+        "confusion_matrix": [
+          [
+            545,
+            1,
+            2,
+            4,
+            18
+          ],
+          [
+            0,
+            56,
+            1,
+            5,
+            2
+          ],
+          [
+            3,
+            1,
+            54,
+            0,
+            22
+          ],
+          [
+            1,
+            15,
+            0,
+            89,
+            6
+          ],
+          [
+            7,
+            1,
+            11,
+            6,
+            201
+          ]
+        ],
+        "class_names": [
+          "None",
+          "Low",
+          "Moderate",
+          "High",
+          "Critical"
+        ],
+        "ece": 0.0325
+      }
+    },
+    "heldout_cancer_test": {
+      "omission_ranking_metrics": {
+        "auroc": 0.9818,
+        "auprc": 0.9704,
+        "macro_f1": 0.9638,
+        "binary_f1": 0.9621,
+        "paraphrase_fpr": 0.169,
+        "negative_finding_recall": 0.993,
+        "ece": 0.0419,
+        "precision_at_5": 0.8058,
+        "recall_at_5": 0.9171,
+        "precision_at_10": 0.5087,
+        "recall_at_10": 1.0,
+        "ndcg_at_5": 0.9338,
+        "ndcg_at_10": 0.9483,
+        "spearman_rho": 0.8588,
+        "ece_omission_prob": 0.01
+      },
+      "severity_classification_metrics": {
+        "macro_f1": 0.7815,
+        "accuracy": 0.8729,
+        "per_class": {
+          "None": {
+            "precision": 0.972,
+            "recall": 0.9524,
+            "f1": 0.9621,
+            "support": 546
+          },
+          "Low": {
+            "precision": 0.7586,
+            "recall": 0.6875,
+            "f1": 0.7213,
+            "support": 64
+          },
+          "Moderate": {
+            "precision": 0.6364,
+            "recall": 0.6364,
+            "f1": 0.6364,
+            "support": 66
+          },
+          "High": {
+            "precision": 0.7154,
+            "recall": 0.8,
+            "f1": 0.7554,
+            "support": 110
+          },
+          "Critical": {
+            "precision": 0.8257,
+            "recall": 0.8397,
+            "f1": 0.8326,
+            "support": 237
+          }
+        },
+        "confusion_matrix": [
+          [
+            520,
+            1,
+            2,
+            7,
+            16
+          ],
+          [
+            0,
+            44,
+            1,
+            16,
+            3
+          ],
+          [
+            1,
+            2,
+            42,
+            0,
+            21
+          ],
+          [
+            9,
+            10,
+            1,
+            88,
+            2
+          ],
+          [
+            5,
+            1,
+            20,
+            12,
+            199
+          ]
+        ],
+        "class_names": [
+          "None",
+          "Low",
+          "Moderate",
+          "High",
+          "Critical"
+        ],
+        "ece": 0.0494
+      }
+    }
+  },
+  "csv_path": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/results/phase6_prioritization.csv"
+}

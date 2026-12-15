@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Local corpora, checkpoints, and experiment outputs stay off GitHub.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/preferences/*
+!data/preferences/.gitkeep
+data/preferences_ceoa/
+data/preferences_ceoa_summary/
+results/*
+!results/.gitkeep
+adapters/*
+!adapters/.gitkeep
+clinical-evidence-omission-auditor/checkpoints/
+clinical-evidence-omission-auditor/data/
+models/
+*.safetensors
+*.gguf

@@ -1,0 +1,4 @@
+polarity,support,coverage_macro_f1,omission_recall,contradiction_recall
+Positive,378,0.7954,0.6947,0.7551
+Negative,220,0.8193,0.6825,0.9756
+Uncertain,13,0.6583,0.8333,0.6667

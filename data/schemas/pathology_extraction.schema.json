@@ -1,0 +1,224 @@
+{
+  "$defs": {
+    "CodedField": {
+      "description": "A categorical finding such as grade, site, or margin involvement.",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/FindingStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "CodedField",
+      "type": "object"
+    },
+    "CountField": {
+      "description": "An integer count. Explicit zero uses status absent and value 0.",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/FindingStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "CountField",
+      "type": "object"
+    },
+    "FindingStatus": {
+      "description": "Allowed documentation states. Unknown means the report does not say.",
+      "enum": [
+        "present",
+        "absent",
+        "unknown",
+        "not_applicable",
+        "indeterminate"
+      ],
+      "title": "FindingStatus",
+      "type": "string"
+    },
+    "MeasuredField": {
+      "description": "A numeric measurement. Canonical tumor size is stored in centimeters.",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/FindingStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "raw": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "MeasuredField",
+      "type": "object"
+    }
+  },
+  "description": "Standard extraction object written as the Task A completion.",
+  "properties": {
+    "cancer_type": {
+      "$ref": "#/$defs/CodedField"
+    },
+    "primary_site": {
+      "$ref": "#/$defs/CodedField"
+    },
+    "histology": {
+      "$ref": "#/$defs/CodedField"
+    },
+    "histologic_subtype": {
+      "$ref": "#/$defs/CodedField"
+    },
+    "laterality": {
+      "$ref": "#/$defs/CodedField"
+    },
+    "tumor_size": {
+      "$ref": "#/$defs/MeasuredField"
+    },
+    "histologic_grade": {
+      "$ref": "#/$defs/CodedField"
+    },
+    "lymphovascular_invasion": {
+      "$ref": "#/$defs/CodedField"
+    },
+    "perineural_invasion": {
+      "$ref": "#/$defs/CodedField"
+    },
+    "margins": {
+      "$ref": "#/$defs/CodedField"
+    },
+    "lymph_nodes_positive": {
+      "$ref": "#/$defs/CountField"
+    },
+    "lymph_nodes_examined": {
+      "$ref": "#/$defs/CountField"
+    },
+    "pathologic_stage": {
+      "$ref": "#/$defs/CodedField"
+    },
+    "evidence": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Evidence",
+      "type": "object"
+    },
+    "missing_fields": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Fields",
+      "type": "array"
+    }
+  },
+  "required": [
+    "cancer_type",
+    "primary_site",
+    "histology",
+    "histologic_subtype",
+    "laterality",
+    "tumor_size",
+    "histologic_grade",
+    "lymphovascular_invasion",
+    "perineural_invasion",
+    "margins",
+    "lymph_nodes_positive",
+    "lymph_nodes_examined",
+    "pathologic_stage"
+  ],
+  "title": "PathologyExtraction",
+  "type": "object"
+}

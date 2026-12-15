@@ -1,0 +1,13 @@
+# HANCOCK external exam. Head and neck surgery notes from Erlangen.
+# This corpus is not TCGA. It is not used for training.
+# Cite: Dörrich et al., Nature Communications 16, 7163 (2025). CC BY 4.0.
+seed: 42
+model: mlx-community/gemma-3-1b-it-qat-4bit
+adapter_path: adapters/e1_gemma3
+max_tokens: 12
+temperature: 0.0
+structured_json: data/raw/hancock/StructuredData/pathological_data.json
+reports_dir: data/raw/hancock/TextData/reports_english
+histories_dir: data/raw/hancock/TextData/histories_english
+prompts_dir: results/predictions
+metrics_path: results/metrics/hancock_external.json

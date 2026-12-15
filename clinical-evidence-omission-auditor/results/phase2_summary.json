@@ -1,0 +1,113 @@
+{
+  "phase": "phase2_synthetic_data_generation",
+  "train": {
+    "total_rows": 3303,
+    "salient_rows": 2265,
+    "nonsalient_rows": 1038,
+    "unique_patients": 365,
+    "unique_reports": 365,
+    "cancer_types": 24,
+    "salient_coverage_counts": {
+      "Not covered": 766,
+      "Fully covered": 707,
+      "Partially covered": 427,
+      "Contradicted": 365
+    },
+    "paraphrase_count": 460,
+    "negative_finding_count": 713,
+    "severity_counts": {
+      "Critical": 751,
+      "None": 707,
+      "High": 351,
+      "Moderate": 260,
+      "Low": 196
+    }
+  },
+  "val": {
+    "total_rows": 831,
+    "salient_rows": 570,
+    "nonsalient_rows": 261,
+    "unique_patients": 94,
+    "unique_reports": 94,
+    "cancer_types": 23,
+    "salient_coverage_counts": {
+      "Fully covered": 175,
+      "Not covered": 174,
+      "Partially covered": 117,
+      "Contradicted": 104
+    },
+    "paraphrase_count": 118,
+    "negative_finding_count": 176,
+    "severity_counts": {
+      "Critical": 194,
+      "None": 175,
+      "High": 83,
+      "Moderate": 59,
+      "Low": 59
+    }
+  },
+  "test": {
+    "total_rows": 1051,
+    "salient_rows": 721,
+    "nonsalient_rows": 330,
+    "unique_patients": 120,
+    "unique_reports": 120,
+    "cancer_types": 23,
+    "salient_coverage_counts": {
+      "Fully covered": 240,
+      "Not covered": 236,
+      "Partially covered": 136,
+      "Contradicted": 109
+    },
+    "paraphrase_count": 163,
+    "negative_finding_count": 220,
+    "severity_counts": {
+      "None": 240,
+      "Critical": 226,
+      "High": 111,
+      "Moderate": 80,
+      "Low": 64
+    }
+  },
+  "heldout_cancer_test": {
+    "total_rows": 1023,
+    "salient_rows": 701,
+    "nonsalient_rows": 322,
+    "unique_patients": 104,
+    "unique_reports": 104,
+    "cancer_types": 6,
+    "salient_coverage_counts": {
+      "Not covered": 227,
+      "Fully covered": 224,
+      "Contradicted": 126,
+      "Partially covered": 124
+    },
+    "paraphrase_count": 142,
+    "negative_finding_count": 217,
+    "severity_counts": {
+      "Critical": 237,
+      "None": 224,
+      "High": 110,
+      "Moderate": 66,
+      "Low": 64
+    }
+  },
+  "inspectable_eval_pairs": 250,
+  "heldout_cancer_types": [
+    "ESCA",
+    "PAAD",
+    "PRAD",
+    "SARC",
+    "SKCM",
+    "TGCT"
+  ],
+  "patient_leakage_verified_zero": true,
+  "cancer_type_leakage_verified_zero": true,
+  "artifacts": {
+    "train_parquet": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/data/synthetic/train_pairs.parquet",
+    "val_parquet": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/data/synthetic/val_pairs.parquet",
+    "test_parquet": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/data/synthetic/test_pairs.parquet",
+    "heldout_cancer_test_parquet": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/data/synthetic/heldout_cancer_test_pairs.parquet",
+    "inspectable_eval_csv": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/data/synthetic/inspectable_eval_250.csv"
+  }
+}

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PathologySFT codebase</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f6f3;
+      --paper: #fff;
+      --ink: #1c1b19;
+      --muted: #5c5852;
+      --line: #e2ddd4;
+      --accent: #1f4d3a;
+      --accent-soft: #e7f0eb;
+      --warn: #6b4a12;
+      --warn-soft: #f8f0df;
+      --code: #f3f1ec;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 17px/1.55 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    }
+    header, main { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    header { padding-top: 48px; }
+    h1 { font-size: 32px; line-height: 1.15; font-weight: 600; margin: 0 0 12px; }
+    h2 { font-size: 22px; font-weight: 600; margin: 40px 0 10px; scroll-margin-top: 16px; }
+    h3 { font-size: 18px; font-weight: 600; margin: 24px 0 8px; }
+    p { margin: 0 0 12px; }
+    a { color: var(--accent); }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin: 20px 0 8px;
+      padding-bottom: 8px;
+    }
+    nav a { font: 14px/1.3 ui-sans-serif, system-ui, sans-serif; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .lede { font-size: 19px; color: var(--ink); }
+    .note, .warn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 12px 14px;
+      margin: 16px 0;
+    }
+    .warn { background: var(--warn-soft); border-color: #ead9b0; color: var(--warn); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font: 15px/1.4 ui-sans-serif, system-ui, sans-serif; }
+    th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    th { font-weight: 600; }
+    code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13.5px; }
+    code { background: var(--code); padding: 1px 4px; }
+    pre {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+    ol.steps { padding-left: 1.2em; }
+    ol.steps li { margin: 0 0 8px; }
+    footer { max-width: 820px; margin: 0 auto; padding: 28px 24px 48px; color: var(--muted); font: 14px/1.4 ui-sans-serif, system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PathologySFT</h1>
+    <p class="lede">A local research project that asks whether a small language model can be taught to read surgical pathology reports: copy only documented facts, quote the sentence it used, and say when a finding was never written.</p>
+    <nav>
+      <a href="#ran">What has run</a>
+      <a href="#layout">Layout</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#labels">Labels</a>
+      <a href="#tasks">Four tasks</a>
+      <a href="#training">Training</a>
+      <a href="#eval">Scoring</a>
+      <a href="#tests">Tests</a>
+      <a href="#run">How to run</a>
+    </nav>
+  </header>
+  <main>
+    <h2 id="ran">What has actually run</h2>
+    <p>The data pipeline, the rule-versus-gold check, and two LoRA runs are real. A lower training loss is a better match to the rule-written answer, and the four tasks have not been scored for any language model.</p>
+    <table>
+      <thead><tr><th>Piece</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td>Ingest, patient split, four task files, preference pairs</td><td>Done. 9,504 reports kept. 0 exam patients left in training. 0 rejected examples.</td></tr>
+        <tr><td>TCGA-242 rule check</td><td>Done on 239 gold reports. Macro status agreement 58.9%. No language model was used.</td></tr>
+        <tr><td>Gemma 3 1B LoRA</td><td>Finished 4,000 steps on 7 Dec 2026. Final validation loss 0.059. Adapter at <code>adapters/e1_gemma3</code>.</td></tr>
+        <tr><td>Llama 3.2 1B LoRA</td><td>Same recipe, still training when this page was written. Live numbers are in <code>results/e1_llama32/train.log</code>.</td></tr>
+        <tr><td>Qwen2.5 1.5B LoRA</td><td>Stopped near step 40 so Gemma could use the machine. No adapter weights. An earlier run was NaN because the answer was cut off.</td></tr>
+        <tr><td>Task-specific adapters, DPO, zero-shot scoring</td><td>Code and configs exist. They have not been executed.</td></tr>
+        <tr><td>Unit tests</td><td>24 passed. They check rules and metrics. They do not load a model.</td></tr>
+      </tbody>
+    </table>
+    <div class="warn">Raw reports, fitted JSONL, adapters, and results are gitignored. The code and configs are what the repository is meant to hold.</div>
+
+    <h2 id="layout">Layout</h2>
+    <p>Python lives under <code>src</code>. Commands need <code>PYTHONPATH=src</code> because the project is not installed as a package. The interpreter is <code>.venv</code> (Python 3.11). MLX needs Metal, so training and generation run outside the sandbox.</p>
+    <table>
+      <thead><tr><th>Path</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><code>src/cli.py</code></td><td>One entry point. <code>pipeline</code> runs ingest through audit in order.</td></tr>
+        <tr><td><code>src/data</code></td><td>Read reports, split by patient, write the four tasks and the preference pairs.</td></tr>
+        <tr><td><code>src/training</code></td><td>Fit long prompts, run MLX-LM LoRA, generate, and the separate DPO trainer.</td></tr>
+        <tr><td><code>src/evaluation</code></td><td>Score saved predictions, and score the rule extractor on TCGA-242.</td></tr>
+        <tr><td><code>src/utils</code></td><td>Config paths, JSONL, seeds, logging, memory, ROUGE-L.</td></tr>
+        <tr><td><code>configs</code></td><td>YAML for data, each LoRA run, DPO, and evaluation. Saved parameters live here.</td></tr>
+        <tr><td><code>tests</code></td><td>pytest. Kept. Temporary scripts are not.</td></tr>
+        <tr><td><code>data/raw</code></td><td>TCGA-Reports, TCGA-242, cancer-type table, PubMedQA, MedQA questions. Not used as training text except TCGA-Reports.</td></tr>
+        <tr><td><code>data/processed</code></td><td>Manifest, splits, MLX JSONL, audit sample.</td></tr>
+        <tr><td><code>adapters</code></td><td>LoRA weights only. The 4-bit base models stay in the Hugging Face cache.</td></tr>
+        <tr><td><code>results</code></td><td>Logs, resolved YAML, metrics.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="pipeline">Data pipeline</h2>
+    <p><code>python -m cli pipeline --config configs/data.yaml</code> calls these functions in order. Running it again overwrites the manifests.</p>
+    <ol class="steps">
+      <li><code>parse_reports.ingest_reports</code> reads <code>TCGA_Reports.csv.zip</code>. It keeps the original text, collapses whitespace, drops one empty report and 18 exact duplicates, and writes one row per patient. Result: 9,504 of 9,523 rows.</li>
+      <li><code>overlap.compute_overlap</code> compares those reports with TCGA-242 by patient id and by a hash of the normalized text. 237 patients overlap. They are marked <code>external_reserved</code> and are excluded from training.</li>
+      <li><code>split_reports.split_reports</code> splits the remaining patients 70/15/15 with seed 42. Thyroid (THCA, 486 reports) is held out of every training pile. Every later question from one report stays in that patient’s split.</li>
+      <li><code>build_dataset.generate_datasets</code> runs the rule extractor and writes four kinds of prompt/completion rows. Training is a sample of 4,000. Validation (13,030), internal test (13,460), and the thyroid holdout (4,860) keep every generated row: 1 extraction, 1 summary, 4 questions, and 4 uncertainty items per report.</li>
+      <li><code>generate_preferences.generate_preferences</code> copies a correct extraction and a deliberately wrong one. 1,700 train pairs and 300 validation pairs. None were rejected.</li>
+      <li><code>audit.audit_datasets</code> checks that every quotation is a substring of its report. 4,000 of 4,000 training rows passed. The 50-row sample has no pathologist verdict.</li>
+    </ol>
+    <h3>Files that do the labeling</h3>
+    <table>
+      <thead><tr><th>Module</th><th>What it writes</th></tr></thead>
+      <tbody>
+        <tr><td><code>data/schema.py</code></td><td>Pydantic models. A field is present, absent, unknown, indeterminate, or not applicable. Unknown must not carry a value. Present and absent need a quotation.</td></tr>
+        <tr><td><code>data/extract.py</code></td><td>The regular expressions. This is the only labeler. “Moderately differentiated” is not turned into grade 2. A T category is not turned into a stage group.</td></tr>
+        <tr><td><code>data/prompts.py</code></td><td>The instruction text prepended to each report.</td></tr>
+        <tr><td><code>data/examples.py</code></td><td>The row shape: prompt, completion, reference, provenance, ids, and a text hash.</td></tr>
+        <tr><td><code>data/generate_extraction.py</code></td><td>One JSON object per report.</td></tr>
+        <tr><td><code>data/generate_qa.py</code></td><td>Up to four questions whose answers come from that JSON.</td></tr>
+        <tr><td><code>data/generate_summaries.py</code></td><td>A short summary that lists documented facts and then the missing field names.</td></tr>
+        <tr><td><code>data/generate_uncertainty.py</code></td><td>A status for one claim: explicit, absent, not mentioned, conflicting, or indeterminate.</td></tr>
+        <tr><td><code>data/generate_preferences.py</code></td><td>Chosen answer plus one planted error: fake negative, fake stage, fake invasion, wrong grade, omitted fact, wrong size, or wrong node count.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="labels">What a label means</h2>
+    <p>The extractor searches the report for a pattern. If it finds one, it stores the matching span as evidence. If it finds two that disagree, the status is indeterminate. If it finds nothing, the status is unknown. Unknown means “not written,” and absent means “the report denies it.”</p>
+    <p>The 13 fields are cancer type, primary site, histology, histologic subtype, laterality, tumor size, histologic grade, lymphovascular invasion, perineural invasion, margins, lymph nodes positive, lymph nodes examined, and pathologic stage. Tumor size also stores a number and a unit. Node counts store an integer. Explicit zero nodes is absent with value 0.</p>
+    <div class="note">The rules miss sentences they were not written for. On the 1,600 training extractions, tumor size is unknown 995 times, and 780 of those reports still contain a number followed by “cm”. A training question can therefore teach the model that a size was never stated when the report contains “1.5 x 1.2 x 1.0 cm”. Grade is unknown on 1,025 extractions, and 556 of those reports still contain the word “grade”.</div>
+
+    <h2 id="tasks">Four tasks</h2>
+    <p>Training mix, out of 4,000 rows: extraction 1,600, questions 1,000, summaries 800, uncertainty 600. Of the 1,000 questions, 780 are answered “not mentioned,” because the sampler prefers grade, size, lymphovascular invasion, and a missing field, and those are often undocumented.</p>
+    <table>
+      <thead><tr><th>Task</th><th>Completion</th><th>Generator</th></tr></thead>
+      <tbody>
+        <tr><td>extraction</td><td>JSON with status, value, and a quotation per field</td><td><code>generate_extraction.py</code></td></tr>
+        <tr><td>qa</td><td><code>answer</code>, <code>status</code>, <code>quotation</code>, <code>explanation</code>. Status is explicit, absent, not_mentioned, indeterminate, or conflicting.</td><td><code>generate_qa.py</code></td></tr>
+        <tr><td>summarization</td><td>A few lines of documented facts, then “Not documented: …”</td><td><code>generate_summaries.py</code></td></tr>
+        <tr><td>uncertainty</td><td>One finding and a documentation state. “Not mentioned” is required to say that this is not evidence of absence.</td><td><code>generate_uncertainty.py</code></td></tr>
+      </tbody>
+    </table>
+    <p>MLX-LM sees <code>prompt</code> and <code>completion</code>. Extra keys are ignored. If both keys exist, MLX uses its completions dataset. With <code>mask_prompt: true</code>, the loss is only on the completion tokens.</p>
+
+    <h2 id="training">Fine-tuning</h2>
+    <p>The base weights are a 4-bit instruction model and they stay frozen. LoRA adds two matrices to every linear layer in the last 8 transformer blocks. Rank is 8 and the adapter is multiplied by 20 before it is added to the frozen output. The second matrix starts at zero, so the first step still matches the base model. The wrapper in <code>train_sft.py</code> refuses a full fine-tune and refuses a batch size other than 1.</p>
+    <table>
+      <thead><tr><th></th><th>Gemma 3 1B</th><th>Llama 3.2 1B</th></tr></thead>
+      <tbody>
+        <tr><td>Config</td><td><code>configs/sft_gemma3.yaml</code></td><td><code>configs/sft_llama32.yaml</code></td></tr>
+        <tr><td>Model id</td><td><code>mlx-community/gemma-3-1b-it-qat-4bit</code></td><td><code>mlx-community/Llama-3.2-1B-Instruct-4bit</code></td></tr>
+        <tr><td>Fitted data</td><td><code>data/processed/mlx/multitask_gemma_1024</code></td><td><code>data/processed/mlx/multitask_llama_1024</code></td></tr>
+        <tr><td>Trainable</td><td>2.007M of 1,301.876M (0.154%)</td><td>2.818M of 1,235.814M (0.228%)</td></tr>
+        <tr><td>Adapter</td><td><code>adapters/e1_gemma3</code>, 7.7 MB</td><td><code>adapters/e1_llama32</code>, 11 MB</td></tr>
+      </tbody>
+    </table>
+    <h3>Why prompts are shortened first</h3>
+    <p><code>training/fit_sequences.py</code> exists because MLX keeps the first 1,024 tokens. If the report fills that window, the completion disappears, the loss divides by zero, and the run becomes NaN. The fitter shortens the report from the end until the answer still fits, then re-tokenizes with that model’s tokenizer. No row was rejected. Gemma shortened 2,144 of 4,000 training rows. Llama shortened 2,277. Qwen shortened 2,287. Each model trains on its own fitted files.</p>
+    <h3>One training pass</h3>
+    <p><code>train_sft.py</code> counts the training rows, sets <code>iters</code> to that count times epochs, checks every YAML key against the installed MLX-LM defaults, and writes <code>results/&lt;experiment&gt;/resolved_lora.yaml</code>. With <code>--execute</code> it runs:</p>
+    <pre>python -m mlx_lm lora -c results/&lt;experiment&gt;/resolved_lora.yaml</pre>
+    <p>A logged step is one row. Gradients accumulate for 4 rows, then AdamW updates the adapter at learning rate 2e-5. Four thousand rows and one epoch make 1,000 weight updates. Every 50 steps, 25 validation batches are scored and do not update weights. Every 100 steps the adapter is saved. Gradient checkpointing is on. The allocator cache is cleared if it grows past 2 GB. Seed is 42. Only one job runs at a time on the 16 GB Mac.</p>
+    <p>On success the status file’s reason is <code>completed</code>. Gemma’s run ended with return code 0. The log and the status file are the record. The code does not treat a dry run as a finished experiment.</p>
+    <h3>Preference training, written and not run</h3>
+    <p>MLX-LM 0.32.2 has no DPO command. <code>training/dpo_loss.py</code> is the Bradley-Terry loss: the policy is rewarded for ranking the chosen answer above the rejected one, relative to a frozen copy of the supervised adapter. <code>training/train_dpo.py</code> caches reference log-probabilities first, then trains, so only one model is in memory. It refuses to start if <code>adapters/e1_multitask/adapters.safetensors</code> is missing. That Qwen path has no weights. Gemma’s adapter has not been pointed at this trainer. Supervised fine-tuning is not substituted for DPO.</p>
+    <h3>Generation</h3>
+    <p><code>training/inference.py</code> loads a base model, optionally with an adapter, and writes one greedy completion per row (<code>temperature</code> 0, batch size 1). Failures are stored on the row instead of being dropped. It has not been run on Gemma or Llama.</p>
+
+    <h2 id="eval">Scoring</h2>
+    <p>Scoring reads a JSONL of predictions. It does not call a model.</p>
+    <table>
+      <thead><tr><th>Module</th><th>Score</th></tr></thead>
+      <tbody>
+        <tr><td><code>evaluation/extraction.py</code></td><td>Status agreement and value agreement per field. A quotation counts when it is a substring of the report.</td></tr>
+        <tr><td><code>evaluation/qa.py</code></td><td>Whether the status and the quoted span match the reference.</td></tr>
+        <tr><td><code>evaluation/summarization.py</code></td><td>ROUGE-L against the reference summary, plus a check that summary facts appear in the source report. BERTScore is optional and is not installed.</td></tr>
+        <tr><td><code>evaluation/hallucination.py</code></td><td>Uncertainty status, with unknown and absent kept apart. Also a factuality check on preference pairs.</td></tr>
+        <tr><td><code>evaluation/robustness.py</code></td><td>Ablation hooks. Not run as an experiment.</td></tr>
+        <tr><td><code>evaluation/benchmark.py</code></td><td>Runs <code>extract_report</code> on TCGA-242 and compares it with the gold files. This is the 58.9% status figure. Tumor-size value agreement is 6.1% when gold has a size, partly because gold millimetres are divided by 10 to get centimetres.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="tests">Tests</h2>
+    <p>Three files, 24 tests, all passing as of 7 Dec 2026:</p>
+    <ul>
+      <li><code>tests/test_extraction.py</code> checks statuses, evidence quotes, and the rule that silence is unknown.</li>
+      <li><code>tests/test_splits_and_tasks.py</code> checks the patient split, the task mix, and that a quotation has to occur in the report.</li>
+      <li><code>tests/test_metrics_and_dpo.py</code> checks ROUGE-L, the metric functions, the DPO formula, and that the SFT config builder rejects a full fine-tune.</li>
+    </ul>
+
+    <h2 id="run">How to run</h2>
+    <pre>cd /Users/briansang/pathology_text
+source .venv/bin/activate
+export PYTHONPATH=src
+
+python -m pytest
+python -m cli pipeline --config configs/data.yaml
+python -m evaluation.benchmark --config configs/eval.yaml
+
+python -m training.fit_sequences --src data/processed/mlx/multitask \
+  --dst data/processed/mlx/multitask_gemma_1024 --limit 1024 \
+  --model mlx-community/gemma-3-1b-it-qat-4bit --splits train.jsonl,valid.jsonl
+
+python -m training.train_sft --config configs/sft_gemma3.yaml
+python -m training.train_sft --config configs/sft_gemma3.yaml --execute</pre>
+    <p>The first training command is a dry run. It writes the resolved YAML and does not train. <code>--execute</code> is what starts MLX. Gemma’s execute already finished. Llama’s config is <code>configs/sft_llama32.yaml</code>. Do not start a second training job while one is using the machine.</p>
+    <p>Pins are in <code>requirements.txt</code>: mlx 0.32.5, mlx-lm 0.32.2, datasets 5.2.0, pandas, pydantic, scikit-learn, pytest, matplotlib. PubMedQA was saved from <code>qiaojin/PubMedQA</code> because the BigBio copy still uses a dataset script that Datasets 5.2 refuses. MedQA textbook text was not downloaded. MIMIC-IV-Note was not downloaded. None of those three enter training.</p>
+  </main>
+  <footer>
+    Snapshot of the repository on 7 Dec 2026. Training loss figures come from <code>results/e1_gemma3/train.log</code> and <code>results/e1_llama32/train.log</code>. Dataset counts come from <code>data/processed/dataset_summary.json</code> and the training JSONL.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,147 @@
+"""Tests for repaired invasion labels, summary targets, and truncation."""
+
+from data.extract import extract_report
+from data.generate_summaries import render_summary, summary_example
+from data.ceoa_summary_filter import summary_matches_extractor
+from data.generate_summary_preferences import preference_record, rejected_summary
+from data.summary_consistency import summary_omits_documented_field
+from training.fit_sequences import compact_report_body, fit_prompt
+
+
+OCR_LVI = """
+FINAL DIAGNOSIS: Breast, right:
+Invasive ductal carcinoma.
+NEGATIVE FOR LYMPHVASCULAR INVASION.
+NO LYMPH VASCULAR INVASION IDENTIFIED.
+Margins negative.
+11 LYMPH NODES ARE NEGATIVE FOR TUMOR.
+"""
+
+COLON_VASCULAR = """
+FINAL DIAGNOSIS: Colon:
+Adenocarcinoma.
+Vascular invasion: Negative.
+Regional lymph nodes: 0/22.
+"""
+
+WORD_NODES = """
+FINAL DIAGNOSIS: Breast, left:
+Invasive ductal carcinoma.
+SEVEN OF ELEVEN EXAMINED LYMPH NODES WITH METASTATIC CARCINOMA.
+"""
+
+LATE_DIAGNOSIS = (
+    "GROSS DESCRIPTION: " + ("specimen received in formalin. " * 80)
+    + "FINAL DIAGNOSIS: Breast, right: Invasive ductal carcinoma. "
+    + "Negative for lymphovascular invasion. Margins negative."
+)
+
+
+class FakeTokenizer:
+    """Character tokenizer used only to test window selection."""
+
+    def encode(self, text, add_special_tokens=False):
+        return list(text)
+
+    def decode(self, ids):
+        return "".join(ids)
+
+    def apply_chat_template(self, messages, add_generation_prompt=False, return_dict=False):
+        text = "".join(message["content"] for message in messages)
+        if add_generation_prompt:
+            text += "<assistant>"
+        return list(text)
+
+
+def test_ocr_lymphvascular_and_split_lymph_vascular_are_absent():
+    payload = extract_report(OCR_LVI)[0].model_dump(mode="json")
+    assert payload["lymphovascular_invasion"]["status"] == "absent"
+    assert payload["lymph_nodes_positive"]["status"] == "absent"
+    assert payload["lymph_nodes_examined"]["value"] == 11
+    assert payload["laterality"]["value"] == "right"
+
+
+def test_colon_vascular_invasion_negative_is_absent():
+    payload = extract_report(COLON_VASCULAR)[0].model_dump(mode="json")
+    assert payload["lymphovascular_invasion"]["status"] == "absent"
+    assert payload["lymph_nodes_positive"]["status"] == "absent"
+    assert payload["lymph_nodes_examined"]["value"] == 22
+
+
+def test_word_node_counts_are_read_without_summing():
+    payload = extract_report(WORD_NODES)[0].model_dump(mode="json")
+    assert payload["lymph_nodes_positive"]["status"] == "present"
+    assert payload["lymph_nodes_positive"]["value"] == 7
+    assert payload["lymph_nodes_examined"]["value"] == 11
+
+
+def test_space_invasion_cap_labels_and_synoptic_node_counts():
+    space = extract_report("Lymphovascular space invasion: present.")[0].model_dump(mode="json")
+    assert space["lymphovascular_invasion"]["status"] == "present"
+    denied = extract_report("Perineural and lymphovascular invasion are not identified.")[0].model_dump(mode="json")
+    assert denied["lymphovascular_invasion"]["status"] == "absent"
+    suspicious = extract_report(
+        "LYMPHATIC/VASCULAR INVASION: FEW FOCI SUSPICIOUS FOR LYMPHOVASCULAR. INVASION"
+    )[0].model_dump(mode="json")
+    assert suspicious["lymphovascular_invasion"]["status"] == "indeterminate"
+    cap = extract_report("LYMPHATIC (SMALL VESSEL) INVASION (L): Present.")[0].model_dump(mode="json")
+    assert cap["lymphovascular_invasion"]["status"] == "present"
+    nodes = extract_report(
+        "FIVE (5) PERIBRONCHIAL LYMPH NODES ARE NEGATIVE FOR METASTATIC CARCINOMA."
+    )[0].model_dump(mode="json")
+    assert nodes["lymph_nodes_positive"]["status"] == "absent"
+    assert nodes["lymph_nodes_examined"]["value"] == 5
+    synoptic = extract_report("Number examined: 21. Number involved: 4.")[0].model_dump(mode="json")
+    assert synoptic["lymph_nodes_examined"]["value"] == 21
+    assert synoptic["lymph_nodes_positive"]["value"] == 4
+    bare = extract_report("there is deep myometrial invasion and lymphovascular. space invasion.")[0].model_dump(mode="json")
+    assert bare["lymphovascular_invasion"]["status"] == "present"
+    thirty = extract_report("Thirty-one left neck dissection lymph nodes, negative for tumor.")[0].model_dump(mode="json")
+    assert thirty["lymph_nodes_positive"]["status"] == "absent"
+    assert thirty["lymph_nodes_examined"]["value"] == 31
+    free = extract_report("Lymph Nodes: Free of tumor. Number of nodes examined: 3.")[0].model_dump(mode="json")
+    assert free["lymph_nodes_positive"]["status"] == "absent"
+    assert free["lymph_nodes_examined"]["value"] == 3
+
+
+def test_summary_states_documented_lvi_instead_of_listing_it_missing():
+    payload = extract_report(OCR_LVI)[0].model_dump(mode="json")
+    summary = render_summary(payload)
+    assert "Lymphovascular invasion: explicitly absent." in summary
+    assert "lymphovascular_invasion" not in summary.split("Not documented:")[-1]
+    assert summary_omits_documented_field(OCR_LVI, summary) == []
+    assert summary_omits_documented_field(OCR_LVI, "Not documented: lymphovascular_invasion.") == [
+        "lymphovascular_invasion"
+    ]
+    assert summary_matches_extractor(OCR_LVI, summary, "Lymphovascular invasion")
+    assert not summary_matches_extractor(OCR_LVI, "Lymphovascular invasion: present.", "Lymphovascular invasion")
+
+
+def test_late_diagnosis_window_keeps_the_diagnosis_tail():
+    tokenizer = FakeTokenizer()
+    compacted = compact_report_body(LATE_DIAGNOSIS, tokenizer, 220)
+    assert "FINAL DIAGNOSIS" in compacted
+    assert "lymphovascular invasion" in compacted.lower()
+    prompt = "Write a summary.\n\nReport:\n" + LATE_DIAGNOSIS
+    fitted, status = fit_prompt(tokenizer, prompt, "Diagnosis/histology: invasive ductal carcinoma.", 280)
+    assert status == "truncated"
+    assert "FINAL DIAGNOSIS" in fitted
+    assert "Negative for lymphovascular invasion" in fitted
+
+
+def test_summary_preference_rejects_false_not_documented():
+    report = {
+        "report_id": "R",
+        "patient_id": "TCGA-AA-0001",
+        "text_sha256": "abc",
+        "text_normalized": OCR_LVI,
+    }
+    record, reject = preference_record(report, 42)
+    assert reject is None
+    assert "Lymphovascular invasion: explicitly absent." in record["chosen"]
+    assert "Not documented: lymphovascular_invasion." in record["rejected"]
+    rewritten = rejected_summary(record["chosen"], "lymphovascular_invasion")
+    assert rewritten == record["rejected"]
+    example, summary_reject = summary_example(report, "train", 42)
+    assert summary_reject is None
+    assert "Not documented: lymphovascular_invasion" not in example.completion

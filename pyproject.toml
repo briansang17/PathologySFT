@@ -1,0 +1,35 @@
+[project]
+name = "pathologysft"
+version = "0.1.0"
+description = "Local supervised fine-tuning and preference optimization for pathology report understanding."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mlx>=0.32",
+    "mlx-lm>=0.32",
+    "datasets>=3.0",
+    "pandas>=2.2",
+    "pydantic>=2.0",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.8",
+    "tqdm>=4.66",
+    "pyyaml>=6.0",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+pathologysft = "cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

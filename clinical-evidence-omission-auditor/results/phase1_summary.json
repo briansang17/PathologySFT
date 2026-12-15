@@ -1,0 +1,154 @@
+{
+  "phase": "phase1_ingestion_preprocessing",
+  "num_reports": 9522,
+  "num_unique_patients": 9522,
+  "num_cancer_types": 32,
+  "num_sentences": 477508,
+  "mean_sentences_per_report": 50.15,
+  "proxy_salient_rate": 0.3154,
+  "patient_leakage_check": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0
+  },
+  "split_report_counts": [
+    {
+      "split": "test",
+      "len": 1430
+    },
+    {
+      "split": "train",
+      "len": 6665
+    },
+    {
+      "split": "val",
+      "len": 1427
+    }
+  ],
+  "finding_type_distribution": [
+    {
+      "finding_type": "Other",
+      "len": 318181
+    },
+    {
+      "finding_type": "Lymph node involvement",
+      "len": 64632
+    },
+    {
+      "finding_type": "Diagnosis",
+      "len": 21417
+    },
+    {
+      "finding_type": "Margin status",
+      "len": 18450
+    },
+    {
+      "finding_type": "Tumor size",
+      "len": 13658
+    },
+    {
+      "finding_type": "Tumor grade",
+      "len": 11872
+    },
+    {
+      "finding_type": "Biomarker status",
+      "len": 8794
+    },
+    {
+      "finding_type": "Lymphovascular invasion",
+      "len": 6905
+    },
+    {
+      "finding_type": "Tumor invasion",
+      "len": 5852
+    },
+    {
+      "finding_type": "Tumor differentiation",
+      "len": 3183
+    },
+    {
+      "finding_type": "Perineural invasion",
+      "len": 1826
+    },
+    {
+      "finding_type": "Mitotic activity",
+      "len": 1555
+    },
+    {
+      "finding_type": "Necrosis",
+      "len": 1046
+    },
+    {
+      "finding_type": "Tumor-infiltrating lymphocytes",
+      "len": 137
+    }
+  ],
+  "polarity_distribution": [
+    {
+      "polarity": "Not applicable",
+      "len": 348743
+    },
+    {
+      "polarity": "Negative",
+      "len": 58094
+    },
+    {
+      "polarity": "Positive",
+      "len": 57597
+    },
+    {
+      "polarity": "Uncertain",
+      "len": 13074
+    }
+  ],
+  "section_distribution": [
+    {
+      "section": "GROSS_DESCRIPTION",
+      "len": 136649
+    },
+    {
+      "section": "SPECIMEN",
+      "len": 99004
+    },
+    {
+      "section": "FINAL_DIAGNOSIS",
+      "len": 91624
+    },
+    {
+      "section": "COMMENT",
+      "len": 46284
+    },
+    {
+      "section": "HEADER_PREAMBLE",
+      "len": 26273
+    },
+    {
+      "section": "MICROSCOPIC_DESCRIPTION",
+      "len": 21335
+    },
+    {
+      "section": "CLINICAL_HISTORY",
+      "len": 20098
+    },
+    {
+      "section": "UNSTRUCTURED",
+      "len": 11995
+    },
+    {
+      "section": "IMMUNOHISTOCHEMISTRY",
+      "len": 11119
+    },
+    {
+      "section": "ADDENDUM",
+      "len": 9323
+    },
+    {
+      "section": "SYNOPTIC_SUMMARY",
+      "len": 3804
+    }
+  ],
+  "artifacts": {
+    "reports_parquet": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/data/processed/tcga_reports.parquet",
+    "sentences_parquet": "/Users/briansang/pathology_text/clinical-evidence-omission-auditor/data/processed/tcga_sentences.parquet"
+  }
+}

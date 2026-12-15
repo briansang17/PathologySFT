@@ -1,0 +1,21 @@
+# Question answering and summaries on TCGA-242 human labels.
+# The internal-test answers were written by the training rules, so this exam
+# uses the benchmark gold. Each report is one summary prompt and one prompt
+# that asks all six questions. TCGA-242 is not a training source.
+seed: 42
+model: mlx-community/gemma-3-1b-it-qat-4bit
+adapter_path: adapters/e1_gemma3
+temperature: 0.0
+summary_max_tokens: 160
+qa_max_tokens: 240
+size_tolerance_cm: 0.15
+benchmark_zip: data/raw/tcga242.zip
+prompts_dir: results/predictions
+metrics_dir: results/metrics
+qa_fields:
+  - histologic_grade
+  - tumor_size
+  - lymph_nodes_positive
+  - margins
+  - lymphovascular_invasion
+  - perineural_invasion

@@ -1,0 +1,112 @@
+project:
+  name: clinical-evidence-omission-auditor
+  seed: 42
+  device: cpu
+  num_threads: 4
+  log_level: INFO
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  synthetic_dir: data/synthetic
+  checkpoints_dir: checkpoints
+  results_dir: results
+  docs_dir: docs
+  local_fallback_raw_dir: ../data/raw
+ingestion:
+  tcga_repo_zip_url: https://github.com/compbiomed/TCGA-Reports/raw/main/TCGA_Reports.csv.zip
+  tcga_cancer_type_url: https://raw.githubusercontent.com/compbiomed/TCGA-Reports/main/tcga_patient_to_cancer_type.csv
+  raw_reports_filename: TCGA_Reports.csv.zip
+  cancer_type_filename: tcga_patient_to_cancer_type.csv
+  max_reports: null
+  min_sentence_chars: 12
+  max_sentence_chars: 600
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  heldout_cancer_types:
+  - PAAD
+  - SKCM
+  - ESCA
+  - PRAD
+  - SARC
+  - TGCT
+synthetic_data:
+  num_train_reports: 450
+  num_val_reports: 110
+  num_test_reports: 140
+  num_generalization_test_reports: 120
+  inspectable_eval_pairs: 250
+  max_findings_per_report: 12
+  min_salient_findings_per_report: 4
+  use_llm_api: false
+  llm_model: gpt-4o-mini
+  target_class_balance:
+    fully_covered: 0.3
+    partially_covered: 0.2
+    not_covered: 0.32
+    contradicted: 0.18
+  paraphrase_probability: 0.65
+baselines:
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  cross_encoder_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  batch_size: 64
+  max_length: 192
+  tfidf_max_features: 10000
+  similarity_thresholds:
+    keyword: 0.35
+    tfidf: 0.25
+    minilm_biencoder: 0.55
+salience_model:
+  backbone_name: emilyalsentzer/Bio_ClinicalBERT
+  secondary_backbone_name: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract
+  max_length: 96
+  embed_batch_size: 64
+  train_batch_size: 32
+  hidden_dim: 256
+  dropout: 0.25
+  frozen_epochs: 15
+  frozen_lr: 0.001
+  partial_finetune: true
+  unfreeze_last_n_layers: 2
+  partial_epochs: 2
+  partial_lr: 3.0e-05
+  partial_max_train_samples: 2400
+  loss_type: focal
+  focal_alpha: 0.6
+  focal_gamma: 2.0
+  weight_decay: 0.01
+  salience_threshold: 0.5
+coverage_model:
+  backbone_name: cross-encoder/ms-marco-MiniLM-L-6-v2
+  num_labels: 4
+  max_length: 192
+  batch_size: 16
+  eval_batch_size: 32
+  epochs: 5
+  learning_rate: 6.0e-05
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  max_train_samples: 4800
+  max_val_samples: 1200
+  label_smoothing: 0.02
+  gradient_clip: 1.0
+prioritization_model:
+  model_type: lightgbm
+  n_estimators: 250
+  learning_rate: 0.05
+  num_leaves: 31
+  max_depth: 6
+  subsample: 0.85
+  colsample_bytree: 0.85
+  min_child_samples: 20
+evaluation:
+  top_k_values:
+  - 5
+  - 10
+  ece_bins: 10
+  efficiency_benchmark_reports: 25
+  llm_cost_per_1k_input_tokens_usd: 0.00015
+  llm_cost_per_1k_output_tokens_usd: 0.0006
+_meta:
+  config_path: /Users/briansang/pathology_text/clinical-evidence-omission-auditor/configs/default_config.yaml
+  repo_root: /Users/briansang/pathology_text/clinical-evidence-omission-auditor

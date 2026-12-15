@@ -1,0 +1,23 @@
+# Evaluation-only CEOA audit of saved TCGA-242 narrative summaries.
+# CEOA scores (report, summary) pairs. It does not train on TCGA-242 and does
+# not claim clinician-adjudicated omission labels.
+seed: 42
+benchmark_zip: data/raw/tcga242.zip
+size_tolerance_cm: 0.15
+limit: 0
+ceoa_root: clinical-evidence-omission-auditor
+ceoa_config: clinical-evidence-omission-auditor/configs/default_config.yaml
+salience_threshold: null
+include_all_findings: false
+audits_dir: results/predictions/ceoa_audit
+metrics_path: results/metrics/ceoa_audit.json
+config_snapshot: results/ceoa_audit_resolved_config.yaml
+systems:
+  rules:
+    source: rules
+  gemma_base:
+    source: jsonl
+    path: results/predictions/tcga242_narrative_summary_gemma_base.jsonl
+  gemma_sft:
+    source: jsonl
+    path: results/predictions/tcga242_narrative_summary_gemma_sft.jsonl
