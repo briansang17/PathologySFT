@@ -97,14 +97,35 @@ def _format_chat_prompt(tokenizer: Any, prompt: str) -> str:
     return prompt
 
 
+def _find_latest_checkpoint(out_dir: Path) -> str | None:
+    """Return the highest-step checkpoint-* directory inside out_dir, if any."""
+    if not out_dir.exists():
+        return None
+    candidates: list[tuple[int, Path]] = []
+    for child in out_dir.iterdir():
+        if not child.is_dir() or not child.name.startswith("checkpoint-"):
+            continue
+        suffix = child.name.split("checkpoint-", 1)[1]
+        if suffix.isdigit():
+            candidates.append((int(suffix), child))
+    if not candidates:
+        return None
+    candidates.sort(key=lambda item: item[0])
+    return str(candidates[-1][1])
+
+
 def run_sft(args: argparse.Namespace) -> Path:
     """Train a 4096-context all-linear LoRA SFT adapter using TRL SFTTrainer."""
+    sft_out = Path(args.output_dir) / "sft_adapter"
+    sft_out.mkdir(parents=True, exist_ok=True)
+    done_marker = sft_out / "TRAINING_COMPLETE"
+    if args.auto_resume and done_marker.exists():
+        print(f"Skipping SFT; already completed at {sft_out}")
+        return sft_out
+
     from datasets import Dataset
     from peft import LoraConfig, prepare_model_for_kbit_training
     from trl import SFTConfig, SFTTrainer
-
-    sft_out = Path(args.output_dir) / "sft_adapter"
-    sft_out.mkdir(parents=True, exist_ok=True)
 
     train_rows = load_jsonl(args.sft_train, limit=args.limit)
     valid_rows = load_jsonl(args.sft_valid, limit=max(1, args.limit // 5) if args.limit else 0)
@@ -157,8 +178,8 @@ def run_sft(args: argparse.Namespace) -> Path:
             "eval_strategy": "steps" if valid_ds is not None else "no",
             "eval_steps": 50 if valid_ds is not None else None,
             "save_strategy": "steps",
-            "save_steps": 100,
-            "save_total_limit": 2,
+            "save_steps": args.save_steps,
+            "save_total_limit": args.save_total_limit,
             "seed": args.seed,
             "report_to": "none",
         },
@@ -176,21 +197,31 @@ def run_sft(args: argparse.Namespace) -> Path:
         },
     )
     trainer = SFTTrainer(**trainer_kwargs)
-    trainer.train()
+    last_ckpt = _find_latest_checkpoint(sft_out) if args.auto_resume else None
+    if last_ckpt:
+        print(f"Resuming SFT from checkpoint: {last_ckpt}")
+        trainer.train(resume_from_checkpoint=last_ckpt)
+    else:
+        trainer.train()
     trainer.model.save_pretrained(str(sft_out))
     tokenizer.save_pretrained(str(sft_out))
+    done_marker.write_text("ok\n", encoding="utf-8")
     print(f"Saved SFT adapter to {sft_out}")
     return sft_out
 
 
 def run_dpo(args: argparse.Namespace, sft_adapter_dir: Path) -> Path:
     """Run TRL DPOTrainer initialized from the SFT LoRA adapter (ref_model=None)."""
+    dpo_out = Path(args.output_dir) / "dpo_adapter"
+    dpo_out.mkdir(parents=True, exist_ok=True)
+    done_marker = dpo_out / "TRAINING_COMPLETE"
+    if args.auto_resume and done_marker.exists():
+        print(f"Skipping DPO; already completed at {dpo_out}")
+        return dpo_out
+
     from datasets import Dataset
     from peft import PeftModel, prepare_model_for_kbit_training
     from trl import DPOConfig, DPOTrainer
-
-    dpo_out = Path(args.output_dir) / "dpo_adapter"
-    dpo_out.mkdir(parents=True, exist_ok=True)
 
     train_rows = load_jsonl(args.dpo_train)
     valid_rows = load_jsonl(args.dpo_valid)
@@ -238,8 +269,8 @@ def run_dpo(args: argparse.Namespace, sft_adapter_dir: Path) -> Path:
             "eval_strategy": "steps" if valid_ds is not None else "no",
             "eval_steps": 50 if valid_ds is not None else None,
             "save_strategy": "steps",
-            "save_steps": 100,
-            "save_total_limit": 2,
+            "save_steps": args.save_steps,
+            "save_total_limit": args.save_total_limit,
             "seed": args.seed,
             "report_to": "none",
         },
@@ -257,21 +288,42 @@ def run_dpo(args: argparse.Namespace, sft_adapter_dir: Path) -> Path:
         },
     )
     trainer = DPOTrainer(**trainer_kwargs)
-    trainer.train()
+    last_ckpt = _find_latest_checkpoint(dpo_out) if args.auto_resume else None
+    if last_ckpt:
+        print(f"Resuming DPO from checkpoint: {last_ckpt}")
+        trainer.train(resume_from_checkpoint=last_ckpt)
+    else:
+        trainer.train()
     trainer.model.save_pretrained(str(dpo_out))
     tokenizer.save_pretrained(str(dpo_out))
+    done_marker.write_text("ok\n", encoding="utf-8")
     print(f"Saved DPO adapter to {dpo_out}")
     return dpo_out
 
 
 def run_predict(args: argparse.Namespace, adapter_dir: Path | None) -> Path:
     """Generate deterministic predictions matching PathologySFT's evaluation schema."""
-    import torch
-    from peft import PeftModel
-
     out_path = Path(args.predict_output) if args.predict_output else Path(args.output_dir) / "predictions.jsonl"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     rows = load_jsonl(args.predict_prompts, limit=args.limit)
+
+    done_ids: set[str] = set()
+    if args.auto_resume and out_path.exists():
+        for existing in out_path.read_text(encoding="utf-8").splitlines():
+            existing = existing.strip()
+            if not existing:
+                continue
+            try:
+                done_ids.add(str(json.loads(existing)["report_id"]))
+            except Exception:
+                continue
+        if len(done_ids) >= len(rows):
+            print(f"Skipping prediction; {len(done_ids)}/{len(rows)} rows already in {out_path}")
+            return out_path
+        print(f"Resuming prediction from {len(done_ids)}/{len(rows)} existing rows in {out_path}")
+
+    import torch
+    from peft import PeftModel
 
     model, tokenizer, _ = _load_model_and_tokenizer(args.model, args.load_in_4bit, use_bf16=True)
     if adapter_dir is not None and adapter_dir.exists():
@@ -279,8 +331,11 @@ def run_predict(args: argparse.Namespace, adapter_dir: Path | None) -> Path:
     model.eval()
 
     max_input_tokens = max(512, args.max_seq_length - args.max_new_tokens)
-    with out_path.open("w", encoding="utf-8") as handle:
+    file_mode = "a" if (args.auto_resume and done_ids) else "w"
+    with out_path.open(file_mode, encoding="utf-8") as handle:
         for idx, row in enumerate(rows):
+            if str(row["report_id"]) in done_ids:
+                continue
             formatted = _format_chat_prompt(tokenizer, row["prompt"])
             inputs = tokenizer(
                 formatted,
@@ -312,6 +367,7 @@ def run_predict(args: argparse.Namespace, adapter_dir: Path | None) -> Path:
                 "error": error,
             }
             handle.write(json.dumps(payload, ensure_ascii=False) + "\n")
+            handle.flush()
             if (idx + 1) % 100 == 0:
                 print(f"Predicted {idx + 1}/{len(rows)}")
     print(f"Wrote predictions to {out_path}")
@@ -354,6 +410,9 @@ def build_parser(defaults: dict[str, Any] | None = None) -> argparse.ArgumentPar
     parser.add_argument("--sft-epochs", type=float, default=float(sft.get("num_train_epochs", 1.0)))
     parser.add_argument("--dpo-epochs", type=float, default=float(dpo.get("num_train_epochs", 1.0)))
     parser.add_argument("--beta", type=float, default=float(dpo.get("beta", 0.1)))
+    parser.add_argument("--save-steps", type=int, default=int(sft.get("save_steps", 10)), help="Save a LoRA checkpoint every N optimizer steps.")
+    parser.add_argument("--save-total-limit", type=int, default=int(sft.get("save_total_limit", 2)), help="Max checkpoints to keep per stage.")
+    parser.add_argument("--auto-resume", action=argparse.BooleanOptionalAction, default=True, help="Auto-resume from latest checkpoint-* or completed predictions.")
     parser.add_argument("--max-new-tokens", type=int, default=int(predict.get("max_new_tokens", 160)))
     parser.add_argument("--seed", type=int, default=int(defaults.get("seed", 42)))
     parser.add_argument("--limit", type=int, default=0, help="Optional row cap for quick smoke tests.")

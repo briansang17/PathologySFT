@@ -13,6 +13,7 @@ from data.generate_summary_preferences import (
 )
 from data.summary_consistency import summary_omits_documented_field
 from evaluation.score_colab_ablations import score_ablation_suite
+from training.colab_train_sft_dpo import _find_latest_checkpoint
 from training.fit_sequences import compact_report_body, fit_prompt
 
 
@@ -229,3 +230,13 @@ def test_score_ablation_suite_writes_json_and_markdown(tmp_path):
     assert out_json.exists() and out_md.exists()
     md_text = out_md.read_text(encoding="utf-8")
     assert "| `qwen15_sft` | 1 |" in md_text
+
+
+def test_find_latest_checkpoint_picks_highest_step(tmp_path):
+    assert _find_latest_checkpoint(tmp_path) is None
+    (tmp_path / "checkpoint-10").mkdir()
+    (tmp_path / "checkpoint-30").mkdir()
+    (tmp_path / "checkpoint-20").mkdir()
+    (tmp_path / "checkpoint-notes").mkdir()
+    (tmp_path / "other_dir").mkdir()
+    assert _find_latest_checkpoint(tmp_path) == str(tmp_path / "checkpoint-30")
