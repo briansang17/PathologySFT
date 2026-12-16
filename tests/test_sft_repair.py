@@ -15,6 +15,7 @@ from data.summary_consistency import summary_omits_documented_field
 from evaluation.score_colab_ablations import score_ablation_suite
 from training.colab_train_sft_dpo import _find_latest_checkpoint
 from training.fit_sequences import compact_report_body, fit_prompt
+from training.mac_mlx_ablation_suite import find_latest_mlx_adapter
 
 
 OCR_LVI = """
@@ -240,3 +241,16 @@ def test_find_latest_checkpoint_picks_highest_step(tmp_path):
     (tmp_path / "checkpoint-notes").mkdir()
     (tmp_path / "other_dir").mkdir()
     assert _find_latest_checkpoint(tmp_path) == str(tmp_path / "checkpoint-30")
+
+
+def test_find_latest_mlx_adapter_picks_highest_step(tmp_path):
+    assert find_latest_mlx_adapter(tmp_path) is None
+    (tmp_path / "0000050_adapters.safetensors").write_text("a", encoding="utf-8")
+    (tmp_path / "0000150_adapters.safetensors").write_text("b", encoding="utf-8")
+    (tmp_path / "0000100_adapters.safetensors").write_text("c", encoding="utf-8")
+    (tmp_path / "adapters.safetensors").write_text("final", encoding="utf-8")
+    latest = find_latest_mlx_adapter(tmp_path)
+    assert latest is not None
+    step, path = latest
+    assert step == 150
+    assert path.name == "0000150_adapters.safetensors"
