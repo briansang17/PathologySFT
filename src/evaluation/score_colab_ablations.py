@@ -61,13 +61,20 @@ def discover_prediction_files(suite_dir: str | Path) -> dict[str, Path]:
     if not root.exists():
         return found
     for child in sorted(root.iterdir()):
+        if child.name.startswith("_"):
+            continue
         if child.is_dir():
             pred = child / "predictions.jsonl"
             if pred.exists():
                 found[child.name] = pred
-        elif child.is_file() and child.suffix == ".jsonl":
+        elif child.is_file() and child.suffix == ".jsonl" and child.name != "eval_prompts.jsonl":
             found[child.stem] = child
     return found
+
+
+def _fmt(value: float | None) -> str:
+    """Format a metric float to 3 decimals, or '—' when None."""
+    return "—" if value is None else f"{value:.3f}"
 
 
 def render_markdown_report(report: dict[str, Any]) -> str:
@@ -88,14 +95,14 @@ def render_markdown_report(report: dict[str, Any]) -> str:
         silver = metrics["silver_fact_coverage"]
         overlap = metrics["reference_overlap"]
         lines.append(
-            "| `{name}` | {n} | {fact:.3f} | {rouge:.3f} | {clin:.3f} | {omit:.3f} | {unsup:.3f} |".format(
+            "| `{name}` | {n} | {fact} | {rouge} | {clin} | {omit} | {unsup} |".format(
                 name=name,
                 n=metrics["n_scored"],
-                fact=silver["fact_coverage"],
-                rouge=overlap["rouge_l"],
-                clin=overlap["clinical_fact_coverage"],
-                omit=overlap["important_omission_rate"],
-                unsup=silver["unsupported_number_rate"],
+                fact=_fmt(silver.get("fact_coverage")),
+                rouge=_fmt(overlap.get("rouge_l")),
+                clin=_fmt(overlap.get("clinical_fact_coverage")),
+                omit=_fmt(overlap.get("important_omission_rate")),
+                unsup=_fmt(silver.get("unsupported_number_rate")),
             )
         )
 

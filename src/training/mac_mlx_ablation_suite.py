@@ -88,6 +88,36 @@ def prepare_omission_only_prefs(src_dir: Path, dst_dir: Path) -> Path:
     return dst_dir
 
 
+def prepare_fitted_sft_data(
+    src_dir: Path,
+    dst_dir: Path,
+    model_id: str,
+    max_seq_length: int,
+    execute: bool,
+) -> Path:
+    """Fit SFT prompt/completion lengths to the target model's tokenizer and window."""
+    if (dst_dir / "fit_summary.json").exists() and (dst_dir / "train.jsonl").exists():
+        print(f"[skip] sequence-fitted data already exists at {dst_dir}")
+        return dst_dir
+    cmd = [
+        sys.executable,
+        "-m",
+        "training.fit_sequences",
+        "--src",
+        str(src_dir),
+        "--dst",
+        str(dst_dir),
+        "--limit",
+        str(max_seq_length),
+        "--model",
+        model_id,
+        "--splits",
+        "train.jsonl,valid.jsonl",
+    ]
+    _run(cmd, execute=execute, label=f"fit:{max_seq_length}")
+    return dst_dir
+
+
 def _run(cmd: list[str], execute: bool, label: str) -> None:
     print(f"[{label}] {' '.join(cmd)}")
     if execute:
@@ -117,7 +147,16 @@ def run_sft_stage(
 
     adapter_dir.mkdir(parents=True, exist_ok=True)
     work_dir.mkdir(parents=True, exist_ok=True)
-    n_train = count_jsonl(sft_data / "train.jsonl")
+    model_tag = re.sub(r"[^a-zA-Z0-9_.-]+", "_", model_id)
+    fitted_dir = prepare_fitted_sft_data(
+        sft_data,
+        work_dir / f"data_{model_tag}_{max_seq_length}",
+        model_id,
+        max_seq_length,
+        execute=execute,
+    )
+    train_jsonl = fitted_dir / "train.jsonl"
+    n_train = count_jsonl(train_jsonl) if train_jsonl.exists() else count_jsonl(sft_data / "train.jsonl")
     target_iters = min(n_train, max_iters) if max_iters else n_train
     if target_iters < 1:
         raise ValueError(f"No training rows found in {sft_data / 'train.jsonl'}")
@@ -154,7 +193,7 @@ def run_sft_stage(
         "train": True,
         "fine_tune_type": "lora",
         "optimizer": "adamw",
-        "data": str(sft_data),
+        "data": str(fitted_dir),
         "adapter_path": str(adapter_dir),
         "iters": remaining_iters,
         "batch_size": 1,
