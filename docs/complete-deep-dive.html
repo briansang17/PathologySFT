@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PathologySFT — Complete End-to-End Deep Dive (ML / CV Edition)</title>
+  <title>PathologySFT — Complete Illustrated Deep Dive</title>
   <style>
     :root {
       color-scheme: light;
@@ -21,6 +21,8 @@
       --warn-soft: #f8e8e4;
       --blue: #23496b;
       --blue-soft: #e8eff6;
+      --purple: #543864;
+      --purple-soft: #f1ebf5;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -28,7 +30,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font: 16.5px/1.6 "Iowan Old Style", Palatino, Georgia, serif;
+      font: 16.5px/1.62 "Iowan Old Style", Palatino, Georgia, serif;
     }
     a { color: var(--accent); }
     code, pre {
@@ -50,10 +52,10 @@
       margin: 10px 0 16px;
     }
     .shell {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
+      grid-template-columns: 265px minmax(0, 1fr);
       gap: 28px;
       padding: 28px 24px 64px;
       align-items: start;
@@ -70,18 +72,14 @@
     }
     aside.toc .toc-title {
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
       margin-bottom: 10px;
     }
-    aside.toc ol {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    aside.toc li { margin: 5px 0; }
+    aside.toc ol { list-style: none; margin: 0; padding: 0; }
+    aside.toc li { margin: 4px 0; }
     aside.toc a {
       text-decoration: none;
       color: var(--ink);
@@ -101,7 +99,7 @@
       margin-bottom: 24px;
     }
     header.hero .eyebrow {
-      font: 600 12px/1.2 ui-sans-serif, system-ui, sans-serif;
+      font: 700 11.5px/1.2 ui-sans-serif, system-ui, sans-serif;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
@@ -110,8 +108,8 @@
     h1 { font-size: 34px; line-height: 1.12; margin: 0 0 10px; font-weight: 600; }
     h2 {
       font-size: 25px;
-      margin: 38px 0 10px;
-      padding-top: 14px;
+      margin: 40px 0 10px;
+      padding-top: 16px;
       border-top: 1px solid var(--line);
       font-weight: 600;
       scroll-margin-top: 16px;
@@ -144,21 +142,10 @@
       margin: 14px 0;
       font-size: 15px;
     }
-    .callout.cv {
-      border-left-color: var(--blue);
-      background: var(--blue-soft);
-      border-color: #c6d6e6;
-    }
-    .callout.warn {
-      border-left-color: var(--warn);
-      background: var(--warn-soft);
-      border-color: #e6c6bc;
-    }
-    .callout.amber {
-      border-left-color: var(--amber);
-      background: var(--amber-soft);
-      border-color: #e2d0a4;
-    }
+    .callout.cv { border-left-color: var(--blue); background: var(--blue-soft); border-color: #c6d6e6; }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); border-color: #e6c6bc; }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); border-color: #e2d0a4; }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); border-color: #d7c7e2; }
     .callout .label {
       display: block;
       font: 700 11px/1.2 ui-sans-serif, system-ui, sans-serif;
@@ -170,31 +157,26 @@
     .callout.cv .label { color: var(--blue); }
     .callout.warn .label { color: var(--warn); }
     .callout.amber .label { color: var(--amber); }
+    .callout.purple .label { color: var(--purple); }
 
-    .diagram {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    figure.svg-fig {
+      margin: 18px 0;
+      padding: 14px;
       background: var(--paper);
       border: 1px solid var(--line);
-      padding: 14px;
-      margin: 14px 0;
-      font: 13px/1.35 ui-sans-serif, system-ui, sans-serif;
     }
-    .box {
-      border: 1px solid var(--line);
-      background: var(--stone);
-      padding: 8px 11px;
-      border-radius: 3px;
-      min-width: 112px;
-      text-align: center;
+    figure.svg-fig svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
-    .box.green { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-    .box.blue { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); font-weight: 600; }
-    .box.amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); font-weight: 600; }
-    .box.red { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-weight: 600; }
-    .arrow { font-weight: 700; color: var(--muted); }
+    figure.svg-fig figcaption {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      font: 12.5px/1.45 ui-sans-serif, system-ui, sans-serif;
+      color: var(--muted);
+    }
 
     .scroll-x { overflow-x: auto; }
     table {
@@ -225,6 +207,36 @@
     .tabs button.on { background: var(--accent); color: #f7fff9; border-color: var(--accent); }
     .panel { display: none; }
     .panel.on { display: block; }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .gcard {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      font: 13.5px/1.45 ui-sans-serif, system-ui, sans-serif;
+    }
+    .gcard strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 14px; }
+    .gcard .gcat {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 1.5px 5px;
+      border-radius: 3px;
+      margin-bottom: 5px;
+      background: var(--stone);
+      color: var(--muted);
+    }
+    .gcard.cat-llm .gcat { background: var(--purple-soft); color: var(--purple); }
+    .gcard.cat-cv .gcat { background: var(--blue-soft); color: var(--blue); }
+    .gcard.cat-ml .gcat { background: var(--accent-soft); color: var(--accent); }
+    .gcard.cat-clin .gcat { background: var(--amber-soft); color: var(--amber); }
 
     .rowbar {
       display: grid;
@@ -278,7 +290,7 @@
     @media (max-width: 960px) {
       .shell { grid-template-columns: 1fr; padding: 16px; }
       aside.toc { position: static; max-height: none; }
-      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .grid-4, .grid-3, .grid-2, .glossary-grid { grid-template-columns: 1fr; }
       .rowbar { grid-template-columns: 130px 1fr 62px; }
     }
   </style>
@@ -288,17 +300,18 @@
     <aside class="toc" aria-label="Table of contents">
       <div class="toc-title">On this page</div>
       <ol>
-        <li><a href="#primer">1. ML / CV → LLM Primer</a></li>
+        <li><a href="#foundations">1. Foundations &amp; Visual Glossary</a></li>
         <li><a href="#overview">2. Project Goal &amp; Label Types</a></li>
-        <li><a href="#stage0">3. Stage 0: Data, Splits &amp; Audits</a></li>
+        <li><a href="#stage0">3. Stage 0: Data Firewall &amp; Splits</a></li>
         <li><a href="#stage1">4. Stage 1: Rules v1 → v2</a></li>
         <li><a href="#stage2">5. Stage 2: Retrieval &amp; Verifier</a></li>
         <li><a href="#stage3">6. Stage 3: Quality Filtering</a></li>
         <li><a href="#stage4">7. Stage 4: Mix &amp; Task Adapters</a></li>
         <li><a href="#stage5">8. Stage 5: Final Evaluation</a></li>
         <li><a href="#bonus">9. 3-SLM &amp; DPO-512 Benchmark</a></li>
-        <li><a href="#audit">10. Honest Bugs &amp; Caveats</a></li>
-        <li><a href="#next">11. Takeaways &amp; Next Moves</a></li>
+        <li><a href="#audit">10. Honest Bugs &amp; Root Causes</a></li>
+        <li><a href="#qwen4">11. Can We Use Qwen 4?</a></li>
+        <li><a href="#next">12. Takeaways &amp; Next Moves</a></li>
       </ol>
       <hr>
       <div class="toc-title">Related Pages</div>
@@ -314,17 +327,17 @@
 
     <main>
       <header class="hero">
-        <div class="eyebrow">PathologySFT · Complete Technical Deep Dive · 19 Dec 2026</div>
-        <h1>Every Step, Mechanism, and Result — Explained for ML &amp; Computer Vision Engineers</h1>
-        <p class="subtitle">A rigorous, no-hype walkthrough of building, auditing, retrieving for, verifying, fine-tuning, and evaluating small language models on surgical pathology reports on a 16 GB Apple M1 laptop.</p>
+        <div class="eyebrow">PathologySFT · Complete Illustrated Deep Dive · 19 Dec 2026</div>
+        <h1>Every Step, Concept, Illustration, and Result — Explained from Scratch</h1>
+        <p class="subtitle">A complete, plain-English walkthrough of PathologySFT—with custom diagrams, definitions of every ML, Computer Vision, and LLM term, full Stage 0–5 metrics, honest bug analysis, and an assessment of <strong>Qwen 4 (Qwen4-35B-A3B)</strong>.</p>
         <div class="callout amber">
           <span class="label">Epistemic Standard</span>
-          This report never treats ROUGE-L, training loss, or machine silver-label coverage as proof of clinical accuracy. Every table explicitly tags its ground-truth type:
+          This report never treats ROUGE-L, training loss, or machine silver-label coverage as proof of clinical accuracy. Every table explicitly labels its ground-truth type:
           <span class="badge b-expert">Expert Human</span>
           <span class="badge b-hosp">Hospital Table</span>
           <span class="badge b-silver">Machine Silver</span>
           <span class="badge b-synth">Synthetic Test</span>.
-          Also note: <strong>TCGA-242 was inspected earlier in this project (Dec 6–15)</strong>, so the frozen final half is a disciplined holdout for v2 but <em>not</em> a pristine unseen benchmark, and TCGA-242 contains field values without human-annotated evidence spans.
+          Important caveats: <strong>TCGA-242 was examined earlier in the project (Dec 6–15)</strong>, so the frozen final half is a disciplined holdout for v2 but <em>not</em> a pristine unseen test set, and TCGA-242 contains field values without human-annotated evidence spans.
         </div>
       </header>
 
@@ -338,198 +351,322 @@
           <div class="card">
             <div class="muted">Synthetic Verifier</div>
             <div class="num">0.89% FAR</div>
-            <div class="muted">False acceptance rate across 451 controlled edits (<code>3.5%</code> FRR on 457 valid controls).</div>
+            <div class="muted">False acceptance rate across 451 controlled corruptions (<code>3.5%</code> false rejection on 457 valid controls).</div>
           </div>
           <div class="card">
             <div class="muted">Multitask Summary Gain</div>
             <div class="num">+28.6 pts</div>
-            <div class="muted"><code>v2_multitask_seed42</code> vs base on <code>tcga242_final</code> (<code>27.0% → 55.6%</code>), but high 3-seed variance (SD <code>0.214</code>).</div>
+            <div class="muted"><code>v2_multitask_seed42</code> vs base on <code>tcga242_final</code> (<code>27.0% → 55.6%</code>), high 3-seed SD (<code>0.214</code>).</div>
           </div>
           <div class="card">
-            <div class="muted">Key Negative Finding</div>
-            <div class="num warn">0.0% / Bug</div>
-            <div class="muted"><code>v2_multitask</code> extraction failed BM25 shift (<code>0–1.7%</code> JSON valid); <code>v2_routed</code> final eval forgot adapters.</div>
+            <div class="muted">Honest Findings</div>
+            <div class="num warn">Shift + Bug</div>
+            <div class="muted"><code>v2_multitask</code> failed BM25 extraction shift (<code>0–1.7%</code> JSON valid); <code>v2_routed</code> final eval forgot adapters.</div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 1 -->
-      <section id="primer">
-        <h2>1. ML &amp; Computer Vision → LLM Mental Model Primer</h2>
-        <p>If you are comfortable with PyTorch, ResNets/ViTs, object detection, semantic segmentation, and cross-entropy loss, you already understand almost all of the math behind LLMs—only the representation and decoding loop differ. Here is the exact dictionary for every concept used in PathologySFT:</p>
+      <!-- SECTION 1: FOUNDATIONS & ILLUSTRATIONS -->
+      <section id="foundations">
+        <h2>1. Foundations: How LLMs Work, Illustrated from Scratch</h2>
+        <p>Before diving into pathology experiments, here are the exact mechanics under the hood—with every <strong>ML</strong>, <strong>Computer Vision</strong>, and <strong>LLM</strong> term defined clearly without assuming you already know jargon like "LoRA," "NMS," "RPN," or "causal mask."</p>
 
-        <div class="scroll-x">
-          <table>
-            <thead>
-              <tr>
-                <th>LLM Concept in This Repo</th>
-                <th>ML / Computer Vision Equivalent</th>
-                <th>Why It Matters in PathologySFT</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Tokenization (BPE / SentencePiece)</strong></td>
-                <td>Learned patchify / vocabulary codebook converting raw text into integer IDs. Different models have different patch sizes!</td>
-                <td>A 1,024-token window holds more text under Gemma's tokenizer than Qwen's. Feeding Gemma-fitted data to Qwen pushed answers past token 1,024 and triggered <code>NaN</code> loss.</td>
-              </tr>
-              <tr>
-                <td><strong>Causal Autoregressive LM</strong></td>
-                <td>Like PixelCNN: predicts the next discrete ID <code>P(y_t | x, y_&lt;t)</code> via masked self-attention. Greedy decoding (<code>temp=0</code>) = <code>argmax</code> at each step.</td>
-                <td>Errors compound left-to-right. If a model generates a wrong number or header early, later tokens condition on that mistake and rationalize it.</td>
-              </tr>
-              <tr>
-                <td><strong>4-bit Quantization (QLoRA regime)</strong></td>
-                <td>Storing frozen backbone weights in INT4 (compressed lookup buckets) while computing activations in FP16/BF16.</td>
-                <td>Shrinks a 1B–1.5B parameter LLM to ~0.7–1.0 GB so weights + optimizer states + activations fit inside a 16 GB Apple M1 unified memory pool.</td>
-              </tr>
-              <tr>
-                <td><strong>LoRA (<code>rank=8</code>, <code>num_layers=8</code>)</strong></td>
-                <td>Freezing a pretrained ViT/ResNet backbone and inserting tiny trainable bottleneck residuals <code>W' = W + B·A</code> (<code>d×r</code> and <code>r×d</code>) in the last 8 blocks.</td>
-                <td>Trains only <code>~0.17%–0.5%</code> of parameters (e.g., 2.6M of 1.54B in Qwen-1.5B). Fast and memory-cheap, but sensitive to seed, LR, and layer selection.</td>
-              </tr>
-              <tr>
-                <td><strong>Prompt Masking (<code>mask_prompt: true</code>)</strong></td>
-                <td>Setting <code>ignore_index = -100</code> on input-context positions in cross-entropy loss so gradients come <em>only</em> from the target completion tokens.</td>
-                <td>If a long report pushes the entire completion beyond <code>max_seq_length</code>, there are 0 unmasked target tokens → <code>0 / 0 = NaN</code> gradient!</td>
-              </tr>
-              <tr>
-                <td><strong>BM25 Chunk Retrieval (RAG)</strong></td>
-                <td>Like an <strong>RPN / RoI Crop</strong> before a small classifier: instead of shrinking a 4K slide to 224×224, crop only the relevant text regions for each field.</td>
-                <td>Medians are ~2,860 chars, 90th percentile ~7,900 chars (~2,000 tokens). Retrieval tries to keep diagnostic findings inside a 1,024-token budget without truncation.</td>
-              </tr>
-              <tr>
-                <td><strong>Deterministic Verifier</strong></td>
-                <td>Hard geometric/domain post-processor (like NMS + anatomical validity mask): rejects claims that violate exact text constraints.</td>
-                <td>Checks exact quote substring existence, numbers, units, polarity (negation words), laterality, and measurement type (tumor size vs. margin distance).</td>
-              </tr>
-              <tr>
-                <td><strong>CEOA Auditor (3 sub-models)</strong></td>
-                <td>Frozen auxiliary ensemble inspector: BioClinicalBERT (importance) + MiniLM-L6 cross-encoder (4-class entailment) + LightGBM (priority ranker).</td>
-                <td>Scores whether salient report sentences are covered, partial, omitted, or contradicted in a summary. Runs in a separate CPU Python env to save RAM.</td>
-              </tr>
-              <tr>
-                <td><strong>DPO (Direct Preference Optimization)</strong></td>
-                <td>Pairwise ranking loss (like Siamese/triplet margin loss): pushes up <code>log P(y_good | x) - log P(y_bad | x)</code> anchored by KL penalty to the SFT model.</td>
-                <td>When MLX capped DPO at 512 tokens on M1, 79% of training pairs got dropped—creating extreme distribution skew that collapsed both Gemma and Qwen!</td>
-              </tr>
-              <tr>
-                <td><strong>ROUGE-L vs. Fact Accuracy</strong></td>
-                <td>ROUGE-L is like pixel-wise L1 / background-dominated IoU: rewards matching boilerplate template strings even if critical lesions are inverted or missing.</td>
-                <td>A model can jump from <code>0.10 → 0.65</code> ROUGE-L just by copying <code>"Not documented: ..."</code> wording while getting polarity wrong 49% of the time!</td>
-              </tr>
-            </tbody>
-          </table>
+        <!-- ILLUSTRATION 1 -->
+        <figure class="svg-fig">
+          <svg viewBox="0 0 920 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How an autoregressive LLM reads a pathology report and predicts the next token">
+            <defs>
+              <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#5e5a52"/>
+              </marker>
+            </defs>
+            <!-- Step 1: Raw Text -->
+            <rect x="10" y="34" width="160" height="175" rx="6" fill="#ece7dc" stroke="#c9bfad"/>
+            <text x="90" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="12" font-weight="700" fill="#1c1b17">1. RAW TEXT</text>
+            <rect x="22" y="72" width="136" height="90" rx="4" fill="#fffcf7" stroke="#ddd4c4"/>
+            <text x="30" y="94" font-family="ui-monospace, Menlo" font-size="10.5" fill="#1c1b17">Tumor size:</text>
+            <text x="30" y="112" font-family="ui-monospace, Menlo" font-size="10.5" fill="#1e4d3a" font-weight="700">2.4 cm</text>
+            <text x="30" y="130" font-family="ui-monospace, Menlo" font-size="10.5" fill="#1c1b17">Margins:</text>
+            <text x="30" y="148" font-family="ui-monospace, Menlo" font-size="10.5" fill="#8a5a10" font-weight="700">negative.</text>
+            <text x="90" y="186" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#5e5a52">Unstructured string</text>
+
+            <line x1="172" y1="120" x2="196" y2="120" stroke="#5e5a52" stroke-width="2" marker-end="url(#arr1)"/>
+
+            <!-- Step 2: Tokenizer -->
+            <rect x="200" y="34" width="168" height="175" rx="6" fill="#e8eff6" stroke="#b6cade"/>
+            <text x="284" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="12" font-weight="700" fill="#23496b">2. TOKENIZE (BPE)</text>
+            <g font-family="ui-monospace, Menlo" font-size="10" text-anchor="middle">
+              <rect x="212" y="72" width="66" height="24" rx="3" fill="#fffcf7" stroke="#23496b"/>
+              <text x="245" y="88" fill="#1c1b17">"Tum" 1842</text>
+              <rect x="286" y="72" width="68" height="24" rx="3" fill="#fffcf7" stroke="#23496b"/>
+              <text x="320" y="88" fill="#1c1b17">"or" 312</text>
+              <rect x="212" y="102" width="66" height="24" rx="3" fill="#e5f0ea" stroke="#1e4d3a"/>
+              <text x="245" y="118" fill="#1e4d3a">"2" 17</text>
+              <rect x="286" y="102" width="68" height="24" rx="3" fill="#e5f0ea" stroke="#1e4d3a"/>
+              <text x="320" y="118" fill="#1e4d3a">".4" 910</text>
+              <rect x="212" y="132" width="142" height="24" rx="3" fill="#f8efd8" stroke="#8a5a10"/>
+              <text x="283" y="148" fill="#8a5a10">" negative" → 7411</text>
+            </g>
+            <text x="284" y="177" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10" fill="#23496b">Different models split words</text>
+            <text x="284" y="191" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10" fill="#23496b">differently (Gemma ≠ Qwen)!</text>
+
+            <line x1="370" y1="120" x2="394" y2="120" stroke="#5e5a52" stroke-width="2" marker-end="url(#arr1)"/>
+
+            <!-- Step 3: Causal Attention Mask -->
+            <rect x="398" y="34" width="180" height="175" rx="6" fill="#f1ebf5" stroke="#cbb9d8"/>
+            <text x="488" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="12" font-weight="700" fill="#543864">3. CAUSAL ATTENTION</text>
+            <text x="488" y="73" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#5e5a52">Token t only reads tokens ≤ t</text>
+            <!-- 5x5 lower triangular grid -->
+            <g transform="translate(432,82)">
+              <rect x="0" y="0" width="20" height="16" fill="#543864"/><rect x="22" y="0" width="20" height="16" fill="#ddd4c4"/><rect x="44" y="0" width="20" height="16" fill="#ddd4c4"/><rect x="66" y="0" width="20" height="16" fill="#ddd4c4"/><rect x="88" y="0" width="20" height="16" fill="#ddd4c4"/>
+              <rect x="0" y="18" width="20" height="16" fill="#7d6090"/><rect x="22" y="18" width="20" height="16" fill="#543864"/><rect x="44" y="18" width="20" height="16" fill="#ddd4c4"/><rect x="66" y="18" width="20" height="16" fill="#ddd4c4"/><rect x="88" y="18" width="20" height="16" fill="#ddd4c4"/>
+              <rect x="0" y="36" width="20" height="16" fill="#7d6090"/><rect x="22" y="36" width="20" height="16" fill="#7d6090"/><rect x="44" y="36" width="20" height="16" fill="#543864"/><rect x="66" y="36" width="20" height="16" fill="#ddd4c4"/><rect x="88" y="36" width="20" height="16" fill="#ddd4c4"/>
+              <rect x="0" y="54" width="20" height="16" fill="#7d6090"/><rect x="22" y="54" width="20" height="16" fill="#7d6090"/><rect x="44" y="54" width="20" height="16" fill="#7d6090"/><rect x="66" y="54" width="20" height="16" fill="#543864"/><rect x="88" y="54" width="20" height="16" fill="#ddd4c4"/>
+              <rect x="0" y="72" width="20" height="16" fill="#7d6090"/><rect x="22" y="72" width="20" height="16" fill="#7d6090"/><rect x="44" y="72" width="20" height="16" fill="#7d6090"/><rect x="66" y="72" width="20" height="16" fill="#7d6090"/><rect x="88" y="72" width="20" height="16" fill="#543864"/>
+            </g>
+            <text x="488" y="187" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10" fill="#543864">■ Allowed   ■ Masked (future)</text>
+
+            <line x1="580" y1="120" x2="604" y2="120" stroke="#5e5a52" stroke-width="2" marker-end="url(#arr1)"/>
+
+            <!-- Step 4: Softmax next-token probabilities -->
+            <rect x="608" y="34" width="166" height="175" rx="6" fill="#e5f0ea" stroke="#a6cbb6"/>
+            <text x="691" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="12" font-weight="700" fill="#1e4d3a">4. NEXT-TOKEN PROBS</text>
+            <g font-family="ui-monospace, Menlo" font-size="10">
+              <text x="618" y="85" fill="#1e4d3a" font-weight="700">"uninvolved"</text>
+              <rect x="618" y="91" width="128" height="13" fill="#1e4d3a" rx="2"/><text x="750" y="101" fill="#1e4d3a">0.78</text>
+              <text x="618" y="122" fill="#5e5a52">"involved"</text>
+              <rect x="618" y="128" width="28" height="13" fill="#a15c32" rx="2"/><text x="652" y="138" fill="#a15c32">0.14</text>
+              <text x="618" y="159" fill="#5e5a52">"unknown"</text>
+              <rect x="618" y="165" width="16" height="13" fill="#8f8a7e" rx="2"/><text x="640" y="175" fill="#5e5a52">0.08</text>
+            </g>
+            <text x="691" y="196" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#1e4d3a">temp=0 picks argmax (0.78)</text>
+
+            <line x1="776" y1="120" x2="800" y2="120" stroke="#5e5a52" stroke-width="2" marker-end="url(#arr1)"/>
+
+            <!-- Step 5: Append & Loop -->
+            <rect x="804" y="34" width="106" height="175" rx="6" fill="#f8efd8" stroke="#dfc78e"/>
+            <text x="857" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="12" font-weight="700" fill="#8a5a10">5. LOOP</text>
+            <text x="857" y="88" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#1c1b17">Append</text>
+            <text x="857" y="106" text-anchor="middle" font-family="ui-monospace, Menlo" font-size="10" font-weight="700" fill="#1e4d3a">"uninvolved"</text>
+            <text x="857" y="128" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#1c1b17">and predict</text>
+            <text x="857" y="144" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#1c1b17">the next token</text>
+            <text x="857" y="160" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#1c1b17">until &lt;EOS&gt;</text>
+            <!-- feedback arrow -->
+            <path d="M 857 210 L 857 238 L 488 238 L 488 212" fill="none" stroke="#8a5a10" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr1)"/>
+            <text x="672" y="253" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#8a5a10">Autoregressive loop: early mistakes get fed back in as context!</text>
+          </svg>
+          <figcaption><strong>Illustration 1 — How an LLM generates a pathology summary one token at a time.</strong> Text is split into subword pieces (tokens), transformed through causal self-attention (each token can only look backward, never ahead), scored with softmax probabilities over the vocabulary, and appended back to the input in a loop. Because mistakes feed back into context, a single wrong polarity or number early in a JSON output can derail the rest of the answer.</figcaption>
+        </figure>
+
+        <!-- ILLUSTRATION 2 -->
+        <figure class="svg-fig">
+          <svg viewBox="0 0 920 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4-bit LoRA architecture and prompt masking vs truncation NaN bug">
+            <!-- Panel A: LoRA -->
+            <rect x="10" y="10" width="440" height="265" rx="6" fill="#fffcf7" stroke="#ddd4c4"/>
+            <text x="230" y="34" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="13" font-weight="700" fill="#1c1b17">A. 4-bit Frozen Backbone + LoRA Adapter (QLoRA)</text>
+            <text x="230" y="52" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#5e5a52">Fits 1B–1.5B models into 16 GB Apple M1 unified memory</text>
+
+            <!-- Frozen W matrix -->
+            <rect x="44" y="74" width="110" height="110" rx="4" fill="#d9e3ec" stroke="#23496b" stroke-width="1.5"/>
+            <text x="99" y="114" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="12" font-weight="700" fill="#23496b">Frozen W</text>
+            <text x="99" y="132" text-anchor="middle" font-family="ui-monospace, Menlo" font-size="10" fill="#23496b">d × d (INT4)</text>
+            <text x="99" y="149" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#5e5a52">~99.8% of params</text>
+            <text x="99" y="164" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#5e5a52">no gradients!</text>
+
+            <text x="176" y="135" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="22" font-weight="700" fill="#5e5a52">+</text>
+
+            <!-- LoRA B * A -->
+            <rect x="198" y="74" width="38" height="110" rx="3" fill="#e5f0ea" stroke="#1e4d3a" stroke-width="1.8"/>
+            <text x="217" y="128" text-anchor="middle" font-family="ui-monospace, Menlo" font-size="11" font-weight="700" fill="#1e4d3a">B</text>
+            <text x="217" y="198" text-anchor="middle" font-family="ui-monospace, Menlo" font-size="9.5" fill="#1e4d3a">d × r</text>
+
+            <text x="252" y="135" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="18" font-weight="700" fill="#5e5a52">×</text>
+
+            <rect x="268" y="110" width="110" height="38" rx="3" fill="#e5f0ea" stroke="#1e4d3a" stroke-width="1.8"/>
+            <text x="323" y="133" text-anchor="middle" font-family="ui-monospace, Menlo" font-size="11" font-weight="700" fill="#1e4d3a">A (r × d)</text>
+            <text x="323" y="166" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10" font-weight="600" fill="#1e4d3a">Trainable (r = 8)</text>
+            <text x="323" y="180" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#5e5a52">only ~0.17% params</text>
+
+            <rect x="44" y="212" width="366" height="44" rx="4" fill="#f3f0e8" stroke="#ddd4c4"/>
+            <text x="227" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#1c1b17">Instead of updating 1.54B weights (huge RAM), LoRA learns a</text>
+            <text x="227" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#1c1b17">tiny 2.6M-param low-rank update ΔW = B·A on the last 8 layers.</text>
+
+            <!-- Panel B: Prompt Masking & NaN bug -->
+            <rect x="470" y="10" width="440" height="265" rx="6" fill="#fffcf7" stroke="#ddd4c4"/>
+            <text x="690" y="34" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="13" font-weight="700" fill="#1c1b17">B. Prompt Masking &amp; Why Qwen Hit NaN Loss</text>
+            <text x="690" y="52" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#5e5a52">Same concept as ignore_index=-100 in pixel segmentation</text>
+
+            <!-- Healthy row -->
+            <text x="490" y="84" font-family="ui-sans-serif, system-ui" font-size="11" font-weight="700" fill="#1e4d3a">✓ Fitted properly (Gemma tokenizer ≤ 1,024 tokens)</text>
+            <rect x="490" y="92" width="286" height="32" rx="3" fill="#ece7dc" stroke="#b9b09f"/>
+            <text x="633" y="112" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#5e5a52">PROMPT (report + instructions) · MASKED (loss=0)</text>
+            <rect x="778" y="92" width="102" height="32" rx="3" fill="#e5f0ea" stroke="#1e4d3a" stroke-width="1.6"/>
+            <text x="829" y="112" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" font-weight="700" fill="#1e4d3a">ANSWER (loss)</text>
+            <line x1="880" y1="88" x2="880" y2="128" stroke="#1c1b17" stroke-width="2" stroke-dasharray="3,2"/>
+            <text x="860" y="138" text-anchor="end" font-family="ui-monospace, Menlo" font-size="9" fill="#1c1b17">1,024 cutoff</text>
+
+            <!-- Broken row -->
+            <text x="490" y="164" font-family="ui-sans-serif, system-ui" font-size="11" font-weight="700" fill="#a15c32">✗ Cross-tokenizer overflow (Qwen = 1,150 tokens!)</text>
+            <rect x="490" y="172" width="330" height="32" rx="3" fill="#ece7dc" stroke="#b9b09f"/>
+            <text x="655" y="192" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#5e5a52">PROMPT (1,060 tokens) · MASKED (loss=0)</text>
+            <rect x="822" y="172" width="76" height="32" rx="3" fill="#f8e8e4" stroke="#a15c32" stroke-dasharray="4,3"/>
+            <text x="860" y="192" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10" font-weight="700" fill="#a15c32">DROPPED</text>
+            <line x1="800" y1="168" x2="800" y2="208" stroke="#a15c32" stroke-width="2.2"/>
+            <text x="800" y="218" text-anchor="middle" font-family="ui-monospace, Menlo" font-size="9" font-weight="700" fill="#a15c32">1,024 cutoff</text>
+
+            <rect x="490" y="226" width="400" height="36" rx="4" fill="#f8e8e4" stroke="#e6c6bc"/>
+            <text x="690" y="248" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="11" font-weight="600" fill="#a15c32">0 unmasked answer tokens inside window → mean loss = 0 / 0 = NaN!</text>
+          </svg>
+          <figcaption><strong>Illustration 2 — LoRA fine-tuning and why sequence length mismatch causes NaN.</strong> Panel A shows LoRA injecting tiny trainable matrices (<code>B×A</code>) alongside frozen 4-bit weights (<code>W</code>). Panel B shows <em>prompt masking</em>: we only grade the model on the answer, not the report. When Qwen's tokenizer produced more tokens than Gemma's, answers slid past the 1,024-token cliff and vanished, leaving zero graded tokens (<code>0/0 = NaN</code>). Running <code>fit_sequences.py</code> per model tokenizer completely fixed this.</figcaption>
+        </figure>
+
+        <h3>Interactive Plain-English Glossary (No Assumed CV or LLM Jargon)</h3>
+        <p class="muted">Filter terms by category. Every single technical term used anywhere on this page is defined here in plain language.</p>
+        <div class="tabs" role="tablist" aria-label="Glossary filter">
+          <button class="on" type="button" data-gcat="all">All terms</button>
+          <button type="button" data-gcat="llm">LLM terms</button>
+          <button type="button" data-gcat="cv">Computer Vision terms</button>
+          <button type="button" data-gcat="ml">ML &amp; Stats terms</button>
+          <button type="button" data-gcat="clin">Pathology &amp; Metrics</button>
         </div>
-
-        <div class="callout cv">
-          <span class="label">Key Intuition Check for CV Engineers</span>
-          Think of a pathology report as a <strong>gigapixel document with sparse foreground</strong>. Most sentences are gross boilerplate (container colors, formalin volume, accession IDs). The actual "lesions" are 5–10 short phrases: histology, grade, size, laterality, lymphovascular invasion (LVI), perineural invasion (PNI), margins, positive/examined lymph nodes, and pathologic stage. Saying <em>"absent"</em> when a report simply didn't mention a finding is the clinical equivalent of confidently labeling an un-imaged organ as tumor-free.
+        <div class="glossary-grid" id="glossary-grid">
+          <div class="gcard cat-llm" data-cat="llm"><span class="gcat">LLM</span><strong>BPE Tokenization</strong>Algorithm that breaks text into frequent subword chunks (like <code>"carcin"</code> + <code>"oma"</code>) and maps each chunk to an integer ID. Different models use different chunk dictionaries.</div>
+          <div class="gcard cat-llm" data-cat="llm"><span class="gcat">LLM</span><strong>LoRA / QLoRA</strong>Low-Rank Adaptation trains tiny side-branch matrices (<code>B·A</code>) next to frozen backbone weights. <em>Q</em>LoRA stores the frozen backbone in compressed 4-bit integers to slash RAM usage.</div>
+          <div class="gcard cat-llm" data-cat="llm"><span class="gcat">LLM</span><strong>Causal Masking &amp; Autoregression</strong>Attention rule preventing position <code>t</code> from peeking at future tokens <code>&gt; t</code>, so the model predicts strictly left-to-right one token at a time.</div>
+          <div class="gcard cat-llm" data-cat="llm"><span class="gcat">LLM</span><strong>Prompt Masking (<code>mask_prompt</code>)</strong>Zeroes out training loss on input-report tokens so the model learns to generate the <em>answer</em> rather than memorizing how to copy pathology reports.</div>
+          <div class="gcard cat-llm" data-cat="llm"><span class="gcat">LLM</span><strong>BM25 Retrieval (RAG)</strong>Classic keyword-rarity search algorithm (like an improved TF-IDF). Finds the paragraphs most relevant to a field query so long reports fit inside the model's context limit.</div>
+          <div class="gcard cat-llm" data-cat="llm"><span class="gcat">LLM</span><strong>Mixture-of-Experts (MoE)</strong>Architecture (used in Qwen 4) with dozens of specialist sub-networks ("experts"). Only a small subset activates per token—fast compute, but <em>all</em> experts still must sit in RAM.</div>
+          <div class="gcard cat-llm" data-cat="llm"><span class="gcat">LLM</span><strong>DPO (Direct Preference Optimization)</strong>Fine-tuning method that shows pairs of <code>(good answer, bad answer)</code> and pushes up the probability of the good one relative to the bad one, anchored to the SFT model.</div>
+          <div class="gcard cat-llm" data-cat="llm"><span class="gcat">LLM</span><strong>ROUGE-L</strong>Measures the longest common word subsequence between generated text and a reference template. Good for spotting format match, blind to flipped clinical meaning (e.g., <em>"absent"</em> vs. <em>"present"</em>).</div>
+          <div class="gcard cat-cv" data-cat="cv"><span class="gcat">Vision</span><strong>Backbone</strong>The main pretrained neural network (e.g., ResNet or ViT in vision; Gemma/Qwen in LLMs) that extracts general features before task-specific heads or adapters.</div>
+          <div class="gcard cat-cv" data-cat="cv"><span class="gcat">Vision</span><strong>RPN / RoI Crop</strong>Region Proposal Network / Region-of-Interest crop: detects small high-value boxes inside a huge image so a small classifier inspects them at full resolution instead of shrinking the whole image.</div>
+          <div class="gcard cat-cv" data-cat="cv"><span class="gcat">Vision</span><strong>NMS (Non-Maximum Suppression)</strong>Deterministic post-processing step in object detection that removes overlapping/duplicate boxes using hard geometric rules—analogous to our deterministic claim verifier.</div>
+          <div class="gcard cat-cv" data-cat="cv"><span class="gcat">Vision</span><strong><code>ignore_index = -100</code></strong>In pixel-wise semantic segmentation, tells cross-entropy loss to skip unlabeled/background pixels—identical mathematically to <code>mask_prompt: true</code> on LLM input tokens.</div>
+          <div class="gcard cat-cv" data-cat="cv"><span class="gcat">Vision</span><strong>IoU (Intersection over Union)</strong>Measures overlap between predicted and true masks/boxes. Easy to inflate when background dominates—just like unconditioned accuracy on mostly-empty pathology fields.</div>
+          <div class="gcard cat-ml" data-cat="ml"><span class="gcat">ML / Stats</span><strong>Negative Transfer / Gradient Interference</strong>When training one shared network on multiple tasks causes gradients from one task (e.g., short summaries) to overwrite or corrupt weights needed by another (e.g., strict JSON extraction).</div>
+          <div class="gcard cat-ml" data-cat="ml"><span class="gcat">ML / Stats</span><strong>Distribution Shift (Train/Test Mismatch)</strong>When inference inputs look different from training inputs (e.g., training on full reports, evaluating on short BM25 snippets), causing sudden performance collapse.</div>
+          <div class="gcard cat-ml" data-cat="ml"><span class="gcat">ML / Stats</span><strong>Paired Patient-Clustered Bootstrap 95% CI</strong>Estimates uncertainty by resampling <em>patients</em> (not individual rows) with replacement 2,000 times and measuring the score difference <code>Δ = B − A</code>. If the 95% interval excludes 0, the difference is unlikely to be random luck.</div>
+          <div class="gcard cat-clin" data-cat="clin"><span class="gcat">Clinical</span><strong>LVI &amp; PNI</strong><em>Lymphovascular invasion</em> (tumor cells inside blood/lymph vessels) and <em>Perineural invasion</em> (tumor tracking along nerves)—key microscopic spread indicators.</div>
+          <div class="gcard cat-clin" data-cat="clin"><span class="gcat">Clinical</span><strong>Abstention (<code>unknown</code> ≠ <code>absent</code>)</strong>Correctly outputting <code>unknown</code> when a report never mentions a finding. Treating silence as <em>negative/absent</em> is a dangerous clinical error.</div>
+          <div class="gcard cat-clin" data-cat="clin"><span class="gcat">Clinical</span><strong>Silver vs. Expert Gold Labels</strong><em>Expert gold</em> = manually curated by domain experts (TCGA-242). <em>Machine silver</em> = generated automatically by rules or models (fast, scalable, but inherits rule bugs).</div>
+          <div class="gcard cat-clin" data-cat="clin"><span class="gcat">Clinical</span><strong>FAR &amp; FRR (Verifier Metrics)</strong><em>False Acceptance Rate</em>: % of corrupted/hallucinated claims that slipped past the verifier (lower = safer). <em>False Rejection Rate</em>: % of genuinely valid claims wrongly blocked.</div>
         </div>
       </section>
 
       <!-- SECTION 2 -->
       <section id="overview">
-        <h2>2. Project Architecture &amp; The Four Label Regimes</h2>
-        <p>PathologySFT asks a practical research question: <em>Can a 1B-parameter 4-bit model running locally on a 16 GB Apple M1 accurately extract, answer questions about, summarize, and abstain on surgical pathology reports—with traceable evidence and honest evaluation?</em></p>
-
-        <div class="diagram" aria-label="Full v2 pipeline flow">
-          <div class="box">Stage 0<br><strong>Audit &amp; Splits</strong><br><small>TCGA-242 dev/final</small></div>
-          <span class="arrow">→</span>
-          <div class="box green">Stage 1<br><strong>Rules v1 → v2</strong><br><small>Explicit, traceable</small></div>
-          <span class="arrow">→</span>
-          <div class="box blue">Stage 2<br><strong>BM25 + Verifier</strong><br><small>Evidence-first</small></div>
-          <span class="arrow">→</span>
-          <div class="box amber">Stage 3<br><strong>Quality Filter</strong><br><small>CEOA + Checker</small></div>
-          <span class="arrow">→</span>
-          <div class="box">Stage 4<br><strong>Mix &amp; Adapters</strong><br><small>Budget A &amp; B</small></div>
-          <span class="arrow">→</span>
-          <div class="box green">Stage 5<br><strong>Final Eval</strong><br><small>3 seeds + CI</small></div>
-        </div>
-
-        <p>Because no new clinician annotation was available, the project strictly separates <strong>four distinct evaluation regimes</strong> so machine-generated labels are never confused with human truth:</p>
+        <h2>2. Project Goal &amp; The Four Label Regimes</h2>
+        <p>PathologySFT asks one disciplined engineering question: <em>Can a 1B-parameter 4-bit language model running locally on a 16 GB Apple M1 accurately extract, answer questions about, summarize, and abstain on surgical pathology reports—with verifiable evidence quotes and zero hype?</em></p>
+        <p>The project evolved across two connected tracks: <strong>(1) v1 + 3-SLM Mac benchmark</strong> (Dec 6–17) testing rule repair, CEOA filtering, Gemma/Llama/Qwen SFT, and 512-token DPO; and <strong>(2) v2 Stages 0–5</strong> (Dec 16–19) enforcing strict research rigor: no DPO, frozen TCGA-242 patient splits, bootstrap 95% CIs, explicit v2 rules, BM25 retrieval + deterministic verifier, weighted quality scoring, task-mix &amp; single-task adapter ablations, and 3-seed final evaluation.</p>
         <div class="grid-2">
           <div class="card">
-            <h3><span class="badge b-expert">Expert Human</span> TCGA-242 (Digital Registrar)</h3>
-            <p class="muted">242 pathology reports with expert-curated JSON values (239 usable; 2 lacked <code>cancer_data</code>). Used as external benchmark <strong>never</strong> in training. Split by patient into <strong>dev</strong> (120 reports / 119 patients) for tuning and <strong>final</strong> (119 reports / 116 patients) scored once at the end. <em>Contains values, no evidence spans.</em></p>
+            <h3><span class="badge b-expert">Expert Human</span> TCGA-242 (239 usable reports)</h3>
+            <p class="muted">Expert-curated JSON values (Digital Registrar). Excluded from training. Split by patient into <strong>dev</strong> (120 reports / 119 patients) and frozen <strong>final</strong> (119 reports / 116 patients). <em>No human evidence spans present.</em></p>
           </div>
           <div class="card">
-            <h3><span class="badge b-hosp">Hospital Table</span> HANCOCK (External Cohort)</h3>
-            <p class="muted">742 English surgery notes paired with structured hospital pathology tables (Dörrich et al., <em>Nature Communications</em> 2025). Used strictly zero-shot for histologic grade (604 graded patients; 79 notes explicitly state grade, 525 omit it).</p>
+            <h3><span class="badge b-hosp">Hospital Table</span> HANCOCK (742 surgical notes)</h3>
+            <p class="muted">External Erlangen cohort paired with structured hospital pathology tables (Dörrich et al., <em>Nature Communications</em> 2025). Never tuned on; checks histologic grade (79 notes explicitly state it; 525 omit it).</p>
           </div>
           <div class="card">
-            <h3><span class="badge b-silver">Machine Silver</span> TCGA-Reports Internal Test</h3>
-            <p class="muted">9,504 cleaned reports (CC BY 4.0, Kefeli &amp; Tatonetti 2024). Internal validation (1,303) and test (1,346; 300-report final subset) targets are generated by deterministic rules—useful only to measure <em>consistency with rules</em>, never clinical truth.</p>
+            <h3><span class="badge b-silver">Machine Silver</span> TCGA-Reports (9,504 kept)</h3>
+            <p class="muted">CC BY 4.0 corpus (Kefeli &amp; Tatonetti 2024). Internal val (1,303) &amp; test (1,346; 300-report final subset) targets come from deterministic rules—measures <em>rule consistency</em>, never clinical truth.</p>
           </div>
           <div class="card">
-            <h3><span class="badge b-synth">Synthetic Test</span> Controlled Verifier Edits</h3>
-            <p class="muted">908 constructed test cases (457 valid controls + 451 deliberate corruptions: fabricated quotes, swapped numbers, flipped negations, wrong laterality, wrong measurement type, cross-section conflicts) to stress-test the deterministic verifier.</p>
+            <h3><span class="badge b-synth">Synthetic Test</span> Controlled Edits (908 cases)</h3>
+            <p class="muted">457 valid controls + 451 deliberate corruptions (fabricated quotes, swapped numbers, flipped negations, wrong laterality, wrong measurement type, cross-section conflicts) to stress-test the verifier.</p>
           </div>
         </div>
-
-        <details>
-          <summary>Why are there two tracks in the repo (v1/Mac 3-SLM vs. v2 Stages 0–5)?</summary>
-          <p style="margin-top:8px;">The repository evolved in two clear chapters: (1) <strong>v1 + 3-SLM Mac benchmark</strong> (Dec 6–17) explored rule repair, CEOA summary filtering, Gemma/Llama/Qwen SFT, and 512-token MLX DPO on internal-test silver labels. (2) <strong>v2 Stages 0–5</strong> (Dec 16–19) enforced strict research rigor: no DPO, frozen TCGA-242 dev/final patient splits, paired patient-clustered bootstrap 95% CIs, explicit v2 rules with reason codes, BM25 retrieval + deterministic verifier, weighted quality scoring, task-mix &amp; single-task adapter ablations, and 3-seed final evaluation.</p>
-        </details>
       </section>
 
-      <!-- SECTION 3 -->
+      <!-- SECTION 3: STAGE 0 + ILLUSTRATION 3 -->
       <section id="stage0">
-        <h2>3. Stage 0: Audit, Leakage Prevention &amp; Statistical Protocol</h2>
-        <p>In CV terms, Stage 0 is the <strong>train/val/test hygiene audit</strong>—ensuring no duplicate patients leak across splits, fixing hidden gitignore issues, and committing the benchmark split IDs before touching any error analysis.</p>
+        <h2>3. Stage 0: Patient-Safe Data Firewall, Splits &amp; Audits</h2>
+        <p>The single easiest way to fool yourself in medical ML is <strong>data leakage</strong>—letting two reports from the same patient appear in both training and test sets so the model memorizes patient quirks instead of generalizing. Stage 0 built an airtight patient-level firewall before any tuning began.</p>
+
+        <!-- ILLUSTRATION 3 -->
+        <figure class="svg-fig">
+          <svg viewBox="0 0 920 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Patient-safe data firewall splitting TCGA-Reports, TCGA-242 dev and final, THCA holdout, and external HANCOCK">
+            <defs>
+              <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#5e5a52"/>
+              </marker>
+            </defs>
+            <!-- Raw -->
+            <rect x="14" y="88" width="150" height="86" rx="6" fill="#ece7dc" stroke="#b9b09f"/>
+            <text x="89" y="114" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="12" font-weight="700" fill="#1c1b17">TCGA-Reports</text>
+            <text x="89" y="133" text-anchor="middle" font-family="ui-monospace, Menlo" font-size="11" fill="#1c1b17">9,523 raw rows</text>
+            <text x="89" y="151" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#5e5a52">−18 dupes −1 short</text>
+            <text x="89" y="164" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10" font-weight="700" fill="#1e4d3a">= 9,504 unique</text>
+
+            <line x1="164" y1="131" x2="206" y2="131" stroke="#5e5a52" stroke-width="2" marker-end="url(#arr3)"/>
+
+            <!-- Firewall -->
+            <rect x="210" y="34" width="18" height="196" rx="3" fill="#a15c32"/>
+            <text x="219" y="24" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" font-weight="700" fill="#a15c32">PATIENT-ID FIREWALL</text>
+            <text x="219" y="248" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#a15c32">0 overlap verified</text>
+
+            <!-- Top branch: Train/Val/Test -->
+            <path d="M 228 96 L 280 62" fill="none" stroke="#1e4d3a" stroke-width="2" marker-end="url(#arr3)"/>
+            <rect x="285" y="22" width="415" height="72" rx="6" fill="#e5f0ea" stroke="#1e4d3a"/>
+            <text x="492" y="42" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="11.5" font-weight="700" fill="#1e4d3a">NON-OVERLAPPING POOL · MACHINE SILVER LABELS</text>
+            <rect x="300" y="50" width="180" height="34" rx="3" fill="#fffcf7" stroke="#1e4d3a"/>
+            <text x="390" y="71" text-anchor="middle" font-family="ui-monospace, Menlo" font-size="11" font-weight="700" fill="#1c1b17">Train: 6,132 (69.8%)</text>
+            <rect x="490" y="50" width="95" height="34" rx="3" fill="#fffcf7" stroke="#1e4d3a"/>
+            <text x="537" y="71" text-anchor="middle" font-family="ui-monospace, Menlo" font-size="10.5" fill="#1c1b17">Val: 1,303</text>
+            <rect x="594" y="50" width="94" height="34" rx="3" fill="#fffcf7" stroke="#1e4d3a"/>
+            <text x="641" y="71" text-anchor="middle" font-family="ui-monospace, Menlo" font-size="10.5" fill="#1c1b17">Test: 1,346</text>
+
+            <!-- Mid-top branch: THCA holdout -->
+            <path d="M 228 124 L 280 124" fill="none" stroke="#8a5a10" stroke-width="2" marker-end="url(#arr3)"/>
+            <rect x="285" y="104" width="230" height="40" rx="5" fill="#f8efd8" stroke="#8a5a10"/>
+            <text x="400" y="128" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="11" font-weight="600" fill="#8a5a10">THCA Holdout: 486 reports (unseen cancer)</text>
+
+            <!-- Mid-bottom branch: TCGA-242 reserved -->
+            <path d="M 228 164 L 280 184" fill="none" stroke="#23496b" stroke-width="2" marker-end="url(#arr3)"/>
+            <rect x="285" y="156" width="205" height="58" rx="6" fill="#e8eff6" stroke="#23496b"/>
+            <text x="387" y="177" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="11.5" font-weight="700" fill="#23496b">TCGA-242 Excluded (237 pts)</text>
+            <text x="387" y="194" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#23496b">220 exact hash + 22 OCR variants</text>
+            <text x="387" y="207" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#23496b">239 usable expert JSON reports</text>
+
+            <line x1="490" y1="175" x2="520" y2="170" stroke="#23496b" stroke-width="1.8" marker-end="url(#arr3)"/>
+            <line x1="490" y1="196" x2="520" y2="202" stroke="#23496b" stroke-width="1.8" marker-end="url(#arr3)"/>
+
+            <rect x="524" y="152" width="176" height="30" rx="4" fill="#fffcf7" stroke="#23496b"/>
+            <text x="612" y="171" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" font-weight="600" fill="#23496b">Dev: 120 rpts / 119 pts (tune)</text>
+            <rect x="524" y="188" width="176" height="30" rx="4" fill="#e5f0ea" stroke="#1e4d3a" stroke-width="1.6"/>
+            <text x="612" y="207" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" font-weight="700" fill="#1e4d3a">Final: 119 rpts / 116 pts (frozen)</text>
+
+            <!-- External HANCOCK -->
+            <rect x="726" y="148" width="180" height="72" rx="6" fill="#f1ebf5" stroke="#543864"/>
+            <text x="816" y="172" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="11.5" font-weight="700" fill="#543864">HANCOCK (External)</text>
+            <text x="816" y="190" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10" fill="#1c1b17">742 Erlangen surgery notes</text>
+            <text x="816" y="206" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#543864">Zero tuning · Grade table</text>
+          </svg>
+          <figcaption><strong>Illustration 3 — Patient-level data firewall.</strong> Even though 22 TCGA-242 reports had slightly different OCR text than the matching TCGA-Reports copy (so a simple file-hash dedupe would have missed and leaked them!), matching by <em>patient barcode</em> excluded all 237 overlapping patients. TCGA-242 was then split by patient (stratified across breast, colorectal, esophagus, liver, stomach, and thyroid) before reading any errors.</figcaption>
+        </figure>
 
         <ul>
-          <li><strong>Critical <code>.gitignore</code> bug fixed:</strong> A broad <code>models/</code> ignore rule was hiding <code>clinical-evidence-omission-auditor/src/models/</code> (5 source files: <code>__init__.py</code>, <code>baselines.py</code>, <code>coverage_model.py</code>, <code>prioritization_model.py</code>, <code>salience_model.py</code>). Changed to <code>/models/</code> so CEOA's model code is tracked.</li>
-          <li><strong>Corpus ingestion &amp; overlap removal:</strong> Out of <code>9,523</code> raw TCGA-Reports rows, <code>18</code> exact normalized duplicates and <code>1</code> short row were dropped → <code>9,504</code> unique reports. All <code>242</code> TCGA-242 reports matched <code>237</code> distinct TCGA patients (<code>220</code> exact hash matches + <code>22</code> OCR/wrapper variants); every overlapping patient was moved to <code>external_reserved</code> (<strong>0 leakage</strong> into train/val/internal test). Thyroid carcinoma (<code>THCA</code>, <code>486</code> reports) was held out separately. Remaining pool: <strong>Train 6,132 · Val 1,303 · Internal Test 1,346</strong>.</li>
-          <li><strong>TCGA-242 patient-stratified split:</strong> Split by <em>patient ID</em> (not report ID!) stratified by cancer type using fixed seed 42, committed under <code>data/splits/</code> before reading dev errors.</li>
-          <li><strong>Statistical rigor:</strong> All comparisons use <strong>paired patient-clustered bootstrap 95% confidence intervals</strong> (<code>2,000</code> resamples, seed 42). Any field with <code>n &lt; 20</code> known cases triggers <code>low_n_warning: true</code> (specifically <code>pathologic_stage</code> and <code>perineural_invasion</code>).</li>
+          <li><strong><code>.gitignore</code> bug caught &amp; fixed:</strong> The broad pattern <code>models/</code> was silently ignoring <code>clinical-evidence-omission-auditor/src/models/</code> (5 source files). Changed to <code>/models/</code>.</li>
+          <li><strong>Stage 0 baseline reproduced:</strong> Rules v1 reproduced <code>0.6318</code> macro status and <code>0.5452</code> macro value accuracy across all 239 scored reports (<code>results/v2/stage0/baseline_audit.json</code>).</li>
+          <li><strong><code>rejected_summary()</code> hygiene fix:</strong> Patched <code>src/data/generate_summary_preferences.py</code> to preserve existing <code>Not documented:</code> fields and rotate which field is removed (DPO itself stayed disabled in v2).</li>
+          <li><strong>How to read our 95% confidence intervals:</strong> With only ~119 reports in <code>tcga242_final</code>, small percentage changes can be noise. Every comparison runs a <strong>paired patient-clustered bootstrap</strong> (2,000 resamples, seed 42): we resample 116 patients with replacement, evaluate both systems on the exact same resampled patients, and compute <code>Δ = B − A</code>. If the 95% CI (e.g. <code>[+0.072, +0.109]</code>) stays strictly above zero, the gain is statistically real; fields with <code>n &lt; 20</code> known cases (<code>pathologic_stage</code>, <code>perineural_invasion</code>) are explicitly flagged <code>low_n_warning: true</code>.</li>
         </ul>
-
-        <div class="scroll-x">
-          <table>
-            <thead>
-              <tr>
-                <th>Cancer Category</th>
-                <th class="r">Total Patients</th>
-                <th class="r">Dev Patients / Reports</th>
-                <th class="r">Final Patients / Reports</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Breast</td><td class="r">49</td><td class="r">25 / 25</td><td class="r">24 / 24</td></tr>
-              <tr><td>Colorectal</td><td class="r">50</td><td class="r">25 / 25</td><td class="r">25 / 25</td></tr>
-              <tr><td>Esophagus</td><td class="r">45</td><td class="r">23 / 23</td><td class="r">22 / 25</td></tr>
-              <tr><td>Liver</td><td class="r">48</td><td class="r">24 / 25</td><td class="r">24 / 24</td></tr>
-              <tr><td>Stomach</td><td class="r">42</td><td class="r">21 / 21</td><td class="r">21 / 21</td></tr>
-              <tr><td>Thyroid</td><td class="r">1</td><td class="r">1 / 1</td><td class="r">0 / 0</td></tr>
-              <tr class="highlight"><td><strong>Total (TCGA-242)</strong></td><td class="r"><strong>235</strong></td><td class="r"><strong>119 / 120</strong></td><td class="r"><strong>116 / 119</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p class="muted"><strong>Stage 0 baseline reproduction:</strong> Rules v1 reproduced exactly at <code>0.6318</code> macro status accuracy and <code>0.5452</code> macro value accuracy across all 239 scored reports (<code>results/v2/stage0/baseline_audit.json</code>). <code>rejected_summary()</code> in <code>generate_summary_preferences.py</code> was also patched to preserve existing missing fields and rotate the removed field (DPO itself remained disabled in v2).</p>
       </section>
 
-      <!-- SECTION 4 -->
+      <!-- SECTION 4: STAGE 1 -->
       <section id="stage1">
         <h2>4. Stage 1: Deterministic Rules v1 → v2 <span class="badge b-expert">Expert Human</span> <span class="badge b-hosp">Hospital Table</span></h2>
-        <p>Before training any neural network, v2 rebuilt the deterministic rule extractor (<code>src/data/extract_v2.py</code>). Why? Because rules generate the training targets ("silver ground truth") for our LLM—in ML terms, <strong>noisy labels cap every model trained on them</strong>.</p>
-
-        <div class="callout">
-          <span class="label">What Changed in Rules v2</span>
-          <ul>
-            <li><strong>Grade:</strong> Keeps explicit wording only (never maps <code>"moderately differentiated"</code> to numeric <code>2</code>), recognizes Nottingham/Bloom-Richardson/Fuhrman explicit grade formats cleanly.</li>
-            <li><strong>Tumor size:</strong> Explicitly separates <em>invasive tumor</em>, <em>DCIS</em>, <em>tumor bed</em>, <em>specimen size</em>, and <em>margin distance</em>, preserving original values and units.</li>
-            <li><strong>Lymph nodes:</strong> Separates positive vs. examined and sentinel vs. axillary; aggregates only when explicitly supported.</li>
-            <li><strong>Margins, Stage, LVI &amp; PNI:</strong> Distinguishes <code>present</code>, <code>absent</code>, <code>unknown</code>, <code>indeterminate</code> (conflicts get a reason code), and <code>not_applicable</code>. Stores <code>evidence_span</code>, <code>source_section</code>, <code>rule_id</code>, <code>validation_status</code>, and <code>reason_code</code>.</li>
-          </ul>
-        </div>
+        <p>Because our LLM trains on rule-generated targets, <strong>rule quality sets a hard ceiling on every model trained on those targets</strong>. Stage 1 upgraded <code>src/data/extract_v2.py</code> with strict clinical precision rules and full provenance (<code>evidence_span</code>, <code>source_section</code>, <code>rule_id</code>, <code>validation_status</code>, <code>reason_code</code>):</p>
+        <ul>
+          <li><strong>Grade:</strong> Explicit evidence only (never maps <code>"moderately differentiated"</code> to numeric <code>2</code>), cleanly parses explicit Nottingham/Bloom-Richardson/Fuhrman grade phrases.</li>
+          <li><strong>Tumor size:</strong> Separates <em>invasive tumor</em>, <em>DCIS</em>, <em>tumor bed</em>, <em>specimen size</em>, and <em>margin distance</em>; keeps original values and units.</li>
+          <li><strong>Lymph nodes:</strong> Separates positive vs. examined and sentinel vs. axillary; sums only when the report explicitly supports it.</li>
+          <li><strong>Margins, Stage, LVI &amp; PNI:</strong> Distinguishes <code>present</code>, <code>absent</code>, <code>unknown</code>, <code>indeterminate</code> (conflicts carry a reason code), and <code>not_applicable</code>.</li>
+        </ul>
 
         <div class="tabs" role="tablist" aria-label="Stage 1 split switcher">
           <button class="on" type="button" data-s1="final">TCGA-242 Final (n=119, frozen)</button>
           <button type="button" data-s1="dev">TCGA-242 Dev (n=120, tuning)</button>
         </div>
-
         <div class="card" id="s1-bars"></div>
         <div class="scroll-x" id="s1-table-wrap"></div>
 
@@ -537,51 +674,109 @@
           <div class="card">
             <h3>Bootstrap Proof on Frozen <code>tcga242_final</code></h3>
             <ul>
-              <li><strong>Macro status accuracy:</strong> <code>0.6319 → 0.7218</code> (<strong>Δ = +0.0899</strong>, 95% CI <code>[+0.0717, +0.1092]</code>). Statistically rock-solid improvement.</li>
+              <li><strong>Macro status accuracy:</strong> <code>0.6319 → 0.7218</code> (<strong>Δ = +0.0899</strong>, 95% CI <code>[+0.0717, +0.1092]</code>).</li>
               <li><strong>Micro value-when-known (excl. histology):</strong> <code>0.3893 → 0.4983</code> (<strong>Δ = +0.1090</strong>, 95% CI <code>[+0.0807, +0.1380]</code>).</li>
-              <li><strong>Why histology value stays ~29%:</strong> Pure <em>vocabulary mismatch</em>—gold uses normalized enum <code>invasive_carcinoma_no_special_type</code> while rules faithfully copy report text <code>"invasive ductal carcinoma"</code>. Status accuracy is <code>95.0%–96.6%</code>.</li>
+              <li><strong>Histology vocabulary mismatch:</strong> Rules faithfully copy <code>"invasive ductal carcinoma"</code> while gold uses code <code>invasive_carcinoma_no_special_type</code>—explaining <code>~95%</code> status match vs. <code>~29%</code> exact string match.</li>
             </ul>
           </div>
           <div class="card">
-            <h3>External Check: HANCOCK Hospital Table (n = 742)</h3>
-            <p class="muted"><span class="badge b-hosp">Hospital Table</span> Zero tuning on HANCOCK. On the <code>79</code> surgical notes that explicitly state grade:</p>
+            <h3>External HANCOCK Hospital Table (n = 742)</h3>
+            <p class="muted">Zero tuning. On the <code>79</code> surgery notes stating grade (<code>525</code> omit it):</p>
             <ul>
-              <li><strong>Rules v1:</strong> <code>1.3%</code> accuracy (<code>100%</code> abstain when omitted)</li>
-              <li><strong>Rules v2:</strong> <strong><code>82.3%</code></strong> accuracy (<code>91.8%</code> abstain when omitted across <code>525</code> notes)</li>
+              <li><strong>Rules v1:</strong> <code>1.3%</code> accuracy (<code>100%</code> abstain)</li>
+              <li><strong>Rules v2:</strong> <strong><code>82.3%</code></strong> accuracy (<code>91.8%</code> abstain)</li>
               <li><strong><code>gemma_base</code>:</strong> <code>75.9%</code> (<code>96.0%</code> abstain)</li>
-              <li><strong><code>v2_multitask_seed42</code>:</strong> <code>43.0%</code> (<code>98.3%</code> abstain) — big leap over <code>e1_gemma3_ceoa</code> (<code>1.3%</code>)!</li>
+              <li><strong><code>v2_multitask_seed42</code>:</strong> <code>43.0%</code> (<code>98.3%</code> abstain) vs. v1 <code>e1_gemma3_ceoa</code> <code>1.3%</code></li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 5 -->
+      <!-- SECTION 5: STAGE 2 + ILLUSTRATION 4 -->
       <section id="stage2">
         <h2>5. Stage 2: Evidence-First Retrieval &amp; Deterministic Verifier</h2>
-        <p>Instead of dumping an entire 2,500-token pathology report into a 1,024-token model window, Stage 2 splits the report into <strong>section-aware chunks</strong>, retrieves top passages per field with <strong>BM25</strong>, runs Gemma extraction, and validates every single claim through a <strong>deterministic verifier</strong>.</p>
+        <p>Shoving a 2,500-token report into a 1,024-token model is like downsampling a 4K slide to 224×224: tiny details vanish. Stage 2 built an evidence-first pipeline—<strong>crop first, extract second, verify hard constraints last</strong>.</p>
 
-        <div class="diagram">
-          <div class="box">Full Report<br><small>up to 26k chars</small></div>
-          <span class="arrow">→</span>
-          <div class="box">Section Chunker<br><small>fallback if unheaded</small></div>
-          <span class="arrow">→</span>
-          <div class="box blue">BM25 Retriever<br><small>top-k per field</small></div>
-          <span class="arrow">→</span>
-          <div class="box">Gemma 3 1B<br><small>JSON extractor</small></div>
-          <span class="arrow">→</span>
-          <div class="box green">Deterministic Verifier<br><small>verified / rejected / unverifiable</small></div>
-        </div>
+        <!-- ILLUSTRATION 4 -->
+        <figure class="svg-fig">
+          <svg viewBox="0 0 920 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evidence-first extraction pipeline with section chunking, BM25 retrieval, LLM extraction, and 4-gate deterministic verifier">
+            <defs>
+              <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#5e5a52"/>
+              </marker>
+            </defs>
+            <!-- 1. Chunks -->
+            <rect x="10" y="30" width="158" height="196" rx="6" fill="#ece7dc" stroke="#b9b09f"/>
+            <text x="89" y="52" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="11.5" font-weight="700" fill="#1c1b17">1. SECTION CHUNKS</text>
+            <rect x="22" y="64" width="134" height="28" rx="3" fill="#fffcf7" stroke="#ddd4c4"/>
+            <text x="89" y="82" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#5e5a52">Clinical History (low)</text>
+            <rect x="22" y="98" width="134" height="28" rx="3" fill="#fffcf7" stroke="#ddd4c4"/>
+            <text x="89" y="116" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#5e5a52">Gross Desc. (formalin...)</text>
+            <rect x="22" y="132" width="134" height="32" rx="3" fill="#e8eff6" stroke="#23496b" stroke-width="1.6"/>
+            <text x="89" y="152" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" font-weight="700" fill="#23496b">Final Diagnosis ★</text>
+            <rect x="22" y="170" width="134" height="28" rx="3" fill="#e8eff6" stroke="#23496b" stroke-width="1.2"/>
+            <text x="89" y="188" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" font-weight="600" fill="#23496b">Synoptic / Addendum ★</text>
+            <text x="89" y="216" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#5e5a52">No text discarded</text>
+
+            <line x1="170" y1="128" x2="196" y2="128" stroke="#5e5a52" stroke-width="2" marker-end="url(#arr4)"/>
+
+            <!-- 2. BM25 -->
+            <rect x="200" y="30" width="166" height="196" rx="6" fill="#e8eff6" stroke="#23496b"/>
+            <text x="283" y="52" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="11.5" font-weight="700" fill="#23496b">2. BM25 RETRIEVER</text>
+            <text x="283" y="70" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#23496b">Ranks chunks by rare keyword</text>
+            <text x="283" y="83" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#23496b">matches for each field query</text>
+            <rect x="214" y="96" width="138" height="36" rx="3" fill="#fffcf7" stroke="#23496b"/>
+            <text x="283" y="111" text-anchor="middle" font-family="ui-monospace, Menlo" font-size="9.5" fill="#1c1b17">query: "margins</text>
+            <text x="283" y="124" text-anchor="middle" font-family="ui-monospace, Menlo" font-size="9.5" fill="#1c1b17">uninvolved negative"</text>
+            <rect x="214" y="144" width="138" height="44" rx="3" fill="#e5f0ea" stroke="#1e4d3a"/>
+            <text x="283" y="162" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" font-weight="700" fill="#1e4d3a">Proxy Recall@5: 69.9%</text>
+            <text x="283" y="177" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10" fill="#1e4d3a">Recall@10: 70.8%</text>
+            <text x="283" y="212" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#23496b">≈ RPN / RoI crop for text</text>
+
+            <line x1="368" y1="128" x2="394" y2="128" stroke="#5e5a52" stroke-width="2" marker-end="url(#arr4)"/>
+
+            <!-- 3. LLM Extraction -->
+            <rect x="398" y="30" width="212" height="196" rx="6" fill="#f8efd8" stroke="#8a5a10"/>
+            <text x="504" y="52" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="11.5" font-weight="700" fill="#8a5a10">3. GEMMA JSON EXTRACTOR</text>
+            <rect x="410" y="64" width="188" height="66" rx="3" fill="#fffcf7" stroke="#1e4d3a"/>
+            <text x="418" y="79" font-family="ui-sans-serif, system-ui" font-size="9.5" font-weight="700" fill="#1e4d3a">✓ Required nested format:</text>
+            <text x="418" y="94" font-family="ui-monospace, Menlo" font-size="9" fill="#1c1b17">{"status": "absent",</text>
+            <text x="418" y="107" font-family="ui-monospace, Menlo" font-size="9" fill="#1c1b17"> "value": null,</text>
+            <text x="418" y="120" font-family="ui-monospace, Menlo" font-size="9" fill="#1e4d3a"> "evidence": "Margins neg."}</text>
+
+            <rect x="410" y="140" width="188" height="58" rx="3" fill="#f8e8e4" stroke="#a15c32"/>
+            <text x="418" y="155" font-family="ui-sans-serif, system-ui" font-size="9.5" font-weight="700" fill="#a15c32">✗ What gemma_base emitted:</text>
+            <text x="418" y="170" font-family="ui-monospace, Menlo" font-size="9" fill="#a15c32">{"tumor_size": "2.0",</text>
+            <text x="418" y="183" font-family="ui-monospace, Menlo" font-size="9" fill="#a15c32"> "margins": "Negative"}</text>
+            <text x="504" y="216" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#a15c32">No quote → 824/824 rejected!</text>
+
+            <line x1="612" y1="128" x2="638" y2="128" stroke="#5e5a52" stroke-width="2" marker-end="url(#arr4)"/>
+
+            <!-- 4. Deterministic Verifier -->
+            <rect x="642" y="30" width="268" height="196" rx="6" fill="#e5f0ea" stroke="#1e4d3a" stroke-width="1.6"/>
+            <text x="776" y="52" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="11.5" font-weight="700" fill="#1e4d3a">4. 4-GATE DETERMINISTIC VERIFIER</text>
+            <g font-family="ui-sans-serif, system-ui" font-size="10">
+              <rect x="656" y="64" width="240" height="26" rx="3" fill="#fffcf7" stroke="#1e4d3a"/>
+              <text x="664" y="81" fill="#1c1b17">Gate 1: Quote exists verbatim in report</text>
+              <rect x="656" y="96" width="240" height="26" rx="3" fill="#fffcf7" stroke="#1e4d3a"/>
+              <text x="664" y="113" fill="#1c1b17">Gate 2: Number, unit &amp; measurement type</text>
+              <rect x="656" y="128" width="240" height="26" rx="3" fill="#fffcf7" stroke="#1e4d3a"/>
+              <text x="664" y="145" fill="#1c1b17">Gate 3: Polarity (negation) &amp; laterality</text>
+              <rect x="656" y="160" width="240" height="26" rx="3" fill="#fffcf7" stroke="#1e4d3a"/>
+              <text x="664" y="177" fill="#1c1b17">Gate 4: Cross-section conflict check</text>
+            </g>
+            <text x="776" y="210" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" font-weight="700" fill="#1e4d3a">FAR: 0.89% · FRR: 3.50% (n=908 synth)</text>
+
+            <text x="460" y="250" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#5e5a52">Output label for every field:  VERIFIED (keep)   ·   REJECTED (block)   ·   UNVERIFIABLE (flag)</text>
+          </svg>
+          <figcaption><strong>Illustration 4 — Evidence-first extraction pipeline.</strong> The verifier acts as a hard, deterministic safety net (no LLM guessing). Even if the 1B model hallucinates a quote, flips a negation, swaps a number, or gives the wrong side, the verifier blocks it with a 0.89% false acceptance rate.</figcaption>
+        </figure>
 
         <div class="grid-2">
           <div class="card">
-            <h3>A. Synthetic Verifier Stress Test <span class="badge b-synth">Synthetic Test</span></h3>
-            <p class="muted"><code>n = 908</code> controlled cases (457 valid controls + 451 deliberate corruptions):</p>
-            <ul>
-              <li><strong>False Acceptance Rate (FAR): <code>0.89%</code></strong> (only 4 of 451 bad edits slipped through!)</li>
-              <li><strong>False Rejection Rate (FRR): <code>3.50%</code></strong> (441/457 valid controls verified; 7 unverifiable, 9 rejected)</li>
-            </ul>
+            <h3>Synthetic Verifier Stress Test <span class="badge b-synth">Synthetic Test</span></h3>
             <table>
-              <thead><tr><th>Edit Category</th><th class="r">Total</th><th class="r">Rejected</th><th class="r">Unverif.</th><th class="r">Slipped</th></tr></thead>
+              <thead><tr><th>Controlled Edit (n = 908)</th><th class="r">Total</th><th class="r">Rejected</th><th class="r">Unverif.</th><th class="r">Slipped</th></tr></thead>
               <tbody>
                 <tr><td>Fabricated quote</td><td class="r">60</td><td class="r hi">60</td><td class="r">0</td><td class="r">0</td></tr>
                 <tr><td>Swapped number</td><td class="r">106</td><td class="r hi">106</td><td class="r">0</td><td class="r">0</td></tr>
@@ -589,60 +784,50 @@
                 <tr><td>Cross-section conflict</td><td class="r">2</td><td class="r hi">2</td><td class="r">0</td><td class="r">0</td></tr>
                 <tr><td>Flipped negation</td><td class="r">136</td><td class="r">130</td><td class="r">5</td><td class="r lo">1</td></tr>
                 <tr><td>Wrong measurement type</td><td class="r">86</td><td class="r">83</td><td class="r">0</td><td class="r lo">3</td></tr>
+                <tr><td>Valid controls</td><td class="r">457</td><td class="r">9</td><td class="r">7</td><td class="r hi">441 ok</td></tr>
               </tbody>
             </table>
-            <p class="muted">Example slip: <code>"INVASIVE CARCINOMA PRESENT 1.2 CM FROM ANTERIOR MARGIN"</code> contains the word <code>PRESENT</code>, tricking the verifier into accepting <code>margins: involved</code>—a classic negation/proximity edge case.</p>
+            <p class="muted">Real slip example: <code>"INVASIVE CARCINOMA PRESENT 1.2 CM FROM ANTERIOR MARGIN"</code> contains <code>PRESENT</code>, letting <code>margins: involved</code> slip past—a proximity/negation edge case to patch next.</p>
           </div>
 
           <div class="card">
-            <h3>B. BM25 Proxy Recall &amp; Extraction Test <span class="badge b-expert">Expert Human</span></h3>
-            <p class="muted">On <code>tcga242_dev</code> (<code>n = 120</code>, <code>482</code> string-matchable gold items):</p>
-            <ul>
-              <li><strong>Proxy Recall@5: <code>69.9%</code> · Recall@10: <code>70.8%</code></strong> (grade <code>87.4%</code>, PNI <code>69.2%</code> [low-n], margins <code>65.0%</code>, nodes+ <code>64.2%/66.3%</code>, size <code>64.0%/68.0%</code>, LVI <code>50.8%</code>).</li>
-            </ul>
+            <h3>Full-Report vs. BM25 on <code>tcga242_dev</code> <span class="badge b-expert">Expert Human</span></h3>
             <table>
-              <thead><tr><th>Gemma Base Mode</th><th class="r">JSON Valid</th><th class="r">Raw Acc (known)</th><th class="r">Verified Acc</th><th class="r">Raw Abstain</th></tr></thead>
+              <thead><tr><th>Gemma Base Mode (n = 120)</th><th class="r">JSON Valid</th><th class="r">Raw Acc (known)</th><th class="r">Verified Acc</th><th class="r">Raw Abstain</th></tr></thead>
               <tbody>
                 <tr><td>Full report</td><td class="r hi">0.867</td><td class="r">0.197</td><td class="r lo">0.000</td><td class="r">0.313</td></tr>
                 <tr><td>BM25 retrieval</td><td class="r lo">0.233</td><td class="r">0.047</td><td class="r lo">0.000</td><td class="r">0.823</td></tr>
               </tbody>
             </table>
-            <p class="muted">Paired bootstrap (BM25 − Full): JSON validity <strong>Δ = −0.633</strong> (CI <code>[−0.731, −0.529]</code>); raw acc when known <strong>Δ = −0.149</strong> (CI <code>[−0.190, −0.108]</code>).</p>
-            <div class="callout warn" style="margin-bottom:0;">
-              <span class="label">Why Verified Accuracy Was 0.0% for Gemma Base</span>
-              Inspecting <code>dev_preds_full.jsonl</code> shows why: untuned Gemma output <strong>flat strings</strong> (e.g., <code>"tumor_size": "2.0"</code>, <code>"Histologic_grade": "WIDE LOCAL EXCISION"</code>) with <em>no nested <code>{status, value, evidence}</code></em>. The verifier properly rejected all <strong>824/824</strong> ungrounded claims! By contrast, <code>e1_gemma3_ceoa</code> (trained on the nested schema) reached <strong>89.9% JSON validity</strong> and <strong>11.3% verified accuracy</strong> on <code>tcga242_final</code>.
-            </div>
+            <p class="muted">Bootstrap (BM25 − Full): JSON validity <strong>Δ = −0.633</strong> <code>[−0.731, −0.529]</code>; raw acc <strong>Δ = −0.149</strong> <code>[−0.190, −0.108]</code>.</p>
+            <p class="muted">BM25 proxy Recall@5 / @10 per field: Grade <code>87.4% / 87.4%</code> · PNI <code>69.2% / 69.2%</code> (low-n) · Margins <code>65.0% / 65.0%</code> · Nodes+ <code>64.2% / 66.3%</code> · Tumor size <code>64.0% / 68.0%</code> · LVI <code>50.8% / 50.8%</code>.</p>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 6 -->
+      <!-- SECTION 6: STAGE 3 -->
       <section id="stage3">
-        <h2>6. Stage 3: Weighted Quality Scorer &amp; Filtering Ablation <span class="badge b-expert">Expert Human</span></h2>
-        <p>Stage 3 tested whether filtering out flawed <em>training summaries</em> before SFT improves the final model. Every summary was checked in both directions: <strong>report → summary</strong> (omissions via CEOA) and <strong>summary → report</strong> (new deterministic checker for unsupported numbers, wrong polarity, laterality, grade, stage).</p>
-
+        <h2>6. Stage 3: Two-Way Quality Scorer &amp; Filtering Ablation <span class="badge b-expert">Expert Human</span></h2>
+        <p>Stage 3 tested whether throwing out bad <em>training summaries</em> before SFT produces a cleaner model. Every summary was scored in both directions: <strong>report → summary</strong> (omissions via CEOA) and <strong>summary → report</strong> (deterministic checker for unsupported numbers, polarity, laterality, grade, stage).</p>
         <div class="grid-2">
           <div class="card">
-            <h3>Weighted Penalty Rubric (Configurable, Not Clinical)</h3>
+            <h3>Weighted Penalty Rubric (Configurable)</h3>
             <table>
-              <thead><tr><th>Error Category</th><th class="r">Penalty</th><th>Action</th></tr></thead>
+              <thead><tr><th>Error Type</th><th class="r">Penalty</th><th>Action</th></tr></thead>
               <tbody>
-                <tr><td>Critical contradiction / unsupported # / wrong polarity</td><td class="r"><code>-5.0</code></td><td><strong>Hard reject</strong> regardless of score</td></tr>
-                <tr><td>Critical omission (missing documented key fact)</td><td class="r"><code>-3.0</code></td><td>Penalizes total score</td></tr>
-                <tr><td>Noncritical omission</td><td class="r"><code>-1.0</code></td><td>Penalizes total score</td></tr>
-                <tr><td>Formatting issue</td><td class="r"><code>-0.5</code></td><td>Penalizes total score</td></tr>
-                <tr><td>Abstention on undocumented field</td><td class="r"><code>0.0</code></td><td>Reported separately (no bonus)</td></tr>
+                <tr><td>Critical contradiction / unsupported # / wrong polarity</td><td class="r"><code>-5.0</code></td><td><strong>Hard reject</strong></td></tr>
+                <tr><td>Critical omission</td><td class="r"><code>-3.0</code></td><td>Score penalty</td></tr>
+                <tr><td>Noncritical omission</td><td class="r"><code>-1.0</code></td><td>Score penalty</td></tr>
+                <tr><td>Formatting issue</td><td class="r"><code>-0.5</code></td><td>Score penalty</td></tr>
+                <tr><td>Abstention on undocumented field</td><td class="r"><code>0.0</code></td><td>Reported separately</td></tr>
               </tbody>
             </table>
-            <p class="muted"><strong>Retention in training data:</strong> Unfiltered <code>3,710</code> train rows (<code>1,362</code> summaries) · Current CEOA filter kept <code>3,405</code> rows (dropped <code>305</code> summaries) · Weighted filter kept <code>3,600</code> rows (dropped <code>110</code> summaries, <code>91.9%</code> summary retention).</p>
+            <p class="muted">Training retention: None <code>3,710</code> rows · Current CEOA <code>3,405</code> rows (−305 summaries) · Weighted <code>3,600</code> rows (−110 summaries, <code>91.9%</code> summary retention).</p>
           </div>
-
           <div class="card">
-            <h3>Ablation Results on <code>tcga242_dev</code> (n = 120)</h3>
+            <h3>Filtering Ablation (<code>tcga242_dev</code>, n = 120)</h3>
             <table>
-              <thead>
-                <tr><th>Filter Strategy</th><th class="r">Gold Fact Cov</th><th class="r">Unsup #</th><th class="r">Contra / Pol</th><th class="r">Mean Score</th><th class="r">Hard Rej.</th></tr>
-              </thead>
+              <thead><tr><th>Filter</th><th class="r">Gold Cov</th><th class="r">Unsup #</th><th class="r">Contra/Pol</th><th class="r">Score</th><th class="r">Hard Rej.</th></tr></thead>
               <tbody>
                 <tr><td><code>gemma_base</code></td><td class="r">0.329</td><td class="r hi">0.009</td><td class="r hi">0.025</td><td class="r hi">-0.25</td><td class="r hi">0.050</td></tr>
                 <tr><td><code>e1_gemma3_ceoa</code></td><td class="r">0.327</td><td class="r">0.046</td><td class="r">0.300</td><td class="r">-7.90</td><td class="r">0.350</td></tr>
@@ -651,63 +836,93 @@
                 <tr class="badrow"><td><code>filter_weighted</code></td><td class="r lo">0.138</td><td class="r">0.036</td><td class="r">0.392</td><td class="r">-9.78</td><td class="r">0.400</td></tr>
               </tbody>
             </table>
-            <p class="muted"><strong>Counterintuitive finding:</strong> <code>filter_none</code> won on gold fact coverage (<code>0.522</code>) while <em>both</em> filters hurt recall—especially <code>filter_weighted</code> (<code>0.138</code>) and <code>filter_current_ceoa</code> (<code>0.130</code> unsupported numbers). Dropping flagged summaries shrinks coverage diversity on a 1B model, and <strong>contradiction / wrong polarity (<code>30–49%</code> on SFT vs <code>2.5%</code> Base)</strong> remained the #1 unsolved error mode.</p>
+            <p class="muted"><strong>Why both filters lost:</strong> Dropping flagged summaries reduced coverage diversity without fixing polarity inversions (still <code>30%–49%</code> on SFT vs. <code>2.5%</code> Base). Keeping all rows (<code>filter_none</code>) won gold recall cleanly (<code>0.522</code>).</p>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 7 -->
+      <!-- SECTION 7: STAGE 4 -->
       <section id="stage4">
-        <h2>7. Stage 4: Task Mix &amp; Task-Specific Adapters (Negative Transfer) <span class="badge b-expert">Expert Human</span></h2>
-        <p>Next, Stage 4 asked two classic multitask-learning questions (identical to balancing detection, segmentation, and depth losses in a multi-head CV network): <strong>(1) What task ratio works best?</strong> and <strong>(2) Do separate single-task LoRA adapters beat one shared multitask adapter?</strong></p>
-
-        <h3>A. Task Mix Ablation on <code>tcga242_dev</code> (Extraction / QA / Summary / Uncertainty)</h3>
+        <h2>7. Stage 4: Task Mix &amp; Single-Task Adapters <span class="badge b-expert">Expert Human</span></h2>
+        <p>Stage 4 tested <strong>(A)</strong> the training ratio across Extraction / QA / Summary / Uncertainty, and <strong>(B)</strong> whether separate single-task LoRA adapters beat one shared multitask adapter.</p>
         <div class="scroll-x">
           <table>
             <thead>
-              <tr><th>System</th><th class="r">Ext JSON</th><th class="r">Ext Raw Acc</th><th class="r">QA Correct</th><th class="r">QA Abstain</th><th class="r">Sum Fact Cov</th><th class="r">Sum Unsup #</th><th class="r">Unc Abstain</th><th class="r">Unc Macro-F1</th></tr>
+              <tr><th>Comparison (<code>tcga242_dev</code>, n=120)</th><th class="r">Ext JSON</th><th class="r">Ext Raw Acc</th><th class="r">QA Correct</th><th class="r">QA Abstain</th><th class="r">Sum Fact Cov</th><th class="r">Sum Unsup #</th><th class="r">Unc Abstain</th><th class="r">Unc F1</th></tr>
             </thead>
             <tbody>
-              <tr class="highlight"><td><code>mix_30_20_35_15</code></td><td class="r">0.033</td><td class="r">0.000</td><td class="r">0.145</td><td class="r">0.750</td><td class="r hi">0.522</td><td class="r">0.039</td><td class="r hi">0.767</td><td class="r hi">0.306</td></tr>
-              <tr><td><code>mix_40_25_20_15</code></td><td class="r">0.025</td><td class="r">0.001</td><td class="r">0.145</td><td class="r">0.955</td><td class="r lo">0.194</td><td class="r">0.021</td><td class="r">0.500</td><td class="r">0.266</td></tr>
-              <tr><td><code>gemma_base</code></td><td class="r">0.558</td><td class="r">0.000</td><td class="r">0.092</td><td class="r">0.364</td><td class="r">0.329</td><td class="r hi">0.009</td><td class="r">0.133</td><td class="r">0.076</td></tr>
-              <tr><td><code>e1_gemma3_ceoa</code></td><td class="r hi">0.850</td><td class="r hi">0.205</td><td class="r">0.066</td><td class="r hi">0.977</td><td class="r">0.327</td><td class="r">0.046</td><td class="r hi">1.000</td><td class="r">0.222</td></tr>
+              <tr class="highlight"><td><code>mix_30_20_35_15</code> (<code>v2_multitask</code>)</td><td class="r lo">0.033</td><td class="r lo">0.000</td><td class="r">0.145</td><td class="r">0.750</td><td class="r hi">0.522</td><td class="r">0.039</td><td class="r hi">0.767</td><td class="r hi">0.306</td></tr>
+              <tr><td><code>mix_40_25_20_15</code></td><td class="r lo">0.025</td><td class="r lo">0.001</td><td class="r">0.145</td><td class="r">0.955</td><td class="r lo">0.194</td><td class="r">0.021</td><td class="r">0.500</td><td class="r">0.266</td></tr>
+              <tr><td><code>budget_a_per_task</code> (same task rows)</td><td class="r lo">0.025</td><td class="r lo">0.001</td><td class="r">0.132</td><td class="r">0.705</td><td class="r">0.282</td><td class="r">0.045</td><td class="r">0.717</td><td class="r">0.244</td></tr>
+              <tr class="highlight"><td><code>budget_b_per_task</code> (full steps/task)</td><td class="r hi">0.658</td><td class="r hi">0.096</td><td class="r hi">0.224</td><td class="r">0.591</td><td class="r">0.419</td><td class="r">0.050</td><td class="r lo">0.133</td><td class="r">0.140</td></tr>
+              <tr><td><code>e1_gemma3_ceoa</code> (v1 baseline)</td><td class="r hi">0.850</td><td class="r hi">0.205</td><td class="r">0.066</td><td class="r hi">0.977</td><td class="r">0.327</td><td class="r">0.046</td><td class="r hi">1.000</td><td class="r">0.222</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="muted"><strong>Takeaway:</strong> Raising the summarization share from 20% to 35% (<code>30/20/35/15</code>) more than doubled summary coverage (<code>0.194 → 0.522</code>) and lifted uncertainty abstention (<code>0.500 → 0.767</code>).</p>
-
-        <h3>B. Multitask vs. Single-Task Adapters: Budget A vs. Budget B</h3>
-        <ul>
-          <li><strong>Budget A</strong> = each specialist adapter sees the same number of task examples as the multitask adapter saw (fewer optimizer steps → undertrained!).</li>
-          <li><strong>Budget B</strong> = each specialist adapter gets the <em>full</em> multitask optimizer step budget on its single task.</li>
-        </ul>
-        <div class="scroll-x">
-          <table>
-            <thead>
-              <tr><th>System</th><th class="r">Ext JSON</th><th class="r">Ext Raw Acc</th><th class="r">QA Correct</th><th class="r">QA Abstain</th><th class="r">Sum Fact Cov</th><th class="r">Sum Unsup #</th><th class="r">Unc Abstain</th><th class="r">Unc Macro-F1</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>v2_multitask</code> (30/20/35/15)</td><td class="r lo">0.033</td><td class="r lo">0.000</td><td class="r">0.145</td><td class="r">0.750</td><td class="r hi">0.522</td><td class="r">0.039</td><td class="r hi">0.767</td><td class="r hi">0.306</td></tr>
-              <tr><td><code>budget_a_per_task</code></td><td class="r lo">0.025</td><td class="r lo">0.001</td><td class="r">0.132</td><td class="r">0.705</td><td class="r">0.282</td><td class="r">0.045</td><td class="r">0.717</td><td class="r">0.244</td></tr>
-              <tr class="highlight"><td><code>budget_b_per_task</code></td><td class="r hi">0.658</td><td class="r hi">0.096</td><td class="r hi">0.224</td><td class="r">0.591</td><td class="r">0.419</td><td class="r">0.050</td><td class="r lo">0.133</td><td class="r">0.140</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout cv">
-          <span class="label">CV Analogy — Clear Negative Transfer in a 1B Shared Adapter</span>
-          This is textbook <strong>gradient interference</strong> in a tiny LoRA bottleneck (only 8 layers, rank 8). Giving Extraction its own Budget B adapter jumped JSON validity <strong><code>0.033 → 0.658</code></strong> and QA accuracy <strong><code>0.145 → 0.224</code></strong>! Meanwhile, Summarization and Uncertainty actually stayed better inside the multitask adapter (<code>0.522</code> and <code>0.767</code>)—showing why <strong>task-based routing</strong> (<code>router_config.json</code>) is so appealing: route Extraction &amp; QA to Budget B specialists, and Summarization &amp; Uncertainty to the multitask adapter, with <code>merge_adapters: false</code>.
-        </div>
+        <p class="muted"><strong>Router config selected on dev (<code>router_config.json</code>, <code>merge_adapters: false</code>):</strong> Extraction → <code>stage4_extraction_budget_b</code> · QA → <code>stage4_qa_budget_b</code> · Summarization &amp; Uncertainty → <code>stage3_filter_none</code>.</p>
       </section>
 
-      <!-- SECTION 8 -->
+      <!-- ILLUSTRATION 5: DPO SKEW & MULTITASK NEGATIVE TRANSFER -->
+      <figure class="svg-fig">
+        <svg viewBox="0 0 920 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two failure modes: 512-token DPO truncation skew and multitask LoRA gradient interference vs task routing">
+          <!-- Panel A: 512-token DPO skew -->
+          <rect x="10" y="10" width="440" height="245" rx="6" fill="#fffcf7" stroke="#ddd4c4"/>
+          <text x="230" y="34" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="13" font-weight="700" fill="#a15c32">A. Why 512-Token Local MLX DPO Collapsed</text>
+          <text x="230" y="51" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#5e5a52">1,700 preference pairs → only 361 survived 512-token limit</text>
+
+          <!-- Bar representing 1700 pairs -->
+          <rect x="34" y="72" width="84" height="44" rx="3" fill="#e5f0ea" stroke="#1e4d3a" stroke-width="1.6"/>
+          <text x="76" y="92" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="11" font-weight="700" fill="#1e4d3a">361 (21%)</text>
+          <text x="76" y="107" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9" fill="#1e4d3a">short LVI/nodes</text>
+
+          <rect x="120" y="72" width="306" height="44" rx="3" fill="#f8e8e4" stroke="#a15c32" stroke-dasharray="4,3"/>
+          <text x="273" y="92" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="11" font-weight="700" fill="#a15c32">1,339 pairs DROPPED (79%!)</text>
+          <text x="273" y="107" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#a15c32">full reports with grade, margins, tumor size</text>
+
+          <text x="230" y="142" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="11" font-weight="700" fill="#1c1b17">Effect on Gemma-3-1B (Before → After DPO-512):</text>
+          <g font-family="ui-monospace, Menlo" font-size="10.5">
+            <text x="44" y="166" fill="#1e4d3a">Lymph nodes+:  43.5% → 89.1%  ▲ (over-represented)</text>
+            <text x="44" y="186" fill="#a15c32">Margins:       66.3% →  0.0%  ▼ (dropped!)</text>
+            <text x="44" y="206" fill="#a15c32">Grade:         65.1% →  2.3%  ▼ (dropped!)</text>
+            <text x="44" y="228" fill="#a15c32" font-weight="700">Qwen overall:  68.6% → 10.1%  ▼ (collapsed)</text>
+          </g>
+
+          <!-- Panel B: Gradient Interference vs Router -->
+          <rect x="470" y="10" width="440" height="245" rx="6" fill="#fffcf7" stroke="#ddd4c4"/>
+          <text x="690" y="34" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="13" font-weight="700" fill="#23496b">B. Negative Transfer vs. Task-Based Routing</text>
+          <text x="690" y="51" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" fill="#5e5a52">Why 4 tasks fought inside one tiny rank-8 adapter</text>
+
+          <!-- Left: shared adapter tug of war -->
+          <rect x="492" y="72" width="170" height="162" rx="5" fill="#f8e8e4" stroke="#e6c6bc"/>
+          <text x="577" y="92" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" font-weight="700" fill="#a15c32">1 Shared Adapter</text>
+          <circle cx="577" cy="148" r="24" fill="#fffcf7" stroke="#a15c32" stroke-width="1.8"/>
+          <text x="577" y="152" text-anchor="middle" font-family="ui-monospace, Menlo" font-size="9.5" font-weight="700" fill="#a15c32">LoRA</text>
+          <text x="514" y="114" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#1c1b17">Ext ↘</text>
+          <text x="615" y="114" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#1c1b17">↙ QA</text>
+          <text x="514" y="190" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#1c1b17">Sum ↗</text>
+          <text x="612" y="190" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#1c1b17">↖ Unc</text>
+          <text x="577" y="218" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#a15c32">Ext JSON crushed: 3.3%</text>
+
+          <!-- Right: Router -->
+          <rect x="688" y="72" width="202" height="162" rx="5" fill="#e5f0ea" stroke="#a6cbb6"/>
+          <text x="789" y="92" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="10.5" font-weight="700" fill="#1e4d3a">Task Router (No Merge)</text>
+          <rect x="702" y="106" width="174" height="28" rx="3" fill="#fffcf7" stroke="#1e4d3a"/>
+          <text x="789" y="124" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#1e4d3a">Ext → Budget B (JSON 65.8%)</text>
+          <rect x="702" y="142" width="174" height="28" rx="3" fill="#fffcf7" stroke="#1e4d3a"/>
+          <text x="789" y="160" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#1e4d3a">QA → Budget B (Acc 22.4%)</text>
+          <rect x="702" y="178" width="174" height="28" rx="3" fill="#fffcf7" stroke="#23496b"/>
+          <text x="789" y="196" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#23496b">Sum+Unc → Multitask (52.2%)</text>
+          <text x="789" y="224" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="9.5" fill="#1e4d3a">Best of both worlds on dev!</text>
+        </svg>
+        <figcaption><strong>Illustration 5 — Two classic post-training failure modes visualized.</strong> Panel A explains why 512-token local MLX DPO collapsed: throwing away 79% of training pairs taught the model to drop margins and grade entirely. Panel B illustrates <em>negative transfer</em>: separating Extraction and QA into dedicated Budget B adapters jumped JSON validity 20× (<code>3.3% → 65.8%</code>) and QA accuracy from <code>14.5% → 22.4%</code>.</figcaption>
+      </figure>
+
+      <!-- SECTION 8: STAGE 5 -->
       <section id="stage5">
         <h2>8. Stage 5: Frozen Final Evaluation (3 Seeds &amp; Bootstrap CIs)</h2>
-        <p>With settings frozen from Stage 3–4 dev results, Stage 5 scored everything on <strong><code>tcga242_final</code> (<code>n = 119</code>, <span class="badge b-expert">Expert Human</span>)</strong>, <strong><code>HANCOCK</code> (<code>n = 742</code>, <span class="badge b-hosp">Hospital Table</span>)</strong>, and <strong><code>internal_test</code> (<code>n = 300</code>, <span class="badge b-silver">Machine Silver</span>)</strong> using 3 random seeds (<code>42, 137, 2026</code>).</p>
-
         <div class="tabs" role="tablist" aria-label="Stage 5 benchmark switcher">
           <button class="on" type="button" data-s5="final">TCGA-242 Final (n=119, Expert)</button>
-          <button type="button" data-s5="hancock">HANCOCK External (n=742, Hospital)</button>
+          <button type="button" data-s5="hancock">HANCOCK (n=742, Hospital)</button>
           <button type="button" data-s5="internal">Internal Test (n=300, Silver)</button>
         </div>
 
@@ -715,17 +930,7 @@
           <div class="scroll-x">
             <table>
               <thead>
-                <tr>
-                  <th>System</th>
-                  <th class="r">Ext JSON</th>
-                  <th class="r">Ext Ver. Acc</th>
-                  <th class="r">QA Correct</th>
-                  <th class="r">Sum Fact Cov</th>
-                  <th class="r">Sum Unsup #</th>
-                  <th class="r">Quality Score</th>
-                  <th class="r">Unc Abstain</th>
-                  <th class="r">Unc F1</th>
-                </tr>
+                <tr><th>System</th><th class="r">Ext JSON</th><th class="r">Ext Ver.</th><th class="r">QA Corr.</th><th class="r">Sum Cov</th><th class="r">Unsup #</th><th class="r">Q-Score</th><th class="r">Unc Abst.</th><th class="r">Unc F1</th></tr>
               </thead>
               <tbody>
                 <tr><td><code>gemma_base</code></td><td class="r">0.496</td><td class="r">0.000</td><td class="r">0.079</td><td class="r">0.270</td><td class="r hi">0.014</td><td class="r hi">-0.25</td><td class="r">0.217</td><td class="r">0.112</td></tr>
@@ -737,19 +942,15 @@
               </tbody>
             </table>
           </div>
-          <p class="muted">*All three <code>v2_routed_seed*</code> status files show <code>adapter_path: NONE</code>—meaning the final evaluation script accidentally ran untouched <code>gemma_base</code>! See <a href="#audit">Section 10</a>.</p>
-
-          <h3>3-Seed Summary (<code>v2_multitask</code>, mean ± SD across seeds 42, 137, 2026)</h3>
+          <p class="muted">*All three <code>v2_routed_seed*</code> status files show <code>adapter_path: NONE</code> (ran untouched base model). See <a href="#audit">Section 10</a>.</p>
           <div class="grid-3">
-            <div class="card"><div class="muted">Summary Fact Coverage</div><div class="num warn">0.309 ± 0.214</div><div class="muted">Swung from <code>0.556</code> down to <code>0.186</code>!</div></div>
-            <div class="card"><div class="muted">QA Correct (when known)</div><div class="num">0.149 ± 0.065</div><div class="muted">Best single seed: <code>0.224</code> (seed 2026).</div></div>
-            <div class="card"><div class="muted">Uncertainty Abstention</div><div class="num">0.744 ± 0.151</div><div class="muted">vs <code>0.217</code> base, <code>1.000</code> v1.</div></div>
+            <div class="card"><div class="muted">3-Seed Sum Coverage</div><div class="num warn">0.309 ± 0.214</div><div class="muted">Range: <code>0.186</code> to <code>0.556</code></div></div>
+            <div class="card"><div class="muted">3-Seed QA Correct</div><div class="num">0.149 ± 0.065</div><div class="muted">Best seed: <code>0.224</code> (2026)</div></div>
+            <div class="card"><div class="muted">3-Seed Unc Abstention</div><div class="num">0.744 ± 0.151</div><div class="muted">vs <code>0.217</code> base, <code>1.000</code> v1</div></div>
           </div>
-
-          <h3>Paired Bootstrap 95% CIs (<code>seed42</code> vs. Baselines, 116 Patient Clusters)</h3>
           <ul>
-            <li><strong><code>v2_multitask_seed42</code> vs. <code>gemma_base</code>:</strong> Summary coverage <strong>Δ = +0.286</strong> <code>[+0.242, +0.332]</code> · Uncertainty abstention <strong>Δ = +0.667</strong> <code>[+0.538, +0.792]</code> · Summary unsupported # <strong>Δ = +0.065</strong> <code>[+0.027, +0.111]</code> (worse) · QA correct Δ = +0.039 <code>[0.000, +0.089]</code>.</li>
-            <li><strong><code>v2_multitask_seed42</code> vs. <code>e1_gemma3_ceoa</code>:</strong> Summary coverage <strong>Δ = +0.236</strong> <code>[+0.187, +0.284]</code> · QA correct <strong>Δ = +0.079</strong> <code>[+0.025, +0.149]</code> · Extraction verified acc <strong>Δ = −0.113</strong> <code>[−0.141, −0.086]</code> (worse—distribution shift!) · Summary unsupported # Δ = +0.008 <code>[−0.037, +0.060]</code> (no significant difference).</li>
+            <li><strong><code>v2_multitask_seed42</code> vs. <code>gemma_base</code> (116 patient clusters):</strong> Summary coverage <strong>Δ = +0.286</strong> <code>[+0.242, +0.332]</code> · Uncertainty abstention <strong>Δ = +0.667</strong> <code>[+0.538, +0.792]</code> · Unsupported # <strong>Δ = +0.065</strong> <code>[+0.027, +0.111]</code> · QA correct Δ = +0.039 <code>[0.000, +0.089]</code>.</li>
+            <li><strong><code>v2_multitask_seed42</code> vs. <code>e1_gemma3_ceoa</code>:</strong> Summary coverage <strong>Δ = +0.236</strong> <code>[+0.187, +0.284]</code> · QA correct <strong>Δ = +0.079</strong> <code>[+0.025, +0.149]</code> · Extraction verified <strong>Δ = −0.113</strong> <code>[−0.141, −0.086]</code> · Unsupported # Δ = +0.008 <code>[−0.037, +0.060]</code>.</li>
           </ul>
         </div>
 
@@ -757,127 +958,141 @@
           <table>
             <thead><tr><th>System</th><th class="r">Note States Grade (n=79)</th><th class="r">Abstain When Omitted (n=525)</th><th class="r">All Graded (n=604)</th></tr></thead>
             <tbody>
-              <tr class="highlight"><td><code>rules_v2</code> (deterministic)</td><td class="r hi">0.823</td><td class="r">0.918</td><td class="r hi">0.108</td></tr>
+              <tr class="highlight"><td><code>rules_v2</code></td><td class="r hi">0.823</td><td class="r">0.918</td><td class="r hi">0.108</td></tr>
               <tr><td><code>gemma_base</code></td><td class="r">0.759</td><td class="r">0.960</td><td class="r">0.099</td></tr>
               <tr><td><code>v2_multitask_seed42</code></td><td class="r">0.430</td><td class="r">0.983</td><td class="r">0.056</td></tr>
-              <tr><td><code>e1_gemma3_ceoa</code> (v1)</td><td class="r lo">0.013</td><td class="r hi">0.998</td><td class="r lo">0.002</td></tr>
+              <tr><td><code>e1_gemma3_ceoa</code></td><td class="r lo">0.013</td><td class="r hi">0.998</td><td class="r lo">0.002</td></tr>
             </tbody>
           </table>
-          <p class="muted">Majority baseline (always guess G3) = <code>0.603</code> on all graded patients. <code>rules_v2</code> dominates external hospital-table transfer.</p>
         </div>
 
         <div class="panel" id="s5-internal">
           <table>
-            <thead><tr><th>System (n = 300)</th><th class="r">Silver Fact Cov</th><th class="r">Unsupported #</th><th class="r">Quality Score</th><th class="r">Hard Reject Rate</th></tr></thead>
+            <thead><tr><th>System (n=300)</th><th class="r">Silver Fact Cov</th><th class="r">Unsupported #</th><th class="r">Quality Score</th><th class="r">Hard Reject</th></tr></thead>
             <tbody>
               <tr><td><code>gemma_base</code></td><td class="r">0.433</td><td class="r hi">0.016</td><td class="r hi">-0.27</td><td class="r hi">0.053</td></tr>
-              <tr><td><code>e1_gemma3_ceoa</code> (v1)</td><td class="r">0.570</td><td class="r">0.111</td><td class="r">-5.19</td><td class="r">0.280</td></tr>
+              <tr><td><code>e1_gemma3_ceoa</code></td><td class="r">0.570</td><td class="r">0.111</td><td class="r">-5.19</td><td class="r">0.280</td></tr>
               <tr class="highlight"><td><code>v2_multitask_seed42</code></td><td class="r hi">0.585</td><td class="r">0.106</td><td class="r">-5.13</td><td class="r">0.533</td></tr>
             </tbody>
           </table>
-          <p class="muted"><span class="badge b-silver">Machine Silver</span> Measures consistency with deterministic rules only—never claim clinical validity from this table.</p>
         </div>
       </section>
 
-      <!-- SECTION 9 -->
+      <!-- SECTION 9: BONUS 3-SLM -->
       <section id="bonus">
-        <h2>9. Bonus: 3-SLM Mac Benchmark &amp; Why 512-Token DPO Collapsed <span class="badge b-silver">Machine Silver</span></h2>
-        <p>In parallel, we ran an 8-run comparison across three different 4-bit MLX model families on the same <code>n = 250</code> internal-test summaries (2,000 SFT steps each, per-model sequence fitting at 1,024 tokens). Full interactive view: <a href="latest-results.html">latest-results.html</a>.</p>
+        <h2>9. Bonus: 3-SLM Mac Benchmark (n = 250) <span class="badge b-silver">Machine Silver</span></h2>
         <div class="card" id="bonus-bars"></div>
-        <ul>
-          <li><strong>Backbone matters:</strong> At identical 2,000-step budgets, <code>llama32_1b_sft</code> (<code>0.705</code> coverage, <code>0.066</code> unsup #) and <code>qwen25_15b_sft</code> (<code>0.686</code> coverage, <code>0.771</code> clinical fact cov, <code>0.065</code> unsup #) both beat <code>gemma3_1b_sft</code> (<code>0.630</code>, <code>0.078</code> unsup #).</li>
-          <li><strong>512-token local DPO failed decisively:</strong> Capping context at 512 tokens threw away <code>1,339/1,700</code> (79%) of DPO pairs, skewing Gemma to drop <code>margins</code> (<code>66.3% → 0.0%</code>) and <code>grade</code> (<code>65.1% → 2.3%</code>), collapsing Qwen (<code>0.686 → 0.101</code>), and crashing Llama with a Metal error at pair <code>267/334</code>.</li>
-          <li><strong>2,000 steps vs. 4,000 steps:</strong> Across all three M1 SFT logs, validation loss halved from step <code>1,000 → 2,000</code> and plateaued thereafter.</li>
-        </ul>
+        <p class="muted">Full analysis &amp; per-field heatmap: <a href="latest-results.html">latest-results.html</a>. Both <code>llama32_1b_sft</code> (<code>0.705</code>) and <code>qwen25_15b_sft</code> (<code>0.686</code>, <code>0.771</code> clinical fact cov, lowest SFT unsupported # <code>0.065</code>) beat <code>gemma3_1b_sft</code> (<code>0.630</code>, <code>0.078</code>) at the exact same 2,000-step budget.</p>
       </section>
 
-      <!-- SECTION 10 -->
+      <!-- SECTION 10: BUG AUDIT -->
       <section id="audit">
         <h2>10. Honest Bug Audit &amp; Failure Root Causes</h2>
-        <p>Strong ML engineering means documenting bugs and null results just as prominently as wins. Three concrete issues explain the surprises in Stage 5:</p>
-
-        <div class="callout warn">
-          <span class="label"><span class="badge b-bug">Bug 1</span> Routed Final Evaluation Silently Ran <code>gemma_base</code></span>
-          Checking <code>results/v2/final_eval/final_sum_v2_routed_seed{42,137,2026}.status.json</code> shows <code>adapter_path: NONE</code> on every single routed file! That is why <code>v2_routed</code> reproduced <code>gemma_base</code> to the fourth decimal place (<code>0.270</code> coverage, <code>0.014</code> unsup #, <code>0.217</code> unc abstain, <code>sd = 0.0</code>). Stage 4 proved Budget B routing helps Extraction and QA on dev, so the routed final evaluation <strong>must be re-run with the adapters actually loaded</strong> before drawing conclusions about routing.
-        </div>
-
-        <div class="callout warn">
-          <span class="label"><span class="badge b-bug">Root Cause 2</span> Severe Seed Instability in 1B LoRA SFT</span>
-          Under identical code and hyperparameters, <code>v2_multitask</code> scored <code>0.556</code> summary coverage on <code>seed42</code>, but crashed to <code>0.186</code> on both <code>seed137</code> and <code>seed2026</code> (mean <code>0.309 ± 0.214</code>). With batch size 1, rank 8, constant LR (no warmup/cosine decay in <code>mlx_lm</code> default config), and 1B capacity, random batch order determines whether the adapter locks onto the structured template or collapses into over-abstention.
-        </div>
-
-        <div class="callout warn">
-          <span class="label"><span class="badge b-bug">Root Cause 3</span> Train/Test Prompt Shift in Extraction</span>
-          <code>v2_multitask</code> was trained on full-report prompts, then evaluated on <strong>BM25-chunked</strong> prompts in Stage 5—crashing JSON validity to <code>0.000–0.017</code>. In contrast, <code>e1_gemma3_ceoa</code> (trained on slightly different extraction formatting) held <code>0.899</code> JSON validity and <code>0.113</code> verified accuracy. Rule #1 of ML applies directly: <em>match your training prompt distribution to your inference prompt distribution</em>.
-        </div>
-
-        <p class="muted"><strong>CEOA 16-patient overlap sensitivity check:</strong> Even excluding the 9 overlapping final-half reports (<code>n = 110</code> vs. <code>119</code>), <code>gemma_base</code> hard-reject rate barely shifted (<code>0.0504 → 0.0545</code>) and quality score stayed essentially unchanged.</p>
+        <div class="callout warn"><span class="label"><span class="badge b-bug">Bug 1</span> <code>v2_routed</code> Final Eval Loaded <code>adapter_path: NONE</code></span>Every <code>final_*_v2_routed_seed*.status.json</code> file shows <code>NONE</code>, so routed final scores literally repeated <code>gemma_base</code> (<code>sd = 0.0</code>). Needs a clean re-run with the Budget B + multitask adapters actually loaded.</div>
+        <div class="callout warn"><span class="label"><span class="badge b-bug">Issue 2</span> Severe Seed Instability in 1B LoRA SFT</span><code>v2_multitask</code> hit <code>0.556</code> coverage on <code>seed42</code> but <code>0.186</code> on <code>seed137</code> &amp; <code>seed2026</code>. Batch size 1 + constant LR + tiny 1B rank-8 capacity makes outcomes sensitive to batch order.</div>
+        <div class="callout warn"><span class="label"><span class="badge b-bug">Issue 3</span> Train/Test Prompt Shift on Extraction</span>Training on full reports and testing on BM25-chunked prompts dropped <code>v2_multitask</code> JSON validity to <code>0.000–0.017</code> (vs. <code>0.899</code> / <code>0.113</code> verified for <code>e1_gemma3_ceoa</code>).</div>
+        <p class="muted"><strong>CEOA 16-patient overlap sensitivity:</strong> Excluding the 9 overlapping final-half reports (<code>n = 110</code> vs. <code>119</code>) barely moved <code>gemma_base</code> hard-reject rate (<code>0.0504 → 0.0545</code>).</p>
       </section>
 
-      <!-- SECTION 11 -->
-      <section id="next">
-        <h2>11. Bottom-Line Takeaways &amp; Highest-ROI Next Steps</h2>
-        <div class="grid-2">
-          <div class="card">
-            <h3>What Actually Worked</h3>
-            <ul>
-              <li><strong>Explicit, traceable Rules v2</strong> delivered the cleanest, lowest-variance, statistically significant gain across <em>both</em> TCGA-242 final (<code>+9.0 pts</code> status, <code>+10.9 pts</code> value-when-known) and external HANCOCK (<code>1.3% → 82.3%</code>).</li>
-              <li><strong>The deterministic verifier</strong> works: <code>0.89%</code> false acceptance across 451 controlled edits, catching 100% of fabricated quotes, swapped numbers, and wrong laterality.</li>
-              <li><strong>Per-task Budget B adapters</strong> eliminated multitask negative transfer for Extraction (<code>0.033 → 0.658</code> JSON valid) and QA (<code>0.145 → 0.224</code>).</li>
-              <li><strong>Alternative 1B–1.5B backbones</strong> (<code>Llama-3.2-1B</code>, <code>Qwen2.5-1.5B</code>) clearly outperformed <code>Gemma-3-1B</code> at identical compute.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Prioritized Next Fixes (Biggest Impact First)</h3>
-            <ol>
-              <li><strong>Fix <code>final_eval</code> router adapter loading</strong> and re-score <code>v2_routed</code> with actual Budget B + multitask adapters loaded (no retraining needed!).</li>
-              <li><strong>Train Extraction on BM25-chunked prompts</strong> with the exact nested <code>{status, value, evidence}</code> JSON schema so verified accuracy climbs well above <code>11.3%</code>.</li>
-              <li><strong>Build a hybrid system:</strong> Run <code>rules_v2</code> first (high precision &amp; zero hallucination), then invoke the verified LLM only on <code>unknown</code> / <code>indeterminate</code> fields.</li>
-              <li><strong>Stabilize SFT &amp; test better backbones:</strong> Use cosine LR + warmup (or Colab <code>all-linear</code> LoRA at 4,096 context on <code>Qwen2.5-1.5B/3B</code>, <code>Llama-3.2-1B/3B</code>, or <code>MedGemma-4B</code>) so seed variance shrinks and full reports stop truncating.</li>
-              <li><strong>Fix verifier proximity/negation edge case</strong> (<code>"PRESENT 1.2 CM FROM MARGIN"</code>) and add a separate synonym mapper for histology vocabulary evaluation.</li>
-            </ol>
-          </div>
+      <!-- SECTION 11: QWEN 4 -->
+      <section id="qwen4">
+        <h2>11. Can We Use Qwen 4 (<code>Qwen4-35B-A3B</code>) for This Task?</h2>
+        <p><strong>Short answer: Yes on Google Colab A100 — no on your 16 GB Apple M1.</strong></p>
+        <div class="callout purple">
+          <span class="label">What Qwen 4 Actually Is (Plain English)</span>
+          In late 2026, Alibaba released <strong>Qwen 4</strong> (closed API flagship <code>Qwen4-Max</code>, and open-weights Apache 2.0 <strong><code>Qwen4-35B-A3B</code></strong>). It is a <strong>Mixture-of-Experts (MoE)</strong> model with a native 1-million-token context window (Gated DeltaNet + Qwen Sparse Attention). It has <strong>35 billion total parameters</strong>, but only <strong>3 billion activate per token</strong>. Think of it like a hospital with 35 specialists where each patient only visits 3—fast per token, <em>but the entire hospital building (all 35B weights) still has to fit in RAM!</em>
         </div>
+
+        <div class="scroll-x">
+          <table>
+            <thead>
+              <tr><th>Hardware / Runtime</th><th>Fits <code>Qwen4-35B-A3B</code>?</th><th>Why / Exact Repo Reality</th></tr>
+            </thead>
+            <tbody>
+              <tr class="badrow">
+                <td><strong>Local 16 GB Apple M1</strong><br>(<code>mlx-lm 0.32.2</code>)</td>
+                <td class="lo">No</td>
+                <td>At 4-bit quantization, 35B weights require <strong>~20–24 GB RAM</strong> (exceeds 16 GB unified memory). Also, your installed <code>mlx-lm 0.32.2</code> only supports up to <code>qwen3.py</code> / <code>qwen3_5.py</code> / <code>qwen3_5_moe.py</code>—Qwen 4 requires a newer <code>mlx-lm</code> branch.</td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>Google Colab A100</strong><br>(40 GB or 80 GB VRAM, AI Pro)</td>
+                <td class="hi">Yes (great ceiling!)</td>
+                <td>Fits comfortably in 4-bit/FP8 for <strong>zero-shot evaluation</strong> on <code>tcga242_final</code> (119 reports) and <code>HANCOCK</code> (742 notes), and in 4-bit QLoRA on 80 GB A100. Best use: establish a <strong>frontier open-weight ceiling</strong> to compare against your 1B–1.5B laptop models!</td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>Local M1 Alternative Now</strong><br>(<code>Qwen3</code> / <code>Qwen3.5</code> 1.7B–4B 4-bit)</td>
+                <td class="hi">Yes (works today)</td>
+                <td>Your installed <code>mlx-lm 0.32.2</code> <em>already</em> includes <code>qwen3.py</code> and <code>qwen3_5.py</code>. A 4-bit 1.7B–4B dense Qwen 3/3.5 model fits easily in 16 GB RAM and directly upgrades over <code>Qwen2.5-1.5B</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted"><strong>Best experiment design:</strong> Keep your 1B–1.5B models as the "local laptop deployment" tier, run <strong>zero-shot <code>Qwen4-35B-A3B</code> on Colab A100</strong> to measure how much accuracy is left on the table by 1B scale vs. rule-label noise, and test whether <code>rules_v2 + Qwen4</code> (or <code>Qwen4</code> teacher distillation on train-only splits) boosts your small local models.</p>
+      </section>
+
+      <!-- SECTION 12: NEXT -->
+      <section id="next">
+        <h2>12. Bottom-Line Takeaways &amp; Prioritized Next Steps</h2>
+        <ol>
+          <li><strong>Fix <code>final_eval</code> router adapter loading</strong> and re-score <code>v2_routed</code> with Budget B + multitask adapters actually loaded (no retraining needed!).</li>
+          <li><strong>Eliminate extraction prompt shift:</strong> Train Extraction directly on BM25-chunked prompts with the nested <code>{status, value, evidence}</code> JSON schema.</li>
+          <li><strong>Build a hybrid pipeline:</strong> Run <code>rules_v2</code> first (high precision, zero hallucination, <code>82.3%</code> on HANCOCK), then call the verified LLM only on <code>unknown</code> / <code>indeterminate</code> fields.</li>
+          <li><strong>Benchmark <code>Qwen3 / Qwen3.5</code> (1.7B–4B) locally on M1</strong> and <strong><code>Qwen4-35B-A3B</code> zero-shot on Colab A100</strong> as a frontier ceiling—plus use cosine LR + warmup to stabilize LoRA seed variance.</li>
+          <li><strong>Patch the verifier margin-proximity edge case</strong> (<code>"PRESENT 1.2 CM FROM MARGIN"</code>) and report histology with a separate synonym table alongside exact-string match.</li>
+        </ol>
       </section>
 
       <footer>
-        PathologySFT Complete Deep Dive — compiled 19 Dec 2026 directly from <code>results/v2/</code> and <code>results/mac_ablation_suite/</code>. All TCGA-242 final metrics carry the prior-exposure caveat noted above. Explore sibling docs: <a href="index.html">overview</a> · <a href="latest-results.html">3-SLM benchmark</a> · <a href="results.html">v1 results</a> · <a href="how-it-works.html">how it works</a> · <a href="codebase.html">codebase</a>.
+        PathologySFT Complete Illustrated Deep Dive — compiled 19 Dec 2026 directly from <code>results/v2/</code> and <code>results/mac_ablation_suite/</code>. Explore sibling docs: <a href="index.html">overview</a> · <a href="latest-results.html">3-SLM benchmark</a> · <a href="results.html">v1 results</a> · <a href="how-it-works.html">how it works</a> · <a href="codebase.html">codebase</a>.
       </footer>
     </main>
   </div>
 
   <script>
+    // Glossary category filter
+    document.querySelectorAll('[data-gcat]').forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll('[data-gcat]').forEach(function (b) { b.classList.remove("on"); });
+        btn.classList.add("on");
+        const cat = btn.dataset.gcat;
+        document.querySelectorAll('#glossary-grid .gcard').forEach(function (card) {
+          card.style.display = (cat === "all" || card.dataset.cat === cat) ? "block" : "none";
+        });
+      });
+    });
+
+    // Stage 1 interactive comparison
     const S1_DATA = {
       final: {
         title: "TCGA-242 Final (n=119 reports, 116 patients, frozen)",
-        macro: { v1: [0.632, 0.545, 0.418], v2: [0.722, 0.604, 0.532] },
+        macro: { v1: [0.632, 0.418], v2: [0.722, 0.532] },
         fields: [
-          ["Histologic grade", 109, 0.286, 0.238, 0.849, 0.505, 0.500, false],
-          ["Margins", 115, 0.429, 0.409, 0.588, 0.574, 1.000, false],
-          ["Tumor size", 48, 0.412, 0.271, 0.504, 0.396, 0.437, false],
-          ["Lymph nodes +", 100, 0.479, 0.360, 0.521, 0.400, 1.000, false],
-          ["Lymph nodes exam.", 100, 0.521, 0.350, 0.546, 0.380, 1.000, false],
-          ["LVI", 64, 0.714, 0.641, 0.714, 0.641, 0.800, false],
-          ["Laterality", 24, 0.698, 0.833, 0.689, 0.833, 0.653, false],
-          ["Histology*", 119, 0.966, 0.302, 0.950, 0.294, null, false],
-          ["PNI (low-n)", 13, 0.941, 0.462, 0.941, 0.462, 1.000, true],
-          ["Stage (low-n)", 5, 0.874, 0.200, 0.916, 0.600, 0.930, true]
+          ["Histologic grade", 109, 0.286, 0.238, 0.849, 0.505, 0.500],
+          ["Margins", 115, 0.429, 0.409, 0.588, 0.574, 1.000],
+          ["Tumor size", 48, 0.412, 0.271, 0.504, 0.396, 0.437],
+          ["Lymph nodes +", 100, 0.479, 0.360, 0.521, 0.400, 1.000],
+          ["Lymph nodes exam.", 100, 0.521, 0.350, 0.546, 0.380, 1.000],
+          ["LVI", 64, 0.714, 0.641, 0.714, 0.641, 0.800],
+          ["Laterality", 24, 0.698, 0.833, 0.689, 0.833, 0.653],
+          ["Histology*", 119, 0.966, 0.302, 0.950, 0.294, null],
+          ["PNI (low-n)", 13, 0.941, 0.462, 0.941, 0.462, 1.000],
+          ["Stage (low-n)", 5, 0.874, 0.200, 0.916, 0.600, 0.930]
         ]
       },
       dev: {
         title: "TCGA-242 Dev (n=120 reports, 119 patients, tuning)",
-        macro: { v1: [0.632, 0.545, 0.436], v2: [0.729, 0.617, 0.564] },
+        macro: { v1: [0.632, 0.436], v2: [0.729, 0.564] },
         fields: [
-          ["Histologic grade", 111, 0.225, 0.180, 0.850, 0.568, 0.667, false],
-          ["Margins", 117, 0.467, 0.462, 0.558, 0.556, 0.667, false],
-          ["Tumor size", 50, 0.417, 0.200, 0.517, 0.420, 0.500, false],
-          ["Lymph nodes +", 95, 0.492, 0.337, 0.542, 0.421, 0.920, false],
-          ["Lymph nodes exam.", 95, 0.525, 0.295, 0.567, 0.347, 0.960, false],
-          ["LVI", 63, 0.800, 0.746, 0.800, 0.746, 0.860, false],
-          ["Laterality", 25, 0.617, 0.840, 0.617, 0.800, 0.558, false],
-          ["Histology*", 120, 0.958, 0.275, 0.958, 0.275, null, false],
-          ["PNI (low-n)", 13, 0.958, 0.615, 0.983, 0.846, 1.000, true],
-          ["Stage (low-n)", 8, 0.858, 0.250, 0.900, 0.375, 0.938, true]
+          ["Histologic grade", 111, 0.225, 0.180, 0.850, 0.568, 0.667],
+          ["Margins", 117, 0.467, 0.462, 0.558, 0.556, 0.667],
+          ["Tumor size", 50, 0.417, 0.200, 0.517, 0.420, 0.500],
+          ["Lymph nodes +", 95, 0.492, 0.337, 0.542, 0.421, 0.920],
+          ["Lymph nodes exam.", 95, 0.525, 0.295, 0.567, 0.347, 0.960],
+          ["LVI", 63, 0.800, 0.746, 0.800, 0.746, 0.860],
+          ["Laterality", 25, 0.617, 0.840, 0.617, 0.800, 0.558],
+          ["Histology*", 120, 0.958, 0.275, 0.958, 0.275, null],
+          ["PNI (low-n)", 13, 0.958, 0.615, 0.983, 0.846, 1.000],
+          ["Stage (low-n)", 8, 0.858, 0.250, 0.900, 0.375, 0.938]
         ]
       }
     };
@@ -886,13 +1101,12 @@
       const d = S1_DATA[split];
       const bars = document.getElementById("s1-bars");
       bars.innerHTML = "<h3 style='margin-top:0'>" + d.title + "</h3>";
-      const rows = [
+      [
         ["Macro status — v1", d.macro.v1[0], "muted"],
         ["Macro status — v2", d.macro.v2[0], ""],
-        ["Value when known (excl. hist.) — v1", d.macro.v1[2], "muted"],
-        ["Value when known (excl. hist.) — v2", d.macro.v2[2], "blue"]
-      ];
-      rows.forEach(function (r) {
+        ["Val when known (excl. hist.) — v1", d.macro.v1[1], "muted"],
+        ["Val when known (excl. hist.) — v2", d.macro.v2[1], "blue"]
+      ].forEach(function (r) {
         bars.innerHTML +=
           '<div class="rowbar"><span>' + r[0] + '</span>' +
           '<div class="track"><div class="fill ' + r[2] + '" style="width:' + (r[1] * 100).toFixed(1) + '%"></div></div>' +
@@ -906,7 +1120,7 @@
           '<td class="r ' + cls + '">' + f[4].toFixed(3) + ' / ' + f[5].toFixed(3) + '</td>' +
           '<td class="r">' + (f[6] === null ? "—" : f[6].toFixed(3)) + '</td></tr>';
       });
-      html += '</tbody></table><p class="muted">*Val = value accuracy conditioned on gold-known cases. Histology vocabulary mismatch (<code>invasive ductal carcinoma</code> vs <code>invasive_carcinoma_no_special_type</code>) drives low histology string match despite ~95% status accuracy.</p>';
+      html += '</tbody></table><p class="muted">*Val = value accuracy conditioned on gold-known cases. Histology vocabulary mismatch (<code>invasive ductal carcinoma</code> vs <code>invasive_carcinoma_no_special_type</code>) drives low exact string match.</p>';
       document.getElementById("s1-table-wrap").innerHTML = html;
     }
 
