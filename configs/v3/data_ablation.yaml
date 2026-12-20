@@ -1,0 +1,38 @@
+# DCLM-style data ablation plan (src/training/run_data_ablation.py)
+# Dry run:  PYTHONPATH=src .venv/bin/python -m training.run_data_ablation
+# Execute:  caffeinate -dimsu env PYTHONPATH=src .venv/bin/python -m training.run_data_ablation --execute
+# Winner:   caffeinate -dimsu env PYTHONPATH=src .venv/bin/python -m training.run_data_ablation --execute --full lq70
+base_sft_config: configs/v3/sft_v3_multitask_seed42.yaml   # the fixed recipe (only data changes)
+variants_dir: data/processed/v3/variants                   # built by data.make_data_variants
+eval_config: configs/v3/eval_v3.yaml
+infer_config: configs/v3/infer_v3.yaml
+out_dir: results/v3/ablation
+eval_split: dev            # rank on dev; the final half is only used by --full
+seed: 42
+limit: 500
+train_retries: 3
+
+# Run order = cheapest-to-interpret first. `base` is optional: at 1000 iters it draws from the
+# same distribution as random70, so random70 is the size-matched control.
+variants: [lq70, random70, heuristic70, lq50]
+
+proxy:                     # ~50 min training + ~25 min dev inference per variant on a 16 GB M1
+  max_iters: 1000
+  epochs: 1
+  warmup_updates: 25       # optimizer updates (iters / grad_accumulation_steps)
+  save_every: 250
+  steps_per_eval: 250
+
+full:                      # same compute as the v3 seed-42 run (3,947 iters); smaller sets loop >1 epoch
+  max_iters: 3947
+  epochs: 2
+  warmup_updates: 25
+  save_every: 250
+  steps_per_eval: 500
+
+reference_systems:         # already-scored rows shown next to the variants
+  v3_seed42_full_base:
+    extraction: results/v3/preds/{split}_ext_v3_seed42_greedy.jsonl
+    qa: results/v3/preds/{split}_qa_v3_seed42_greedy.jsonl
+    summarization: results/v3/preds/{split}_sum_v3_seed42_greedy.jsonl
+    uncertainty: results/v3/preds/{split}_unc_v3_seed42_greedy.jsonl

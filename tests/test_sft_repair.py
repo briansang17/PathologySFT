@@ -148,10 +148,16 @@ def test_summary_preference_rejects_false_not_documented():
     }
     record, reject = preference_record(report, 42)
     assert reject is None
-    assert "Lymphovascular invasion: explicitly absent." in record["chosen"]
-    assert "Not documented: lymphovascular_invasion." in record["rejected"]
-    rewritten = rejected_summary(record["chosen"], "lymphovascular_invasion")
+    omitted_field = record["perturbation"].split(":", 1)[1]
+    assert omitted_field in record["rejected"].split("Not documented:", 1)[1]
+    assert "tumor_size" in record["rejected"].split("Not documented:", 1)[1]
+    rewritten = rejected_summary(record["chosen"], omitted_field)
     assert rewritten == record["rejected"]
+    preserved = rejected_summary(record["chosen"], "lymphovascular_invasion")
+    assert preserved is not None
+    assert "Not documented:" in preserved
+    assert "tumor_size" in preserved.split("Not documented:", 1)[1]
+    assert "lymphovascular_invasion" in preserved.split("Not documented:", 1)[1]
     example, summary_reject = summary_example(report, "train", 42)
     assert summary_reject is None
     assert "Not documented: lymphovascular_invasion" not in example.completion

@@ -1,0 +1,42 @@
+# v3 SFT data: CueTrim context + compact extraction targets + balanced states.
+# Run: PYTHONPATH=src .venv/bin/python -m data.build_dataset_v3 --config configs/v3/data_v3.yaml
+seed: 42
+project_version: "0.1.0"
+data_version: "v3_cuetrim_compact"
+
+manifest_path: data/processed/manifest.jsonl
+splits_path: data/processed/splits.jsonl
+tcga242_split_path: data/splits/tcga242_split_v1.json   # dev+final patients are forbidden in training
+output_dir: data/processed/v3/cuetrim_compact
+
+# Same example count as the v1 e1_gemma3_ceoa run (4000) so v3 vs v1 is a fair, matched-budget comparison.
+target_train_examples: 4000
+target_valid_examples: 400        # mlx only reads val_batches (25) of these; 12k-row valid files were wasted I/O
+task_proportions:
+  extraction: 0.30
+  qa: 0.25
+  summarization: 0.25
+  uncertainty: 0.20
+
+# Fixes v1/v2 over-abstention: train on a known/unknown balance instead of whatever the pool gives.
+state_ratios:
+  explicit: 0.40
+  absent: 0.25
+  not_mentioned: 0.30
+  conflicting: 0.05
+
+max_questions_per_report: 4
+# Drop QA/uncertainty rows labeled not_mentioned when the field is visibly named in the
+# context (rule-extractor false negatives). These rows taught v1/v2 to over-abstain.
+drop_noisy_not_mentioned: true
+max_quote_chars: 110
+
+context:                 # CueTrim settings; MUST match configs/v3/eval_v3.yaml context block
+  max_chars: 2200
+  field_coverage_k: 1
+
+token_check:
+  enabled: true
+  tokenizer: mlx-community/gemma-3-1b-it-qat-4bit
+  max_seq_length: 1024
+  template_overhead: 24

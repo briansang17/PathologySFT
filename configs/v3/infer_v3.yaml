@@ -1,0 +1,8 @@
+# Greedy inference settings per task for v3 (used by run_v3_round.py -> training.inference).
+model: mlx-community/gemma-3-1b-it-qat-4bit
+temperature: 0.0
+max_tokens:
+  extraction: 320      # compact target p90 = 193 tokens (v2 JSON needed 680 and still looped)
+  qa: 96
+  uncertainty: 96
+  summarization: 192

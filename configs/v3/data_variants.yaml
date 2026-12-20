@@ -1,0 +1,13 @@
+# DCLM-style data variants (src/data/make_data_variants.py). Same recipe, different data.
+# Run: PYTHONPATH=src .venv/bin/python -m data.make_data_variants --config configs/v3/data_variants.yaml
+source_dir: data/processed/v3/cuetrim_compact            # full v3 SFT set (3,947 train rows)
+field_scores: data/processed/v3/label_quality/field_scores.jsonl
+out_dir: data/processed/v3/variants
+aggregate: mean          # extraction/summary row score = mean (or min) over the 10 scored fields
+seed: 42
+variants:
+  base:        {kind: copy}                               # reference: everything
+  random70:    {kind: random, keep_fraction: 0.70}        # size-matched control
+  heuristic70: {kind: heuristic, keep_fraction: 0.70}     # hand-written filter control
+  lq70:        {kind: label_quality, keep_fraction: 0.70} # classifier filter, drop worst 30%
+  lq50:        {kind: label_quality, keep_fraction: 0.50} # classifier filter, aggressive

@@ -21,6 +21,6 @@ adapters/*
 !adapters/.gitkeep
 clinical-evidence-omission-auditor/checkpoints/
 clinical-evidence-omission-auditor/data/
-models/
+/models/
 *.safetensors
 *.gguf

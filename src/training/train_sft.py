@@ -9,12 +9,14 @@ Example:
 """
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 import yaml
 
+from interfaces.manifest import create_run_manifest, to_repo_relative, write_run_manifest
 from utils.config import load_config, resolve_path
 from utils.errors import PipelineError
 from utils.io import iter_jsonl
@@ -83,13 +85,37 @@ def write_resolved_config(config: dict, destination: Path) -> dict:
     return {"mlx": resolved, "notes": notes, "path": str(destination)}
 
 
+def _parse_tokens_processed(log_path: Path) -> int | None:
+    """Extract final `tokens` count from mlx_lm.lora train.log if available."""
+    if not log_path.exists():
+        return None
+    text = log_path.read_text(encoding="utf-8", errors="replace")
+    explicit = re.findall(r"Trained\s+Tokens\s+(\d+)", text, re.I)
+    if explicit:
+        return int(explicit[-1])
+    matches = re.findall(
+        r"^\s*\d+\s+\d+\.\d+\s+[▲▼─-]?\s+\d+\s+(\d+(?:\.\d+)?)([kKmM]?)\b",
+        text,
+        re.M,
+    )
+    if not matches:
+        return None
+    raw_num, suffix = matches[-1]
+    val = float(raw_num)
+    if suffix.lower() == "k":
+        val *= 1_000
+    elif suffix.lower() == "m":
+        val *= 1_000_000
+    return int(round(val))
+
+
 def train_sft(config: dict, execute: bool) -> dict:
     """Prepare the MLX-LM command and run it only when execute is true."""
     experiment = config.get("experiment", "sft")
-    result_dir = Path("results") / experiment
+    result_dir = resolve_path(config.get("result_dir", Path("results") / experiment))
     result_dir.mkdir(parents=True, exist_ok=True)
     prepared = write_resolved_config(config, result_dir / "resolved_lora.yaml")
-    command = [sys.executable, "-m", "mlx_lm", "lora", "-c", prepared["path"]]
+    command = [sys.executable, "-m", "mlx_lm", "lora", "-c", to_repo_relative(prepared["path"]) or prepared["path"]]
     status = {
         "project_version": PROJECT_VERSION,
         "experiment": experiment,
@@ -97,6 +123,7 @@ def train_sft(config: dict, execute: bool) -> dict:
         "command": command,
         "resolved": prepared,
         "returncode": None,
+        "tokens_processed": None,
     }
     if not execute:
         status["reason"] = "dry_run"
@@ -109,11 +136,38 @@ def train_sft(config: dict, execute: bool) -> dict:
     LOGGER.info("Starting MLX-LM LoRA: %s", " ".join(command))
     with log_path.open("w", encoding="utf-8") as log:
         completed = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=False)
+    tokens_processed = _parse_tokens_processed(log_path)
     status["returncode"] = completed.returncode
     status["executed"] = completed.returncode == 0
-    status["log_path"] = str(log_path)
+    status["log_path"] = to_repo_relative(log_path)
+    status["tokens_processed"] = tokens_processed
     status["reason"] = "completed" if completed.returncode == 0 else "mlx_lm_lora_failed"
     write_json(result_dir / "status.json", status)
+    manifest = create_run_manifest(
+        run_id=str(experiment),
+        stage=str(config.get("stage", "sft")),
+        data_version=str(config.get("data_version", to_repo_relative(config["data"]) or str(config["data"]))),
+        split="train + valid",
+        output_dir=result_dir,
+        model=config["model"],
+        adapter_path=config["adapter_path"],
+        config_path=config.get("_config_path"),
+        resolved_config=prepared["mlx"],
+        seed=int(config.get("mlx", {}).get("seed", config.get("seed", 42))),
+        training_params={
+            "iters": prepared["mlx"]["iters"],
+            "epochs": config.get("epochs", 1),
+            "batch_size": prepared["mlx"].get("batch_size", 1),
+            "grad_accumulation_steps": prepared["mlx"].get("grad_accumulation_steps"),
+            "learning_rate": prepared["mlx"].get("learning_rate"),
+            "num_layers": prepared["mlx"].get("num_layers"),
+            "lora_parameters": prepared["mlx"].get("lora_parameters"),
+            "max_seq_length": prepared["mlx"].get("max_seq_length"),
+        },
+        tokens_processed=tokens_processed,
+        reproduction_command=f"PYTHONPATH=src .venv/bin/python -m training.train_sft --config {to_repo_relative(config.get('_config_path'))} --execute",
+    )
+    write_run_manifest(manifest, result_dir / "run_manifest.json")
     return status
 
 

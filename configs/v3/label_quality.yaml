@@ -1,0 +1,10 @@
+# DCLM-style label-quality classifier (src/filtering/label_quality.py)
+# Run: PYTHONPATH=src .venv/bin/python -m filtering.label_quality --config configs/v3/label_quality.yaml --step all
+eval_config: configs/v3/eval_v3.yaml       # where the TCGA-242 expert gold lives
+reference_split: dev                       # expert reference set; the final half is never touched
+size_tolerance_cm: 0.15                    # same tumor-size tolerance as the scorer
+C: 0.5                                     # L2 strength of the logistic regression (smaller = stronger)
+cv_folds: 5                                # patient-grouped folds for out-of-fold AUC
+manifest_path: data/processed/manifest.jsonl
+sft_data_dir: data/processed/v3/cuetrim_compact   # reports to score = those used by v3 SFT
+out_dir: data/processed/v3/label_quality

@@ -1,0 +1,3 @@
+model: mlx-community/gemma-3-1b-it-qat-4bit
+temperature: 0.0
+max_tokens: 160

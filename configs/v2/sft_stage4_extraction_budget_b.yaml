@@ -1,0 +1,30 @@
+experiment: v2_stage4_extraction_budget_b
+stage: stage4
+data_version: v2_stage4_30_20_35_15
+model: mlx-community/gemma-3-1b-it-qat-4bit
+data: data/processed/v2/stage4_winning_tasks/extraction
+adapter_path: adapters/v2/stage4_extraction_budget_b
+result_dir: results/v2/stage4/runs/v2_stage4_extraction_budget_b
+epochs: 1
+max_iters: 240
+mlx:
+  train: true
+  fine_tune_type: lora
+  optimizer: adamw
+  mask_prompt: true
+  num_layers: 8
+  batch_size: 1
+  learning_rate: 3.0e-05
+  grad_accumulation_steps: 4
+  max_seq_length: 1024
+  grad_checkpoint: true
+  clear_cache_threshold: 2147483648
+  steps_per_report: 10
+  steps_per_eval: 240
+  save_every: 240
+  val_batches: 10
+  seed: 42
+  lora_parameters:
+    rank: 8
+    dropout: 0.0
+    scale: 20.0

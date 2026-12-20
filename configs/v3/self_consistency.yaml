@@ -1,0 +1,25 @@
+# Self-consistency / majority voting (src/training/self_consistency.py)
+# Run: PYTHONPATH=src .venv/bin/python -m training.self_consistency --task qa --data results/v3/prompts/final_qa_prompts.jsonl \
+#        --output results/v3/preds/final_qa_v3_seed42_vote5.jsonl --adapter-path adapters/v3/multitask_seed42 --execute
+model: mlx-community/gemma-3-1b-it-qat-4bit
+seed: 42
+k: 5                    # sampled answers per prompt (one batched MLX call)
+include_greedy: true    # the greedy answer is a 6th voter
+temperature: 0.7
+top_p: 0.95
+resume: true            # skip report_ids already in the output file
+
+min_agreement: 0.5      # extraction: a claim needs >=50% of the vote weight, else -> unknown
+weights:                # verifier-weighted votes
+  verified: 1.0
+  unverifiable: 0.5
+  rejected: 0.0         # a hallucinated quote gets no vote
+  abstain: 1.0
+rules_voter: false      # --rules-voter adds extract_report_v2 (the "tool") as one more voter
+rules_weight: 1.0
+
+tasks:
+  extraction: {k: 5, max_tokens: 320}
+  qa: {k: 5, max_tokens: 96}
+  uncertainty: {k: 5, max_tokens: 96}
+  summarization: {k: 5, max_tokens: 192}

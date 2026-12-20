@@ -1,0 +1,40 @@
+# v3 multitask LoRA SFT on Gemma 3 1B (4-bit), Apple M1 16 GB.
+# Matched budget with v1 e1_gemma3_ceoa (4000 iters x batch 1, lr 2e-5, rank 8, 8 layers) so the
+# v3-vs-v1 comparison isolates the DATA changes (CueTrim context, compact targets, balanced states).
+# v2 trained only 240 iters (~7% of one epoch) - the main reason v2 looked worse than v1.
+# Run: PYTHONPATH=src .venv/bin/python -m training.train_sft --config configs/v3/sft_v3_multitask_seed2026.yaml --execute
+experiment: v3_multitask_seed2026
+stage: v3
+data_version: v3_cuetrim_compact
+model: mlx-community/gemma-3-1b-it-qat-4bit
+data: data/processed/v3/cuetrim_compact
+adapter_path: adapters/v3/multitask_seed2026
+result_dir: results/v3/runs/multitask_seed2026
+epochs: 1
+max_iters: 4000
+mlx:
+  train: true
+  fine_tune_type: lora
+  optimizer: adamw
+  mask_prompt: true          # loss only on the answer tokens
+  num_layers: 8
+  batch_size: 1
+  learning_rate: 2.0e-5
+  lr_schedule:               # warmup then cosine; counted in OPTIMIZER UPDATES (iters / grad_accumulation_steps)
+    name: cosine_decay
+    warmup: 25                # 25 updates = 100 iters
+    warmup_init: 1.0e-7
+    arguments: [2.0e-5, 1000, 2.0e-6]   # ~3947 iters / 4 accumulation = ~987 updates
+  grad_accumulation_steps: 4
+  max_seq_length: 1024
+  grad_checkpoint: true
+  clear_cache_threshold: 1073741824   # 1 GB: less memory pressure on 16 GB
+  steps_per_report: 20
+  steps_per_eval: 500
+  save_every: 250            # resume point if Metal crashes
+  val_batches: 25
+  seed: 2026
+  lora_parameters:
+    rank: 8
+    dropout: 0.05
+    scale: 20.0

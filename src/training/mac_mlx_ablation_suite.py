@@ -124,6 +124,74 @@ def _run(cmd: list[str], execute: bool, label: str) -> None:
         subprocess.run(cmd, check=True)
 
 
+def resolve_sft_resume_state(adapter_dir: Path, target_iters: int) -> dict[str, Any]:
+    """Resolve SFT resume state without losing progress if interrupted before a new save.
+
+    Writes `resume_init.safetensors` and `resume_state.json` before clearing old
+    numbered checkpoints, and falls back to `resume_init.safetensors` + `offset`
+    if interrupted before the next `save_every` checkpoint is written.
+    """
+    done_marker = adapter_dir / "TRAINING_COMPLETE"
+    state_path = adapter_dir / "resume_state.json"
+    prev_offset = 0
+    if state_path.exists():
+        prev_offset = int(json.loads(state_path.read_text(encoding="utf-8")).get("offset", 0))
+
+    latest = find_latest_mlx_adapter(adapter_dir)
+    resume_copy = adapter_dir / "resume_init.safetensors"
+    if latest is not None:
+        step, ckpt_path = latest
+        cumulative = prev_offset + step
+        if cumulative >= target_iters:
+            shutil.copy2(ckpt_path, adapter_dir / "adapters.safetensors")
+            done_marker.write_text("ok\n", encoding="utf-8")
+            return {
+                "status": "complete",
+                "cumulative": cumulative,
+                "resume_file": None,
+                "remaining_iters": 0,
+            }
+        shutil.copy2(ckpt_path, resume_copy)
+        state_path.write_text(
+            json.dumps({"offset": cumulative, "resume_file": str(resume_copy)}) + "\n",
+            encoding="utf-8",
+        )
+        # Clear numbered checkpoints only after resume_init.safetensors & state are safely written.
+        for child in adapter_dir.iterdir():
+            if child.is_file() and CKPT_PATTERN.match(child.name):
+                child.unlink()
+        return {
+            "status": "resume",
+            "cumulative": cumulative,
+            "resume_file": str(resume_copy),
+            "remaining_iters": max(1, target_iters - cumulative),
+        }
+
+    if prev_offset > 0 and resume_copy.exists():
+        if prev_offset >= target_iters:
+            shutil.copy2(resume_copy, adapter_dir / "adapters.safetensors")
+            done_marker.write_text("ok\n", encoding="utf-8")
+            return {
+                "status": "complete",
+                "cumulative": prev_offset,
+                "resume_file": None,
+                "remaining_iters": 0,
+            }
+        return {
+            "status": "resume",
+            "cumulative": prev_offset,
+            "resume_file": str(resume_copy),
+            "remaining_iters": max(1, target_iters - prev_offset),
+        }
+
+    return {
+        "status": "fresh",
+        "cumulative": 0,
+        "resume_file": None,
+        "remaining_iters": target_iters,
+    }
+
+
 def run_sft_stage(
     *,
     run_name: str,
@@ -161,32 +229,14 @@ def run_sft_stage(
     if target_iters < 1:
         raise ValueError(f"No training rows found in {sft_data / 'train.jsonl'}")
 
-    state_path = adapter_dir / "resume_state.json"
-    prev_offset = 0
-    if state_path.exists():
-        prev_offset = int(json.loads(state_path.read_text(encoding="utf-8")).get("offset", 0))
-
-    latest = find_latest_mlx_adapter(adapter_dir)
-    resume_file: str | None = None
-    remaining_iters = target_iters
-    if latest is not None:
-        step, ckpt_path = latest
-        cumulative = prev_offset + step
-        if cumulative >= target_iters:
-            shutil.copy2(ckpt_path, adapter_dir / "adapters.safetensors")
-            done_marker.write_text("ok\n", encoding="utf-8")
-            print(f"[skip] {run_name} SFT reached {cumulative}/{target_iters} steps")
-            return adapter_dir
-        resume_copy = adapter_dir / "resume_init.safetensors"
-        shutil.copy2(ckpt_path, resume_copy)
-        # Clear numbered checkpoints before the resumed run starts from step 1.
-        for child in adapter_dir.iterdir():
-            if child.is_file() and CKPT_PATTERN.match(child.name):
-                child.unlink()
-        state_path.write_text(json.dumps({"offset": cumulative}) + "\n", encoding="utf-8")
-        resume_file = str(resume_copy)
-        remaining_iters = max(1, target_iters - cumulative)
-        print(f"[resume] {run_name} SFT from cumulative step {cumulative}/{target_iters}")
+    resume_info = resolve_sft_resume_state(adapter_dir, target_iters)
+    if resume_info["status"] == "complete":
+        print(f"[skip] {run_name} SFT reached {resume_info['cumulative']}/{target_iters} steps")
+        return adapter_dir
+    resume_file: str | None = resume_info["resume_file"]
+    remaining_iters = int(resume_info["remaining_iters"])
+    if resume_info["status"] == "resume":
+        print(f"[resume] {run_name} SFT from cumulative step {resume_info['cumulative']}/{target_iters}")
 
     lora_cfg: dict[str, Any] = {
         "model": model_id,
@@ -337,6 +387,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--models", default="", help="Comma-separated subset of slugs: gemma3_1b,qwen25_15b,llama32_1b")
     parser.add_argument("--skip-ablations", action="store_true")
+    parser.add_argument(
+        "--allow-dpo",
+        action="store_true",
+        help="Explicitly enable DPO stages (disabled by default; SFT-only).",
+    )
     parser.add_argument("--execute", action="store_true", help="Actually run training/inference (dry-run otherwise).")
     return parser
 
@@ -395,26 +450,29 @@ def main() -> None:
             adapter_dir=sft_adapter,
             execute=args.execute,
         )
-        run_dpo_stage(
-            run_name=f"{slug}_sft_dpo",
-            model_id=model_id,
-            sft_adapter_dir=sft_adapter,
-            dpo_adapter_dir=dpo_adapter,
-            pref_dir=dpo_dir,
-            work_dir=work_dir,
-            seed=args.seed,
-            execute=args.execute,
-        )
-        run_predict_stage(
-            run_name=f"{slug}_sft_dpo",
-            model_id=model_id,
-            eval_prompts=eval_prompts,
-            n_eval=n_eval,
-            pred_out=suite_dir / f"{slug}_sft_dpo" / "predictions.jsonl",
-            work_dir=work_dir,
-            adapter_dir=dpo_adapter,
-            execute=args.execute,
-        )
+        if args.allow_dpo:
+            run_dpo_stage(
+                run_name=f"{slug}_sft_dpo",
+                model_id=model_id,
+                sft_adapter_dir=sft_adapter,
+                dpo_adapter_dir=dpo_adapter,
+                pref_dir=dpo_dir,
+                work_dir=work_dir,
+                seed=args.seed,
+                execute=args.execute,
+            )
+            run_predict_stage(
+                run_name=f"{slug}_sft_dpo",
+                model_id=model_id,
+                eval_prompts=eval_prompts,
+                n_eval=n_eval,
+                pred_out=suite_dir / f"{slug}_sft_dpo" / "predictions.jsonl",
+                work_dir=work_dir,
+                adapter_dir=dpo_adapter,
+                execute=args.execute,
+            )
+        else:
+            print(f"[skip-dpo] Skipping DPO for {slug} (pass --allow-dpo to enable)")
 
     # 2) 3 Focused MLX Ablations on Qwen2.5-1.5B-Instruct-4bit
     if not args.skip_ablations:
@@ -477,29 +535,32 @@ def main() -> None:
         )
 
         # Ablation 3: Omission-only DPO vs Omission + Numeric-Hallucination DPO
-        abl3 = f"{qwen_slug}_ablation_dpo_omission_only"
-        abl3_adapter = adapters_root / abl3 / "dpo"
-        omission_pref_dir = prepare_omission_only_prefs(dpo_dir, work_dir / "prefs_omission_only")
-        run_dpo_stage(
-            run_name=abl3,
-            model_id=qwen_id,
-            sft_adapter_dir=adapters_root / qwen_slug / "sft",
-            dpo_adapter_dir=abl3_adapter,
-            pref_dir=omission_pref_dir,
-            work_dir=work_dir,
-            seed=args.seed,
-            execute=args.execute,
-        )
-        run_predict_stage(
-            run_name=abl3,
-            model_id=qwen_id,
-            eval_prompts=eval_prompts,
-            n_eval=n_eval,
-            pred_out=suite_dir / abl3 / "predictions.jsonl",
-            work_dir=work_dir,
-            adapter_dir=abl3_adapter,
-            execute=args.execute,
-        )
+        if args.allow_dpo:
+            abl3 = f"{qwen_slug}_ablation_dpo_omission_only"
+            abl3_adapter = adapters_root / abl3 / "dpo"
+            omission_pref_dir = prepare_omission_only_prefs(dpo_dir, work_dir / "prefs_omission_only")
+            run_dpo_stage(
+                run_name=abl3,
+                model_id=qwen_id,
+                sft_adapter_dir=adapters_root / qwen_slug / "sft",
+                dpo_adapter_dir=abl3_adapter,
+                pref_dir=omission_pref_dir,
+                work_dir=work_dir,
+                seed=args.seed,
+                execute=args.execute,
+            )
+            run_predict_stage(
+                run_name=abl3,
+                model_id=qwen_id,
+                eval_prompts=eval_prompts,
+                n_eval=n_eval,
+                pred_out=suite_dir / abl3 / "predictions.jsonl",
+                work_dir=work_dir,
+                adapter_dir=abl3_adapter,
+                execute=args.execute,
+            )
+        else:
+            print("[skip-dpo] Skipping Ablation 3 DPO (pass --allow-dpo to enable)")
 
     # 3) Score all completed prediction runs
     if args.execute:

@@ -1,0 +1,19 @@
+# Stage 1/4 v2 silver labels: 40/25/20/15 task mix (extraction/qa/summarization/uncertainty).
+# Writes to versioned directory data/processed/v2/mix_40_25_20_15.
+seed: 42
+project_version: "0.1.0"
+data_version: "v2_mix_40_25_20_15"
+
+manifest_path: data/processed/manifest.jsonl
+splits_path: data/processed/splits.jsonl
+tcga242_split_path: data/splits/tcga242_split_v1.json
+
+target_train_examples: 4000
+max_examples_cap: 10000
+task_proportions:
+  extraction: 0.40
+  qa: 0.25
+  summarization: 0.20
+  uncertainty: 0.15
+max_questions_per_report: 4
+output_dir: data/processed/v2/mix_40_25_20_15

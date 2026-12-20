@@ -1,0 +1,14 @@
+# Stage 2 Retrieval vs Full-Report Extraction Evaluation on TCGA-242 Dev Half
+seed: 42
+model: mlx-community/gemma-3-1b-it-qat-4bit
+temperature: 0.0
+max_tokens: 384
+split_path: data/splits/tcga242_split_v1.json
+eval_config: configs/eval.yaml
+out_dir: results/v2/stage2
+bm25:
+  max_chars_per_chunk: 500
+  overlap_chars: 100
+  top_k_per_field: 3
+  max_total_chars: 2600
+full_report_max_chars: 2600

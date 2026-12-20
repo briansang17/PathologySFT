@@ -1,0 +1,22 @@
+# v3 training round plan (src/training/run_v3_round.py). Every step is resumable:
+# finished adapters / prediction files are skipped. One MLX job per subprocess.
+# Dry run (prints the queue):  PYTHONPATH=src .venv/bin/python -m training.run_v3_round
+# Execute everything:          PYTHONPATH=src .venv/bin/python -m training.run_v3_round --execute
+# Execute some steps:          PYTHONPATH=src .venv/bin/python -m training.run_v3_round --execute --steps data prompts train
+data_config: configs/v3/data_v3.yaml
+eval_config: configs/v3/eval_v3.yaml
+infer_config: configs/v3/infer_v3.yaml
+vote_config: configs/v3/self_consistency.yaml
+
+seeds: [42, 137, 2026]          # seed 42 first; 137/2026 measure run-to-run variance
+sft_config_pattern: configs/v3/sft_v3_multitask_seed{seed}.yaml
+adapter_pattern: adapters/v3/multitask_seed{seed}
+
+eval_splits: [dev, final]       # choose decisions on dev, report on final once
+vote_seeds: [42]                # majority voting is ~6x inference cost; run it for one seed
+vote_splits: [final]
+vote_rules_voter: true          # add the rule extractor as an extra voter for extraction
+limit: 500
+
+steps: [data, prompts, rules, train, infer, vote, eval, viz]
+train_retries: 3                # auto-resume from the last checkpoint after a transient Metal crash

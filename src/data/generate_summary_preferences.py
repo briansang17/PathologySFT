@@ -10,6 +10,7 @@ Example:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 
@@ -38,11 +39,21 @@ PUNISH_FIELDS = (
 )
 
 
+def _ordered_punish_fields(report_id: str, seed: int) -> list[str]:
+    """Deterministically vary which documented field is selected for omission."""
+    digest = hashlib.sha256(f"{seed}:{report_id}".encode("utf-8")).digest()
+    local_rng = random.Random(int.from_bytes(digest[:8], "big"))
+    fields = list(PUNISH_FIELDS)
+    local_rng.shuffle(fields)
+    return fields
+
+
 def rejected_summary(chosen: str, field: str) -> str | None:
-    """Rewrite a chosen summary so one documented field is listed as missing."""
+    """Rewrite a chosen summary so one documented field is added to Not documented."""
     lines = [line for line in chosen.splitlines() if line.strip()]
     kept = []
     removed = False
+    existing_missing: list[str] = []
     prefixes = {
         "lymphovascular_invasion": "Lymphovascular invasion:",
         "lymph_nodes_positive": "Lymph nodes:",
@@ -54,6 +65,11 @@ def rejected_summary(chosen: str, field: str) -> str | None:
     prefix = prefixes[field]
     for line in lines:
         if line.startswith("Not documented:"):
+            tail = line.split("Not documented:", 1)[1].strip().rstrip(".")
+            for token in tail.split(","):
+                cleaned = token.strip()
+                if cleaned and cleaned not in existing_missing:
+                    existing_missing.append(cleaned)
             continue
         if line.startswith(prefix):
             removed = True
@@ -61,7 +77,9 @@ def rejected_summary(chosen: str, field: str) -> str | None:
         kept.append(line)
     if not removed:
         return None
-    missing = [field]
+    missing = list(existing_missing)
+    if field not in missing:
+        missing.append(field)
     kept.append("Not documented: " + ", ".join(missing) + ".")
     return "\n".join(kept)
 
@@ -124,7 +142,7 @@ def preference_records(report: dict, seed: int) -> tuple[list[dict], dict | None
     prompt = summary_prompt(report["text_normalized"])
     records: list[dict] = []
 
-    for field in PUNISH_FIELDS:
+    for field in _ordered_punish_fields(str(report["report_id"]), seed):
         if payload[field]["status"] not in {"present", "absent"}:
             continue
         candidate = rejected_summary(chosen, field)
@@ -182,7 +200,7 @@ def preference_record(report: dict, seed: int) -> tuple[dict | None, dict | None
         return None, {"report_id": report["report_id"], "reason": "chosen_still_omits_documented_field"}
     rejected = None
     used = None
-    for field in PUNISH_FIELDS:
+    for field in _ordered_punish_fields(str(report["report_id"]), seed):
         if payload[field]["status"] not in {"present", "absent"}:
             continue
         candidate = rejected_summary(chosen, field)
@@ -218,7 +236,7 @@ def generate_summary_preferences(config: dict) -> dict:
     cap = int(config.get("max_preference_pairs", 2000))
     max_validation = max(1, int(round(cap * 0.15)))
     max_train = max(1, cap - max_validation)
-    out_dir = resolve_path(config.get("summary_preference_dir", "data/preferences_ceoa_summary"))
+    out_dir = resolve_path(config.get("summary_preference_dir", "data/preferences_v2_summary"))
     out_dir.mkdir(parents=True, exist_ok=True)
     handles = {
         "train": (out_dir / "train.jsonl").open("w", encoding="utf-8"),
@@ -267,8 +285,12 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="Generate summary omission preference pairs.")
     parser.add_argument("--config", default="configs/data_repaired.yaml")
+    parser.add_argument("--output-dir", default=None, help="Override summary_preference_dir to write to a new directory.")
     args = parser.parse_args()
-    print(json.dumps(generate_summary_preferences(load_config(args.config))["counts"]))
+    config = load_config(args.config)
+    if args.output_dir:
+        config["summary_preference_dir"] = args.output_dir
+    print(json.dumps(generate_summary_preferences(config)["counts"]))
 
 
 if __name__ == "__main__":

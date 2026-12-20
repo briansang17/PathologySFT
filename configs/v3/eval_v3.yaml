@@ -1,0 +1,39 @@
+# v3 evaluator + prompt builder settings.
+# Build prompts: PYTHONPATH=src .venv/bin/python -m evaluation.eval_v3 --build-prompts --split final
+# Rescore v2:    PYTHONPATH=src .venv/bin/python -m evaluation.eval_v3 --preset v2_final
+# Score v3:      PYTHONPATH=src .venv/bin/python -m evaluation.eval_v3 --preset all --split final
+eval_config: configs/eval.yaml
+split_path: data/splits/tcga242_split_v1.json
+size_tolerance_cm: 0.15
+prompts_dir: results/v3/prompts
+preds_dir: results/v3/preds
+out_dir: results/v3/eval
+
+context:                 # MUST match configs/v3/data_v3.yaml so train and eval inputs look the same
+  max_chars: 2200
+  field_coverage_k: 1
+
+# v3 systems ({split} is filled in from --split). Missing files are skipped.
+systems:
+  v3_seed42_greedy:
+    extraction: results/v3/preds/{split}_ext_v3_seed42_greedy.jsonl
+    qa: results/v3/preds/{split}_qa_v3_seed42_greedy.jsonl
+    summarization: results/v3/preds/{split}_sum_v3_seed42_greedy.jsonl
+    uncertainty: results/v3/preds/{split}_unc_v3_seed42_greedy.jsonl
+  v3_seed42_vote5:
+    extraction: results/v3/preds/{split}_ext_v3_seed42_vote5.jsonl
+    qa: results/v3/preds/{split}_qa_v3_seed42_vote5.jsonl
+    summarization: results/v3/preds/{split}_sum_v3_seed42_vote5.jsonl
+    uncertainty: results/v3/preds/{split}_unc_v3_seed42_vote5.jsonl
+  v3_seed137_greedy:
+    extraction: results/v3/preds/{split}_ext_v3_seed137_greedy.jsonl
+    qa: results/v3/preds/{split}_qa_v3_seed137_greedy.jsonl
+    summarization: results/v3/preds/{split}_sum_v3_seed137_greedy.jsonl
+    uncertainty: results/v3/preds/{split}_unc_v3_seed137_greedy.jsonl
+  v3_seed2026_greedy:
+    extraction: results/v3/preds/{split}_ext_v3_seed2026_greedy.jsonl
+    qa: results/v3/preds/{split}_qa_v3_seed2026_greedy.jsonl
+    summarization: results/v3/preds/{split}_sum_v3_seed2026_greedy.jsonl
+    uncertainty: results/v3/preds/{split}_unc_v3_seed2026_greedy.jsonl
+  rules_v2_tool:
+    extraction: results/v3/preds/{split}_ext_rules_v2.jsonl
