@@ -1,0 +1,19 @@
+{
+  "run_id": "stage2_synthetic_verifier",
+  "stage": "stage2",
+  "timestamp_utc": "2026-12-16T21:09:36.405547+00:00",
+  "project_version": "0.1.0",
+  "git_commit": "6cc066d749756a927ac105e3333e3c3a3f1c0694",
+  "git_dirty": true,
+  "model": null,
+  "adapter_path": null,
+  "data_version": "synthetic_from_tcga242_dev",
+  "split": "tcga242_dev",
+  "config_path": null,
+  "resolved_config": {},
+  "seed": 42,
+  "training_params": {},
+  "tokens_processed": null,
+  "output_dir": "results/v2/stage2",
+  "reproduction_command": "PYTHONPATH=src .venv/bin/python -m verification.synthetic_perturbations"
+}

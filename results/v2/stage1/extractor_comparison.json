@@ -1,0 +1,2986 @@
+{
+  "project_version": "0.1.0",
+  "stage": "stage1_extractor_comparison",
+  "prior_exposure_note": "TCGA-242 scores were examined earlier in this project (Dec 6-15), so the final half is not a pristine unseen test set.",
+  "tcga242_dev": {
+    "label_kind": "expert_human",
+    "split": "tcga242_dev",
+    "n_reports": 120,
+    "n_patients": 119,
+    "systems": {
+      "v1": {
+        "macro_status_accuracy": 0.6317,
+        "macro_value_accuracy": 0.545,
+        "macro_value_accuracy_excl_histology": 0.575,
+        "macro_value_when_known_excl_histology": 0.4361,
+        "fields": {
+          "laterality": {
+            "n": 120,
+            "gold_known": 25,
+            "gold_unknown": 95,
+            "low_n_warning": false,
+            "status_accuracy": 0.6167,
+            "value_accuracy": 0.6167,
+            "status_when_known": 0.84,
+            "value_when_known": 0.84,
+            "abstain_when_unknown": 0.5579,
+            "false_positives": 41,
+            "false_negatives": 4,
+            "confusion_matrix": {
+              "present->present": 21,
+              "present->unknown": 4,
+              "unknown->indeterminate": 1,
+              "unknown->present": 41,
+              "unknown->unknown": 53
+            }
+          },
+          "histology": {
+            "n": 120,
+            "gold_known": 120,
+            "gold_unknown": 0,
+            "low_n_warning": false,
+            "status_accuracy": 0.9583,
+            "value_accuracy": 0.275,
+            "status_when_known": 0.9583,
+            "value_when_known": 0.275,
+            "abstain_when_unknown": null,
+            "false_positives": 0,
+            "false_negatives": 5,
+            "confusion_matrix": {
+              "present->present": 115,
+              "present->unknown": 5
+            }
+          },
+          "tumor_size": {
+            "n": 120,
+            "gold_known": 50,
+            "gold_unknown": 70,
+            "low_n_warning": false,
+            "status_accuracy": 0.4167,
+            "value_accuracy": 0.3583,
+            "status_when_known": 0.34,
+            "value_when_known": 0.2,
+            "abstain_when_unknown": 0.4714,
+            "false_positives": 30,
+            "false_negatives": 33,
+            "confusion_matrix": {
+              "present->indeterminate": 24,
+              "present->present": 17,
+              "present->unknown": 9,
+              "unknown->indeterminate": 7,
+              "unknown->present": 30,
+              "unknown->unknown": 33
+            }
+          },
+          "lymphovascular_invasion": {
+            "n": 120,
+            "gold_known": 63,
+            "gold_unknown": 57,
+            "low_n_warning": false,
+            "status_accuracy": 0.8,
+            "value_accuracy": 0.8,
+            "status_when_known": 0.746,
+            "value_when_known": 0.746,
+            "abstain_when_unknown": 0.8596,
+            "false_positives": 8,
+            "false_negatives": 16,
+            "confusion_matrix": {
+              "absent->absent": 23,
+              "absent->unknown": 4,
+              "present->indeterminate": 2,
+              "present->present": 24,
+              "present->unknown": 10,
+              "unknown->absent": 4,
+              "unknown->present": 4,
+              "unknown->unknown": 49
+            }
+          },
+          "perineural_invasion": {
+            "n": 120,
+            "gold_known": 13,
+            "gold_unknown": 107,
+            "low_n_warning": true,
+            "status_accuracy": 0.9583,
+            "value_accuracy": 0.9583,
+            "status_when_known": 0.6154,
+            "value_when_known": 0.6154,
+            "abstain_when_unknown": 1.0,
+            "false_positives": 0,
+            "false_negatives": 5,
+            "confusion_matrix": {
+              "absent->absent": 5,
+              "absent->unknown": 4,
+              "present->present": 3,
+              "present->unknown": 1,
+              "unknown->unknown": 107
+            }
+          },
+          "margins": {
+            "n": 120,
+            "gold_known": 117,
+            "gold_unknown": 3,
+            "low_n_warning": false,
+            "status_accuracy": 0.4667,
+            "value_accuracy": 0.4667,
+            "status_when_known": 0.4615,
+            "value_when_known": 0.4615,
+            "abstain_when_unknown": 0.6667,
+            "false_positives": 1,
+            "false_negatives": 60,
+            "confusion_matrix": {
+              "absent->absent": 52,
+              "absent->indeterminate": 7,
+              "absent->present": 2,
+              "absent->unknown": 45,
+              "present->absent": 1,
+              "present->indeterminate": 1,
+              "present->present": 2,
+              "present->unknown": 7,
+              "unknown->absent": 1,
+              "unknown->unknown": 2
+            }
+          },
+          "lymph_nodes_positive": {
+            "n": 120,
+            "gold_known": 95,
+            "gold_unknown": 25,
+            "low_n_warning": false,
+            "status_accuracy": 0.4917,
+            "value_accuracy": 0.4667,
+            "status_when_known": 0.3684,
+            "value_when_known": 0.3368,
+            "abstain_when_unknown": 0.96,
+            "false_positives": 1,
+            "false_negatives": 59,
+            "confusion_matrix": {
+              "absent->absent": 14,
+              "absent->indeterminate": 8,
+              "absent->unknown": 14,
+              "present->absent": 1,
+              "present->indeterminate": 11,
+              "present->present": 21,
+              "present->unknown": 26,
+              "unknown->absent": 1,
+              "unknown->unknown": 24
+            }
+          },
+          "lymph_nodes_examined": {
+            "n": 120,
+            "gold_known": 95,
+            "gold_unknown": 25,
+            "low_n_warning": false,
+            "status_accuracy": 0.525,
+            "value_accuracy": 0.4333,
+            "status_when_known": 0.4105,
+            "value_when_known": 0.2947,
+            "abstain_when_unknown": 0.96,
+            "false_positives": 1,
+            "false_negatives": 56,
+            "confusion_matrix": {
+              "present->indeterminate": 19,
+              "present->present": 39,
+              "present->unknown": 37,
+              "unknown->present": 1,
+              "unknown->unknown": 24
+            }
+          },
+          "histologic_grade": {
+            "n": 120,
+            "gold_known": 111,
+            "gold_unknown": 9,
+            "low_n_warning": false,
+            "status_accuracy": 0.225,
+            "value_accuracy": 0.2167,
+            "status_when_known": 0.1892,
+            "value_when_known": 0.1802,
+            "abstain_when_unknown": 0.6667,
+            "false_positives": 3,
+            "false_negatives": 90,
+            "confusion_matrix": {
+              "present->indeterminate": 5,
+              "present->present": 21,
+              "present->unknown": 85,
+              "unknown->present": 3,
+              "unknown->unknown": 6
+            }
+          },
+          "pathologic_stage": {
+            "n": 120,
+            "gold_known": 8,
+            "gold_unknown": 112,
+            "low_n_warning": true,
+            "status_accuracy": 0.8583,
+            "value_accuracy": 0.8583,
+            "status_when_known": 0.25,
+            "value_when_known": 0.25,
+            "abstain_when_unknown": 0.9018,
+            "false_positives": 11,
+            "false_negatives": 6,
+            "confusion_matrix": {
+              "present->indeterminate": 1,
+              "present->present": 2,
+              "present->unknown": 5,
+              "unknown->present": 11,
+              "unknown->unknown": 101
+            }
+          }
+        }
+      },
+      "v2": {
+        "macro_status_accuracy": 0.7292,
+        "macro_value_accuracy": 0.6167,
+        "macro_value_accuracy_excl_histology": 0.6546,
+        "macro_value_when_known_excl_histology": 0.5643,
+        "fields": {
+          "laterality": {
+            "n": 120,
+            "gold_known": 25,
+            "gold_unknown": 95,
+            "low_n_warning": false,
+            "status_accuracy": 0.6167,
+            "value_accuracy": 0.6083,
+            "status_when_known": 0.84,
+            "value_when_known": 0.8,
+            "abstain_when_unknown": 0.5579,
+            "false_positives": 41,
+            "false_negatives": 4,
+            "confusion_matrix": {
+              "present->indeterminate": 4,
+              "present->present": 21,
+              "unknown->indeterminate": 1,
+              "unknown->present": 41,
+              "unknown->unknown": 53
+            }
+          },
+          "histology": {
+            "n": 120,
+            "gold_known": 120,
+            "gold_unknown": 0,
+            "low_n_warning": false,
+            "status_accuracy": 0.9583,
+            "value_accuracy": 0.275,
+            "status_when_known": 0.9583,
+            "value_when_known": 0.275,
+            "abstain_when_unknown": null,
+            "false_positives": 0,
+            "false_negatives": 5,
+            "confusion_matrix": {
+              "present->present": 115,
+              "present->unknown": 5
+            }
+          },
+          "tumor_size": {
+            "n": 120,
+            "gold_known": 50,
+            "gold_unknown": 70,
+            "low_n_warning": false,
+            "status_accuracy": 0.5167,
+            "value_accuracy": 0.4667,
+            "status_when_known": 0.54,
+            "value_when_known": 0.42,
+            "abstain_when_unknown": 0.5,
+            "false_positives": 33,
+            "false_negatives": 23,
+            "confusion_matrix": {
+              "present->indeterminate": 11,
+              "present->present": 27,
+              "present->unknown": 12,
+              "unknown->indeterminate": 2,
+              "unknown->present": 33,
+              "unknown->unknown": 35
+            }
+          },
+          "lymphovascular_invasion": {
+            "n": 120,
+            "gold_known": 63,
+            "gold_unknown": 57,
+            "low_n_warning": false,
+            "status_accuracy": 0.8,
+            "value_accuracy": 0.8,
+            "status_when_known": 0.746,
+            "value_when_known": 0.746,
+            "abstain_when_unknown": 0.8596,
+            "false_positives": 8,
+            "false_negatives": 16,
+            "confusion_matrix": {
+              "absent->absent": 23,
+              "absent->unknown": 4,
+              "present->indeterminate": 2,
+              "present->present": 24,
+              "present->unknown": 10,
+              "unknown->absent": 4,
+              "unknown->present": 4,
+              "unknown->unknown": 49
+            }
+          },
+          "perineural_invasion": {
+            "n": 120,
+            "gold_known": 13,
+            "gold_unknown": 107,
+            "low_n_warning": true,
+            "status_accuracy": 0.9833,
+            "value_accuracy": 0.9833,
+            "status_when_known": 0.8462,
+            "value_when_known": 0.8462,
+            "abstain_when_unknown": 1.0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "confusion_matrix": {
+              "absent->absent": 8,
+              "absent->unknown": 1,
+              "present->present": 3,
+              "present->unknown": 1,
+              "unknown->unknown": 107
+            }
+          },
+          "margins": {
+            "n": 120,
+            "gold_known": 117,
+            "gold_unknown": 3,
+            "low_n_warning": false,
+            "status_accuracy": 0.5583,
+            "value_accuracy": 0.5583,
+            "status_when_known": 0.5556,
+            "value_when_known": 0.5556,
+            "abstain_when_unknown": 0.6667,
+            "false_positives": 1,
+            "false_negatives": 48,
+            "confusion_matrix": {
+              "absent->absent": 61,
+              "absent->indeterminate": 5,
+              "absent->present": 3,
+              "absent->unknown": 37,
+              "present->absent": 1,
+              "present->indeterminate": 1,
+              "present->present": 4,
+              "present->unknown": 5,
+              "unknown->absent": 1,
+              "unknown->unknown": 2
+            }
+          },
+          "lymph_nodes_positive": {
+            "n": 120,
+            "gold_known": 95,
+            "gold_unknown": 25,
+            "low_n_warning": false,
+            "status_accuracy": 0.5417,
+            "value_accuracy": 0.525,
+            "status_when_known": 0.4421,
+            "value_when_known": 0.4211,
+            "abstain_when_unknown": 0.92,
+            "false_positives": 2,
+            "false_negatives": 51,
+            "confusion_matrix": {
+              "absent->absent": 17,
+              "absent->indeterminate": 6,
+              "absent->unknown": 13,
+              "present->absent": 2,
+              "present->indeterminate": 8,
+              "present->present": 25,
+              "present->unknown": 24,
+              "unknown->absent": 1,
+              "unknown->present": 1,
+              "unknown->unknown": 23
+            }
+          },
+          "lymph_nodes_examined": {
+            "n": 120,
+            "gold_known": 95,
+            "gold_unknown": 25,
+            "low_n_warning": false,
+            "status_accuracy": 0.5667,
+            "value_accuracy": 0.475,
+            "status_when_known": 0.4632,
+            "value_when_known": 0.3474,
+            "abstain_when_unknown": 0.96,
+            "false_positives": 1,
+            "false_negatives": 51,
+            "confusion_matrix": {
+              "present->indeterminate": 14,
+              "present->present": 44,
+              "present->unknown": 37,
+              "unknown->present": 1,
+              "unknown->unknown": 24
+            }
+          },
+          "histologic_grade": {
+            "n": 120,
+            "gold_known": 111,
+            "gold_unknown": 9,
+            "low_n_warning": false,
+            "status_accuracy": 0.85,
+            "value_accuracy": 0.575,
+            "status_when_known": 0.8649,
+            "value_when_known": 0.5676,
+            "abstain_when_unknown": 0.6667,
+            "false_positives": 3,
+            "false_negatives": 15,
+            "confusion_matrix": {
+              "present->indeterminate": 3,
+              "present->present": 96,
+              "present->unknown": 12,
+              "unknown->present": 3,
+              "unknown->unknown": 6
+            }
+          },
+          "pathologic_stage": {
+            "n": 120,
+            "gold_known": 8,
+            "gold_unknown": 112,
+            "low_n_warning": true,
+            "status_accuracy": 0.9,
+            "value_accuracy": 0.9,
+            "status_when_known": 0.375,
+            "value_when_known": 0.375,
+            "abstain_when_unknown": 0.9375,
+            "false_positives": 6,
+            "false_negatives": 5,
+            "confusion_matrix": {
+              "present->present": 3,
+              "present->unknown": 5,
+              "unknown->indeterminate": 1,
+              "unknown->present": 6,
+              "unknown->unknown": 105
+            }
+          }
+        }
+      }
+    },
+    "paired_bootstrap_95ci": [
+      {
+        "metric_name": "macro_status_accuracy",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.631667,
+        "point_b": 0.729167,
+        "delta": 0.0975,
+        "ci_low": 0.079162,
+        "ci_high": 0.115126,
+        "n_clusters": 119,
+        "n_items": 120,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "macro_value_accuracy_excl_histology",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.575,
+        "point_b": 0.65463,
+        "delta": 0.07963,
+        "ci_low": 0.059688,
+        "ci_high": 0.10084,
+        "n_clusters": 119,
+        "n_items": 120,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "micro_value_when_known_excl_histology",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.384749,
+        "point_b": 0.52513,
+        "delta": 0.140381,
+        "ci_low": 0.109735,
+        "ci_high": 0.17158,
+        "n_clusters": 119,
+        "n_items": 120,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "laterality.value_accuracy",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.616667,
+        "point_b": 0.608333,
+        "delta": -0.008333,
+        "ci_low": -0.041322,
+        "ci_high": 0.016807,
+        "n_clusters": 119,
+        "n_items": 120,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "laterality.value_when_known",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.84,
+        "point_b": 0.8,
+        "delta": -0.04,
+        "ci_low": -0.12,
+        "ci_high": 0.0,
+        "n_clusters": 25,
+        "n_items": 25,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "histology.value_accuracy",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.275,
+        "point_b": 0.275,
+        "delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_clusters": 119,
+        "n_items": 120,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "histology.value_when_known",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.275,
+        "point_b": 0.275,
+        "delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_clusters": 119,
+        "n_items": 120,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "tumor_size.value_accuracy",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.358333,
+        "point_b": 0.466667,
+        "delta": 0.108333,
+        "ci_low": 0.040799,
+        "ci_high": 0.183333,
+        "n_clusters": 119,
+        "n_items": 120,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "tumor_size.value_when_known",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.2,
+        "point_b": 0.42,
+        "delta": 0.22,
+        "ci_low": 0.08,
+        "ci_high": 0.346939,
+        "n_clusters": 49,
+        "n_items": 50,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "lymphovascular_invasion.value_accuracy",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.8,
+        "point_b": 0.8,
+        "delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_clusters": 119,
+        "n_items": 120,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "lymphovascular_invasion.value_when_known",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.746032,
+        "point_b": 0.746032,
+        "delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_clusters": 63,
+        "n_items": 63,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "perineural_invasion.value_accuracy",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.958333,
+        "point_b": 0.983333,
+        "delta": 0.025,
+        "ci_low": 0.0,
+        "ci_high": 0.057851,
+        "n_clusters": 119,
+        "n_items": 120,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "perineural_invasion.value_when_known",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.615385,
+        "point_b": 0.846154,
+        "delta": 0.230769,
+        "ci_low": 0.0,
+        "ci_high": 0.461538,
+        "n_clusters": 13,
+        "n_items": 13,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": true,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "margins.value_accuracy",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.466667,
+        "point_b": 0.558333,
+        "delta": 0.091667,
+        "ci_low": 0.042017,
+        "ci_high": 0.14876,
+        "n_clusters": 119,
+        "n_items": 120,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "margins.value_when_known",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.461538,
+        "point_b": 0.555556,
+        "delta": 0.094017,
+        "ci_low": 0.043103,
+        "ci_high": 0.146552,
+        "n_clusters": 116,
+        "n_items": 117,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "lymph_nodes_positive.value_accuracy",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.466667,
+        "point_b": 0.525,
+        "delta": 0.058333,
+        "ci_low": 0.016393,
+        "ci_high": 0.108333,
+        "n_clusters": 119,
+        "n_items": 120,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "lymph_nodes_positive.value_when_known",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.336842,
+        "point_b": 0.421053,
+        "delta": 0.084211,
+        "ci_low": 0.031579,
+        "ci_high": 0.147368,
+        "n_clusters": 94,
+        "n_items": 95,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "lymph_nodes_examined.value_accuracy",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.433333,
+        "point_b": 0.475,
+        "delta": 0.041667,
+        "ci_low": 0.008333,
+        "ci_high": 0.082645,
+        "n_clusters": 119,
+        "n_items": 120,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "lymph_nodes_examined.value_when_known",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.294737,
+        "point_b": 0.347368,
+        "delta": 0.052632,
+        "ci_low": 0.010638,
+        "ci_high": 0.105263,
+        "n_clusters": 94,
+        "n_items": 95,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "histologic_grade.value_accuracy",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.216667,
+        "point_b": 0.575,
+        "delta": 0.358333,
+        "ci_low": 0.275,
+        "ci_high": 0.445378,
+        "n_clusters": 119,
+        "n_items": 120,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "histologic_grade.value_when_known",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.18018,
+        "point_b": 0.567568,
+        "delta": 0.387387,
+        "ci_low": 0.297297,
+        "ci_high": 0.477487,
+        "n_clusters": 110,
+        "n_items": 111,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "pathologic_stage.value_accuracy",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.858333,
+        "point_b": 0.9,
+        "delta": 0.041667,
+        "ci_low": 0.008403,
+        "ci_high": 0.081967,
+        "n_clusters": 119,
+        "n_items": 120,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": false,
+        "low_n_threshold": 20
+      },
+      {
+        "metric_name": "pathologic_stage.value_when_known",
+        "system_a": "v1",
+        "system_b": "v2",
+        "point_a": 0.25,
+        "point_b": 0.375,
+        "delta": 0.125,
+        "ci_low": 0.0,
+        "ci_high": 0.375,
+        "n_clusters": 8,
+        "n_items": 8,
+        "bootstrap_resamples": 2000,
+        "seed": 42,
+        "low_n_warning": true,
+        "low_n_threshold": 20
+      }
+    ],
+    "vocabulary_and_unit_mismatches": {
+      "histology_present_lexical_mismatch": 82,
+      "grade_word_terminology_vs_numeric_gold": 33,
+      "tumor_size_unit_counts_v2": {
+        "cm": 60
+      },
+      "explicit_text_when_gold_unknown": {
+        "lymphovascular_invasion": 8,
+        "lymph_nodes_positive": 2,
+        "histologic_grade": 3,
+        "pathologic_stage": 6,
+        "laterality": 41,
+        "tumor_size": 33,
+        "lymph_nodes_examined": 1,
+        "margins": 1
+      },
+      "span_grounding_failures": 0
+    },
+    "fixed_examples_v1_to_v2": {
+      "laterality": [
+        {
+          "report_id": "tcga3_23.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v1": [
+            "present",
+            "left"
+          ],
+          "v2": [
+            "unknown",
+            null,
+            null
+          ]
+        }
+      ],
+      "histology": [],
+      "tumor_size": [
+        {
+          "report_id": "tcga1_24.txt",
+          "gold": {
+            "status": "present",
+            "value": 3.5
+          },
+          "v1": [
+            "present",
+            0.4
+          ],
+          "v2": [
+            "present",
+            3.5,
+            "TUMOR SIZE (GREATEST DIMENSION OF INVASIVE COMPONENT) : 3.5 CM"
+          ]
+        },
+        {
+          "report_id": "tcga1_26.txt",
+          "gold": {
+            "status": "present",
+            "value": 3.5
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "present",
+            3.5,
+            "TUMOR SIZE (GREATEST DIMENSION) : 3.5 CM"
+          ]
+        },
+        {
+          "report_id": "tcga1_30.txt",
+          "gold": {
+            "status": "present",
+            "value": 3.0
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "present",
+            3.0,
+            "MAXIMUM TUMOR SIZE: 3.0 CM"
+          ]
+        },
+        {
+          "report_id": "tcga1_38.txt",
+          "gold": {
+            "status": "present",
+            "value": 1.9
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "present",
+            1.9,
+            "TUMOR SIZE (GREATEST DIMENSION) : 1.9 CM"
+          ]
+        },
+        {
+          "report_id": "tcga1_44.txt",
+          "gold": {
+            "status": "present",
+            "value": 2.0
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "present",
+            2.0,
+            "TUMOR SIZE 2.0 CM"
+          ]
+        },
+        {
+          "report_id": "tcga1_46.txt",
+          "gold": {
+            "status": "present",
+            "value": 4.5
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "present",
+            4.5,
+            "TUMOR SIZE (GREATEST DIMENSION) : 4.5 CM"
+          ]
+        },
+        {
+          "report_id": "tcga1_8.txt",
+          "gold": {
+            "status": "present",
+            "value": 4.5
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "present",
+            4.5,
+            "TUMOR SIZE (GREATEST DIMENSION) : 4.5 CM"
+          ]
+        },
+        {
+          "report_id": "tcga1_9.txt",
+          "gold": {
+            "status": "present",
+            "value": 3.5
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "present",
+            3.5,
+            "TUMOR SIZE 3.5 CM"
+          ]
+        }
+      ],
+      "lymphovascular_invasion": [],
+      "perineural_invasion": [
+        {
+          "report_id": "tcga3_21.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "absent",
+            null,
+            "NEGATIVE FOR ANGIOLYMPHATIC AND PERINEURAL INVASION"
+          ]
+        },
+        {
+          "report_id": "tcga3_23.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "absent",
+            null,
+            "NO ANGIOLYMPHATIC OR PERINEURAL INVASION"
+          ]
+        },
+        {
+          "report_id": "tcga5_4.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "absent",
+            null,
+            "Pertneural invasion: Not identified"
+          ]
+        }
+      ],
+      "margins": [
+        {
+          "report_id": "tcga1_24.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "absent",
+            null,
+            "DISTANCE OF TUMOR FROM NEAREST MARGIN IS 0.4 CM"
+          ]
+        },
+        {
+          "report_id": "tcga1_38.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "absent",
+            null,
+            "INVASIVE CARCINOMA PRESENT 1.2 CM FROM ANTERIOR MARGIN"
+          ]
+        },
+        {
+          "report_id": "tcga1_55.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "absent",
+            null,
+            "MARGINS ARE FREE OF NEOPLASM"
+          ]
+        },
+        {
+          "report_id": "tcga1_72.txt",
+          "gold": {
+            "status": "present",
+            "value": "involved"
+          },
+          "v1": [
+            "absent",
+            null
+          ],
+          "v2": [
+            "present",
+            "involved",
+            "SURGICAL MARGIN IS POSITIVE"
+          ]
+        },
+        {
+          "report_id": "tcga2_20.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "absent",
+            null,
+            "Distance to nearest margin: 6 cm"
+          ]
+        },
+        {
+          "report_id": "tcga2_28.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "absent",
+            null,
+            "margin: Uninvolved"
+          ]
+        },
+        {
+          "report_id": "tcga2_40.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "absent",
+            null,
+            "Distance to nearest margin: 11 cm"
+          ]
+        },
+        {
+          "report_id": "tcga2_51.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "absent",
+            null,
+            "Distance of tumor from closest margin: 1.5 cm "
+          ]
+        }
+      ],
+      "lymph_nodes_positive": [
+        {
+          "report_id": "tcga1_24.txt",
+          "gold": {
+            "status": "present",
+            "value": 1
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "present",
+            1,
+            "LYMPH NODES 1 OF 22 POSITIVE FOR TUMOR (PARTS C-E)"
+          ]
+        },
+        {
+          "report_id": "tcga1_8.txt",
+          "gold": {
+            "status": "present",
+            "value": 1
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "present",
+            1,
+            "LYMPH NODES: ONE OF 18 POSITIVE FOR TUMOR BY IHC ONLY (SEE COMMENT)"
+          ]
+        },
+        {
+          "report_id": "tcga1_9.txt",
+          "gold": {
+            "status": "absent",
+            "value": 0
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "absent",
+            0,
+            "LYMPH NODE NEGATIVE"
+          ]
+        },
+        {
+          "report_id": "tcga1_90.txt",
+          "gold": {
+            "status": "present",
+            "value": 2
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "present",
+            2,
+            "TWO LYMPH NODES POSITIVE"
+          ]
+        },
+        {
+          "report_id": "tcga1_96.txt",
+          "gold": {
+            "status": "absent",
+            "value": 0
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "absent",
+            0,
+            "TWO LYMPH NODES, NEGATIVE"
+          ]
+        },
+        {
+          "report_id": "tcga2_11.txt",
+          "gold": {
+            "status": "absent",
+            "value": 0
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "absent",
+            0,
+            "twenty-three negative lymph nodes"
+          ]
+        },
+        {
+          "report_id": "tcga3_29.txt",
+          "gold": {
+            "status": "present",
+            "value": 5
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "present",
+            5,
+            "5/18 lymph nodes"
+          ]
+        },
+        {
+          "report_id": "tcga4_33.txt",
+          "gold": {
+            "status": "present",
+            "value": 3
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "present",
+            3,
+            "3/17 adjacent lymph nodes"
+          ]
+        }
+      ],
+      "lymph_nodes_examined": [
+        {
+          "report_id": "tcga1_24.txt",
+          "gold": {
+            "status": "present",
+            "value": 22
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "present",
+            22,
+            "LYMPH NODES 1 OF 22 POSITIVE FOR TUMOR (PARTS C-E)"
+          ]
+        },
+        {
+          "report_id": "tcga1_8.txt",
+          "gold": {
+            "status": "present",
+            "value": 18
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "present",
+            18,
+            "LYMPH NODES: ONE OF 18 POSITIVE FOR TUMOR BY IHC ONLY (SEE COMMENT)"
+          ]
+        },
+        {
+          "report_id": "tcga1_96.txt",
+          "gold": {
+            "status": "present",
+            "value": 3
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "present",
+            3,
+            "TWO LYMPH NODES, NEGATIVE"
+          ]
+        },
+        {
+          "report_id": "tcga2_11.txt",
+          "gold": {
+            "status": "present",
+            "value": 23
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "present",
+            23,
+            "twenty-three negative lymph nodes"
+          ]
+        },
+        {
+          "report_id": "tcga4_33.txt",
+          "gold": {
+            "status": "present",
+            "value": 17
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "present",
+            17,
+            "3/17 adjacent lymph nodes"
+          ]
+        }
+      ],
+      "histologic_grade": [
+        {
+          "report_id": "tcga1_100.txt",
+          "gold": {
+            "status": "present",
+            "value": "2"
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "present",
+            "2",
+            "GRADE II"
+          ]
+        },
+        {
+          "report_id": "tcga1_21.txt",
+          "gold": {
+            "status": "present",
+            "value": "2"
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "present",
+            "2",
+            "GRADE tumor II"
+          ]
+        },
+        {
+          "report_id": "tcga1_26.txt",
+          "gold": {
+            "status": "present",
+            "value": "3"
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "present",
+            "3",
+            "NOTTINGHAM GRADE: POORLY DIFFERENTIATED (G3)"
+          ]
+        },
+        {
+          "report_id": "tcga1_38.txt",
+          "gold": {
+            "status": "present",
+            "value": "2"
+          },
+          "v1": [
+            "present",
+            "1"
+          ],
+          "v2": [
+            "present",
+            "2",
+            "NOTTINGHAM GRADE: MODERATELY DIFFERENTIATED (G2)"
+          ]
+        },
+        {
+          "report_id": "tcga1_46.txt",
+          "gold": {
+            "status": "present",
+            "value": "3"
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "present",
+            "3",
+            "NOTTINGHAM GRADE: POORLY DIFFERENTIATED (G3)"
+          ]
+        },
+        {
+          "report_id": "tcga1_50.txt",
+          "gold": {
+            "status": "present",
+            "value": "3"
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "present",
+            "3",
+            "G3"
+          ]
+        },
+        {
+          "report_id": "tcga1_8.txt",
+          "gold": {
+            "status": "present",
+            "value": "2"
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "present",
+            "2",
+            "NOTTINGHAM GRADE: MODERATELY DIFFERENTIATED (G2)"
+          ]
+        },
+        {
+          "report_id": "tcga1_90.txt",
+          "gold": {
+            "status": "present",
+            "value": "2"
+          },
+          "v1": [
+            "unknown",
+            null
+          ],
+          "v2": [
+            "present",
+            "2",
+            "NOTTINGHAM GRADE: MODERATELY DIFFERENTIATED (G2)"
+          ]
+        }
+      ],
+      "pathologic_stage": [
+        {
+          "report_id": "tcga1_24.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v1": [
+            "present",
+            "pT2N1"
+          ],
+          "v2": [
+            "unknown",
+            null,
+            null
+          ]
+        },
+        {
+          "report_id": "tcga1_38.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v1": [
+            "present",
+            "pT1CN2AMX"
+          ],
+          "v2": [
+            "unknown",
+            null,
+            null
+          ]
+        },
+        {
+          "report_id": "tcga1_71.txt",
+          "gold": {
+            "status": "present",
+            "value": "IIIA"
+          },
+          "v1": [
+            "indeterminate",
+            null
+          ],
+          "v2": [
+            "present",
+            "IIIA",
+            "STAGE IIIA"
+          ]
+        },
+        {
+          "report_id": "tcga1_90.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v1": [
+            "present",
+            "pT2N1AMX"
+          ],
+          "v2": [
+            "unknown",
+            null,
+            null
+          ]
+        },
+        {
+          "report_id": "tcga3_28.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v1": [
+            "present",
+            "pT3N1C"
+          ],
+          "v2": [
+            "unknown",
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    "regressed_examples_v1_to_v2": {
+      "laterality": [
+        {
+          "report_id": "tcga1_55.txt",
+          "gold": {
+            "status": "present",
+            "value": "left"
+          },
+          "v1": [
+            "present",
+            "left",
+            "SKIN. PART C LEFT"
+          ],
+          "v2": [
+            "indeterminate",
+            null,
+            "BREAST CANCER. DOCTOR (s) : A. LEFT",
+            "conflicting_laterality"
+          ]
+        },
+        {
+          "report_id": "tcga3_57.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v1": [
+            "unknown",
+            null,
+            null
+          ],
+          "v2": [
+            "present",
+            "left",
+            "LEFT GASTRIC",
+            "explicit_laterality"
+          ]
+        }
+      ],
+      "histology": [],
+      "tumor_size": [
+        {
+          "report_id": "tcga3_61.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v1": [
+            "unknown",
+            null,
+            null
+          ],
+          "v2": [
+            "present",
+            6.7,
+            "Tumor size (greatest dimension): 6.7 cm",
+            "explicit_invasive_size"
+          ]
+        },
+        {
+          "report_id": "tcga3_62.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v1": [
+            "unknown",
+            null,
+            null
+          ],
+          "v2": [
+            "present",
+            6.2,
+            "Tumor size (greatest dimension): 6.2 cm",
+            "explicit_invasive_size"
+          ]
+        },
+        {
+          "report_id": "tcga5_108.txt",
+          "gold": {
+            "status": "present",
+            "value": 2.9
+          },
+          "v1": [
+            "present",
+            2.9,
+            "Tumor size: 2.9 X 2.2 X 2.8 cm"
+          ],
+          "v2": [
+            "unknown",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "report_id": "tcga5_138.txt",
+          "gold": {
+            "status": "present",
+            "value": 3.0
+          },
+          "v1": [
+            "present",
+            3.0,
+            "Tumor size: 3.0 X 2.8 X 2.2 cm"
+          ],
+          "v2": [
+            "unknown",
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "lymphovascular_invasion": [],
+      "perineural_invasion": [],
+      "margins": [],
+      "lymph_nodes_positive": [
+        {
+          "report_id": "tcga1_46.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v1": [
+            "unknown",
+            null,
+            null
+          ],
+          "v2": [
+            "present",
+            8,
+            "EIGHT LYMPH NODES POSITIVE",
+            "explicit_positive_count"
+          ]
+        }
+      ],
+      "lymph_nodes_examined": [],
+      "histologic_grade": [],
+      "pathologic_stage": []
+    },
+    "remaining_v2_disagreements": {
+      "laterality": [
+        {
+          "report_id": "tcga1_24.txt",
+          "gold": {
+            "status": "present",
+            "value": "left"
+          },
+          "v2_status": "indeterminate",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": "BREAST, LEFT",
+          "v2_reason_code": "conflicting_laterality"
+        },
+        {
+          "report_id": "tcga1_55.txt",
+          "gold": {
+            "status": "present",
+            "value": "left"
+          },
+          "v2_status": "indeterminate",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": "BREAST CANCER. DOCTOR (s) : A. LEFT",
+          "v2_reason_code": "conflicting_laterality"
+        },
+        {
+          "report_id": "tcga1_57.txt",
+          "gold": {
+            "status": "present",
+            "value": "right"
+          },
+          "v2_status": "indeterminate",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": "LEFT BREAST",
+          "v2_reason_code": "conflicting_laterality"
+        },
+        {
+          "report_id": "tcga1_78.txt",
+          "gold": {
+            "status": "present",
+            "value": "left"
+          },
+          "v2_status": "indeterminate",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": "BREAST, LEFT",
+          "v2_reason_code": "conflicting_laterality"
+        },
+        {
+          "report_id": "tcga1_9.txt",
+          "gold": {
+            "status": "present",
+            "value": "left"
+          },
+          "v2_status": "present",
+          "v2_value": "right",
+          "v2_original": "RIGHT BREAST",
+          "v2_evidence": "RIGHT BREAST",
+          "v2_reason_code": "explicit_laterality"
+        },
+        {
+          "report_id": "tcga2_11.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "present",
+          "v2_value": "right",
+          "v2_original": "Right colon",
+          "v2_evidence": "Right colon",
+          "v2_reason_code": "explicit_laterality"
+        },
+        {
+          "report_id": "tcga2_14.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "present",
+          "v2_value": "right",
+          "v2_original": "right colon",
+          "v2_evidence": "right colon",
+          "v2_reason_code": "explicit_laterality"
+        },
+        {
+          "report_id": "tcga2_16.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "present",
+          "v2_value": "right",
+          "v2_original": "Right colon",
+          "v2_evidence": "Right colon",
+          "v2_reason_code": "explicit_laterality"
+        },
+        {
+          "report_id": "tcga2_17.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "present",
+          "v2_value": "bilateral",
+          "v2_original": "colon. B. Left",
+          "v2_evidence": "colon. B. Left",
+          "v2_reason_code": "explicit_laterality"
+        },
+        {
+          "report_id": "tcga2_18.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "present",
+          "v2_value": "right",
+          "v2_original": "Right colon",
+          "v2_evidence": "Right colon",
+          "v2_reason_code": "explicit_laterality"
+        }
+      ],
+      "histology": [
+        {
+          "report_id": "tcga1_1.txt",
+          "gold": {
+            "status": "present",
+            "value": "invasive_carcinoma_no_special_type"
+          },
+          "v2_status": "present",
+          "v2_value": "invasive ductal carcinoma",
+          "v2_original": "INVASIVE DUCTAL CARCINOMA",
+          "v2_evidence": "INVASIVE DUCTAL CARCINOMA",
+          "v2_reason_code": "explicit_histology_phrase"
+        },
+        {
+          "report_id": "tcga1_100.txt",
+          "gold": {
+            "status": "present",
+            "value": "invasive_lobular_carcinoma"
+          },
+          "v2_status": "present",
+          "v2_value": "invasive lobular carcinoma",
+          "v2_original": "INFILTRATING LOBULAR CARCINOMA",
+          "v2_evidence": "INFILTRATING LOBULAR CARCINOMA",
+          "v2_reason_code": "explicit_histology_phrase"
+        },
+        {
+          "report_id": "tcga1_21.txt",
+          "gold": {
+            "status": "present",
+            "value": "invasive_carcinoma_no_special_type"
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_24.txt",
+          "gold": {
+            "status": "present",
+            "value": "invasive_carcinoma_no_special_type"
+          },
+          "v2_status": "present",
+          "v2_value": "invasive ductal carcinoma",
+          "v2_original": "INVASIVE DUCTAL CARCINOMA",
+          "v2_evidence": "INVASIVE DUCTAL CARCINOMA",
+          "v2_reason_code": "explicit_histology_phrase"
+        },
+        {
+          "report_id": "tcga1_26.txt",
+          "gold": {
+            "status": "present",
+            "value": "invasive_carcinoma_no_special_type"
+          },
+          "v2_status": "present",
+          "v2_value": "invasive ductal carcinoma",
+          "v2_original": "INFILTRATING DUCTAL CARCINOMA",
+          "v2_evidence": "INFILTRATING DUCTAL CARCINOMA",
+          "v2_reason_code": "explicit_histology_phrase"
+        },
+        {
+          "report_id": "tcga1_30.txt",
+          "gold": {
+            "status": "present",
+            "value": "invasive_carcinoma_no_special_type"
+          },
+          "v2_status": "present",
+          "v2_value": "invasive ductal carcinoma",
+          "v2_original": "INFILTRATING DUCTAL CARCINOMA",
+          "v2_evidence": "INFILTRATING DUCTAL CARCINOMA",
+          "v2_reason_code": "explicit_histology_phrase"
+        },
+        {
+          "report_id": "tcga1_38.txt",
+          "gold": {
+            "status": "present",
+            "value": "invasive_carcinoma_no_special_type"
+          },
+          "v2_status": "present",
+          "v2_value": "invasive ductal carcinoma",
+          "v2_original": "INVASIVE DUCTAL CARCINOMA",
+          "v2_evidence": "INVASIVE DUCTAL CARCINOMA",
+          "v2_reason_code": "explicit_histology_phrase"
+        },
+        {
+          "report_id": "tcga1_44.txt",
+          "gold": {
+            "status": "present",
+            "value": "invasive_carcinoma_no_special_type"
+          },
+          "v2_status": "present",
+          "v2_value": "invasive ductal carcinoma",
+          "v2_original": "INFILTRATING DUCTAL CARCINOMA",
+          "v2_evidence": "INFILTRATING DUCTAL CARCINOMA",
+          "v2_reason_code": "explicit_histology_phrase"
+        },
+        {
+          "report_id": "tcga1_46.txt",
+          "gold": {
+            "status": "present",
+            "value": "invasive_carcinoma_no_special_type"
+          },
+          "v2_status": "present",
+          "v2_value": "invasive ductal carcinoma",
+          "v2_original": "INFILTRATING DUCTAL CARCINOMA",
+          "v2_evidence": "INFILTRATING DUCTAL CARCINOMA",
+          "v2_reason_code": "explicit_histology_phrase"
+        },
+        {
+          "report_id": "tcga1_50.txt",
+          "gold": {
+            "status": "present",
+            "value": "invasive_carcinoma_no_special_type"
+          },
+          "v2_status": "present",
+          "v2_value": "adenocarcinoma",
+          "v2_original": "ADENOCARCINOMA",
+          "v2_evidence": "ADENOCARCINOMA",
+          "v2_reason_code": "explicit_histology_phrase"
+        }
+      ],
+      "tumor_size": [
+        {
+          "report_id": "tcga1_1.txt",
+          "gold": {
+            "status": "present",
+            "value": 1.7
+          },
+          "v2_status": "indeterminate",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": "1.7 cm in greatest dimension",
+          "v2_reason_code": "multiple_invasive_tumor_sizes"
+        },
+        {
+          "report_id": "tcga1_100.txt",
+          "gold": {
+            "status": "present",
+            "value": 5.8
+          },
+          "v2_status": "present",
+          "v2_value": 0.6,
+          "v2_original": "0.6 CM IN DIAMETER",
+          "v2_evidence": "0.6 CM IN DIAMETER",
+          "v2_reason_code": "explicit_invasive_size"
+        },
+        {
+          "report_id": "tcga1_21.txt",
+          "gold": {
+            "status": "present",
+            "value": 4.1
+          },
+          "v2_status": "present",
+          "v2_value": 0.7,
+          "v2_original": "0.7 cm in greatest dimension",
+          "v2_evidence": "0.7 cm in greatest dimension",
+          "v2_reason_code": "explicit_invasive_size"
+        },
+        {
+          "report_id": "tcga1_50.txt",
+          "gold": {
+            "status": "present",
+            "value": 3.2
+          },
+          "v2_status": "indeterminate",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": "mass of apparent fatty and fibrous-encased tissue which is 4.5 x 3.5 x 2.8 cm",
+          "v2_reason_code": "multiple_invasive_tumor_sizes"
+        },
+        {
+          "report_id": "tcga1_53.txt",
+          "gold": {
+            "status": "present",
+            "value": 1.7
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_55.txt",
+          "gold": {
+            "status": "present",
+            "value": 4.5
+          },
+          "v2_status": "indeterminate",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": "2 CM IN GREATEST DIMENSION",
+          "v2_reason_code": "multiple_invasive_tumor_sizes"
+        },
+        {
+          "report_id": "tcga1_56.txt",
+          "gold": {
+            "status": "present",
+            "value": 7.0
+          },
+          "v2_status": "present",
+          "v2_value": 0.9,
+          "v2_original": "0.9 CM IN DIAMETER",
+          "v2_evidence": "0.9 CM IN DIAMETER",
+          "v2_reason_code": "consistent_measurements"
+        },
+        {
+          "report_id": "tcga1_57.txt",
+          "gold": {
+            "status": "present",
+            "value": 2.6
+          },
+          "v2_status": "present",
+          "v2_value": 1.7,
+          "v2_original": "1.7 CM IN GREATEST DIMENSION",
+          "v2_evidence": "1.7 CM IN GREATEST DIMENSION",
+          "v2_reason_code": "explicit_invasive_size"
+        },
+        {
+          "report_id": "tcga1_64.txt",
+          "gold": {
+            "status": "present",
+            "value": 1.7
+          },
+          "v2_status": "indeterminate",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": "2.0 CM IN GREATEST DIMENSION",
+          "v2_reason_code": "multiple_invasive_tumor_sizes"
+        },
+        {
+          "report_id": "tcga1_71.txt",
+          "gold": {
+            "status": "present",
+            "value": 7.5
+          },
+          "v2_status": "present",
+          "v2_value": 27.0,
+          "v2_original": "greatest dimension - 27 cm",
+          "v2_evidence": "greatest dimension - 27 cm",
+          "v2_reason_code": "explicit_invasive_size"
+        }
+      ],
+      "lymphovascular_invasion": [
+        {
+          "report_id": "tcga1_1.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "absent",
+          "v2_value": null,
+          "v2_original": "NEGATIVE FOR LYMPHVASCULAR INVASION",
+          "v2_evidence": "NEGATIVE FOR LYMPHVASCULAR INVASION",
+          "v2_reason_code": "explicit_absent"
+        },
+        {
+          "report_id": "tcga1_55.txt",
+          "gold": {
+            "status": "present",
+            "value": "present"
+          },
+          "v2_status": "indeterminate",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": "SUSPICIOUS FOR LYMPHATIC INVASION",
+          "v2_reason_code": "explicit_indeterminate"
+        },
+        {
+          "report_id": "tcga1_71.txt",
+          "gold": {
+            "status": "present",
+            "value": "present"
+          },
+          "v2_status": "indeterminate",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": "ANGIOLYMPHATIC INVASION IS PRESENT",
+          "v2_reason_code": "polarity_conflict"
+        },
+        {
+          "report_id": "tcga1_96.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "absent",
+          "v2_value": null,
+          "v2_original": "Lymphvascular invasion: Not identified",
+          "v2_evidence": "Lymphvascular invasion: Not identified",
+          "v2_reason_code": "explicit_absent"
+        },
+        {
+          "report_id": "tcga2_2.txt",
+          "gold": {
+            "status": "present",
+            "value": "present"
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga2_32.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga3_5.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga3_8.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga3_9.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga4_11.txt",
+          "gold": {
+            "status": "present",
+            "value": "present"
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        }
+      ],
+      "perineural_invasion": [
+        {
+          "report_id": "tcga1_26.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga2_39.txt",
+          "gold": {
+            "status": "present",
+            "value": "present"
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        }
+      ],
+      "margins": [
+        {
+          "report_id": "tcga1_100.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_44.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_50.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_53.txt",
+          "gold": {
+            "status": "present",
+            "value": "involved"
+          },
+          "v2_status": "absent",
+          "v2_value": null,
+          "v2_original": "MARGIN IS FREE OF TUMOR",
+          "v2_evidence": "MARGIN IS FREE OF TUMOR",
+          "v2_reason_code": "explicit_negative_margins"
+        },
+        {
+          "report_id": "tcga1_57.txt",
+          "gold": {
+            "status": "present",
+            "value": "involved"
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_64.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_78.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_80.txt",
+          "gold": {
+            "status": "absent",
+            "value": null
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_88.txt",
+          "gold": {
+            "status": "present",
+            "value": "involved"
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga3_2.txt",
+          "gold": {
+            "status": "present",
+            "value": "involved"
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        }
+      ],
+      "lymph_nodes_positive": [
+        {
+          "report_id": "tcga1_21.txt",
+          "gold": {
+            "status": "present",
+            "value": 3
+          },
+          "v2_status": "present",
+          "v2_value": 2,
+          "v2_original": null,
+          "v2_evidence": "(2/18) POSITIVE EXAMINED LYMPH NODES",
+          "v2_reason_code": "single_or_repeated_station"
+        },
+        {
+          "report_id": "tcga1_44.txt",
+          "gold": {
+            "status": "present",
+            "value": 2
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_46.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "present",
+          "v2_value": 8,
+          "v2_original": null,
+          "v2_evidence": "EIGHT LYMPH NODES POSITIVE",
+          "v2_reason_code": "explicit_positive_count"
+        },
+        {
+          "report_id": "tcga1_53.txt",
+          "gold": {
+            "status": "present",
+            "value": 1
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_56.txt",
+          "gold": {
+            "status": "absent",
+            "value": 0
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_57.txt",
+          "gold": {
+            "status": "present",
+            "value": 1
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_64.txt",
+          "gold": {
+            "status": "present",
+            "value": 1
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_71.txt",
+          "gold": {
+            "status": "present",
+            "value": 5
+          },
+          "v2_status": "absent",
+          "v2_value": 0,
+          "v2_original": null,
+          "v2_evidence": "THIRTEEN REACTIVE REGIONAL AXILLARY LYMPH NODES, NEGATIVE",
+          "v2_reason_code": "single_or_repeated_station"
+        },
+        {
+          "report_id": "tcga1_72.txt",
+          "gold": {
+            "status": "present",
+            "value": 6
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_80.txt",
+          "gold": {
+            "status": "present",
+            "value": 2
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        }
+      ],
+      "lymph_nodes_examined": [
+        {
+          "report_id": "tcga1_1.txt",
+          "gold": {
+            "status": "present",
+            "value": 6
+          },
+          "v2_status": "present",
+          "v2_value": 2,
+          "v2_original": null,
+          "v2_evidence": "LYMPH NODE, NON-SENTINAL #1, BIOPSY: TWO LYMPH NODES NEGATIVE FOR MALIGNANCY (0/2)",
+          "v2_reason_code": "single_or_repeated_station"
+        },
+        {
+          "report_id": "tcga1_21.txt",
+          "gold": {
+            "status": "present",
+            "value": 19
+          },
+          "v2_status": "present",
+          "v2_value": 18,
+          "v2_original": null,
+          "v2_evidence": "(2/18) POSITIVE EXAMINED LYMPH NODES",
+          "v2_reason_code": "single_or_repeated_station"
+        },
+        {
+          "report_id": "tcga1_44.txt",
+          "gold": {
+            "status": "present",
+            "value": 2
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_53.txt",
+          "gold": {
+            "status": "present",
+            "value": 2
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_56.txt",
+          "gold": {
+            "status": "present",
+            "value": 5
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_57.txt",
+          "gold": {
+            "status": "present",
+            "value": 2
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_64.txt",
+          "gold": {
+            "status": "present",
+            "value": 3
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_68.txt",
+          "gold": {
+            "status": "present",
+            "value": 5
+          },
+          "v2_status": "present",
+          "v2_value": 1,
+          "v2_original": null,
+          "v2_evidence": "LYMPH NODE (0/1)",
+          "v2_reason_code": "single_or_repeated_station"
+        },
+        {
+          "report_id": "tcga1_71.txt",
+          "gold": {
+            "status": "present",
+            "value": 19
+          },
+          "v2_status": "present",
+          "v2_value": 13,
+          "v2_original": null,
+          "v2_evidence": "THIRTEEN REACTIVE REGIONAL AXILLARY LYMPH NODES, NEGATIVE",
+          "v2_reason_code": "single_or_repeated_station"
+        },
+        {
+          "report_id": "tcga1_72.txt",
+          "gold": {
+            "status": "present",
+            "value": 24
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        }
+      ],
+      "histologic_grade": [
+        {
+          "report_id": "tcga1_1.txt",
+          "gold": {
+            "status": "present",
+            "value": "2"
+          },
+          "v2_status": "present",
+          "v2_value": "moderately differentiated",
+          "v2_original": "MODERATELY DIFFERENTIATED",
+          "v2_evidence": "MODERATELY DIFFERENTIATED",
+          "v2_reason_code": "explicit_differentiation_terminology"
+        },
+        {
+          "report_id": "tcga1_44.txt",
+          "gold": {
+            "status": "present",
+            "value": "3"
+          },
+          "v2_status": "present",
+          "v2_value": "poorly differentiated",
+          "v2_original": "POORLY DIFFERENTIATED",
+          "v2_evidence": "POORLY DIFFERENTIATED",
+          "v2_reason_code": "explicit_differentiation_terminology"
+        },
+        {
+          "report_id": "tcga1_55.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "present",
+          "v2_value": "2",
+          "v2_original": "NUCLEAR GRADE II",
+          "v2_evidence": "NUCLEAR GRADE II",
+          "v2_reason_code": "explicit_grade"
+        },
+        {
+          "report_id": "tcga1_57.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "present",
+          "v2_value": "3",
+          "v2_original": "NUCLEAR GRADE III/III",
+          "v2_evidence": "NUCLEAR GRADE III/III",
+          "v2_reason_code": "explicit_grade"
+        },
+        {
+          "report_id": "tcga1_64.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "present",
+          "v2_value": "1",
+          "v2_original": "NUCLEAR GRADE I",
+          "v2_evidence": "NUCLEAR GRADE I",
+          "v2_reason_code": "explicit_grade"
+        },
+        {
+          "report_id": "tcga1_78.txt",
+          "gold": {
+            "status": "present",
+            "value": "2"
+          },
+          "v2_status": "present",
+          "v2_value": "moderately differentiated",
+          "v2_original": "MODERATELY DIFFERENTIATED",
+          "v2_evidence": "MODERATELY DIFFERENTIATED",
+          "v2_reason_code": "explicit_differentiation_terminology"
+        },
+        {
+          "report_id": "tcga2_1.txt",
+          "gold": {
+            "status": "present",
+            "value": "2"
+          },
+          "v2_status": "present",
+          "v2_value": "moderately differentiated",
+          "v2_original": "Moderately differentiated",
+          "v2_evidence": "Moderately differentiated",
+          "v2_reason_code": "explicit_differentiation_terminology"
+        },
+        {
+          "report_id": "tcga2_10.txt",
+          "gold": {
+            "status": "present",
+            "value": "2"
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga2_11.txt",
+          "gold": {
+            "status": "present",
+            "value": "2"
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga2_14.txt",
+          "gold": {
+            "status": "present",
+            "value": "2"
+          },
+          "v2_status": "present",
+          "v2_value": "moderately differentiated",
+          "v2_original": "Moderately differentiated",
+          "v2_evidence": "Moderately differentiated",
+          "v2_reason_code": "explicit_differentiation_terminology"
+        }
+      ],
+      "pathologic_stage": [
+        {
+          "report_id": "tcga1_1.txt",
+          "gold": {
+            "status": "present",
+            "value": "IA"
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_68.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "present",
+          "v2_value": "IIA",
+          "v2_original": "STAGE IIA",
+          "v2_evidence": "STAGE IIA",
+          "v2_reason_code": "explicit_stage_group"
+        },
+        {
+          "report_id": "tcga1_8.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "present",
+          "v2_value": "II",
+          "v2_original": "AJCC Stage II",
+          "v2_evidence": "AJCC Stage II",
+          "v2_reason_code": "explicit_stage_group"
+        },
+        {
+          "report_id": "tcga1_88.txt",
+          "gold": {
+            "status": "present",
+            "value": "IIB"
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga1_96.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "present",
+          "v2_value": "II",
+          "v2_original": "stage 2",
+          "v2_evidence": "stage 2",
+          "v2_reason_code": "explicit_stage_group"
+        },
+        {
+          "report_id": "tcga2_4.txt",
+          "gold": {
+            "status": "present",
+            "value": "IVC"
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga3_57.txt",
+          "gold": {
+            "status": "present",
+            "value": "IIIB"
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga4_13.txt",
+          "gold": {
+            "status": "present",
+            "value": "IIB"
+          },
+          "v2_status": "unknown",
+          "v2_value": null,
+          "v2_original": null,
+          "v2_evidence": null,
+          "v2_reason_code": null
+        },
+        {
+          "report_id": "tcga5_107.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "present",
+          "v2_value": "II",
+          "v2_original": "stage 2",
+          "v2_evidence": "stage 2",
+          "v2_reason_code": "explicit_stage_group"
+        },
+        {
+          "report_id": "tcga5_108.txt",
+          "gold": {
+            "status": "unknown",
+            "value": null
+          },
+          "v2_status": "present",
+          "v2_value": "IV",
+          "v2_original": "stage 4",
+          "v2_evidence": "stage 4",
+          "v2_reason_code": "explicit_stage_group"
+        }
+      ]
+    }
+  },
+  "internal_validation": {
+    "label_kind": "machine_silver",
+    "split": "internal_validation",
+    "n_reports": 1303,
+    "span_grounding_failures": 0,
+    "per_field": {
+      "cancer_type": {
+        "n": 1303,
+        "v1_documented_rate": 0.7429,
+        "v2_documented_rate": 0.7237,
+        "v1_indeterminate_rate": 0.0,
+        "v2_indeterminate_rate": 0.0,
+        "status_agreement": 0.9808,
+        "value_agreement": 0.9739
+      },
+      "primary_site": {
+        "n": 1303,
+        "v1_documented_rate": 0.5142,
+        "v2_documented_rate": 0.5787,
+        "v1_indeterminate_rate": 0.3384,
+        "v2_indeterminate_rate": 0.2694,
+        "status_agreement": 0.9263,
+        "value_agreement": 0.9263
+      },
+      "histology": {
+        "n": 1303,
+        "v1_documented_rate": 0.7429,
+        "v2_documented_rate": 0.7237,
+        "v1_indeterminate_rate": 0.0,
+        "v2_indeterminate_rate": 0.0,
+        "status_agreement": 0.9808,
+        "value_agreement": 0.9739
+      },
+      "histologic_subtype": {
+        "n": 1303,
+        "v1_documented_rate": 0.0537,
+        "v2_documented_rate": 0.0537,
+        "v1_indeterminate_rate": 0.0,
+        "v2_indeterminate_rate": 0.0,
+        "status_agreement": 1.0,
+        "value_agreement": 1.0
+      },
+      "laterality": {
+        "n": 1303,
+        "v1_documented_rate": 0.5257,
+        "v2_documented_rate": 0.5035,
+        "v1_indeterminate_rate": 0.0399,
+        "v2_indeterminate_rate": 0.1113,
+        "status_agreement": 0.8757,
+        "value_agreement": 0.8711
+      },
+      "tumor_size": {
+        "n": 1303,
+        "v1_documented_rate": 0.3208,
+        "v2_documented_rate": 0.429,
+        "v1_indeterminate_rate": 0.2464,
+        "v2_indeterminate_rate": 0.1289,
+        "status_agreement": 0.8235,
+        "value_agreement": 0.8189
+      },
+      "histologic_grade": {
+        "n": 1303,
+        "v1_documented_rate": 0.3185,
+        "v2_documented_rate": 0.693,
+        "v1_indeterminate_rate": 0.0499,
+        "v2_indeterminate_rate": 0.076,
+        "status_agreement": 0.5579,
+        "value_agreement": 0.5503
+      },
+      "lymphovascular_invasion": {
+        "n": 1303,
+        "v1_documented_rate": 0.3408,
+        "v2_documented_rate": 0.3454,
+        "v1_indeterminate_rate": 0.0238,
+        "v2_indeterminate_rate": 0.0207,
+        "status_agreement": 0.9954,
+        "value_agreement": 0.9954
+      },
+      "perineural_invasion": {
+        "n": 1303,
+        "v1_documented_rate": 0.1151,
+        "v2_documented_rate": 0.1213,
+        "v1_indeterminate_rate": 0.0015,
+        "v2_indeterminate_rate": 0.0008,
+        "status_agreement": 0.9939,
+        "value_agreement": 0.9939
+      },
+      "margins": {
+        "n": 1303,
+        "v1_documented_rate": 0.3346,
+        "v2_documented_rate": 0.3937,
+        "v1_indeterminate_rate": 0.0253,
+        "v2_indeterminate_rate": 0.0169,
+        "status_agreement": 0.9271,
+        "value_agreement": 0.9271
+      },
+      "lymph_nodes_positive": {
+        "n": 1303,
+        "v1_documented_rate": 0.1704,
+        "v2_documented_rate": 0.1965,
+        "v1_indeterminate_rate": 0.188,
+        "v2_indeterminate_rate": 0.1765,
+        "status_agreement": 0.9186,
+        "value_agreement": 0.9179
+      },
+      "lymph_nodes_examined": {
+        "n": 1303,
+        "v1_documented_rate": 0.2034,
+        "v2_documented_rate": 0.2218,
+        "v1_indeterminate_rate": 0.188,
+        "v2_indeterminate_rate": 0.1765,
+        "status_agreement": 0.9256,
+        "value_agreement": 0.924
+      },
+      "pathologic_stage": {
+        "n": 1303,
+        "v1_documented_rate": 0.0929,
+        "v2_documented_rate": 0.0583,
+        "v1_indeterminate_rate": 0.01,
+        "v2_indeterminate_rate": 0.0084,
+        "status_agreement": 0.9256,
+        "value_agreement": 0.9163
+      }
+    }
+  }
+}

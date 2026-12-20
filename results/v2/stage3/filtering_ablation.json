@@ -1,0 +1,726 @@
+{
+  "project_version": "0.1.0",
+  "stage": "stage3_filtering_ablation",
+  "prior_exposure_note": "TCGA-242 scores were examined earlier in this project (Dec 6-15), so the final half is not a pristine unseen test set.",
+  "label_kind": "expert_human",
+  "split": "tcga242_dev",
+  "n_reports": 120,
+  "filter_build_summary": {
+    "splits": {
+      "train": {
+        "fit_counts": {
+          "kept": 1893,
+          "truncated": 1817,
+          "dropped_fit": 290
+        },
+        "total_summaries": 1362,
+        "none_rows": 3710,
+        "current_ceoa_rows": 3405,
+        "current_ceoa_dropped_summaries": 305,
+        "weighted_rows": 3600,
+        "weighted_dropped_summaries": 110,
+        "weighted_summary_retention": 0.9192
+      },
+      "valid": {
+        "fit_counts": {
+          "kept": 6802,
+          "truncated": 5896,
+          "dropped_fit": 332
+        },
+        "total_summaries": 1278,
+        "none_rows": 12698,
+        "current_ceoa_rows": 12350,
+        "current_ceoa_dropped_summaries": 348,
+        "weighted_rows": 12616,
+        "weighted_dropped_summaries": 82,
+        "weighted_summary_retention": 0.9358
+      },
+      "test": {
+        "rows": 13117,
+        "fit_counts": {
+          "kept": 6995,
+          "truncated": 6122,
+          "dropped_fit": 343
+        }
+      }
+    },
+    "training_target_audit_before": {
+      "n": 2640,
+      "kept": 2448,
+      "rejected": 192,
+      "retention_rate": 0.9273,
+      "hard_reject_rate": 0.0727,
+      "unsupported_number_case_rate": 0.0705,
+      "contradiction_or_wrong_polarity_rate": 0.0023,
+      "omission_case_rate": 0.7447,
+      "unverifiable_claim_case_rate": 0.0,
+      "mean_quality_score": -2.611,
+      "mean_abstention_count": 7.0443
+    },
+    "training_target_audit_after_weighted": {
+      "n": 2448,
+      "kept": 2448,
+      "rejected": 0,
+      "retention_rate": 1.0,
+      "hard_reject_rate": 0.0,
+      "unsupported_number_case_rate": 0.0,
+      "contradiction_or_wrong_polarity_rate": 0.0,
+      "omission_case_rate": 0.7569,
+      "unverifiable_claim_case_rate": 0.0,
+      "mean_quality_score": -2.2847,
+      "mean_abstention_count": 6.9755
+    }
+  },
+  "systems": {
+    "gemma_base": {
+      "gold_metrics": {
+        "n_reports": 120,
+        "fact_coverage": 0.329,
+        "facts_known": 602,
+        "unsupported_number_rate": 0.009,
+        "fields": {
+          "histologic_grade": {
+            "gold_known": 111,
+            "coverage": 0.45
+          },
+          "tumor_size": {
+            "gold_known": 50,
+            "coverage": 0.32
+          },
+          "lymph_nodes_positive": {
+            "gold_known": 95,
+            "coverage": 0.263
+          },
+          "margins": {
+            "gold_known": 117,
+            "coverage": 0.359
+          },
+          "lymphovascular_invasion": {
+            "gold_known": 63,
+            "coverage": 0.175
+          },
+          "perineural_invasion": {
+            "gold_known": 13,
+            "coverage": 0.077
+          },
+          "histology": {
+            "gold_known": 120,
+            "coverage": 0.275
+          },
+          "laterality": {
+            "gold_known": 25,
+            "coverage": 0.76
+          },
+          "pathologic_stage": {
+            "gold_known": 8,
+            "coverage": 0.125
+          }
+        }
+      },
+      "quality_scorer": {
+        "n": 120,
+        "kept": 114,
+        "rejected": 6,
+        "retention_rate": 0.95,
+        "hard_reject_rate": 0.05,
+        "unsupported_number_case_rate": 0.025,
+        "contradiction_or_wrong_polarity_rate": 0.025,
+        "omission_case_rate": 0.0,
+        "unverifiable_claim_case_rate": 1.0,
+        "mean_quality_score": -0.25,
+        "mean_abstention_count": 0.0
+      },
+      "quality_audit": {
+        "n": 120,
+        "kept": 114,
+        "rejected": 6,
+        "retention_rate": 0.95,
+        "hard_reject_rate": 0.05,
+        "unsupported_number_case_rate": 0.025,
+        "contradiction_or_wrong_polarity_rate": 0.025,
+        "omission_case_rate": 0.875,
+        "unverifiable_claim_case_rate": 1.0,
+        "mean_quality_score": -2.9167,
+        "mean_abstention_count": 0.0
+      }
+    },
+    "e1_gemma3_ceoa": {
+      "gold_metrics": {
+        "n_reports": 120,
+        "fact_coverage": 0.327,
+        "facts_known": 602,
+        "unsupported_number_rate": 0.046,
+        "fields": {
+          "histologic_grade": {
+            "gold_known": 111,
+            "coverage": 0.198
+          },
+          "tumor_size": {
+            "gold_known": 50,
+            "coverage": 0.48
+          },
+          "lymph_nodes_positive": {
+            "gold_known": 95,
+            "coverage": 0.368
+          },
+          "margins": {
+            "gold_known": 117,
+            "coverage": 0.299
+          },
+          "lymphovascular_invasion": {
+            "gold_known": 63,
+            "coverage": 0.381
+          },
+          "perineural_invasion": {
+            "gold_known": 13,
+            "coverage": 0.077
+          },
+          "histology": {
+            "gold_known": 120,
+            "coverage": 0.267
+          },
+          "laterality": {
+            "gold_known": 25,
+            "coverage": 0.92
+          },
+          "pathologic_stage": {
+            "gold_known": 8,
+            "coverage": 0.125
+          }
+        }
+      },
+      "quality_scorer": {
+        "n": 120,
+        "kept": 56,
+        "rejected": 64,
+        "retention_rate": 0.4667,
+        "hard_reject_rate": 0.35,
+        "unsupported_number_case_rate": 0.075,
+        "contradiction_or_wrong_polarity_rate": 0.3,
+        "omission_case_rate": 0.9,
+        "unverifiable_claim_case_rate": 0.0,
+        "mean_quality_score": -7.9,
+        "mean_abstention_count": 6.725
+      },
+      "quality_audit": {
+        "n": 120,
+        "kept": 56,
+        "rejected": 64,
+        "retention_rate": 0.4667,
+        "hard_reject_rate": 0.35,
+        "unsupported_number_case_rate": 0.075,
+        "contradiction_or_wrong_polarity_rate": 0.3,
+        "omission_case_rate": 1.0,
+        "unverifiable_claim_case_rate": 0.0,
+        "mean_quality_score": -8.225,
+        "mean_abstention_count": 6.725
+      }
+    },
+    "filter_none": {
+      "gold_metrics": {
+        "n_reports": 120,
+        "fact_coverage": 0.522,
+        "facts_known": 602,
+        "unsupported_number_rate": 0.039,
+        "fields": {
+          "histologic_grade": {
+            "gold_known": 111,
+            "coverage": 0.441
+          },
+          "tumor_size": {
+            "gold_known": 50,
+            "coverage": 0.68
+          },
+          "lymph_nodes_positive": {
+            "gold_known": 95,
+            "coverage": 0.579
+          },
+          "margins": {
+            "gold_known": 117,
+            "coverage": 0.761
+          },
+          "lymphovascular_invasion": {
+            "gold_known": 63,
+            "coverage": 0.556
+          },
+          "perineural_invasion": {
+            "gold_known": 13,
+            "coverage": 0.077
+          },
+          "histology": {
+            "gold_known": 120,
+            "coverage": 0.275
+          },
+          "laterality": {
+            "gold_known": 25,
+            "coverage": 0.68
+          },
+          "pathologic_stage": {
+            "gold_known": 8,
+            "coverage": 0.125
+          }
+        }
+      },
+      "quality_scorer": {
+        "n": 120,
+        "kept": 55,
+        "rejected": 65,
+        "retention_rate": 0.4583,
+        "hard_reject_rate": 0.525,
+        "unsupported_number_case_rate": 0.1167,
+        "contradiction_or_wrong_polarity_rate": 0.4917,
+        "omission_case_rate": 0.575,
+        "unverifiable_claim_case_rate": 0.025,
+        "mean_quality_score": -6.1167,
+        "mean_abstention_count": 3.5833
+      },
+      "quality_audit": {
+        "n": 120,
+        "kept": 53,
+        "rejected": 67,
+        "retention_rate": 0.4417,
+        "hard_reject_rate": 0.525,
+        "unsupported_number_case_rate": 0.1167,
+        "contradiction_or_wrong_polarity_rate": 0.4917,
+        "omission_case_rate": 0.9833,
+        "unverifiable_claim_case_rate": 0.025,
+        "mean_quality_score": -7.4833,
+        "mean_abstention_count": 3.5833
+      }
+    },
+    "filter_current_ceoa": {
+      "gold_metrics": {
+        "n_reports": 120,
+        "fact_coverage": 0.36,
+        "facts_known": 602,
+        "unsupported_number_rate": 0.13,
+        "fields": {
+          "histologic_grade": {
+            "gold_known": 111,
+            "coverage": 0.378
+          },
+          "tumor_size": {
+            "gold_known": 50,
+            "coverage": 0.52
+          },
+          "lymph_nodes_positive": {
+            "gold_known": 95,
+            "coverage": 0.011
+          },
+          "margins": {
+            "gold_known": 117,
+            "coverage": 0.906
+          },
+          "lymphovascular_invasion": {
+            "gold_known": 63,
+            "coverage": 0.016
+          },
+          "perineural_invasion": {
+            "gold_known": 13,
+            "coverage": 0.154
+          },
+          "histology": {
+            "gold_known": 120,
+            "coverage": 0.275
+          },
+          "laterality": {
+            "gold_known": 25,
+            "coverage": 0.2
+          },
+          "pathologic_stage": {
+            "gold_known": 8,
+            "coverage": 0.125
+          }
+        }
+      },
+      "quality_scorer": {
+        "n": 120,
+        "kept": 57,
+        "rejected": 63,
+        "retention_rate": 0.475,
+        "hard_reject_rate": 0.4833,
+        "unsupported_number_case_rate": 0.1,
+        "contradiction_or_wrong_polarity_rate": 0.4333,
+        "omission_case_rate": 0.8167,
+        "unverifiable_claim_case_rate": 0.0583,
+        "mean_quality_score": -7.2292,
+        "mean_abstention_count": 3.725
+      },
+      "quality_audit": {
+        "n": 120,
+        "kept": 55,
+        "rejected": 65,
+        "retention_rate": 0.4583,
+        "hard_reject_rate": 0.4833,
+        "unsupported_number_case_rate": 0.1,
+        "contradiction_or_wrong_polarity_rate": 0.4333,
+        "omission_case_rate": 1.0,
+        "unverifiable_claim_case_rate": 0.0583,
+        "mean_quality_score": -7.8208,
+        "mean_abstention_count": 3.725
+      }
+    },
+    "filter_weighted": {
+      "gold_metrics": {
+        "n_reports": 120,
+        "fact_coverage": 0.138,
+        "facts_known": 602,
+        "unsupported_number_rate": 0.036,
+        "fields": {
+          "histologic_grade": {
+            "gold_known": 111,
+            "coverage": 0.261
+          },
+          "tumor_size": {
+            "gold_known": 50,
+            "coverage": 0.04
+          },
+          "lymph_nodes_positive": {
+            "gold_known": 95,
+            "coverage": 0.032
+          },
+          "margins": {
+            "gold_known": 117,
+            "coverage": 0.0
+          },
+          "lymphovascular_invasion": {
+            "gold_known": 63,
+            "coverage": 0.048
+          },
+          "perineural_invasion": {
+            "gold_known": 13,
+            "coverage": 0.0
+          },
+          "histology": {
+            "gold_known": 120,
+            "coverage": 0.267
+          },
+          "laterality": {
+            "gold_known": 25,
+            "coverage": 0.52
+          },
+          "pathologic_stage": {
+            "gold_known": 8,
+            "coverage": 0.125
+          }
+        }
+      },
+      "quality_scorer": {
+        "n": 120,
+        "kept": 33,
+        "rejected": 87,
+        "retention_rate": 0.275,
+        "hard_reject_rate": 0.4,
+        "unsupported_number_case_rate": 0.0167,
+        "contradiction_or_wrong_polarity_rate": 0.3917,
+        "omission_case_rate": 0.9583,
+        "unverifiable_claim_case_rate": 0.0083,
+        "mean_quality_score": -9.7792,
+        "mean_abstention_count": 8.5917
+      },
+      "quality_audit": {
+        "n": 120,
+        "kept": 33,
+        "rejected": 87,
+        "retention_rate": 0.275,
+        "hard_reject_rate": 0.4,
+        "unsupported_number_case_rate": 0.0167,
+        "contradiction_or_wrong_polarity_rate": 0.3917,
+        "omission_case_rate": 1.0,
+        "unverifiable_claim_case_rate": 0.0083,
+        "mean_quality_score": -10.0292,
+        "mean_abstention_count": 8.5917
+      }
+    }
+  },
+  "paired_bootstrap_95ci": [
+    {
+      "metric_name": "fact_coverage",
+      "system_a": "gemma_base",
+      "system_b": "filter_none",
+      "point_a": 0.328904,
+      "point_b": 0.521595,
+      "delta": 0.192691,
+      "ci_low": 0.149669,
+      "ci_high": 0.232676,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "unsupported_number_rate",
+      "system_a": "gemma_base",
+      "system_b": "filter_none",
+      "point_a": 0.009416,
+      "point_b": 0.038585,
+      "delta": 0.029169,
+      "ci_low": 0.003909,
+      "ci_high": 0.059014,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "hard_reject_error_rate",
+      "system_a": "gemma_base",
+      "system_b": "filter_none",
+      "point_a": 0.05,
+      "point_b": 0.525,
+      "delta": 0.475,
+      "ci_low": 0.377049,
+      "ci_high": 0.570277,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "fact_coverage",
+      "system_a": "gemma_base",
+      "system_b": "filter_weighted",
+      "point_a": 0.328904,
+      "point_b": 0.137874,
+      "delta": -0.19103,
+      "ci_low": -0.224919,
+      "ci_high": -0.158514,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "unsupported_number_rate",
+      "system_a": "gemma_base",
+      "system_b": "filter_weighted",
+      "point_a": 0.009416,
+      "point_b": 0.036364,
+      "delta": 0.026947,
+      "ci_low": -0.013619,
+      "ci_high": 0.085914,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "hard_reject_error_rate",
+      "system_a": "gemma_base",
+      "system_b": "filter_weighted",
+      "point_a": 0.05,
+      "point_b": 0.4,
+      "delta": 0.35,
+      "ci_low": 0.252048,
+      "ci_high": 0.445378,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "fact_coverage",
+      "system_a": "e1_gemma3_ceoa",
+      "system_b": "filter_weighted",
+      "point_a": 0.327243,
+      "point_b": 0.137874,
+      "delta": -0.189369,
+      "ci_low": -0.235976,
+      "ci_high": -0.146007,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "unsupported_number_rate",
+      "system_a": "e1_gemma3_ceoa",
+      "system_b": "filter_weighted",
+      "point_a": 0.045918,
+      "point_b": 0.036364,
+      "delta": -0.009555,
+      "ci_low": -0.056706,
+      "ci_high": 0.050163,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "hard_reject_error_rate",
+      "system_a": "e1_gemma3_ceoa",
+      "system_b": "filter_weighted",
+      "point_a": 0.35,
+      "point_b": 0.4,
+      "delta": 0.05,
+      "ci_low": -0.058824,
+      "ci_high": 0.159664,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "fact_coverage",
+      "system_a": "filter_none",
+      "system_b": "filter_current_ceoa",
+      "point_a": 0.521595,
+      "point_b": 0.360465,
+      "delta": -0.16113,
+      "ci_low": -0.203262,
+      "ci_high": -0.118812,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "unsupported_number_rate",
+      "system_a": "filter_none",
+      "system_b": "filter_current_ceoa",
+      "point_a": 0.038585,
+      "point_b": 0.12963,
+      "delta": 0.091044,
+      "ci_low": 0.004931,
+      "ci_high": 0.204541,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "hard_reject_error_rate",
+      "system_a": "filter_none",
+      "system_b": "filter_current_ceoa",
+      "point_a": 0.525,
+      "point_b": 0.483333,
+      "delta": -0.041667,
+      "ci_low": -0.150032,
+      "ci_high": 0.066667,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "fact_coverage",
+      "system_a": "filter_none",
+      "system_b": "filter_weighted",
+      "point_a": 0.521595,
+      "point_b": 0.137874,
+      "delta": -0.383721,
+      "ci_low": -0.420714,
+      "ci_high": -0.347891,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "unsupported_number_rate",
+      "system_a": "filter_none",
+      "system_b": "filter_weighted",
+      "point_a": 0.038585,
+      "point_b": 0.036364,
+      "delta": -0.002222,
+      "ci_low": -0.047878,
+      "ci_high": 0.057822,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "hard_reject_error_rate",
+      "system_a": "filter_none",
+      "system_b": "filter_weighted",
+      "point_a": 0.525,
+      "point_b": 0.4,
+      "delta": -0.125,
+      "ci_low": -0.225,
+      "ci_high": -0.016807,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "fact_coverage",
+      "system_a": "filter_current_ceoa",
+      "system_b": "filter_weighted",
+      "point_a": 0.360465,
+      "point_b": 0.137874,
+      "delta": -0.222591,
+      "ci_low": -0.253425,
+      "ci_high": -0.192628,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "unsupported_number_rate",
+      "system_a": "filter_current_ceoa",
+      "system_b": "filter_weighted",
+      "point_a": 0.12963,
+      "point_b": 0.036364,
+      "delta": -0.093266,
+      "ci_low": -0.219982,
+      "ci_high": 0.005886,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "hard_reject_error_rate",
+      "system_a": "filter_current_ceoa",
+      "system_b": "filter_weighted",
+      "point_a": 0.483333,
+      "point_b": 0.4,
+      "delta": -0.083333,
+      "ci_low": -0.190122,
+      "ci_high": 0.02521,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    }
+  ]
+}

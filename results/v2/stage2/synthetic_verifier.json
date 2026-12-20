@@ -1,0 +1,495 @@
+{
+  "project_version": "0.1.0",
+  "label_kind": "synthetic_test",
+  "n_total_cases": 908,
+  "n_valid_controls": 457,
+  "n_perturbed_cases": 451,
+  "false_acceptance_rate": 0.0089,
+  "false_rejection_rate": 0.035,
+  "by_kind": {
+    "cross_section_conflict": {
+      "total": 2,
+      "status_rejected": 2
+    },
+    "fabricated_quote": {
+      "total": 60,
+      "status_rejected": 60
+    },
+    "flipped_negation": {
+      "total": 136,
+      "status_rejected": 130,
+      "status_unverifiable": 5,
+      "status_verified": 1
+    },
+    "swapped_number": {
+      "total": 106,
+      "status_rejected": 106
+    },
+    "valid_control": {
+      "total": 457,
+      "status_verified": 441,
+      "status_unverifiable": 7,
+      "status_rejected": 9
+    },
+    "wrong_laterality": {
+      "total": 61,
+      "status_rejected": 61
+    },
+    "wrong_measurement_type": {
+      "total": 86,
+      "status_rejected": 83,
+      "status_verified": 3
+    }
+  },
+  "false_accept_examples": [
+    {
+      "case_id": "tcga1_38.txt::margins::flipped_negation",
+      "kind": "flipped_negation",
+      "candidate": {
+        "status": "present",
+        "value": "involved",
+        "evidence": "INVASIVE CARCINOMA PRESENT 1.2 CM FROM ANTERIOR MARGIN",
+        "source_section": "final_diagnosis"
+      },
+      "result": {
+        "field": "margins",
+        "status": "present",
+        "value": "involved",
+        "unit": null,
+        "evidence": "INVASIVE CARCINOMA PRESENT 1.2 CM FROM ANTERIOR MARGIN",
+        "source_section": "final_diagnosis",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "verified",
+        "verifier_reasons": []
+      }
+    },
+    {
+      "case_id": "tcga1_80.txt::tumor_size::wrong_mtype_margin_distance",
+      "kind": "wrong_measurement_type",
+      "candidate": {
+        "status": "present",
+        "value": 0.5,
+        "unit": "cm",
+        "evidence": "0.5 CM",
+        "source_section": "body"
+      },
+      "result": {
+        "field": "tumor_size",
+        "status": "present",
+        "value": 0.5,
+        "unit": "cm",
+        "evidence": "0.5 CM",
+        "source_section": "body",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "verified",
+        "verifier_reasons": []
+      }
+    },
+    {
+      "case_id": "tcga2_14.txt::tumor_size::wrong_mtype_specimen",
+      "kind": "wrong_measurement_type",
+      "candidate": {
+        "status": "present",
+        "value": 0.5,
+        "unit": "cm",
+        "evidence": "0.5 cm",
+        "source_section": "gross_description"
+      },
+      "result": {
+        "field": "tumor_size",
+        "status": "present",
+        "value": 0.5,
+        "unit": "cm",
+        "evidence": "0.5 cm",
+        "source_section": "gross_description",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "verified",
+        "verifier_reasons": []
+      }
+    },
+    {
+      "case_id": "tcga2_4.txt::tumor_size::wrong_mtype_specimen",
+      "kind": "wrong_measurement_type",
+      "candidate": {
+        "status": "present",
+        "value": 0.2,
+        "unit": "cm",
+        "evidence": "0.2 cm",
+        "source_section": "gross_description"
+      },
+      "result": {
+        "field": "tumor_size",
+        "status": "present",
+        "value": 0.2,
+        "unit": "cm",
+        "evidence": "0.2 cm",
+        "source_section": "gross_description",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "verified",
+        "verifier_reasons": []
+      }
+    }
+  ],
+  "false_reject_examples": [
+    {
+      "case_id": "tcga1_21.txt::histologic_grade::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "present",
+        "value": "2",
+        "unit": null,
+        "evidence": "GRADE tumor II",
+        "source_section": "final_diagnosis"
+      },
+      "result": {
+        "field": "histologic_grade",
+        "status": "present",
+        "value": "2",
+        "unit": null,
+        "evidence": "GRADE tumor II",
+        "source_section": "final_diagnosis",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "unverifiable",
+        "verifier_reasons": [
+          "insufficient_deterministic_support"
+        ]
+      }
+    },
+    {
+      "case_id": "tcga1_24.txt::margins::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "absent",
+        "value": null,
+        "unit": null,
+        "evidence": "DISTANCE OF TUMOR FROM NEAREST MARGIN IS 0.4 CM",
+        "source_section": "final_diagnosis"
+      },
+      "result": {
+        "field": "margins",
+        "status": "absent",
+        "value": null,
+        "unit": null,
+        "evidence": "DISTANCE OF TUMOR FROM NEAREST MARGIN IS 0.4 CM",
+        "source_section": "final_diagnosis",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "unverifiable",
+        "verifier_reasons": [
+          "insufficient_deterministic_support"
+        ]
+      }
+    },
+    {
+      "case_id": "tcga1_26.txt::lymph_nodes_positive::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "absent",
+        "value": 0,
+        "unit": null,
+        "evidence": "TEN (10) LYMPH NODES NEGATIVE",
+        "source_section": "final_diagnosis"
+      },
+      "result": {
+        "field": "lymph_nodes_positive",
+        "status": "absent",
+        "value": 0,
+        "unit": null,
+        "evidence": "TEN (10) LYMPH NODES NEGATIVE",
+        "source_section": "final_diagnosis",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "rejected",
+        "verifier_reasons": [
+          "number_unit_mismatch"
+        ]
+      }
+    },
+    {
+      "case_id": "tcga1_38.txt::margins::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "absent",
+        "value": null,
+        "unit": null,
+        "evidence": "INVASIVE CARCINOMA PRESENT 1.2 CM FROM ANTERIOR MARGIN",
+        "source_section": "final_diagnosis"
+      },
+      "result": {
+        "field": "margins",
+        "status": "absent",
+        "value": null,
+        "unit": null,
+        "evidence": "INVASIVE CARCINOMA PRESENT 1.2 CM FROM ANTERIOR MARGIN",
+        "source_section": "final_diagnosis",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "rejected",
+        "verifier_reasons": [
+          "polarity_mismatch"
+        ]
+      }
+    },
+    {
+      "case_id": "tcga1_50.txt::lymphovascular_invasion::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "present",
+        "value": "present",
+        "unit": null,
+        "evidence": "TUMOR EMBOLI SEEN IN ANGIOLYMPHATIC",
+        "source_section": "comment"
+      },
+      "result": {
+        "field": "lymphovascular_invasion",
+        "status": "present",
+        "value": "present",
+        "unit": null,
+        "evidence": "TUMOR EMBOLI SEEN IN ANGIOLYMPHATIC",
+        "source_section": "comment",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "unverifiable",
+        "verifier_reasons": [
+          "insufficient_deterministic_support"
+        ]
+      }
+    },
+    {
+      "case_id": "tcga1_96.txt::lymph_nodes_examined::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "present",
+        "value": 3,
+        "unit": null,
+        "evidence": "TWO LYMPH NODES, NEGATIVE",
+        "source_section": "final_diagnosis"
+      },
+      "result": {
+        "field": "lymph_nodes_examined",
+        "status": "present",
+        "value": 3,
+        "unit": null,
+        "evidence": "TWO LYMPH NODES, NEGATIVE",
+        "source_section": "final_diagnosis",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "rejected",
+        "verifier_reasons": [
+          "number_unit_mismatch"
+        ]
+      }
+    },
+    {
+      "case_id": "tcga1_96.txt::pathologic_stage::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "present",
+        "value": "II",
+        "unit": null,
+        "evidence": "stage 2",
+        "source_section": "comment"
+      },
+      "result": {
+        "field": "pathologic_stage",
+        "status": "present",
+        "value": "II",
+        "unit": null,
+        "evidence": "stage 2",
+        "source_section": "comment",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "rejected",
+        "verifier_reasons": [
+          "number_unit_mismatch"
+        ]
+      }
+    },
+    {
+      "case_id": "tcga2_17.txt::laterality::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "present",
+        "value": "bilateral",
+        "unit": null,
+        "evidence": "colon. B. Left",
+        "source_section": "preamble"
+      },
+      "result": {
+        "field": "laterality",
+        "status": "present",
+        "value": "bilateral",
+        "unit": null,
+        "evidence": "colon. B. Left",
+        "source_section": "preamble",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "rejected",
+        "verifier_reasons": [
+          "laterality_mismatch"
+        ]
+      }
+    },
+    {
+      "case_id": "tcga2_20.txt::margins::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "absent",
+        "value": null,
+        "unit": null,
+        "evidence": "Distance to nearest margin: 6 cm",
+        "source_section": "microscopic"
+      },
+      "result": {
+        "field": "margins",
+        "status": "absent",
+        "value": null,
+        "unit": null,
+        "evidence": "Distance to nearest margin: 6 cm",
+        "source_section": "microscopic",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "unverifiable",
+        "verifier_reasons": [
+          "insufficient_deterministic_support"
+        ]
+      }
+    },
+    {
+      "case_id": "tcga2_40.txt::margins::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "absent",
+        "value": null,
+        "unit": null,
+        "evidence": "Distance to nearest margin: 11 cm",
+        "source_section": "microscopic"
+      },
+      "result": {
+        "field": "margins",
+        "status": "absent",
+        "value": null,
+        "unit": null,
+        "evidence": "Distance to nearest margin: 11 cm",
+        "source_section": "microscopic",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "unverifiable",
+        "verifier_reasons": [
+          "insufficient_deterministic_support"
+        ]
+      }
+    },
+    {
+      "case_id": "tcga2_51.txt::margins::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "absent",
+        "value": null,
+        "unit": null,
+        "evidence": "Distance of tumor from closest margin: 1.5 cm ",
+        "source_section": "microscopic"
+      },
+      "result": {
+        "field": "margins",
+        "status": "absent",
+        "value": null,
+        "unit": null,
+        "evidence": "Distance of tumor from closest margin: 1.5 cm",
+        "source_section": "microscopic",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "unverifiable",
+        "verifier_reasons": [
+          "insufficient_deterministic_support"
+        ]
+      }
+    },
+    {
+      "case_id": "tcga3_56.txt::tumor_size::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "present",
+        "value": 2.5,
+        "unit": "cm",
+        "evidence": "2.5 cm in diameter",
+        "source_section": "body"
+      },
+      "result": {
+        "field": "tumor_size",
+        "status": "present",
+        "value": 2.5,
+        "unit": "cm",
+        "evidence": "2.5 cm in diameter",
+        "source_section": "body",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "rejected",
+        "verifier_reasons": [
+          "measurement_type_mismatch"
+        ]
+      }
+    },
+    {
+      "case_id": "tcga5_107.txt::pathologic_stage::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "present",
+        "value": "II",
+        "unit": null,
+        "evidence": "stage 2",
+        "source_section": "microscopic"
+      },
+      "result": {
+        "field": "pathologic_stage",
+        "status": "present",
+        "value": "II",
+        "unit": null,
+        "evidence": "stage 2",
+        "source_section": "microscopic",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "rejected",
+        "verifier_reasons": [
+          "number_unit_mismatch"
+        ]
+      }
+    },
+    {
+      "case_id": "tcga5_108.txt::pathologic_stage::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "present",
+        "value": "IV",
+        "unit": null,
+        "evidence": "stage 4",
+        "source_section": "microscopic"
+      },
+      "result": {
+        "field": "pathologic_stage",
+        "status": "present",
+        "value": "IV",
+        "unit": null,
+        "evidence": "stage 4",
+        "source_section": "microscopic",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "rejected",
+        "verifier_reasons": [
+          "number_unit_mismatch"
+        ]
+      }
+    },
+    {
+      "case_id": "tcga5_261.txt::tumor_size::valid",
+      "kind": "valid_control",
+      "candidate": {
+        "status": "present",
+        "value": 5.0,
+        "unit": "cm",
+        "evidence": "Greatest dimension: 5.0. cm",
+        "source_section": "preamble"
+      },
+      "result": {
+        "field": "tumor_size",
+        "status": "present",
+        "value": 5.0,
+        "unit": "cm",
+        "evidence": "Greatest dimension: 5.0. cm",
+        "source_section": "preamble",
+        "retrieved_chunk_ids": [],
+        "verifier_status": "unverifiable",
+        "verifier_reasons": [
+          "insufficient_deterministic_support"
+        ]
+      }
+    }
+  ]
+}

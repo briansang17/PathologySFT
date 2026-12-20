@@ -1,0 +1,9 @@
+{
+  "routes": {
+    "extraction": "adapters/v2/stage4_extraction_budget_b",
+    "qa": "adapters/v2/stage4_qa_budget_b",
+    "summarization": "adapters/v2/stage3_filter_none",
+    "uncertainty": "adapters/v2/stage3_filter_none"
+  },
+  "merge_adapters": false
+}

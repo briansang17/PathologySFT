@@ -1,0 +1,19 @@
+{
+  "run_id": "stage4_adapter_comparison",
+  "stage": "stage4",
+  "timestamp_utc": "2026-12-19T01:27:59.599230+00:00",
+  "project_version": "0.1.0",
+  "git_commit": "fdbc70bf39dabd174f5d4308a841216d13809cd5",
+  "git_dirty": true,
+  "model": null,
+  "adapter_path": null,
+  "data_version": "v2_stage4_30_20_35_15",
+  "split": "tcga242_dev",
+  "config_path": null,
+  "resolved_config": {},
+  "seed": 42,
+  "training_params": {},
+  "tokens_processed": null,
+  "output_dir": "results/v2/stage4",
+  "reproduction_command": "PYTHONPATH=src .venv/bin/python -m evaluation.stage4_runner --score-adapters ..."
+}

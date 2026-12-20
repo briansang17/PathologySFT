@@ -1,0 +1,13 @@
+{
+  "label_kind": "hospital_table",
+  "n_notes": 742,
+  "rules_v2": {
+    "gold_known": 604,
+    "value_when_table_known": 0.108,
+    "majority_grade_rate": 0.603,
+    "note_states_gold": 79,
+    "value_when_note_states_gold": 0.823,
+    "note_omits_gold": 525,
+    "abstain_when_note_omits_gold": 0.918
+  }
+}

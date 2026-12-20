@@ -1,0 +1,34 @@
+{
+  "run_id": "stage2_retrieval_eval",
+  "stage": "stage2",
+  "timestamp_utc": "2026-12-16T22:19:11.411350+00:00",
+  "project_version": "0.1.0",
+  "git_commit": "6cc066d749756a927ac105e3333e3c3a3f1c0694",
+  "git_dirty": true,
+  "model": "mlx-community/gemma-3-1b-it-qat-4bit",
+  "adapter_path": null,
+  "data_version": "tcga242_dev_bm25_vs_full",
+  "split": "tcga242_dev",
+  "config_path": "configs/v2/retrieval_eval.yaml",
+  "resolved_config": {
+    "seed": 42,
+    "model": "mlx-community/gemma-3-1b-it-qat-4bit",
+    "temperature": 0.0,
+    "max_tokens": 384,
+    "split_path": "data/splits/tcga242_split_v1.json",
+    "eval_config": "configs/eval.yaml",
+    "out_dir": "results/v2/stage2",
+    "bm25": {
+      "max_chars_per_chunk": 500,
+      "overlap_chars": 100,
+      "top_k_per_field": 3,
+      "max_total_chars": 2600
+    },
+    "full_report_max_chars": 2600
+  },
+  "seed": 42,
+  "training_params": {},
+  "tokens_processed": null,
+  "output_dir": "results/v2/stage2",
+  "reproduction_command": "PYTHONPATH=src .venv/bin/python -m evaluation.eval_retrieval_extraction --score"
+}

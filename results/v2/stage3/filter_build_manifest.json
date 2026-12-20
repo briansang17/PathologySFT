@@ -1,0 +1,19 @@
+{
+  "run_id": "stage3_filter_build",
+  "stage": "stage3",
+  "timestamp_utc": "2026-12-17T02:45:18.711740+00:00",
+  "project_version": "0.1.0",
+  "git_commit": "6cc066d749756a927ac105e3333e3c3a3f1c0694",
+  "git_dirty": true,
+  "model": "mlx-community/gemma-3-1b-it-qat-4bit",
+  "adapter_path": null,
+  "data_version": "v2_stage3_filters",
+  "split": "train + valid + test",
+  "config_path": "configs/v2/quality_filter.yaml",
+  "resolved_config": {},
+  "seed": 42,
+  "training_params": {},
+  "tokens_processed": null,
+  "output_dir": "results/v2/stage3",
+  "reproduction_command": "PYTHONPATH=src .venv/bin/python -m filtering.filter_v2 --build-datasets"
+}

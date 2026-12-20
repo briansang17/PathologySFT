@@ -1,0 +1,597 @@
+{
+  "project_version": "0.1.0",
+  "split": "dev",
+  "notes": [
+    "Labels: TCGA-242 expert human JSON. Report text was seen earlier in the project, so this is not pristine."
+  ],
+  "systems": {
+    "v3_seed42_greedy": {
+      "extraction": {
+        "n_reports": 120,
+        "output_format_counts": {
+          "compact": 120
+        },
+        "parse_valid_rate": 1.0,
+        "raw": {
+          "claim_precision": 0.666,
+          "recall_when_known": 0.4519,
+          "f1": 0.5384,
+          "hallucination_rate_on_unknown": 0.0974,
+          "abstain_acc_on_unknown": 0.9026,
+          "n_claims": 473,
+          "recall_ci95": [
+            0.4031,
+            0.5
+          ],
+          "precision_ci95": [
+            0.6263,
+            0.7031
+          ]
+        },
+        "verified": {
+          "claim_precision": 0.7266,
+          "recall_when_known": 0.2783,
+          "f1": 0.4025,
+          "hallucination_rate_on_unknown": 0.0437,
+          "abstain_acc_on_unknown": 0.9563,
+          "n_claims": 267,
+          "recall_ci95": [
+            0.2432,
+            0.3137
+          ],
+          "precision_ci95": [
+            0.6689,
+            0.7799
+          ]
+        },
+        "per_field_verified_recall": {
+          "histologic_grade": 0.5315,
+          "tumor_size": 0.14,
+          "lymph_nodes_positive": 0.0316,
+          "lymph_nodes_examined": 0.0211,
+          "margins": 0.1795,
+          "lymphovascular_invasion": 0.1746,
+          "perineural_invasion": 0.4615,
+          "pathologic_stage": 0.0,
+          "laterality": 0.48,
+          "histology": 0.6083
+        },
+        "per_field_raw_recall": {
+          "histologic_grade": 0.7387,
+          "tumor_size": 0.5,
+          "lymph_nodes_positive": 0.1368,
+          "lymph_nodes_examined": 0.1053,
+          "margins": 0.4615,
+          "lymphovascular_invasion": 0.5397,
+          "perineural_invasion": 0.4615,
+          "pathologic_stage": 0.0,
+          "laterality": 0.68,
+          "histology": 0.6167
+        },
+        "per_field_known_n": {
+          "histologic_grade": 111,
+          "tumor_size": 50,
+          "lymph_nodes_positive": 95,
+          "lymph_nodes_examined": 95,
+          "margins": 117,
+          "lymphovascular_invasion": 63,
+          "perineural_invasion": 13,
+          "pathologic_stage": 8,
+          "laterality": 25,
+          "histology": 120
+        }
+      },
+      "qa": {
+        "n": 120,
+        "correct_when_known": 0.6053,
+        "grounded_when_known": 0.4079,
+        "abstain_when_unknown": 0.5455,
+        "balanced_accuracy": 0.5754,
+        "false_abstain_rate_on_known": 0.1184,
+        "wrong_value_rate_on_known": 0.2763,
+        "hallucination_rate_on_unknown": 0.4545,
+        "parse_fail_rate": 0.0,
+        "correct_when_known_ci95": [
+          0.5,
+          0.7105
+        ],
+        "categories": {
+          "known_wrong_value": 21,
+          "known": 76,
+          "grounded": 31,
+          "known_correct": 46,
+          "known_false_abstain": 9,
+          "unknown_correct_abstain": 24,
+          "unknown": 44,
+          "unknown_hallucinated": 20
+        }
+      },
+      "summarization": {
+        "n_reports": 120,
+        "fact_coverage": 0.4086,
+        "fact_precision": 0.8339,
+        "fact_f1": 0.5485,
+        "contradiction_rate_per_known_fact": 0.0814,
+        "false_not_documented_rate": 0.2558,
+        "unsupported_number_rate": 0.0928,
+        "reports_with_any_error": 0.8667,
+        "fact_coverage_ci95": [
+          0.373,
+          0.4446
+        ],
+        "fact_precision_ci95": [
+          0.7878,
+          0.8784
+        ]
+      },
+      "uncertainty": {
+        "n": 120,
+        "macro_f1": 0.6436,
+        "balanced_accuracy": 0.6296,
+        "accuracy": 0.6917,
+        "over_abstention_rate_on_known": 0.3667,
+        "false_assertion_rate_on_unknown": 0.1667,
+        "v2_style_appropriate_abstention": 0.8333,
+        "per_class": {
+          "explicit": {
+            "precision": 0.5556,
+            "recall": 0.4167,
+            "f1": 0.4762,
+            "support": 24
+          },
+          "absent": {
+            "precision": 0.7667,
+            "recall": 0.6389,
+            "f1": 0.697,
+            "support": 36
+          },
+          "not_mentioned": {
+            "precision": 0.6944,
+            "recall": 0.8333,
+            "f1": 0.7575,
+            "support": 60
+          }
+        },
+        "confusion": {
+          "explicit": {
+            "explicit": 10,
+            "not_mentioned": 10,
+            "absent": 4
+          },
+          "absent": {
+            "absent": 23,
+            "explicit": 1,
+            "not_mentioned": 12
+          },
+          "not_mentioned": {
+            "not_mentioned": 50,
+            "explicit": 7,
+            "absent": 3
+          }
+        },
+        "accuracy_ci95": [
+          0.6033,
+          0.775
+        ]
+      }
+    },
+    "v3_seed137_greedy": {
+      "extraction": {
+        "n_reports": 120,
+        "output_format_counts": {
+          "compact": 120
+        },
+        "parse_valid_rate": 1.0,
+        "raw": {
+          "claim_precision": 0.6,
+          "recall_when_known": 0.4907,
+          "f1": 0.5399,
+          "hallucination_rate_on_unknown": 0.1889,
+          "abstain_acc_on_unknown": 0.8111,
+          "n_claims": 570,
+          "recall_ci95": [
+            0.4353,
+            0.5363
+          ],
+          "precision_ci95": [
+            0.5566,
+            0.6357
+          ]
+        },
+        "verified": {
+          "claim_precision": 0.6962,
+          "recall_when_known": 0.2927,
+          "f1": 0.4121,
+          "hallucination_rate_on_unknown": 0.0755,
+          "abstain_acc_on_unknown": 0.9245,
+          "n_claims": 293,
+          "recall_ci95": [
+            0.2576,
+            0.325
+          ],
+          "precision_ci95": [
+            0.6374,
+            0.7492
+          ]
+        },
+        "per_field_verified_recall": {
+          "histologic_grade": 0.5946,
+          "tumor_size": 0.2,
+          "lymph_nodes_positive": 0.0211,
+          "lymph_nodes_examined": 0.0105,
+          "margins": 0.1538,
+          "lymphovascular_invasion": 0.2063,
+          "perineural_invasion": 0.3077,
+          "pathologic_stage": 0.125,
+          "laterality": 0.52,
+          "histology": 0.6333
+        },
+        "per_field_raw_recall": {
+          "histologic_grade": 0.8018,
+          "tumor_size": 0.56,
+          "lymph_nodes_positive": 0.1368,
+          "lymph_nodes_examined": 0.0947,
+          "margins": 0.4957,
+          "lymphovascular_invasion": 0.6349,
+          "perineural_invasion": 0.5385,
+          "pathologic_stage": 0.125,
+          "laterality": 0.8,
+          "histology": 0.6417
+        },
+        "per_field_known_n": {
+          "histologic_grade": 111,
+          "tumor_size": 50,
+          "lymph_nodes_positive": 95,
+          "lymph_nodes_examined": 95,
+          "margins": 117,
+          "lymphovascular_invasion": 63,
+          "perineural_invasion": 13,
+          "pathologic_stage": 8,
+          "laterality": 25,
+          "histology": 120
+        }
+      },
+      "qa": {
+        "n": 120,
+        "correct_when_known": 0.5395,
+        "grounded_when_known": 0.3158,
+        "abstain_when_unknown": 0.6818,
+        "balanced_accuracy": 0.6106,
+        "false_abstain_rate_on_known": 0.25,
+        "wrong_value_rate_on_known": 0.2105,
+        "hallucination_rate_on_unknown": 0.3182,
+        "parse_fail_rate": 0.0,
+        "correct_when_known_ci95": [
+          0.4342,
+          0.6447
+        ],
+        "categories": {
+          "known_false_abstain": 19,
+          "known": 76,
+          "grounded": 24,
+          "known_wrong_value": 16,
+          "known_correct": 41,
+          "unknown_correct_abstain": 30,
+          "unknown": 44,
+          "unknown_hallucinated": 14
+        }
+      },
+      "summarization": {
+        "n_reports": 120,
+        "fact_coverage": 0.3389,
+        "fact_precision": 0.7473,
+        "fact_f1": 0.4663,
+        "contradiction_rate_per_known_fact": 0.1146,
+        "false_not_documented_rate": 0.3754,
+        "unsupported_number_rate": 0.071,
+        "reports_with_any_error": 0.9083,
+        "fact_coverage_ci95": [
+          0.3,
+          0.3767
+        ],
+        "fact_precision_ci95": [
+          0.6897,
+          0.7963
+        ]
+      },
+      "uncertainty": {
+        "n": 120,
+        "macro_f1": 0.5594,
+        "balanced_accuracy": 0.5593,
+        "accuracy": 0.65,
+        "over_abstention_rate_on_known": 0.4167,
+        "false_assertion_rate_on_unknown": 0.1833,
+        "v2_style_appropriate_abstention": 0.8167,
+        "per_class": {
+          "explicit": {
+            "precision": 0.3333,
+            "recall": 0.1667,
+            "f1": 0.2222,
+            "support": 24
+          },
+          "absent": {
+            "precision": 0.7576,
+            "recall": 0.6944,
+            "f1": 0.7246,
+            "support": 36
+          },
+          "not_mentioned": {
+            "precision": 0.6622,
+            "recall": 0.8167,
+            "f1": 0.7314,
+            "support": 60
+          }
+        },
+        "confusion": {
+          "explicit": {
+            "not_mentioned": 15,
+            "absent": 5,
+            "explicit": 4
+          },
+          "absent": {
+            "absent": 25,
+            "not_mentioned": 10,
+            "parse_fail": 1
+          },
+          "not_mentioned": {
+            "not_mentioned": 49,
+            "explicit": 8,
+            "absent": 3
+          }
+        },
+        "accuracy_ci95": [
+          0.563,
+          0.7311
+        ]
+      }
+    },
+    "v3_seed2026_greedy": {
+      "extraction": {
+        "n_reports": 120,
+        "output_format_counts": {
+          "compact": 120
+        },
+        "parse_valid_rate": 1.0,
+        "raw": {
+          "claim_precision": 0.6313,
+          "recall_when_known": 0.4692,
+          "f1": 0.5383,
+          "hallucination_rate_on_unknown": 0.1252,
+          "abstain_acc_on_unknown": 0.8748,
+          "n_claims": 518,
+          "recall_ci95": [
+            0.422,
+            0.5152
+          ],
+          "precision_ci95": [
+            0.5949,
+            0.6654
+          ]
+        },
+        "verified": {
+          "claim_precision": 0.7128,
+          "recall_when_known": 0.3027,
+          "f1": 0.4249,
+          "hallucination_rate_on_unknown": 0.0497,
+          "abstain_acc_on_unknown": 0.9503,
+          "n_claims": 296,
+          "recall_ci95": [
+            0.2677,
+            0.3397
+          ],
+          "precision_ci95": [
+            0.6642,
+            0.7582
+          ]
+        },
+        "per_field_verified_recall": {
+          "histologic_grade": 0.6126,
+          "tumor_size": 0.2,
+          "lymph_nodes_positive": 0.0211,
+          "lymph_nodes_examined": 0.0105,
+          "margins": 0.2393,
+          "lymphovascular_invasion": 0.1746,
+          "perineural_invasion": 0.3846,
+          "pathologic_stage": 0.0,
+          "laterality": 0.52,
+          "histology": 0.6083
+        },
+        "per_field_raw_recall": {
+          "histologic_grade": 0.8198,
+          "tumor_size": 0.54,
+          "lymph_nodes_positive": 0.0842,
+          "lymph_nodes_examined": 0.0421,
+          "margins": 0.5214,
+          "lymphovascular_invasion": 0.6349,
+          "perineural_invasion": 0.3846,
+          "pathologic_stage": 0.0,
+          "laterality": 0.64,
+          "histology": 0.625
+        },
+        "per_field_known_n": {
+          "histologic_grade": 111,
+          "tumor_size": 50,
+          "lymph_nodes_positive": 95,
+          "lymph_nodes_examined": 95,
+          "margins": 117,
+          "lymphovascular_invasion": 63,
+          "perineural_invasion": 13,
+          "pathologic_stage": 8,
+          "laterality": 25,
+          "histology": 120
+        }
+      },
+      "qa": {
+        "n": 120,
+        "correct_when_known": 0.6184,
+        "grounded_when_known": 0.3816,
+        "abstain_when_unknown": 0.6591,
+        "balanced_accuracy": 0.6387,
+        "false_abstain_rate_on_known": 0.1842,
+        "wrong_value_rate_on_known": 0.1974,
+        "hallucination_rate_on_unknown": 0.3409,
+        "parse_fail_rate": 0.0,
+        "correct_when_known_ci95": [
+          0.5132,
+          0.7237
+        ],
+        "categories": {
+          "known_false_abstain": 14,
+          "known": 76,
+          "grounded": 29,
+          "known_wrong_value": 15,
+          "known_correct": 47,
+          "unknown_correct_abstain": 29,
+          "unknown": 44,
+          "unknown_hallucinated": 15
+        }
+      },
+      "summarization": {
+        "n_reports": 120,
+        "fact_coverage": 0.4136,
+        "fact_precision": 0.83,
+        "fact_f1": 0.5521,
+        "contradiction_rate_per_known_fact": 0.0847,
+        "false_not_documented_rate": 0.2558,
+        "unsupported_number_rate": 0.1063,
+        "reports_with_any_error": 0.8417,
+        "fact_coverage_ci95": [
+          0.3706,
+          0.4566
+        ],
+        "fact_precision_ci95": [
+          0.7814,
+          0.8718
+        ]
+      },
+      "uncertainty": {
+        "n": 120,
+        "macro_f1": 0.6397,
+        "balanced_accuracy": 0.6306,
+        "accuracy": 0.7083,
+        "over_abstention_rate_on_known": 0.3,
+        "false_assertion_rate_on_unknown": 0.1333,
+        "v2_style_appropriate_abstention": 0.85,
+        "per_class": {
+          "explicit": {
+            "precision": 0.5385,
+            "recall": 0.2917,
+            "f1": 0.3784,
+            "support": 24
+          },
+          "absent": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 36
+          },
+          "not_mentioned": {
+            "precision": 0.7391,
+            "recall": 0.85,
+            "f1": 0.7907,
+            "support": 60
+          }
+        },
+        "confusion": {
+          "explicit": {
+            "explicit": 7,
+            "not_mentioned": 10,
+            "absent": 7
+          },
+          "absent": {
+            "absent": 27,
+            "not_mentioned": 8,
+            "parse_fail": 1
+          },
+          "not_mentioned": {
+            "not_mentioned": 51,
+            "explicit": 6,
+            "other": 1,
+            "absent": 2
+          }
+        },
+        "accuracy_ci95": [
+          0.6198,
+          0.7851
+        ]
+      }
+    },
+    "rules_v2_tool": {
+      "extraction": {
+        "n_reports": 120,
+        "output_format_counts": {
+          "compact": 120
+        },
+        "parse_valid_rate": 1.0,
+        "raw": {
+          "claim_precision": 0.6603,
+          "recall_when_known": 0.5968,
+          "f1": 0.6269,
+          "hallucination_rate_on_unknown": 0.1968,
+          "abstain_acc_on_unknown": 0.8032,
+          "n_claims": 630,
+          "recall_ci95": [
+            0.5471,
+            0.6433
+          ],
+          "precision_ci95": [
+            0.6182,
+            0.6995
+          ]
+        },
+        "verified": {
+          "claim_precision": 0.6678,
+          "recall_when_known": 0.5825,
+          "f1": 0.6222,
+          "hallucination_rate_on_unknown": 0.1849,
+          "abstain_acc_on_unknown": 0.8151,
+          "n_claims": 608,
+          "recall_ci95": [
+            0.5338,
+            0.6262
+          ],
+          "precision_ci95": [
+            0.6274,
+            0.7066
+          ]
+        },
+        "per_field_verified_recall": {
+          "histologic_grade": 0.8378,
+          "tumor_size": 0.4,
+          "lymph_nodes_positive": 0.4105,
+          "lymph_nodes_examined": 0.3368,
+          "margins": 0.5128,
+          "lymphovascular_invasion": 0.7302,
+          "perineural_invasion": 0.8462,
+          "pathologic_stage": 0.375,
+          "laterality": 0.8,
+          "histology": 0.6833
+        },
+        "per_field_raw_recall": {
+          "histologic_grade": 0.8468,
+          "tumor_size": 0.42,
+          "lymph_nodes_positive": 0.4211,
+          "lymph_nodes_examined": 0.3474,
+          "margins": 0.5556,
+          "lymphovascular_invasion": 0.746,
+          "perineural_invasion": 0.8462,
+          "pathologic_stage": 0.375,
+          "laterality": 0.8,
+          "histology": 0.6833
+        },
+        "per_field_known_n": {
+          "histologic_grade": 111,
+          "tumor_size": 50,
+          "lymph_nodes_positive": 95,
+          "lymph_nodes_examined": 95,
+          "margins": 117,
+          "lymphovascular_invasion": 63,
+          "perineural_invasion": 13,
+          "pathologic_stage": 8,
+          "laterality": 25,
+          "histology": 120
+        }
+      }
+    }
+  }
+}

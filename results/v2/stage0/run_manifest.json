@@ -1,0 +1,22 @@
+{
+  "run_id": "stage0_baseline_audit",
+  "stage": "stage0",
+  "timestamp_utc": "2026-12-16T20:42:21.847779+00:00",
+  "project_version": "0.1.0",
+  "git_commit": "6cc066d749756a927ac105e3333e3c3a3f1c0694",
+  "git_dirty": true,
+  "model": null,
+  "adapter_path": null,
+  "data_version": "v1_existing_baselines",
+  "split": "tcga242_split_v1 + internal_test + hancock",
+  "config_path": "configs/eval.yaml",
+  "resolved_config": {
+    "size_tolerance_cm": 0.15,
+    "seed": 42
+  },
+  "seed": 42,
+  "training_params": {},
+  "tokens_processed": null,
+  "output_dir": "results/v2/stage0",
+  "reproduction_command": "PYTHONPATH=src .venv/bin/python -m evaluation.stage0_baseline_audit"
+}

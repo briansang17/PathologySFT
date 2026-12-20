@@ -1,0 +1,19 @@
+{
+  "run_id": "stage3_filtering_ablation",
+  "stage": "stage3",
+  "timestamp_utc": "2026-12-19T01:12:55.600095+00:00",
+  "project_version": "0.1.0",
+  "git_commit": "fdbc70bf39dabd174f5d4308a841216d13809cd5",
+  "git_dirty": true,
+  "model": null,
+  "adapter_path": null,
+  "data_version": "v2_stage3_filters",
+  "split": "tcga242_dev",
+  "config_path": "configs/v2/quality_filter.yaml",
+  "resolved_config": {},
+  "seed": 42,
+  "training_params": {},
+  "tokens_processed": null,
+  "output_dir": "results/v2/stage3",
+  "reproduction_command": "PYTHONPATH=src .venv/bin/python -m evaluation.stage3_eval"
+}

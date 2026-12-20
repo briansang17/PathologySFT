@@ -1,0 +1,214 @@
+{
+  "project_version": "0.1.0",
+  "stage": "stage2_retrieval_and_verifier",
+  "prior_exposure_note": "TCGA-242 scores were examined earlier in this project (Dec 6-15), so the final half is not a pristine unseen test set.",
+  "label_kind": "expert_human",
+  "split": "tcga242_dev",
+  "model": "mlx-community/gemma-3-1b-it-qat-4bit",
+  "proxy_retrieval_recall": {
+    "evaluation_kind": "proxy_recall",
+    "note": "Proxy Recall@5/@10 checks whether the expert gold value or differentiation phrase appears in retrieved passages.",
+    "macro_items_known": 482,
+    "micro_proxy_recall_at_5": 0.6992,
+    "micro_proxy_recall_at_10": 0.7075,
+    "per_field": {
+      "histologic_grade": {
+        "n_known": 111,
+        "low_n_warning": false,
+        "proxy_recall_at_5": 0.8739,
+        "proxy_recall_at_10": 0.8739
+      },
+      "tumor_size": {
+        "n_known": 50,
+        "low_n_warning": false,
+        "proxy_recall_at_5": 0.64,
+        "proxy_recall_at_10": 0.68
+      },
+      "lymph_nodes_positive": {
+        "n_known": 95,
+        "low_n_warning": false,
+        "proxy_recall_at_5": 0.6421,
+        "proxy_recall_at_10": 0.6632
+      },
+      "margins": {
+        "n_known": 117,
+        "low_n_warning": false,
+        "proxy_recall_at_5": 0.6496,
+        "proxy_recall_at_10": 0.6496
+      },
+      "lymphovascular_invasion": {
+        "n_known": 63,
+        "low_n_warning": false,
+        "proxy_recall_at_5": 0.5079,
+        "proxy_recall_at_10": 0.5079
+      },
+      "perineural_invasion": {
+        "n_known": 13,
+        "low_n_warning": true,
+        "proxy_recall_at_5": 0.6923,
+        "proxy_recall_at_10": 0.6923
+      },
+      "laterality": {
+        "n_known": 25,
+        "low_n_warning": false,
+        "proxy_recall_at_5": 1.0,
+        "proxy_recall_at_10": 1.0
+      },
+      "pathologic_stage": {
+        "n_known": 8,
+        "low_n_warning": true,
+        "proxy_recall_at_5": 0.625,
+        "proxy_recall_at_10": 0.625
+      }
+    }
+  },
+  "full_report": {
+    "mode": "full",
+    "n_reports": 120,
+    "json_validity": 0.8667,
+    "raw": {
+      "overall_accuracy": 0.2608,
+      "accuracy_when_known": 0.1966,
+      "unsupported_value_rate": 1.0,
+      "abstention_rate": 0.3133,
+      "n_claims": 824,
+      "n_unsupported": 824
+    },
+    "post_verifier": {
+      "overall_accuracy": 0.4192,
+      "accuracy_when_known": 0.0,
+      "unsupported_value_rate": 0.0,
+      "abstention_rate": 1.0,
+      "n_verified_claims": 0
+    },
+    "verifier_status_counts": {
+      "rejected": 824,
+      "abstained": 376
+    },
+    "by_report_length": {
+      "long_>4000": {
+        "n_reports": 39,
+        "raw_accuracy_when_known": 0.1825,
+        "verified_accuracy_when_known": 0.0,
+        "raw_unsupported_claims": 249,
+        "verified_unsupported_claims": 0
+      },
+      "medium_1500_4000": {
+        "n_reports": 47,
+        "raw_accuracy_when_known": 0.2442,
+        "verified_accuracy_when_known": 0.0,
+        "raw_unsupported_claims": 321,
+        "verified_unsupported_claims": 0
+      },
+      "short_<1500": {
+        "n_reports": 34,
+        "raw_accuracy_when_known": 0.1477,
+        "verified_accuracy_when_known": 0.0,
+        "raw_unsupported_claims": 254,
+        "verified_unsupported_claims": 0
+      }
+    },
+    "error_attribution": null
+  },
+  "bm25_retrieval": {
+    "mode": "bm25",
+    "n_reports": 120,
+    "json_validity": 0.2333,
+    "raw": {
+      "overall_accuracy": 0.3817,
+      "accuracy_when_known": 0.0473,
+      "unsupported_value_rate": 1.0,
+      "abstention_rate": 0.8233,
+      "n_claims": 212,
+      "n_unsupported": 212
+    },
+    "post_verifier": {
+      "overall_accuracy": 0.4192,
+      "accuracy_when_known": 0.0,
+      "unsupported_value_rate": 0.0,
+      "abstention_rate": 1.0,
+      "n_verified_claims": 0
+    },
+    "verifier_status_counts": {
+      "abstained": 988,
+      "rejected": 212
+    },
+    "by_report_length": {
+      "long_>4000": {
+        "n_reports": 39,
+        "raw_accuracy_when_known": 0.0684,
+        "verified_accuracy_when_known": 0.0,
+        "raw_unsupported_claims": 106,
+        "verified_unsupported_claims": 0
+      },
+      "medium_1500_4000": {
+        "n_reports": 47,
+        "raw_accuracy_when_known": 0.0504,
+        "verified_accuracy_when_known": 0.0,
+        "raw_unsupported_claims": 66,
+        "verified_unsupported_claims": 0
+      },
+      "short_<1500": {
+        "n_reports": 34,
+        "raw_accuracy_when_known": 0.0114,
+        "verified_accuracy_when_known": 0.0,
+        "raw_unsupported_claims": 40,
+        "verified_unsupported_claims": 0
+      }
+    },
+    "error_attribution": {
+      "retrieval_failures_proxy": 155,
+      "interpretation_failures_proxy": 327
+    }
+  },
+  "paired_bootstrap_95ci": [
+    {
+      "metric_name": "json_validity",
+      "system_a": "full_report",
+      "system_b": "bm25_retrieval",
+      "point_a": 0.866667,
+      "point_b": 0.233333,
+      "delta": -0.633333,
+      "ci_low": -0.731092,
+      "ci_high": -0.5294,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "raw_accuracy_when_known",
+      "system_a": "full_report",
+      "system_b": "bm25_retrieval",
+      "point_a": 0.196557,
+      "point_b": 0.047346,
+      "delta": -0.149211,
+      "ci_low": -0.190091,
+      "ci_high": -0.107775,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    },
+    {
+      "metric_name": "verified_accuracy_when_known",
+      "system_a": "full_report",
+      "system_b": "bm25_retrieval",
+      "point_a": 0.0,
+      "point_b": 0.0,
+      "delta": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 119,
+      "n_items": 120,
+      "bootstrap_resamples": 2000,
+      "seed": 42,
+      "low_n_warning": false,
+      "low_n_threshold": 20
+    }
+  ]
+}

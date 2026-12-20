@@ -1,0 +1,66 @@
+{
+  "splits": {
+    "train": {
+      "fit_counts": {
+        "kept": 1893,
+        "truncated": 1817,
+        "dropped_fit": 290
+      },
+      "total_summaries": 1362,
+      "none_rows": 3710,
+      "current_ceoa_rows": 3405,
+      "current_ceoa_dropped_summaries": 305,
+      "weighted_rows": 3600,
+      "weighted_dropped_summaries": 110,
+      "weighted_summary_retention": 0.9192
+    },
+    "valid": {
+      "fit_counts": {
+        "kept": 6802,
+        "truncated": 5896,
+        "dropped_fit": 332
+      },
+      "total_summaries": 1278,
+      "none_rows": 12698,
+      "current_ceoa_rows": 12350,
+      "current_ceoa_dropped_summaries": 348,
+      "weighted_rows": 12616,
+      "weighted_dropped_summaries": 82,
+      "weighted_summary_retention": 0.9358
+    },
+    "test": {
+      "rows": 13117,
+      "fit_counts": {
+        "kept": 6995,
+        "truncated": 6122,
+        "dropped_fit": 343
+      }
+    }
+  },
+  "training_target_audit_before": {
+    "n": 2640,
+    "kept": 2448,
+    "rejected": 192,
+    "retention_rate": 0.9273,
+    "hard_reject_rate": 0.0727,
+    "unsupported_number_case_rate": 0.0705,
+    "contradiction_or_wrong_polarity_rate": 0.0023,
+    "omission_case_rate": 0.7447,
+    "unverifiable_claim_case_rate": 0.0,
+    "mean_quality_score": -2.611,
+    "mean_abstention_count": 7.0443
+  },
+  "training_target_audit_after_weighted": {
+    "n": 2448,
+    "kept": 2448,
+    "rejected": 0,
+    "retention_rate": 1.0,
+    "hard_reject_rate": 0.0,
+    "unsupported_number_case_rate": 0.0,
+    "contradiction_or_wrong_polarity_rate": 0.0,
+    "omission_case_rate": 0.7569,
+    "unverifiable_claim_case_rate": 0.0,
+    "mean_quality_score": -2.2847,
+    "mean_abstention_count": 6.9755
+  }
+}

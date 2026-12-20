@@ -1,0 +1,119 @@
+{
+  "source": {
+    "n": 3947,
+    "tasks": {
+      "qa": 1000,
+      "summarization": 1000,
+      "extraction": 1147,
+      "uncertainty": 800
+    },
+    "qa_unc_states": {
+      "explicit": 720,
+      "not_mentioned": 540,
+      "conflicting": 90,
+      "absent": 450
+    },
+    "mean_label_quality": 0.6159
+  },
+  "unscored_rows": 0,
+  "variants": {
+    "base": {
+      "n": 3947,
+      "tasks": {
+        "qa": 1000,
+        "summarization": 1000,
+        "extraction": 1147,
+        "uncertainty": 800
+      },
+      "qa_unc_states": {
+        "explicit": 720,
+        "not_mentioned": 540,
+        "conflicting": 90,
+        "absent": 450
+      },
+      "mean_label_quality": 0.6159,
+      "spec": {
+        "kind": "copy"
+      }
+    },
+    "random70": {
+      "n": 2763,
+      "tasks": {
+        "qa": 700,
+        "extraction": 803,
+        "summarization": 700,
+        "uncertainty": 560
+      },
+      "qa_unc_states": {
+        "explicit": 499,
+        "not_mentioned": 379,
+        "absent": 312,
+        "conflicting": 70
+      },
+      "mean_label_quality": 0.6149,
+      "spec": {
+        "kind": "random",
+        "keep_fraction": 0.7
+      }
+    },
+    "heuristic70": {
+      "n": 2763,
+      "tasks": {
+        "qa": 700,
+        "summarization": 700,
+        "extraction": 803,
+        "uncertainty": 560
+      },
+      "qa_unc_states": {
+        "explicit": 545,
+        "not_mentioned": 363,
+        "absent": 352
+      },
+      "mean_label_quality": 0.6566,
+      "spec": {
+        "kind": "heuristic",
+        "keep_fraction": 0.7
+      }
+    },
+    "lq70": {
+      "n": 2763,
+      "tasks": {
+        "summarization": 700,
+        "extraction": 803,
+        "qa": 700,
+        "uncertainty": 560
+      },
+      "qa_unc_states": {
+        "explicit": 478,
+        "not_mentioned": 390,
+        "absent": 384,
+        "conflicting": 8
+      },
+      "mean_label_quality": 0.7188,
+      "spec": {
+        "kind": "label_quality",
+        "keep_fraction": 0.7
+      }
+    },
+    "lq50": {
+      "n": 1974,
+      "tasks": {
+        "extraction": 574,
+        "qa": 500,
+        "summarization": 500,
+        "uncertainty": 400
+      },
+      "qa_unc_states": {
+        "not_mentioned": 258,
+        "explicit": 312,
+        "absent": 327,
+        "conflicting": 3
+      },
+      "mean_label_quality": 0.7667,
+      "spec": {
+        "kind": "label_quality",
+        "keep_fraction": 0.5
+      }
+    }
+  }
+}

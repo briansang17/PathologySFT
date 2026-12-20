@@ -1,0 +1,155 @@
+{
+  "n": 1200,
+  "silver_agreement_rate": 0.6833,
+  "oof_auc": 0.9081,
+  "oof_auc_prior_field_status": 0.8656,
+  "oof_brier": 0.115,
+  "agreement_by_score_quintile": [
+    0.117,
+    0.533,
+    0.846,
+    0.95,
+    0.971
+  ],
+  "agreement_in_bottom30_flagged": 0.203,
+  "agreement_in_top70_kept": 0.889,
+  "silver_agreement_by_field": {
+    "histologic_grade": 0.833,
+    "tumor_size": 0.467,
+    "lymph_nodes_positive": 0.525,
+    "lymph_nodes_examined": 0.475,
+    "margins": 0.558,
+    "lymphovascular_invasion": 0.8,
+    "perineural_invasion": 0.983,
+    "pathologic_stage": 0.9,
+    "laterality": 0.608,
+    "histology": 0.683
+  },
+  "silver_vs_gold_status": {
+    "unknown->unknown": 404,
+    "present->present": 362,
+    "unknown->present": 111,
+    "absent->absent": 109,
+    "present->unknown": 89,
+    "unknown->absent": 55,
+    "indeterminate->present": 43,
+    "indeterminate->absent": 11,
+    "absent->unknown": 6,
+    "indeterminate->unknown": 4,
+    "absent->present": 3,
+    "present->absent": 3
+  },
+  "top_coefficients": {
+    "distrust": [
+      [
+        "status=indeterminate",
+        -1.274
+      ],
+      [
+        "field|section=laterality|diagnosis",
+        -0.992
+      ],
+      [
+        "validation=conflict",
+        -0.965
+      ],
+      [
+        "field|section=margins|none",
+        -0.847
+      ],
+      [
+        "field|status=margins|unknown",
+        -0.847
+      ],
+      [
+        "field|status|cue_auth=margins|unknown|0",
+        -0.814
+      ],
+      [
+        "field|section=lymphovascular_invasion|diagnosis",
+        -0.765
+      ],
+      [
+        "rule=tumor_size.greatest_dim",
+        -0.733
+      ],
+      [
+        "field|section=histologic_grade|body",
+        -0.722
+      ],
+      [
+        "field|status|cue_auth=tumor_size|present|0",
+        -0.705
+      ],
+      [
+        "cue_sents=4-7",
+        -0.676
+      ],
+      [
+        "field|section=histology|microscopic",
+        -0.674
+      ]
+    ],
+    "trust": [
+      [
+        "cue_sents=0",
+        1.8
+      ],
+      [
+        "field|status|cue_auth=tumor_size|unknown|0",
+        0.918
+      ],
+      [
+        "validation=valid",
+        0.892
+      ],
+      [
+        "field|section=laterality|body",
+        0.855
+      ],
+      [
+        "section=final_diagnosis",
+        0.855
+      ],
+      [
+        "field|status|cue_auth=lymph_nodes_positive|present|0",
+        0.811
+      ],
+      [
+        "field|section=histology|diagnosis",
+        0.801
+      ],
+      [
+        "field|status=margins|absent",
+        0.779
+      ],
+      [
+        "field|section=lymphovascular_invasion|microscopic",
+        0.763
+      ],
+      [
+        "field|section=laterality|final_diagnosis",
+        0.757
+      ],
+      [
+        "field|status=histologic_grade|present",
+        0.753
+      ],
+      [
+        "status=absent",
+        0.752
+      ]
+    ]
+  },
+  "config": {
+    "eval_config": "configs/v3/eval_v3.yaml",
+    "reference_split": "dev",
+    "size_tolerance_cm": 0.15,
+    "C": 0.5,
+    "cv_folds": 5,
+    "manifest_path": "data/processed/manifest.jsonl",
+    "sft_data_dir": "data/processed/v3/cuetrim_compact",
+    "out_dir": "data/processed/v3/label_quality",
+    "_config_path": "/Users/briansang/Desktop/pathology_text/configs/v3/label_quality.yaml"
+  }
+}

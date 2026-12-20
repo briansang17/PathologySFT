@@ -1,0 +1,20 @@
+{
+  "project_version": "0.1.0",
+  "executed": true,
+  "model": "mlx-community/gemma-3-1b-it-qat-4bit",
+  "data": "/Users/briansang/Desktop/pathology_text/results/v2/stage2/dev_prompts_full.jsonl",
+  "limit": 500,
+  "host_memory": {
+    "total_bytes": 17179869184,
+    "available_bytes": 2702884864,
+    "used_bytes": 7243612160,
+    "percent_used": 84.3,
+    "total_gib": 16.0,
+    "available_gib": 2.52
+  },
+  "temperature": 0.0,
+  "written": 120,
+  "failures": 0,
+  "output": "/Users/briansang/Desktop/pathology_text/results/v2/stage2/dev_preds_full.jsonl",
+  "peak_memory_gb": 1.59
+}
