@@ -1,0 +1,7 @@
+# Experiment output dumps (raw JSON/JSONL predictions, caches) are data, not structure.
+tts/results/
+results/**/*.json
+results/**/*.jsonl
+results/**/*.csv
+clinical-evidence-omission-auditor/results/
+graphify-out/

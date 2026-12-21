@@ -24,3 +24,9 @@ clinical-evidence-omission-auditor/data/
 /models/
 *.safetensors
 *.gguf
+
+# Graphify working files (keep graph.json, graph.html, GRAPH_REPORT.md)
+graphify-out/cache/
+graphify-out/manifest.json
+graphify-out/cost.json
+graphify-out/.graphify_*
