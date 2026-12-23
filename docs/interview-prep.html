@@ -495,6 +495,21 @@
     </div>
   </details>
 
+  <details class="qa">
+    <summary>Q12. How did <code>v4</code> fix cross-dataset SFT collapse on HANCOCK without touching test data?</summary>
+    <div class="ans">
+      <p><strong>Problem:</strong> On unseen German hospital notes (<code>HANCOCK</code>, <code>n = 742</code>), v1 TCGA regex collapsed to <code>0.013</code> (<code>1/79</code>) and v1 multitask <code>gemma_sft</code> collapsed to <code>0.101</code> because it leaked memorized TCGA boilerplate (<code>"Not documented: cancer_type..."</code>, <code>0.901</code> leak rate).</p>
+      <p><strong>Root-cause bugs found &amp; fixed:</strong> (1) <code>build_dataset_v4.py</code> passed <code>task="choice"</code> into <code>_cap_conflicts()</code> (which expected <code>grade/nodes/size</code>), silently dropping all choice rows to <code>0</code>; (2) resuming with <code>--max-seq-length 768</code> truncated completions to <code>0</code> tokens, causing <code>NaN</code> loss under <code>mask_prompt: true</code> — fixed by enforcing <code>max_seq_length: 1024</code>.</p>
+      <p><strong>v4 changes (0 HANCOCK / 0 TCGA-242 in train):</strong> prompt paraphrasing (<code>40%</code> canonical / <code>60%</code> reworded), <code>484</code> curated internal TCGA line-choice replay rows, regularized LoRA (<code>scale=10, lr=1.5e-5, dropout=0.08</code>), and <code>cross_format_gate.py</code>.</p>
+      <p><strong>Measured results:</strong></p>
+      <ul>
+        <li><strong>HANCOCK (<code>n = 742</code>):</strong> <code>0.101 &rarr; <strong>0.987</strong></code> (<code>78/79</code>), boilerplate leak <code>0.901 &rarr; <strong>0.000</strong></code>, abstention <code>0.954</code>. On the <code>n=20</code> candidate-bearing slice, multi-prompt voting lifted even <code>gemma_base</code> <code>0.900 &rarr; 1.000</code>.</li>
+        <li><strong>TCGA-242 <code>dev</code> (<code>n = 120</code>):</strong> <code>0.636</code> Macro-F1 / <code>0.342</code> Verified Ext F1 / best SLM negation acc <code>0.523</code> (mild tradeoff vs <code>v3</code> <code>0.670–0.681</code> Macro-F1).</li>
+        <li><strong>Paired Base vs. v4 Post-Processing (<code>TCGA-242 dev</code>, <code>n = 20</code>):</strong> <code>multiprompt_ev_vote3</code> lifted <code>v4</code> Verified Ext F1 <strong><code>0.266 &rarr; 0.348</code> (+31%)</strong> and quote grounding <code>0.427 &rarr; 0.804</code> (beating <code>sample_ev_vote3</code> <code>0.307</code> and plain majority <code>0.207</code>), while <code>gemma_base</code> remained at <code>0.000</code> across all 5 strategies.</li>
+      </ul>
+    </div>
+  </details>
+
   <footer>
     Companion docs:
     <a href="qwen-evidence-agent-story.html">qwen-evidence-agent-story.html</a> (4 interactive real traces) ·

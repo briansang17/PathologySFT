@@ -359,6 +359,37 @@ max_tokens  = 6   # narrow output budget instead of 512-1024 token JSON dumps</p
     </ul>
   </div>
 
+  <!-- Section 6: v4 Format-Robust Multitask SFT Update -->
+  <div class="card" style="margin-top:24px;">
+    <h2 style="margin-top:0;">Update: <code>v4_gemma3_1b_choice_ft</code> Solves Multitask SFT Collapse (<code>0.101 &rarr; 0.987</code>)</h2>
+    <p style="font-size:0.93rem;color:var(--muted);">
+      On the full 742-note HANCOCK corpus (<code>79</code> notes stating grade, <code>525</code> omitting grade), v1 multitask <code>gemma_sft</code> collapsed to <strong><code>0.101</code></strong> because it emitted memorized TCGA boilerplate (<code>"Not documented: cancer_type..."</code>, <code>0.901</code> leak rate).
+      <strong>v4</strong> fixed this with <strong>zero HANCOCK or TCGA-242 training data</strong> by adding prompt paraphrasing (<code>40/60</code>), curated internal TCGA <code>choice</code> replay (<code>484</code> rows after fixing a <code>_cap_conflicts</code> bug that silently dropped them to <code>0</code>), lower LoRA strength (<code>scale=10, lr=1.5e-5, dropout=0.08</code>), and strict <code>max_seq_length=1024</code>.
+    </p>
+    <table style="width:100%;border-collapse:collapse;font-size:0.88rem;margin:12px 0;">
+      <thead>
+        <tr style="border-bottom:1px solid var(--border);text-align:left;">
+          <th style="padding:8px;">Model (Full HANCOCK, n=742)</th>
+          <th style="padding:8px;text-align:right;">Acc When Stated (n=79)</th>
+          <th style="padding:8px;text-align:right;">Abstain (n=525)</th>
+          <th style="padding:8px;text-align:right;">Format Valid</th>
+          <th style="padding:8px;text-align:right;">Boilerplate Leak &darr;</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px;"><code>rules</code> (v1 TCGA regex)</td><td style="padding:7px;text-align:right;">0.013</td><td style="padding:7px;text-align:right;">1.000</td><td style="padding:7px;text-align:right;">&mdash;</td><td style="padding:7px;text-align:right;">&mdash;</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px;"><code>rules_v2</code> (upgraded regex)</td><td style="padding:7px;text-align:right;">0.823</td><td style="padding:7px;text-align:right;">0.918</td><td style="padding:7px;text-align:right;">&mdash;</td><td style="padding:7px;text-align:right;">&mdash;</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px;"><code>gemma_base</code> (zero-shot)</td><td style="padding:7px;text-align:right;">0.759</td><td style="padding:7px;text-align:right;">0.960</td><td style="padding:7px;text-align:right;">0.959</td><td style="padding:7px;text-align:right;">0.000</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px;"><code>gemma_sft</code> (v1 multitask)</td><td style="padding:7px;text-align:right;"><strong>0.101</strong></td><td style="padding:7px;text-align:right;">0.996</td><td style="padding:7px;text-align:right;">0.058</td><td style="padding:7px;text-align:right;"><strong>0.901</strong></td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px;"><code>gemma_choice</code> (single-task choice)</td><td style="padding:7px;text-align:right;"><strong>1.000</strong></td><td style="padding:7px;text-align:right;">0.952</td><td style="padding:7px;text-align:right;">1.000</td><td style="padding:7px;text-align:right;">0.000</td></tr>
+        <tr><td style="padding:7px;"><strong><code>v4_gemma3_1b_choice_ft</code></strong></td><td style="padding:7px;text-align:right;"><strong>0.987 (78/79)</strong></td><td style="padding:7px;text-align:right;"><strong>0.954</strong></td><td style="padding:7px;text-align:right;"><strong>1.000</strong></td><td style="padding:7px;text-align:right;"><strong>0.000</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.86rem;color:var(--muted);margin-bottom:0;">
+      <strong>Paired 5-strategy post-processing check (<code>n = 20</code> candidate-bearing notes):</strong> Multi-prompt voting lifted even <code>gemma_base</code> from <code>0.900 &rarr; 1.000</code> (sampled voting doubled mismatch abstention <code>0.200 &rarr; 0.400</code>), while <code>v4_gemma3_1b</code> hit <code>1.000</code> across all 5 strategies. Full writeup: <a href="pathology-sft-complete-story.html#v4-story">pathology-sft-complete-story.html#v4-story</a> · <a href="repo-architecture-guide.html#v4-changes">repo-architecture-guide.html</a>.
+    </p>
+  </div>
+
   <div class="footer">
     Data sources (all local, reproducible):
     <code>harness2_pathology/runs/hancock_narrow_fallback/summary.json</code> ·

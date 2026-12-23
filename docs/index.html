@@ -440,6 +440,18 @@ colab run --gpu A100 python src/training/colab_train_sft_dpo.py \
         </tbody>
       </table>
     </section>
+    <section id="v4-update" style="margin-top:24px;">
+      <h2>Latest Milestone: v4 Cross-Dataset SFT &amp; Post-Processing Ablation</h2>
+      <p>
+        With zero test-set leakage (<code>0</code> HANCOCK notes, <code>0</code> TCGA-242 patients in training), <strong>v4</strong> adds prompt paraphrasing (<code>40/60</code>), curated internal TCGA line-choice replay (<code>484</code> rows), regularized LoRA (<code>scale=10, lr=1.5e-5, dropout=0.08</code>), strict <code>max_seq_length=1024</code>, and <code>cross_format_gate.py</code>:
+      </p>
+      <ul>
+        <li><strong>HANCOCK external test (<code>n = 742</code>):</strong> Multitask SFT jumped from <strong><code>0.101 &rarr; 0.987</code> (78/79)</strong>, boilerplate leakage fell <strong><code>0.901 &rarr; 0.000</code></strong>, and silent-note abstention held at <strong><code>0.954</code></strong> (vs. v1 TCGA regex <code>0.013</code>).</li>
+        <li><strong>TCGA-242 <code>dev</code> (<code>n = 120</code>):</strong> <code>v4_gemma3_1b_choice_ft</code> kept strong performance (<code>0.636</code> Macro-F1, <code>0.342</code> Verified Ext F1, best SLM negation acc <code>0.523</code>) vs. <code>v3</code> (<code>0.670–0.681</code> Macro-F1).</li>
+        <li><strong>Paired Base vs. v4 Post-Processing (<code>TCGA-242 dev</code>, <code>n = 20</code>):</strong> <code>multiprompt_ev_vote3</code> lifted <code>v4</code> Verified Ext F1 <strong><code>0.266 &rarr; 0.348</code> (+31%)</strong> and doubled quote grounding (<code>0.427 &rarr; 0.804</code>), while <code>gemma_base</code> stayed at <strong><code>0.000</code></strong> across all 5 strategies.</li>
+        <li><strong>Updated Docs:</strong> <a href="pathology-sft-complete-story.html#v4-story">Complete Story (incl. v4)</a> · <a href="repo-architecture-guide.html">Architecture &amp; Mermaid Guide</a> · <a href="hancock-slm-story.html">HANCOCK Story</a> · <a href="interview-prep.html">Interview Prep</a></li>
+      </ul>
+    </section>
   </main>
 
   <footer>
