@@ -1,0 +1,34 @@
+experiment_id: b_s5_bon3_pilot_v1
+description: "Model B + S5 (Verifier-Guided Best-of-N Reranking, N=3) on dev_pilot (v1)"
+seed: 42
+
+model:
+  backend: mlx
+  label: "Model_B_PathologySFT"
+  name: "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
+  adapter_path: "results/mac_ablation_suite/_adapters/qwen25_15b/sft"
+
+dataset:
+  name: tcga242
+  split: dev_pilot
+  prompt_version: v1
+  schema_path: configs/schemas/pathology_default.yaml
+  allow_final_split: false
+
+strategy:
+  name: best_of_n
+  num_samples: 3
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 50
+  repetition_penalty: 1.05
+  max_new_tokens: 960
+  use_llm_critic: false
+  apply_verifier_gate: true
+
+output:
+  results_dir: results/pilot-tts-20r
+  cache_dir: results/cache
+  use_cache: true
+  resume: true
+  audit_sample_size: 30

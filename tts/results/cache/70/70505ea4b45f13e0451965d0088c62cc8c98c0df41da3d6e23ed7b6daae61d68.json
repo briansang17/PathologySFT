@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga1_30.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": null, \"status\": \"UNKNOWN\", \"value\": null}, \"evidence\": {\"histologic_grade\": \"grade II\", \"laterality\": \"left\", \"lymph_nodes_examined\": \"lymph nodes: 1 of 23 lymph nodes positive for metastatic carcinoma\", \"lymphovascular_invasion\": \"present\", \"margins\": \"margins negative\", \"primary_site\": \"breast\", \"tumor_size\": \"3.0 cm\"}, \"histologic_grade\": {\"evidence\": null, \"status\": \"UNKNOWN\", \"value\": null}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"UNKNOWN\", \"value\": null}, \"histology\": {\"evidence\": null, \"status\": \"UNKNOWN\", \"value\": null}, \"laterality\": {\"evidence\": \"left\", \"status\": \"PRESENT\", \"value\": \"left\"}, \"lymph_nodes_examined\": {\"evidence\": \"lymph nodes: 1 of 23 lymph nodes positive for metastatic carcinoma\", \"status\": \"ABSENT\", \"value\": null}, \"lymphovascular_invasion\": {\"evidence\": \"present\", \"status\": \"PRESENT\", \"value\": \"present\"}, \"margins\": {\"evidence\": \"margins negative\", \"status\": \"ABSENT\", \"value\": null}, \"missing_fields\": [\"cancer_type\", \"histology\", \"histologic_subtype\", \"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"UNKNOWN\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"UNKNOWN\", \"value\": null}, \"primary_site\": {\"evidence\": \"breast\", \"status\": \"PRESENT\", \"value\": \"breast\"}, \"tumor_size\": {\"evidence\": \"3.0 cm\", \"raw\": \"3.0 cm\", \"status\": \"INDETERMINATE\", \"unit\": null, \"value\": null}}",
+  "input_tokens": 425,
+  "output_tokens": 434,
+  "latency": 8.875691082968842,
+  "truncated": false
+}

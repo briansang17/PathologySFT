@@ -1,0 +1,980 @@
+{
+  "n_reports": 5,
+  "limit_arg": 5,
+  "max_tokens": 768,
+  "adapter": null,
+  "variables": [
+    "tumor_size",
+    "tumor_grade",
+    "margin_status",
+    "lymphovascular_invasion",
+    "perineural_invasion",
+    "t_stage",
+    "n_stage",
+    "m_stage",
+    "lymph_node_status",
+    "lymph_nodes_examined",
+    "lymph_nodes_positive"
+  ],
+  "results": {
+    "E3_qwen25_15b_zeroshot": {
+      "experiment": "E3_qwen25_15b_zeroshot",
+      "n_reports": 5,
+      "runtime_sec": 163.336,
+      "latency_ms_per_report": 32667.24,
+      "extraction": {
+        "n_reports": 5,
+        "aggregate": {
+          "exact_match": 0.2545,
+          "status_accuracy": 0.1636,
+          "explicit_neg_vs_not_reported_acc": 0.0968,
+          "macro_f1_mean": 0.2224
+        },
+        "per_variable": {
+          "tumor_size": {
+            "n": 5,
+            "exact_match": 0.4,
+            "macro_f1": 0.2857,
+            "micro_f1": 0.4,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1333,
+            "gold_status_counts": {
+              "reported": 4,
+              "not_reported": 1
+            },
+            "exact_numeric_match": 0.5,
+            "mae": 0.0,
+            "unit_accuracy": 0.75
+          },
+          "tumor_grade": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.1,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1333,
+            "gold_status_counts": {
+              "reported": 3,
+              "not_reported": 2
+            }
+          },
+          "margin_status": {
+            "n": 5,
+            "exact_match": 0.4,
+            "macro_f1": 0.4167,
+            "micro_f1": 0.4,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.25,
+            "gold_status_counts": {
+              "explicitly_negative": 2,
+              "not_reported": 2,
+              "reported": 1
+            }
+          },
+          "lymphovascular_invasion": {
+            "n": 5,
+            "exact_match": 0.6,
+            "macro_f1": 0.5833,
+            "micro_f1": 0.6,
+            "status_accuracy": 0.4,
+            "status_macro_f1": 0.2917,
+            "gold_status_counts": {
+              "not_reported": 2,
+              "reported": 2,
+              "explicitly_negative": 1
+            }
+          },
+          "perineural_invasion": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.1111,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1667,
+            "gold_status_counts": {
+              "not_reported": 5
+            }
+          },
+          "t_stage": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.1333,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1333,
+            "gold_status_counts": {
+              "reported": 4,
+              "not_reported": 1
+            }
+          },
+          "n_stage": {
+            "n": 5,
+            "exact_match": 0.0,
+            "macro_f1": 0.0,
+            "micro_f1": 0.0,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1667,
+            "gold_status_counts": {
+              "reported": 3,
+              "not_reported": 2
+            }
+          },
+          "m_stage": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.2,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.0,
+            "status_macro_f1": 0.0,
+            "gold_status_counts": {
+              "reported": 2,
+              "not_reported": 3
+            }
+          },
+          "lymph_node_status": {
+            "n": 5,
+            "exact_match": 0.0,
+            "macro_f1": 0.0,
+            "micro_f1": 0.0,
+            "status_accuracy": 0.0,
+            "status_macro_f1": 0.0,
+            "gold_status_counts": {
+              "explicitly_negative": 2,
+              "not_reported": 2,
+              "reported": 1
+            }
+          },
+          "lymph_nodes_examined": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.2,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1667,
+            "gold_status_counts": {
+              "reported": 3,
+              "not_reported": 2
+            },
+            "exact_numeric_match": 0.3333,
+            "mae": 1.0,
+            "unit_accuracy": 1.0
+          },
+          "lymph_nodes_positive": {
+            "n": 5,
+            "exact_match": 0.4,
+            "macro_f1": 0.4167,
+            "micro_f1": 0.4,
+            "status_accuracy": 0.0,
+            "status_macro_f1": 0.0,
+            "gold_status_counts": {
+              "explicitly_negative": 2,
+              "not_reported": 2,
+              "reported": 1
+            },
+            "exact_numeric_match": 0.6667,
+            "mae": 0.0,
+            "unit_accuracy": 1.0
+          }
+        }
+      },
+      "evidence": {
+        "total_claimed": 40,
+        "verified_substring": 8,
+        "missing_evidence": 21,
+        "unsupported_status": 32,
+        "evidence_precision": 0.2,
+        "unsupported_rate": 0.8,
+        "total_citations": 8,
+        "verified_citations": 8,
+        "authoritative_claims": 8,
+        "attribution_only_claims": 0,
+        "citation_coverage": 0.2
+      },
+      "calibration": {
+        "ece": 0.08982,
+        "brier_score": 0.15322,
+        "risk_coverage_curve": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "selective_accuracy": 0.2545,
+            "risk": 0.7455,
+            "human_review_rate": 0.0,
+            "n_accepted": 55
+          },
+          {
+            "threshold": 0.3,
+            "coverage": 0.4182,
+            "selective_accuracy": 0.3913,
+            "risk": 0.6087,
+            "human_review_rate": 0.5818,
+            "n_accepted": 23
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.2182,
+            "selective_accuracy": 0.5833,
+            "risk": 0.4167,
+            "human_review_rate": 0.7818,
+            "n_accepted": 12
+          },
+          {
+            "threshold": 0.6,
+            "coverage": 0.1455,
+            "selective_accuracy": 0.75,
+            "risk": 0.25,
+            "human_review_rate": 0.8545,
+            "n_accepted": 8
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.1455,
+            "selective_accuracy": 0.75,
+            "risk": 0.25,
+            "human_review_rate": 0.8545,
+            "n_accepted": 8
+          },
+          {
+            "threshold": 0.8,
+            "coverage": 0.0,
+            "selective_accuracy": NaN,
+            "risk": NaN,
+            "human_review_rate": 1.0,
+            "n_accepted": 0
+          },
+          {
+            "threshold": 0.9,
+            "coverage": 0.0,
+            "selective_accuracy": NaN,
+            "risk": NaN,
+            "human_review_rate": 1.0,
+            "n_accepted": 0
+          }
+        ]
+      },
+      "routing": {
+        "auto_accept": 0,
+        "human_review": 0,
+        "abstain": 5
+      },
+      "human_review_rate": 1.0,
+      "validation_flags": {
+        "hard": 57,
+        "review": 0
+      },
+      "slices": {
+        "breast": {
+          "n_reports": 4,
+          "exact_match": 0.3182
+        },
+        "others": {
+          "n_reports": 1,
+          "exact_match": 0.0
+        }
+      },
+      "top_costly_errors": [
+        {
+          "variable": "tumor_grade",
+          "gold": "G2",
+          "predicted": "not_reported",
+          "count": 2
+        },
+        {
+          "variable": "lymph_node_status",
+          "gold": "negative",
+          "predicted": "not_reported",
+          "count": 2
+        },
+        {
+          "variable": "margin_status",
+          "gold": "not_reported",
+          "predicted": "unsupported",
+          "count": 2
+        },
+        {
+          "variable": "perineural_invasion",
+          "gold": "not_reported",
+          "predicted": "unsupported",
+          "count": 2
+        },
+        {
+          "variable": "n_stage",
+          "gold": "not_reported",
+          "predicted": "unsupported",
+          "count": 2
+        },
+        {
+          "variable": "m_stage",
+          "gold": "not_reported",
+          "predicted": "unsupported",
+          "count": 2
+        },
+        {
+          "variable": "lymph_node_status",
+          "gold": "not_reported",
+          "predicted": "unsupported",
+          "count": 2
+        },
+        {
+          "variable": "lymph_nodes_examined",
+          "gold": "not_reported",
+          "predicted": "unsupported",
+          "count": 2
+        },
+        {
+          "variable": "lymph_nodes_positive",
+          "gold": "not_reported",
+          "predicted": "unsupported",
+          "count": 2
+        },
+        {
+          "variable": "perineural_invasion",
+          "gold": "not_reported",
+          "predicted": "absent",
+          "count": 2
+        }
+      ]
+    },
+    "E4_llama32_1b_zeroshot": {
+      "experiment": "E4_llama32_1b_zeroshot",
+      "n_reports": 5,
+      "runtime_sec": 188.046,
+      "latency_ms_per_report": 37609.23,
+      "extraction": {
+        "n_reports": 5,
+        "aggregate": {
+          "exact_match": 0.2364,
+          "status_accuracy": 0.2545,
+          "explicit_neg_vs_not_reported_acc": 0.3548,
+          "macro_f1_mean": 0.1859
+        },
+        "per_variable": {
+          "tumor_size": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.1667,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.3333,
+            "gold_status_counts": {
+              "reported": 4,
+              "not_reported": 1
+            },
+            "exact_numeric_match": 0.0,
+            "mae": null,
+            "unit_accuracy": 0.0
+          },
+          "tumor_grade": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.1667,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.2222,
+            "gold_status_counts": {
+              "reported": 3,
+              "not_reported": 2
+            }
+          },
+          "margin_status": {
+            "n": 5,
+            "exact_match": 0.4,
+            "macro_f1": 0.3333,
+            "micro_f1": 0.4,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1667,
+            "gold_status_counts": {
+              "explicitly_negative": 2,
+              "not_reported": 2,
+              "reported": 1
+            }
+          },
+          "lymphovascular_invasion": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.1667,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1667,
+            "gold_status_counts": {
+              "not_reported": 2,
+              "reported": 2,
+              "explicitly_negative": 1
+            }
+          },
+          "perineural_invasion": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.1111,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1667,
+            "gold_status_counts": {
+              "not_reported": 5
+            }
+          },
+          "t_stage": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.1667,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.4,
+            "status_macro_f1": 0.4667,
+            "gold_status_counts": {
+              "reported": 4,
+              "not_reported": 1
+            }
+          },
+          "n_stage": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.1333,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.4,
+            "status_macro_f1": 0.3889,
+            "gold_status_counts": {
+              "reported": 3,
+              "not_reported": 2
+            }
+          },
+          "m_stage": {
+            "n": 5,
+            "exact_match": 0.4,
+            "macro_f1": 0.375,
+            "micro_f1": 0.4,
+            "status_accuracy": 0.4,
+            "status_macro_f1": 0.3889,
+            "gold_status_counts": {
+              "reported": 2,
+              "not_reported": 3
+            }
+          },
+          "lymph_node_status": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.1667,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1667,
+            "gold_status_counts": {
+              "explicitly_negative": 2,
+              "not_reported": 2,
+              "reported": 1
+            }
+          },
+          "lymph_nodes_examined": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.125,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1667,
+            "gold_status_counts": {
+              "reported": 3,
+              "not_reported": 2
+            },
+            "exact_numeric_match": 0.0,
+            "mae": null,
+            "unit_accuracy": 0.0
+          },
+          "lymph_nodes_positive": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.1333,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1667,
+            "gold_status_counts": {
+              "explicitly_negative": 2,
+              "not_reported": 2,
+              "reported": 1
+            },
+            "exact_numeric_match": 0.0,
+            "mae": 2.0,
+            "unit_accuracy": 0.3333
+          }
+        }
+      },
+      "evidence": {
+        "total_claimed": 43,
+        "verified_substring": 6,
+        "missing_evidence": 36,
+        "unsupported_status": 37,
+        "evidence_precision": 0.1395,
+        "unsupported_rate": 0.8605,
+        "total_citations": 6,
+        "verified_citations": 6,
+        "authoritative_claims": 6,
+        "attribution_only_claims": 0,
+        "citation_coverage": 0.1395
+      },
+      "calibration": {
+        "ece": 0.18582,
+        "brier_score": 0.14883,
+        "risk_coverage_curve": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "selective_accuracy": 0.2364,
+            "risk": 0.7636,
+            "human_review_rate": 0.0,
+            "n_accepted": 55
+          },
+          {
+            "threshold": 0.3,
+            "coverage": 0.3273,
+            "selective_accuracy": 0.6667,
+            "risk": 0.3333,
+            "human_review_rate": 0.6727,
+            "n_accepted": 18
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.1455,
+            "selective_accuracy": 0.25,
+            "risk": 0.75,
+            "human_review_rate": 0.8545,
+            "n_accepted": 8
+          },
+          {
+            "threshold": 0.6,
+            "coverage": 0.1091,
+            "selective_accuracy": 0.1667,
+            "risk": 0.8333,
+            "human_review_rate": 0.8909,
+            "n_accepted": 6
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.1091,
+            "selective_accuracy": 0.1667,
+            "risk": 0.8333,
+            "human_review_rate": 0.8909,
+            "n_accepted": 6
+          },
+          {
+            "threshold": 0.8,
+            "coverage": 0.0,
+            "selective_accuracy": NaN,
+            "risk": NaN,
+            "human_review_rate": 1.0,
+            "n_accepted": 0
+          },
+          {
+            "threshold": 0.9,
+            "coverage": 0.0,
+            "selective_accuracy": NaN,
+            "risk": NaN,
+            "human_review_rate": 1.0,
+            "n_accepted": 0
+          }
+        ]
+      },
+      "routing": {
+        "auto_accept": 0,
+        "human_review": 0,
+        "abstain": 5
+      },
+      "human_review_rate": 1.0,
+      "validation_flags": {
+        "hard": 62,
+        "review": 0
+      },
+      "slices": {
+        "breast": {
+          "n_reports": 4,
+          "exact_match": 0.0455
+        },
+        "others": {
+          "n_reports": 1,
+          "exact_match": 1.0
+        }
+      },
+      "top_costly_errors": [
+        {
+          "variable": "perineural_invasion",
+          "gold": "not_reported",
+          "predicted": "unsupported",
+          "count": 3
+        },
+        {
+          "variable": "tumor_grade",
+          "gold": "G2",
+          "predicted": "unsupported",
+          "count": 2
+        },
+        {
+          "variable": "lymphovascular_invasion",
+          "gold": "present",
+          "predicted": "unsupported",
+          "count": 2
+        },
+        {
+          "variable": "t_stage",
+          "gold": "pT3",
+          "predicted": "unsupported",
+          "count": 2
+        },
+        {
+          "variable": "m_stage",
+          "gold": "not_reported",
+          "predicted": "unsupported",
+          "count": 2
+        },
+        {
+          "variable": "tumor_size",
+          "gold": "1.7",
+          "predicted": "unsupported",
+          "count": 1
+        },
+        {
+          "variable": "lymphovascular_invasion",
+          "gold": "not_reported",
+          "predicted": "present",
+          "count": 1
+        },
+        {
+          "variable": "perineural_invasion",
+          "gold": "not_reported",
+          "predicted": "absent",
+          "count": 1
+        },
+        {
+          "variable": "t_stage",
+          "gold": "pT1c",
+          "predicted": "pTX",
+          "count": 1
+        },
+        {
+          "variable": "n_stage",
+          "gold": "pN0",
+          "predicted": "pN1a",
+          "count": 1
+        }
+      ]
+    },
+    "E5_gemma3_1b_zeroshot": {
+      "experiment": "E5_gemma3_1b_zeroshot",
+      "model_name": "mlx-community/gemma-3-1b-it-qat-4bit",
+      "error": "ValueError: could not convert string to float: '3.0 CM'"
+    },
+    "E6_qwen25_3b_zeroshot": {
+      "experiment": "E6_qwen25_3b_zeroshot",
+      "n_reports": 5,
+      "runtime_sec": 282.277,
+      "latency_ms_per_report": 56455.34,
+      "extraction": {
+        "n_reports": 5,
+        "aggregate": {
+          "exact_match": 0.2909,
+          "status_accuracy": 0.2909,
+          "explicit_neg_vs_not_reported_acc": 0.4839,
+          "macro_f1_mean": 0.1337
+        },
+        "per_variable": {
+          "tumor_size": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.1429,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1111,
+            "gold_status_counts": {
+              "reported": 4,
+              "not_reported": 1
+            },
+            "exact_numeric_match": 0.25,
+            "mae": 0.0,
+            "unit_accuracy": 0.25
+          },
+          "tumor_grade": {
+            "n": 5,
+            "exact_match": 0.0,
+            "macro_f1": 0.0,
+            "micro_f1": 0.0,
+            "status_accuracy": 0.0,
+            "status_macro_f1": 0.0,
+            "gold_status_counts": {
+              "reported": 3,
+              "not_reported": 2
+            }
+          },
+          "margin_status": {
+            "n": 5,
+            "exact_match": 0.4,
+            "macro_f1": 0.1667,
+            "micro_f1": 0.4,
+            "status_accuracy": 0.4,
+            "status_macro_f1": 0.1667,
+            "gold_status_counts": {
+              "explicitly_negative": 2,
+              "not_reported": 2,
+              "reported": 1
+            }
+          },
+          "lymphovascular_invasion": {
+            "n": 5,
+            "exact_match": 0.4,
+            "macro_f1": 0.1667,
+            "micro_f1": 0.4,
+            "status_accuracy": 0.4,
+            "status_macro_f1": 0.1667,
+            "gold_status_counts": {
+              "not_reported": 2,
+              "reported": 2,
+              "explicitly_negative": 1
+            }
+          },
+          "perineural_invasion": {
+            "n": 5,
+            "exact_match": 0.8,
+            "macro_f1": 0.4444,
+            "micro_f1": 0.8,
+            "status_accuracy": 0.8,
+            "status_macro_f1": 0.4444,
+            "gold_status_counts": {
+              "not_reported": 5
+            }
+          },
+          "t_stage": {
+            "n": 5,
+            "exact_match": 0.0,
+            "macro_f1": 0.0,
+            "micro_f1": 0.0,
+            "status_accuracy": 0.0,
+            "status_macro_f1": 0.0,
+            "gold_status_counts": {
+              "reported": 4,
+              "not_reported": 1
+            }
+          },
+          "n_stage": {
+            "n": 5,
+            "exact_match": 0.4,
+            "macro_f1": 0.1667,
+            "micro_f1": 0.4,
+            "status_accuracy": 0.4,
+            "status_macro_f1": 0.2222,
+            "gold_status_counts": {
+              "reported": 3,
+              "not_reported": 2
+            }
+          },
+          "m_stage": {
+            "n": 5,
+            "exact_match": 0.4,
+            "macro_f1": 0.1429,
+            "micro_f1": 0.4,
+            "status_accuracy": 0.4,
+            "status_macro_f1": 0.1905,
+            "gold_status_counts": {
+              "reported": 2,
+              "not_reported": 3
+            }
+          },
+          "lymph_node_status": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.08,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1,
+            "gold_status_counts": {
+              "explicitly_negative": 2,
+              "not_reported": 2,
+              "reported": 1
+            }
+          },
+          "lymph_nodes_examined": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.08,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1333,
+            "gold_status_counts": {
+              "reported": 3,
+              "not_reported": 2
+            },
+            "exact_numeric_match": 0.0,
+            "mae": null,
+            "unit_accuracy": 0.0
+          },
+          "lymph_nodes_positive": {
+            "n": 5,
+            "exact_match": 0.2,
+            "macro_f1": 0.08,
+            "micro_f1": 0.2,
+            "status_accuracy": 0.2,
+            "status_macro_f1": 0.1,
+            "gold_status_counts": {
+              "explicitly_negative": 2,
+              "not_reported": 2,
+              "reported": 1
+            },
+            "exact_numeric_match": 0.0,
+            "mae": null,
+            "unit_accuracy": 0.0
+          }
+        }
+      },
+      "evidence": {
+        "total_claimed": 18,
+        "verified_substring": 6,
+        "missing_evidence": 11,
+        "unsupported_status": 12,
+        "evidence_precision": 0.3333,
+        "unsupported_rate": 0.6667,
+        "total_citations": 6,
+        "verified_citations": 6,
+        "authoritative_claims": 6,
+        "attribution_only_claims": 0,
+        "citation_coverage": 0.3333
+      },
+      "calibration": {
+        "ece": 0.14673,
+        "brier_score": 0.19505,
+        "risk_coverage_curve": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "selective_accuracy": 0.2909,
+            "risk": 0.7091,
+            "human_review_rate": 0.0,
+            "n_accepted": 55
+          },
+          {
+            "threshold": 0.3,
+            "coverage": 0.7818,
+            "selective_accuracy": 0.3721,
+            "risk": 0.6279,
+            "human_review_rate": 0.2182,
+            "n_accepted": 43
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.3091,
+            "selective_accuracy": 0.5294,
+            "risk": 0.4706,
+            "human_review_rate": 0.6909,
+            "n_accepted": 17
+          },
+          {
+            "threshold": 0.6,
+            "coverage": 0.1091,
+            "selective_accuracy": 0.1667,
+            "risk": 0.8333,
+            "human_review_rate": 0.8909,
+            "n_accepted": 6
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.1091,
+            "selective_accuracy": 0.1667,
+            "risk": 0.8333,
+            "human_review_rate": 0.8909,
+            "n_accepted": 6
+          },
+          {
+            "threshold": 0.8,
+            "coverage": 0.0,
+            "selective_accuracy": NaN,
+            "risk": NaN,
+            "human_review_rate": 1.0,
+            "n_accepted": 0
+          },
+          {
+            "threshold": 0.9,
+            "coverage": 0.0,
+            "selective_accuracy": NaN,
+            "risk": NaN,
+            "human_review_rate": 1.0,
+            "n_accepted": 0
+          }
+        ]
+      },
+      "routing": {
+        "auto_accept": 0,
+        "human_review": 0,
+        "abstain": 5
+      },
+      "human_review_rate": 1.0,
+      "validation_flags": {
+        "hard": 37,
+        "review": 1
+      },
+      "slices": {
+        "breast": {
+          "n_reports": 4,
+          "exact_match": 0.25
+        },
+        "others": {
+          "n_reports": 1,
+          "exact_match": 0.4545
+        }
+      },
+      "top_costly_errors": [
+        {
+          "variable": "tumor_grade",
+          "gold": "G2",
+          "predicted": "not_reported",
+          "count": 2
+        },
+        {
+          "variable": "margin_status",
+          "gold": "negative",
+          "predicted": "not_reported",
+          "count": 2
+        },
+        {
+          "variable": "lymph_nodes_examined",
+          "gold": "6",
+          "predicted": "not_reported",
+          "count": 2
+        },
+        {
+          "variable": "lymphovascular_invasion",
+          "gold": "present",
+          "predicted": "not_reported",
+          "count": 2
+        },
+        {
+          "variable": "tumor_size",
+          "gold": "1.7",
+          "predicted": "not_reported",
+          "count": 1
+        },
+        {
+          "variable": "t_stage",
+          "gold": "pT1c",
+          "predicted": "not_reported",
+          "count": 1
+        },
+        {
+          "variable": "n_stage",
+          "gold": "pN0",
+          "predicted": "not_reported",
+          "count": 1
+        },
+        {
+          "variable": "m_stage",
+          "gold": "pMX",
+          "predicted": "not_reported",
+          "count": 1
+        },
+        {
+          "variable": "lymph_node_status",
+          "gold": "negative",
+          "predicted": "not_reported",
+          "count": 1
+        },
+        {
+          "variable": "lymph_nodes_positive",
+          "gold": "0",
+          "predicted": "not_reported",
+          "count": 1
+        }
+      ]
+    }
+  }
+}

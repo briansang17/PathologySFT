@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_23.txt",
+    "stage": "refinement"
+  },
+  "text": "{\"cancer_type\": {\"status\": \"adenocarcinoma\", \"value\": \"adenocarcinoma\", \"evidence\": \"Adenocarcinoma\", \"laterality\": \"bilateral\", \"pathologic_stage\": \"pT1BN0\"}, \"primary_site\": {\"status\": \"esophagus\", \"value\": \"esophagus\", \"evidence\": \"Esophagus\"}, \"histology\": {\"status\": \"adenocarcinoma\", \"value\": \"adenocarcinoma\", \"evidence\": \"Adenocarcinoma\", \"perineural_invasion\": \"perineural_invasion\", \"margins\": \"margin_free\", \"lymph_nodes_positive\": \"lymph_nodes_positive\", \"lymph_nodes_examined\": \"lymph_nodes_examined\", \"pathologic_stage\": \"pT1BN0\"}}",
+  "input_tokens": 1511,
+  "output_tokens": 184,
+  "latency": 8.041232999996282,
+  "truncated": false
+}

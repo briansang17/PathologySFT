@@ -1,0 +1,36 @@
+experiment_id: b_s8_adaptive_pilot_sft_native
+description: "Model B + S8 (Adaptive Compute Escalation 1 -> 1+3 EWSC) on dev_pilot (v1_sft_native)"
+seed: 42
+
+model:
+  backend: mlx
+  label: "Model_B_PathologySFT"
+  name: "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
+  adapter_path: "results/mac_ablation_suite/_adapters/qwen25_15b/sft"
+
+dataset:
+  name: tcga242
+  split: dev_pilot
+  prompt_version: v1_sft_native
+  schema_path: configs/schemas/pathology_default.yaml
+  allow_final_split: false
+
+strategy:
+  name: adaptive_budget
+  min_accept_score: 0.85
+  long_report_token_threshold: 2400
+  escalation_samples: 3
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 50
+  repetition_penalty: 1.05
+  greedy_max_new_tokens: 1280
+  sample_max_new_tokens: 960
+  apply_verifier_gate: true
+
+output:
+  results_dir: results/pilot-tts-20r
+  cache_dir: results/cache
+  use_cache: true
+  resume: true
+  audit_sample_size: 30

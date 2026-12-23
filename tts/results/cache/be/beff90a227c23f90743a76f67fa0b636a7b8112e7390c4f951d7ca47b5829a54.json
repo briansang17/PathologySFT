@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga5_23.txt",
+    "stage": "refinement"
+  },
+  "text": "{\"cancer_type\": {\"status\": \"present\", \"value\": \"hepatocellular carcinoma\", \"evidence\": \"hepatocellular carcinoma\"}, \"primary_site\": {\"status\": \"indeterminate\", \"value\": null, \"evidence\": null}, \"histology\": {\"status\": \"present\", \"value\": \"hepatocellular carcinoma\", \"evidence\": null}, \"histologic_subtype\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"laterality\": {\"status\": \"indeterminate\", \"value\": null, \"evidence\": null}, \"tumor_size\": {\"status\": \"indeterminate\", \"value\": null, \"evidence\": null}, \"histologic_grade\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"lymphovascular_invasion\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"perineural_invasion\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"margins\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"lymph_nodes_positive\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"lymph_nodes_examined\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"pathologic_stage\": {\"raw\": null, \"edited\": null}}",
+  "input_tokens": 1133,
+  "output_tokens": 302,
+  "latency": 9.508654790988658,
+  "truncated": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_7.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma mucocellulare ventricularis (invasive type s. Lauren; G3)\",\n    \"evidence\": \"Histopathological diagnosis: Adenocarcinoma mucocellulare ventriculi (invasive type s. Lauren; G3)\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"parapyloric region\",\n    \"evidence\": \"Tumour in the parapyloric region sized 3.3 x 4.6 x 0.7 cm\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"mucocellular adenocarcinoma of the stomach\",\n    \"evidence\": \"Mucocellular adenocarcinoma of the stomach (invasive type s. Lauren; G3)\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"G3\",\n    \"evidence\": \"G3)\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"parapyloric region\",\n    \"evidence\": \"Infiltratio parietis partim ventriculi\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 3.3,\n    \"unit\": \"cm\",\n    \"evidence\": \"Distance from the proximal end 4 cm, from distal end 2.5 cm\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"3\",\n    \"evidence\": \"G3)\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 0,\n    \"evidence\": \"Lymphonodulitis reactiva No. XI (pNo). Reactive inflammation of the lymph nodes No. XI (pNo). CALL YOUR DOCTOR WITH THIS REPORT!\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  }\n}\n```",
+  "input_tokens": 1024,
+  "output_tokens": 595,
+  "latency": 14.459923540998716,
+  "truncated": false
+}

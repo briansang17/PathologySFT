@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_8.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"squamous cell carcinoma\"}, \"primary_site\": {\"evidence\": \"esophagus\"}, \"histology\": {\"evidence\": \"squamous cell carcinoma\"}, \"histologic_subtype\": {\"evidence\": \"squamous cell carcinoma\"}, \"laterality\": {\"evidence\": \"abdominal\"}, \"tumor_size\": {\"evidence\": \"6.0 cm in greatest dimension\"}, \"histologic_grade\": {\"evidence\": \"grade II\"}, \"lymphovascular_invasion\": {\"evidence\": null}, \"perineural_invasion\": {\"evidence\": null}, \"margins\": {\"evidence\": null}, \"lymph_nodes_positive\": {\"evidence\": \"1 out of 1 examined\", \"status\": \"indeterminate\", \"value\": null}, \"lymph_nodes_examined\": {\"evidence\": \"lymph nodes examined: 1 out of 1 examined\", \"status\": \"present\", \"value\": null}, \"pathologic_stage\": {\"evidence\": null, \"status\": \"indeterminate\", \"value\": null}}",
+  "input_tokens": 485,
+  "output_tokens": 228,
+  "latency": 6.0380240000085905,
+  "truncated": false
+}

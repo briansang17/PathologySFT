@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga2_20.txt",
+    "stage": "greedy"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"evidence\": {\"cancer_type\": \"adenocarcinoma\", \"histologic_grade\": \"grade 2\", \"histologic_subtype\": \"adenocarcinoma\", \"histology\": \"adenocarcinoma\", \"laterality\": \"left colon\", \"lymph_nodes_examined\": \"lymph nodes, 30 positive out of 30 examined\", \"lymph_nodes_positive\": \"lymph nodes, 30 positive out of 30 examined\", \"lymphovascular_invasion\": \"absent\", \"margins\": \"margins uninvolved\", \"primary_site\": \"colon\", \"tumor_size\": \"6.0 cm in diameter\"}, \"histologic_grade\": {\"evidence\": \"grade 2\", \"status\": \"present\", \"value\": \"2\"}, \"histologic_subtype\": {\"evidence\": \"adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"histology\": {\"evidence\": \"adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"laterality\": {\"evidence\": \"left colon\", \"status\": \"present\", \"value\": \"left\"}, \"lymph_nodes_examined\": {\"evidence\": \"lymph nodes, 30 positive out of 30 examined\", \"status\": \"present\", \"value\": 30}, \"lymph_nodes_positive\": {\"evidence\": \"lymph nodes, 30 positive out of 30 examined\", \"status\": \"present\", \"value\": 30}, \"lymphovascular_invasion\": {\"evidence\": \"absent\", \"status\": \"absent\", \"value\": \"absent\"}, \"margins\": {\"evidence\": \"margins uninvolved\", \"status\": \"absent\", \"value\": \"uninvolved\"}, \"missing_fields\": [\"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"primary_site\": {\"evidence\": \"colon\", \"status\": \"present\", \"value\": \"colon\"}, \"tumor_size\": {\"evidence\": \"6.0 cm in diameter\", \"raw\": \"6.0 cm in diameter\", \"status\": \"present\", \"unit\": \"cm\", \"value\": 6.0}}",
+  "input_tokens": 812,
+  "output_tokens": 563,
+  "latency": 28.53926412499277,
+  "truncated": false
+}

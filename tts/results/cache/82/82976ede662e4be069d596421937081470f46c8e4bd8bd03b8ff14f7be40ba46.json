@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_16.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Poorly differentiated adenocarcinoma\",\n    \"evidence\": \"Microscopic description: Histologic grade: Poorly differentiated.\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"Right colon\",\n    \"evidence\": \"Gross Description: The bowel consists of 5 cm of distal small bowel and 15 cm of contiguous proximal colon.\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"Microscopic description: Histologic type: Adenocarcinoma.\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"Cancer type: right colon\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"unit\": \"cm\",\n    \"evidence\": \"Tumor mass extends through the full thickness of the bowel wall and into surrounding adipose tissue.\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"Poorly differentiated\",\n    \"evidence\": \"Microscopic description: Histologic grade: Poorly differentiated.\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": \"Distal margin: Negative.\"\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"pathologic_stage\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  }\n}\n```",
+  "input_tokens": 1408,
+  "output_tokens": 506,
+  "latency": 14.48051329201553,
+  "truncated": false
+}

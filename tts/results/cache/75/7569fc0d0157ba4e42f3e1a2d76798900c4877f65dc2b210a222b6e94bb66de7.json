@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga3_23.txt",
+    "stage": "greedy"
+  },
+  "text": "```json\n{\n  \"status\": \"unknown\",\n  \"tumor_size\": \"2.5 cm\",\n  \"histologic_type\": \"Adenocarcinoma\",\n  \"histologic_grade\": \"G2\",\n  \"pathologic_staging\": \"pT1b\",\n  \"prior_treatment\": \"No prior treatment\",\n  \"margins\": \"Proximal margin uninvolved by invasive carcinoma, Distal margin uninvolved by invasive carcinoma, Circumferential (adventitial) margin uninvolved by invasive carcinoma\",\n  \"angiolymphatic_invasion\": \"Absent\",\n  \"intestinal_metaplasia\": \"Barrett's esophagus\",\n  \"high_grade_dysplasia\": \"High grade dysplasia\"\n}\n```",
+  "input_tokens": 973,
+  "output_tokens": 162,
+  "latency": 10.639052374986932,
+  "truncated": false
+}

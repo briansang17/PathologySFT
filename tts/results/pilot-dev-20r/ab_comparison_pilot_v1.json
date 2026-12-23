@@ -1,0 +1,138 @@
+{
+  "experiment_a": "a0_greedy_pilot_v1",
+  "experiment_b": "b0_greedy_pilot_v1",
+  "split": "dev_pilot",
+  "prompt_a": "v1",
+  "prompt_b": "v1",
+  "overall_canonical_accuracy_paired_bootstrap": {
+    "metric_a": 0.475,
+    "metric_b": 0.38,
+    "diff_b_minus_a": -0.095,
+    "ci95_low": -0.175,
+    "ci95_high": -0.02,
+    "p_two_sided": 0.0148,
+    "n_clusters": 20
+  },
+  "overall_cell_mcnemar": {
+    "n_items": 200,
+    "a_only_correct": 53,
+    "b_only_correct": 34,
+    "discordant": 87,
+    "p_mcnemar_exact": 0.053003
+  },
+  "macro_f1_a": 0.517,
+  "macro_f1_b": 0.1281,
+  "macro_f1_diff_b_minus_a": -0.3889,
+  "per_field_mcnemar_with_bh_fdr": {
+    "histology": {
+      "acc_a": 0.6,
+      "acc_b": 0.6,
+      "diff_b_minus_a": 0.0,
+      "n_items": 20,
+      "a_only_correct": 2,
+      "b_only_correct": 2,
+      "discordant": 4,
+      "p_mcnemar_exact": 1.0,
+      "q_bh_fdr": 1.0
+    },
+    "laterality": {
+      "acc_a": 0.1,
+      "acc_b": 0.15,
+      "diff_b_minus_a": 0.05,
+      "n_items": 20,
+      "a_only_correct": 2,
+      "b_only_correct": 3,
+      "discordant": 5,
+      "p_mcnemar_exact": 1.0,
+      "q_bh_fdr": 1.0
+    },
+    "tumor_size": {
+      "acc_a": 0.35,
+      "acc_b": 0.35,
+      "diff_b_minus_a": 0.0,
+      "n_items": 20,
+      "a_only_correct": 6,
+      "b_only_correct": 6,
+      "discordant": 12,
+      "p_mcnemar_exact": 1.0,
+      "q_bh_fdr": 1.0
+    },
+    "histologic_grade": {
+      "acc_a": 0.7,
+      "acc_b": 0.1,
+      "diff_b_minus_a": -0.6,
+      "n_items": 20,
+      "a_only_correct": 12,
+      "b_only_correct": 0,
+      "discordant": 12,
+      "p_mcnemar_exact": 0.000488,
+      "q_bh_fdr": 0.00244
+    },
+    "lymphovascular_invasion": {
+      "acc_a": 0.55,
+      "acc_b": 0.45,
+      "diff_b_minus_a": -0.1,
+      "n_items": 20,
+      "a_only_correct": 5,
+      "b_only_correct": 3,
+      "discordant": 8,
+      "p_mcnemar_exact": 0.726562,
+      "q_bh_fdr": 1.0
+    },
+    "perineural_invasion": {
+      "acc_a": 0.7,
+      "acc_b": 0.8,
+      "diff_b_minus_a": 0.1,
+      "n_items": 20,
+      "a_only_correct": 3,
+      "b_only_correct": 5,
+      "discordant": 8,
+      "p_mcnemar_exact": 0.726562,
+      "q_bh_fdr": 1.0
+    },
+    "margins": {
+      "acc_a": 0.45,
+      "acc_b": 0.1,
+      "diff_b_minus_a": -0.35,
+      "n_items": 20,
+      "a_only_correct": 7,
+      "b_only_correct": 0,
+      "discordant": 7,
+      "p_mcnemar_exact": 0.015625,
+      "q_bh_fdr": 0.039062
+    },
+    "lymph_nodes_positive": {
+      "acc_a": 0.5,
+      "acc_b": 0.15,
+      "diff_b_minus_a": -0.35,
+      "n_items": 20,
+      "a_only_correct": 7,
+      "b_only_correct": 0,
+      "discordant": 7,
+      "p_mcnemar_exact": 0.015625,
+      "q_bh_fdr": 0.039062
+    },
+    "lymph_nodes_examined": {
+      "acc_a": 0.5,
+      "acc_b": 0.15,
+      "diff_b_minus_a": -0.35,
+      "n_items": 20,
+      "a_only_correct": 9,
+      "b_only_correct": 2,
+      "discordant": 11,
+      "p_mcnemar_exact": 0.06543,
+      "q_bh_fdr": 0.13086
+    },
+    "pathologic_stage": {
+      "acc_a": 0.3,
+      "acc_b": 0.95,
+      "diff_b_minus_a": 0.65,
+      "n_items": 20,
+      "a_only_correct": 0,
+      "b_only_correct": 13,
+      "discordant": 13,
+      "p_mcnemar_exact": 0.000244,
+      "q_bh_fdr": 0.00244
+    }
+  }
+}

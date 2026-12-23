@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga5_73.txt::r1",
+    "stage": "critic"
+  },
+  "text": "{\"evidence\": \"hepatocellular carcinoma\", \"status\": \"present\", \"value\": \"hepatocellular carcinoma\", \"unit\": null, \"tumor_size\": \"10.5 cm\", \"lymph_nodes_examined\": null, \"lymph_nodes_positive\": null, \"lymphovascular_invasion\": null, \"perineural_invasion\": null, \"margins\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"pathologic_stage\": null, \"",
+  "input_tokens": 591,
+  "output_tokens": 640,
+  "latency": 12.782793207967188,
+  "truncated": true
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_29.txt::chunk1",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"Stomach\",\n  \"primary_site\": \"Stomach\",\n  \"histology\": \"Exophytic, Ulcerative\",\n  \"histologic_subtype\": \"Exophytic, Ulcerative\",\n  \"laterality\": \"Proximal stomach and distal esophagus\",\n  \"tumor_size\": {\n    \"length\": \"4.8 cm\",\n    \"depth\": \"2.2 cm\"\n  },\n  \"histologic_grade\": null,\n  \"lymphovascular_invasion\": null,\n  \"perineural_invasion\": null,\n  \"margins\": {\n    \"proximal\": \"<1.0 cm\",\n    \"distal\": \"9.5 cm\",\n    \"radial\": \"1.2 cm\"\n  },\n  \"lymph_nodes_positive\": null,\n  \"lymph_nodes_examined\": \"Multiple perigastric lymph nodes\",\n  \"pathologic_stage\": null\n}\n```",
+  "input_tokens": 1054,
+  "output_tokens": 207,
+  "latency": 6.085100500029512,
+  "truncated": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_16.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Poorly differentiated adenocarcinoma\",\n    \"evidence\": \"Histologic type: Adenocarcinoma\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"Right colon\",\n    \"evidence\": \"GROSS DESCRIPTION: Received fresh in a container labeled 'right colon' is a previously opened portion of bowel, with a tan-pink smooth glistening serosal surface, and with adherent yellow adipose tissue.\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"The following template summarizes the findings in this case: Histologic type: Adenocarcinoma\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": \"None\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"The bowel consists of 5 cm of distal small bowel and 15 cm of contiguous proximal colon.\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"unit\": \"cm\",\n    \"evidence\": \"The tumor mass is grossly unremarkable, with a tan serosa, tan wall, and tan mucosa, without focal lesion.\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"Poorly differentiated\",\n    \"evidence\": \"Histologic grade: Poorly differentiated\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"Vascular invasion: Not definitively identified.\"\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": \"None\"\n  },\n  \"margins\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"The tumor is not near the radial margin.\"\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": \"Thirty-three lymph nodes are identified, and they are negative for malignancy.\"\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": \"Thirty-three lymph nodes are identified, and they are negative for malignancy.\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": \"Thirty-three lymph nodes are identified, and they are negative for malignancy.\"\n  }\n}\n```",
+  "input_tokens": 1408,
+  "output_tokens": 605,
+  "latency": 15.679504083003849,
+  "truncated": false
+}

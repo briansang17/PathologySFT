@@ -45,8 +45,8 @@ def main() -> None:
     sft.add_argument("--config", required=True)
     sft.add_argument("--execute", action="store_true")
 
-    dpo = sub.add_parser("train-dpo")
-    dpo.add_argument("--config", default="configs/dpo.yaml")
+    dpo = sub.add_parser("train-dpo", help="[DEPRECATED] Archived DPO trainer; see experiments/archived/dpo/WHY_NOT_USED.md.")
+    dpo.add_argument("--config", default="experiments/archived/dpo/dpo.yaml")
     dpo.add_argument("--phase", choices=["cache-reference", "train"], required=True)
     dpo.add_argument("--execute", action="store_true")
 

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga5_79.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"resection: Grade 2 hepatocellular carcinoma\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"right lobe liver\",\n    \"evidence\": \"Right lobe liver\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"HMB-45 immunostain, however, is also positive in neoplastic cells\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"HMB-45 immunostain, however, is also positive in neoplastic cells\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"Right lobe liver\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 8,\n    \"unit\": \"cm\",\n    \"evidence\": \"a well-circumscribed mass (8 X 6 X 6 cm)\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"2\",\n    \"evidence\": \"Grade 2 hepatocellular carcinoma\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"present\",\n    \"value\": \"present\",\n    \"evidence\": \"the closest surgical resection margin is at a distance of 2 mm\"\n  },\n  \"margins\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 0,\n    \"evidence\": \"No positive nodes identified\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  }\n}\n```",
+  "input_tokens": 1073,
+  "output_tokens": 519,
+  "latency": 17.38363091700012,
+  "truncated": false
+}

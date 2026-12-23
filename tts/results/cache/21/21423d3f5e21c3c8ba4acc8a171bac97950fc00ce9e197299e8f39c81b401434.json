@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga1_26.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"breast\",\n  \"primary_site\": \"left breast\",\n  \"histology\": \"infiltrating ductal carcinoma\",\n  \"histologic_subtype\": \"poorly differentiated\",\n  \"laterality\": \"left\",\n  \"tumor_size\": \"3.5 cm\",\n  \"histologic_grade\": \"poorly differentiated\",\n  \"lymphovascular_invasion\": \"absent\",\n  \"perineural_invasion\": \"absent\",\n  \"margins\": \"negative\",\n  \"lymph_nodes_positive\": \"0\",\n  \"lymph_nodes_examined\": \"10\"\n}\n```",
+  "input_tokens": 553,
+  "output_tokens": 138,
+  "latency": 3.8564851250266656,
+  "truncated": false
+}

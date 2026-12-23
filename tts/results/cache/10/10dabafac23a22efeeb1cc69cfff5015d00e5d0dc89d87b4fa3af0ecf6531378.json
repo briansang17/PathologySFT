@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_6.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma male differentiatum partim mucocellulare ventriculi\",\n    \"evidence\": \"Histopathological diagnosis\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"gastric body\",\n    \"evidence\": \"Clinical diagnosis\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma male differentiatum partim mucocellulare\",\n    \"evidence\": \"Histopathological diagnosis\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"mucocellulare\",\n    \"evidence\": \"Histopathological diagnosis\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"greater curvature\",\n    \"evidence\": \"Macroscopic description\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 6.0,\n    \"unit\": \"cm\",\n    \"evidence\": \"Macroscopic description\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"3\",\n    \"evidence\": \"Histopathological diagnosis\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"present\",\n    \"value\": 0,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"pT2b, pN2\",\n    \"evidence\": \"Histopathological diagnosis\"\n  }\n}\n```",
+  "input_tokens": 1215,
+  "output_tokens": 485,
+  "latency": 12.790126207983121,
+  "truncated": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga3_23.txt",
+    "stage": "greedy"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"ADENOCARCINOMA\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"evidence\": {\"cancer_type\": \"ADENOCARCINOMA\", \"histologic_grade\": \"GRADE 2\", \"histology\": \"ADENOCARCINOMA\", \"laterality\": \"ESOPHAGUS\", \"lymph_nodes_examined\": \"LYMPH NODES (0/21)\", \"lymph_nodes_positive\": \"LYMPH NODES (0/21)\", \"lymphovascular_invasion\": \"ANGIOLYMPHATIC INVASION: ABSOLUTELY NEGATIVE\", \"margins\": \"MARGINS OF RESECTION ARE NEGATIVE FOR TUMOR\", \"primary_site\": \"ESOPHAGUS\", \"tumor_size\": \"Greatest dimension: 2.5 cm\"}, \"histologic_grade\": {\"evidence\": \"GRADE 2\", \"status\": \"present\", \"value\": \"2\"}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histology\": {\"evidence\": \"ADENOCARCINOMA\", \"status\": \"present\", \"value\": \"ADENOCARCINOMA\"}, \"laterality\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"lymph_nodes_examined\": {\"evidence\": \"LYMPH NODES (0/21)\", \"status\": \"indeterminate\", \"value\": null}, \"lymph_nodes_positive\": {\"evidence\": \"LYMPH NODES (0/21)\", \"status\": \"indeterminate\", \"value\": null}, \"lymphovascular_invasion\": {\"evidence\": \"ANGIOLYMPHATIC INVASION: ABSOLUTELY NEGATIVE\", \"status\": \"absent\", \"value\": null}, \"margins\": {\"evidence\": \"MARGINS OF RESECTION ARE NEGATIVE FOR TUMOR\", \"status\": \"absent\", \"value\": null}, \"missing_fields\": [\"histologic_subtype\", \"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"primary_site\": {\"evidence\": \"ESOPHAGUS\", \"status\": \"indeterminate\", \"value\": null}, \"tumor_size\": {\"evidence\": \"Greatest dimension: 2.5 cm\", \"raw\": \"Greatest dimension: 2.5 cm\", \"status\": \"indeterminate\", \"unit\": null, \"value\": null}}",
+  "input_tokens": 973,
+  "output_tokens": 593,
+  "latency": 28.244674667017534,
+  "truncated": false
+}

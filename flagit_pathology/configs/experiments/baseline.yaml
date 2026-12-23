@@ -1,0 +1,12 @@
+experiment_id: E0_regex_baseline
+approach: regex
+schema: common
+seed: 42
+dataset:
+  manifest_path: ../data/processed/manifest.jsonl
+  splits_path: ../data/processed/splits.jsonl
+  max_train: 1200
+  max_eval: 400
+  patient_level_split: true
+  heldout_cancer_types: [THCA]
+output_dir: experiments/text_to_structured

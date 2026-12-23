@@ -33,9 +33,56 @@ def count_jsonl(path: Path) -> int:
     return sum(1 for _ in iter_jsonl(path))
 
 
+# Fallback key whitelist matching mlx-lm 0.32.2 CONFIG_DEFAULTS for CPU-only / headless validation.
+_FALLBACK_MLX_CONFIG_DEFAULTS = frozenset(
+    {
+        "model",
+        "train",
+        "fine_tune_type",
+        "optimizer",
+        "optimizer_config",
+        "data",
+        "seed",
+        "num_layers",
+        "batch_size",
+        "iters",
+        "val_batches",
+        "learning_rate",
+        "steps_per_report",
+        "steps_per_eval",
+        "resume_adapter_file",
+        "adapter_path",
+        "save_every",
+        "test",
+        "test_batches",
+        "max_seq_length",
+        "config",
+        "grad_checkpoint",
+        "grad_accumulation_steps",
+        "lr_schedule",
+        "lora_parameters",
+        "mask_prompt",
+        "report_to",
+        "project_name",
+        "clear_cache_threshold",
+    }
+)
+
+
+def _get_mlx_config_defaults() -> frozenset[str]:
+    if "mlx.core" not in sys.modules:
+        return _FALLBACK_MLX_CONFIG_DEFAULTS
+    try:
+        from mlx_lm.lora import CONFIG_DEFAULTS
+
+        return frozenset(CONFIG_DEFAULTS.keys())
+    except ImportError:
+        return _FALLBACK_MLX_CONFIG_DEFAULTS
+
+
 def build_mlx_config(config: dict) -> dict:
-    """Translate a PathologySFT config into mlx-lm  keys and compute iterations."""
-    from mlx_lm.lora import CONFIG_DEFAULTS
+    """Translate a PathologySFT config into mlx-lm keys and compute iterations."""
+    allowed_keys = _get_mlx_config_defaults()
 
     if "mlx" not in config:
         raise PipelineError("SFT config is missing the mlx block")
@@ -64,7 +111,7 @@ def build_mlx_config(config: dict) -> dict:
             "train": True,
         }
     )
-    unknown = sorted(key for key in mlx_config if key not in CONFIG_DEFAULTS)
+    unknown = sorted(key for key in mlx_config if key not in allowed_keys)
     if unknown:
         raise PipelineError(f"These keys are not in the installed mlx-lm CONFIG_DEFAULTS: {unknown}")
     mlx_config["_resolved"] = {

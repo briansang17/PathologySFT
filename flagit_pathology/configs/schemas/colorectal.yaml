@@ -1,0 +1,22 @@
+schema_id: colorectal
+version: "1.0.0"
+extends: common
+description: "Colorectal carcinoma schema extending the common ontology."
+variables:
+  msi_status:
+    description: "Microsatellite instability (MSI) or MMR status."
+    data_type: categorical
+    allowed_values: [MSI-H, MSI-L, MSS, dMMR, pMMR, indeterminate, pending]
+    normalization: uppercase_strip
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check]
+    priority_sections: [molecular_findings, immunohistochemistry, synoptic_report, final_diagnosis]
+
+  kras_status:
+    description: "KRAS mutation status."
+    data_type: categorical
+    allowed_values: [mutated, wild_type, indeterminate, pending]
+    normalization: lowercase_strip
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check]
+    priority_sections: [molecular_findings, synoptic_report, final_diagnosis]

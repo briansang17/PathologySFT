@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga1_26.txt",
+    "stage": "sample"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"INFILTRATING DUCTAL CARCINOMA\", \"status\": \"present\", \"value\": \"INFILTRATING DUCTAL CARCINOMA\"}, \"evidence\": {\"cancer_type\": \"INFILTRATING DUCTAL CARCINOMA\", \"histologic_grade\": \"GRADE 3\", \"histology\": \"POORLY DIFFERENTIATED\", \"laterality\": \"left\", \"lymph_nodes_examined\": \"LYMPH NODES: TEN (10)\", \"primary_site\": \"BREAST\", \"tumor_size\": \"3.5 cm in greatest dimension\"}, \"histologic_grade\": {\"evidence\": \"GRADE 3\", \"status\": \"present\", \"value\": \"GRADE 3\"}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histology\": {\"evidence\": \"INFILTRATING DUCTAL CARCINOMA\", \"status\": \"present\", \"value\": \"INFILTRATING DUCTAL CARCINOMA\"}, \"laterality\": {\"evidence\": \"LEFT BREAST\", \"status\": \"present\", \"value\": \"LEFT BREAST\"}, \"lymph_nodes_examined\": {\"evidence\": \"LYMPH NODES: TEN (10)\", \"status\": \"indeterminate\", \"value\": null}, \"lymphovascular_invasion\": {\"evidence\": null, \"status\": \"absent\", \"value\": null}, \"margins\": {\"evidence\": null, \"status\": \"indeterminate\", \"value\": null}, \"missing_fields\": [\"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"inferred_from_exam\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"primary_site\": {\"evidence\": \"BREAST\", \"status\": \"present\", \"value\": \"BREAST\"}, \"tumor_size\": {\"evidence\": \"3.5 cm in greatest dimension\", \"raw\": \"3.5 cm in greatest dimension\", \"status\": \"present\", \"unit\": \"cm\", \"value\": 3.5}}",
+  "input_tokens": 1349,
+  "output_tokens": 490,
+  "latency": 14.5446921249968,
+  "truncated": false
+}

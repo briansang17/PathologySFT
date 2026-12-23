@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga5_23.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"Moderately differentiated hepatocellular carcinoma\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"right lobe of the liver\",\n    \"evidence\": \"Right lobe of the liver\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"Metavir fibrosis score 1, Knodell histological activity index score 1, Ishak fibrosis score 1\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"nodular sclerosis\",\n    \"evidence\": \"LYP-03\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"RIGHT LIVER\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 22.5,\n    \"unit\": \"cm\",\n    \"evidence\": \"22.5 x 20.0 x 8.5 cm\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"3\",\n    \"evidence\": \"LYP-03\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 1,\n    \"evidence\": null\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"metastasis-free\",\n    \"evidence\": \"Resection margin is free of tumor\"\n  }\n}\n```",
+  "input_tokens": 1157,
+  "output_tokens": 501,
+  "latency": 23.493985417007934,
+  "truncated": false
+}

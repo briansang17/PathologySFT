@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_23.txt::r1",
+    "stage": "critic"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Adenocarcinoma\",\n    \"reason\": \"The evidence clearly states 'Adenocarcinoma' as the primary invasive tumor.\"\n  },\n  \"primary_site\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Gastroesophageal Junction\",\n    \"reason\": \"The evidence specifies 'Gastroesophageal Junction' as the location of the primary tumor.\"\n  },\n  \"histology\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Adenocarcinoma\",\n    \"reason\": \"The evidence confirms 'Adenocarcinoma' as the histological type.\"\n  },\n  \"histologic_subtype\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Well to Moderately Differentiated\",\n    \"reason\": \"The evidence describes 'Well to Moderately Differentiated' as the histologic subtype.\"\n  },\n  \"laterality\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"left\",\n    \"reason\": \"The evidence indicates 'left' as the laterality.\"\n  },\n  \"tumor_size\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"2.5 cm\",\n    \"reason\": \"The evidence specifies '2.5 cm' as the greatest tumor dimension.\"\n  },\n  \"histologic_grade\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"2\",\n    \"reason\": \"The evidence states '2' as the histologic grade.\"\n  },\n  \"lymphovascular_invasion\": {\n    \"verdict\": \"unsupported\",\n    \"suggested_status\": \"absent\",\n    \"suggested_value\": null,\n    \"reason\": \"The evidence explicitly states 'NEGATIVE FOR TUMOR', indicating absence of lymphovascular invasion.\"\n  },\n  \"perineural_invasion\": {\n    \"verdict\": \"unsupported\",\n    \"suggested_status\": \"absent\",\n    \"suggested_value\": null,\n    \"reason\": \"The evidence explicitly states 'NEGATIVE FOR TUMOR', indicating absence of perineural invasion.\"\n  },\n  \"margins\": {\n    \"verdict\": \"unsupported\",\n    \"suggested_status\": \"absent\",\n    \"suggested_value\": null,\n    \"reason\": \"The evidence explicitly states 'NEGATIVE FOR TUMOR', indicating absence of margins.\"\n  },\n  \"lymph_nodes_positive\": {\n    \"verdict\": \"unsupported\",\n    \"suggested_status\": \"absent\",\n    \"suggested_value\": null,\n    \"reason\": \"The evidence explicitly states 'NEGATIVE",
+  "input_tokens": 2164,
+  "output_tokens": 640,
+  "latency": 17.448496915982105,
+  "truncated": true
+}

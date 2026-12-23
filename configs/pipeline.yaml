@@ -1,0 +1,41 @@
+# Primary PathologySFT Pipeline Configuration (v3 — Apple M1 16 GB)
+# Entry point: python scripts/run_pipeline.py --config configs/pipeline.yaml
+project:
+  name: PathologySFT
+  version: "0.2.0"
+  active_pipeline: v3_cuetrim_compact
+  hardware_target: apple_m1_16gb_mlx
+
+paths:
+  raw_tcga_reports: data/raw/TCGA_Reports.csv.zip
+  raw_tcga242: data/raw/tcga242.zip
+  schema: data/schemas/pathology_extraction.schema.json
+  manifest: data/processed/manifest.jsonl
+  splits: data/processed/splits.jsonl
+  tcga242_split: data/splits/tcga242_split_v1.json
+  v3_dataset_dir: data/processed/v3/cuetrim_compact
+  adapters_dir: adapters/v3
+  results_dir: results/v3
+  evaluation_dir: evaluation
+
+configs:
+  data: configs/data/v3_cuetrim_compact.yaml
+  models: configs/models/slm_registry.yaml
+  training: configs/training/sft_v3_gemma3_1b.yaml
+  evaluation: configs/evaluation/v3_eval.yaml
+  round: configs/v3/round_v3.yaml
+
+stages:
+  prepare_data:
+    enabled: true
+    config: configs/v3/data_v3.yaml
+  train:
+    enabled: true
+    method: lora_sft   # DPO is archived in experiments/archived/dpo/
+    config: configs/v3/sft_v3_multitask_seed42.yaml
+  evaluate:
+    enabled: true
+    config: configs/v3/eval_v3.yaml
+    comprehensive_eval: true
+    error_analysis: true
+    split: dev         # Use dev for selection; pass --split final only for locked final evaluation

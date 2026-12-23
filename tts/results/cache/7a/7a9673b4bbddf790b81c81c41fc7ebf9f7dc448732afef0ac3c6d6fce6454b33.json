@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_18.txt",
+    "stage": "refinement"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Invasive moderately-differentiated colonic adenocarcinoma with mucinous differentiation\",\n    \"evidence\": \"Diagnosis: Colon, right and terminal ileum, resection: Invasive moderately-differentiated colonic adenocarcinoma with mucinous differentiation extending through the wall of the colon into the pericolonic fat.\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"Right colon\",\n    \"evidence\": \"GROSS DESCRIPTION: Received fresh for tissue procurement labeled 'right. colon'.\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma with mucinous differentiation\",\n    \"evidence\": \"Microscopic description: Histologic type: Adenocarcinoma with mucinous differentiation.\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"Mucinous differentiation\",\n    \"evidence\": \"Histologic grade: Moderately-differentiated.\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"Primary tumor (pT): Tumor invades through the muscularis propria into the pericolonic fat (pT3).\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": \"4.4 cm.\",\n    \"evidence\": \"Maximal thickness of 1.1 cm., grossly extending through the muscularis to within 0.1 cm. of the inked free serosal surface.\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"3\",\n    \"evidence\": \"Histologic grade: Moderately-differentiated.\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": \"24\",\n    \"evidence\": \"Twenty four mesenteric lymph nodes are negative for metastatic carcinoma (0/24).\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"INVASIVE MODERATELY-DIFFERENTIATED COLONIC ADENOCARCINOMA WITH MUCINOUS DIFFERENTIATION\",\n    \"evidence\": \"Diagnosis: Colon, right and terminal ileum, resection: Invasive moderately-differentiated colonic adenocarcinoma with mucinous differentiation extending through the wall of the colon into the pericolonic fat.\"\n  }\n}\n```",
+  "input_tokens": 1769,
+  "output_tokens": 680,
+  "latency": 35.48015108302934,
+  "truncated": false
+}

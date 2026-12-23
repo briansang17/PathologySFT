@@ -1,0 +1,4 @@
+Extract documented pathology findings as JSON only. Use unknown when a field is not stated, absent when explicitly negated, and indeterminate when conflicting. Include an exact evidence quote for every non-unknown field.
+
+Report ({section_name}):
+{report_text}

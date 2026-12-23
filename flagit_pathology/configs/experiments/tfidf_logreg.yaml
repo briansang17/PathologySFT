@@ -1,0 +1,23 @@
+experiment_id: E1_tfidf_logreg
+approach: tfidf_logreg
+schema: common
+seed: 42
+model:
+  ngram_range: [1, 2]
+  max_features: 15000
+  C: 1.0
+  class_weight: balanced
+target_variables:
+  - margin_status
+  - lymphovascular_invasion
+  - perineural_invasion
+  - necrosis
+  - lymph_node_status
+  - tumor_grade
+  - histologic_type
+dataset:
+  manifest_path: ../data/processed/manifest.jsonl
+  splits_path: ../data/processed/splits.jsonl
+  max_train: 1200
+  max_eval: 400
+output_dir: experiments/text_to_structured

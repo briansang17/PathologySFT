@@ -1,0 +1,31 @@
+schema_id: breast
+version: "1.0.0"
+extends: common
+description: "Breast carcinoma schema extending the common ontology."
+variables:
+  er_status:
+    description: "Estrogen receptor (ER) immunohistochemistry status."
+    data_type: categorical
+    allowed_values: [positive, negative, low_positive, equivocal, indeterminate]
+    normalization: lowercase_strip
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check]
+    priority_sections: [immunohistochemistry, synoptic_report, final_diagnosis]
+
+  pr_status:
+    description: "Progesterone receptor (PR) immunohistochemistry status."
+    data_type: categorical
+    allowed_values: [positive, negative, low_positive, equivocal, indeterminate]
+    normalization: lowercase_strip
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check]
+    priority_sections: [immunohistochemistry, synoptic_report, final_diagnosis]
+
+  her2_status:
+    description: "HER2/neu receptor status by IHC/FISH."
+    data_type: categorical
+    allowed_values: [positive, negative, equivocal, her2_low, indeterminate]
+    normalization: lowercase_strip
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check]
+    priority_sections: [immunohistochemistry, molecular_findings, synoptic_report, final_diagnosis]

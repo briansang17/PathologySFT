@@ -1,0 +1,13 @@
+experiment_id: E5_qwen_finetuned
+approach: llm
+backend: mlx
+model_name: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+adapter_path: ../adapters/v3/multitask_seed42
+prompt_version: structured_v1
+schema: common
+seed: 42
+generation:
+  max_tokens: 768
+  temperature: 0.0
+  batch_size: 1
+output_dir: experiments/text_to_structured

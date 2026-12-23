@@ -1,0 +1,126 @@
+{
+  "experiment_id": "b_s6_refine1_pilot_sft_native",
+  "timestamp_utc": "2026-12-20T21:26:38.367735+00:00",
+  "git": {
+    "commit": "a2b524ccac6a141b0408884b1d5d6e378d268f72",
+    "dirty": true
+  },
+  "hardware": {
+    "platform": "macOS-14.6.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python_version": "3.11.6",
+    "total_ram_gib": 16.0,
+    "available_ram_gib": 4.92,
+    "mlx_version": "0.32.5",
+    "mlx_lm_version": "0.32.2"
+  },
+  "model": {
+    "backend": "mlx",
+    "model_name": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "quantization": "4bit_g64",
+    "tokenizer_class": "TokenizerWrapper",
+    "adapter_state": {
+      "adapter_expected": true,
+      "lora_module_count": 56,
+      "lora_module_samples": [
+        "model.layers.27.mlp.up_proj",
+        "model.layers.27.mlp.down_proj",
+        "model.layers.27.mlp.gate_proj",
+        "model.layers.27.self_attn.o_proj",
+        "model.layers.27.self_attn.v_proj",
+        "model.layers.27.self_attn.k_proj",
+        "model.layers.27.self_attn.q_proj",
+        "model.layers.26.mlp.up_proj"
+      ],
+      "adapter_attached": true,
+      "adapter_path": "/Users/briansang/Desktop/pathology_text/results/mac_ablation_suite/_adapters/qwen25_15b/sft",
+      "weights_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+      "config_sha256": "a04541ce2b283f1d1d27389e037cd871739bf60272cf63c6f0ce39f41aa1fc00"
+    }
+  },
+  "prompt_sha256": "92763b0cf8e82d801b3f258c41c16e59d5d6650d49249a864b5ae85446d069ea",
+  "resolved_config_path": "/Users/briansang/Desktop/pathology_text/tts/results/pilot-tts-20r/b_s6_refine1_pilot_sft_native.resolved_config.yaml",
+  "resolved_config": {
+    "experiment_id": "b_s6_refine1_pilot_sft_native",
+    "description": "Model B + S6 (Iterative Self-Critique V3 + Targeted Revision, 1 round) on dev_pilot (v1_sft_native)",
+    "seed": 42,
+    "model": {
+      "backend": "mlx",
+      "label": "Model_B_PathologySFT",
+      "name": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+      "adapter_path": "results/mac_ablation_suite/_adapters/qwen25_15b/sft"
+    },
+    "dataset": {
+      "name": "tcga242",
+      "split": "dev_pilot",
+      "prompt_version": "v1_sft_native",
+      "schema_path": "configs/schemas/pathology_default.yaml",
+      "allow_final_split": false
+    },
+    "strategy": {
+      "name": "iterative_refinement",
+      "max_rounds": 1,
+      "use_llm_critic": true,
+      "apply_verifier_gate": true,
+      "max_new_tokens": 1280,
+      "repetition_penalty": 1.0,
+      "refine_repetition_penalty": 1.08
+    },
+    "output": {
+      "results_dir": "results/pilot-tts-20r",
+      "cache_dir": "results/cache",
+      "use_cache": true,
+      "resume": true,
+      "audit_sample_size": 30
+    }
+  },
+  "slice_counts": {
+    "n_examples": 20,
+    "n_unique_patients": 20
+  },
+  "example_ids": [
+    "tcga1_8.txt",
+    "tcga2_14.txt",
+    "tcga5_23.txt",
+    "tcga3_8.txt",
+    "tcga4_4.txt",
+    "tcga1_24.txt",
+    "tcga2_16.txt",
+    "tcga5_31.txt",
+    "tcga3_21.txt",
+    "tcga4_6.txt",
+    "tcga1_26.txt",
+    "tcga2_18.txt",
+    "tcga5_73.txt",
+    "tcga3_23.txt",
+    "tcga4_7.txt",
+    "tcga1_30.txt",
+    "tcga2_20.txt",
+    "tcga5_79.txt",
+    "tcga3_29.txt",
+    "tcga4_11.txt"
+  ],
+  "unique_patient_ids": [
+    "TCGA-5R-AA1C",
+    "TCGA-A2-A04W",
+    "TCGA-A2-A0CY",
+    "TCGA-A2-A0D0",
+    "TCGA-A2-A0D4",
+    "TCGA-A6-2684",
+    "TCGA-A6-2686",
+    "TCGA-A6-3808",
+    "TCGA-A6-3810",
+    "TCGA-BC-A10U",
+    "TCGA-D7-6519",
+    "TCGA-D7-6521",
+    "TCGA-D7-6522",
+    "TCGA-D7-6527",
+    "TCGA-DD-A39Z",
+    "TCGA-DD-A3A6",
+    "TCGA-IG-A50L",
+    "TCGA-IN-A6RO",
+    "TCGA-IN-A6RS",
+    "TCGA-JY-A6FG"
+  ]
+}

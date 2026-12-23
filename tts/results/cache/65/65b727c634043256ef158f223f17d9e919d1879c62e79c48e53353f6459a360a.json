@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga5_73.txt::r0",
+    "stage": "critic"
+  },
+  "text": "{\"evidence\": \"hepatocellular carcinoma\", \"status\": \"present\", \"value\": \"hepatocellular carcinoma\", \"unit\": null, \"tumor_size\": null, \"polarity\": \"present\", \"suggested_value\": null, \"verdict\": \"supported\", \"reason\": \"The statement is present, has the correct unit, is unambiguous, and is not contradictory\"}",
+  "input_tokens": 622,
+  "output_tokens": 84,
+  "latency": 3.292153291986324,
+  "truncated": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_29.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"squamous cell carcinoma\",\n  \"primary_site\": \"distal esophagus\",\n  \"histology\": \"squamous cell carcinoma\",\n  \"histologic_subtype\": \"well to moderately differentiated\",\n  \"laterality\": \"esophageal side\",\n  \"tumor_size\": \"17.0 cm\",\n  \"histologic_grade\": \"G2: Moderately differentiated\",\n  \"lymphovascular_invasion\": \"Absent\",\n  \"perineural_invasion\": \"Present\",\n  \"margins\": {\n    \"proximal_margin\": \"Uninvolved by invasive carcinoma\",\n    \"distal_margin\": \"Uninvolved by invasive carcinoma\",\n    \"circumferential_margin\": \"Uninvolved by invasive carcinoma\",\n    \"distance_of_invasive_carcinoma_from_closest_margin\": \"2.0 mm\"\n  },\n  \"lymph_nodes_positive\": 5,\n  \"lymph_nodes_examined\": 18,\n  \"pathologic_stage\": {\n    \"pT\": \"pT3\",\n    \"pN\": \"pN1b\",\n    \"number_of_lymph_nodes_examined\": 18,\n    \"number_of_lymph_nodes_involved\": 5\n  }\n}\n```",
+  "input_tokens": 827,
+  "output_tokens": 266,
+  "latency": 6.661790667043533,
+  "truncated": false
+}

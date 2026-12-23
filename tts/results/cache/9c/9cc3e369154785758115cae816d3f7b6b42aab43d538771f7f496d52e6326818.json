@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga1_26.txt::r0",
+    "stage": "critic"
+  },
+  "text": "{\"evidence\": \"INFILTRATING DUCTAL CARCINOMA\", \"status\": \"present\", \"unit\": null, \"polarity\": \"present\", \"value\": \"3.5 cm\", \"tumor_size\": \"greatest dimension\", \"histologic_grade\": \"POORLY DIFFERENTIATED\", \"histologic_subtype\": null, \"lymphovascular_invasion\": \"absent\", \"perineural_invasion\": \"absent\", \"margins\": \"negatively involved\", \"pathologic_stage\": \"pT2\", \"pathologic_stage\": \"pT2\", \"primary_site\": null, \"laterality\": null, \"axillary_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes_examined\": \"ten (10) lymph nodes negative\", \"lymph_nodes_positive\": \"ten (10) lymph nodes negative\", \"lymph_nodes",
+  "input_tokens": 1534,
+  "output_tokens": 640,
+  "latency": 44.01992049999535,
+  "truncated": true
+}

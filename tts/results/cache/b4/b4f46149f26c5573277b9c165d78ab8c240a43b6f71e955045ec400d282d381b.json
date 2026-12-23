@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga5_23.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Moderately differentiated hepatocellular carcinoma\",\n    \"evidence\": \"Resected tumor shows moderate differentiation with vascular invasion\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"Right lobe\",\n    \"evidence\": \"Right lobe of the liver was removed\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"The tumor cells show hepatocellular carcinoma features\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"carcinoma\",\n    \"evidence\": \"The tumor type is carcinoma\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"The right lobe of the liver was resected\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"unit\": \"cm\",\n    \"evidence\": \"Received fresh, is a right lobe of the liver 22.5 x 20.0 x 8.5 cm in dimensions\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"4\",\n    \"evidence\": \"Ishak fibrosis score 1 and Knodell histological activity index score 1 indicate a high-grade malignancy\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"\"\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": \"\"\n  },\n  \"margins\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": \"\"\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": \"\"\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": \"\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": \"\"\n  }\n}\n```",
+  "input_tokens": 1157,
+  "output_tokens": 507,
+  "latency": 23.184422291000374,
+  "truncated": false
+}

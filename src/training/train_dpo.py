@@ -1,15 +1,12 @@
-"""Memory-conscious DPO on one 4-bit MLX model.
+"""[DEPRECATED / ARCHIVED] Memory-conscious DPO on one 4-bit MLX model.
 
-mlx-lm 0.32.2 does not ship a DPO command. This trainer caches reference
-log-probabilities first, then optimizes the LoRA policy with the DPO loss.
-It will not fall back to supervised fine-tuning.
+DPO is archived and removed from the primary PathologySFT workflow because
+controlled Mac M1 ablations showed severe downstream regressions on both
+Gemma-3-1B and Qwen2.5-1.5B despite >98% training preference accuracy.
+See `experiments/archived/dpo/WHY_NOT_USED.md` for full evidence.
 
-The reference pass and the training pass are separate so only one model is
-resident. On a 16 GB machine the default context is 512 tokens.
-
-Example:
-    python -m training.train_dpo --config configs/dpo.yaml --phase cache-reference --execute
-    python -m training.train_dpo --config configs/dpo.yaml --phase train --execute
+This module is kept importable solely for historical reproducibility and
+existing unit tests (`tests/test_metrics_and_dpo.py`).
 """
 
 import json

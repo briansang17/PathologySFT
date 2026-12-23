@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga1_24.txt::chunk1",
+    "stage": "chunk"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"ADENOCARCINOMA\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"evidence\": {\"cancer_type\": \"ADENOCARCINOMA\", \"histology\": \"ADENOCARCINOMA\", \"laterality\": \"LEFT\", \"lymph_nodes_examined\": \"LYMPH NODE, LEFT SENTINEL, EXCISION\", \"lymph_nodes_positive\": \"LYMPH NODE, LEFT SENTINEL, EXCISION\", \"lymphovascular_invasion\": \"Lymph nodes negative for metastatic carcinoma\", \"primary_site\": \"BREAST\", \"tumor_size\": \"TUMOR SIZE: 3.5 cm\"}, \"histologic_grade\": {\"evidence\": null, \"status\": \"absent\", \"value\": null}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"absent\", \"value\": null}, \"histology\": {\"evidence\": \"ADENOCARCINOMA\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"laterality\": {\"evidence\": \"LEFT\", \"status\": \"present\", \"value\": \"left\"}, \"lymph_nodes_examined\": {\"evidence\": \"LYMPH NODE, LEFT SENTINEL, EXCISION\", \"status\": \"indeterminate\", \"value\": null}, \"lymph_nodes_positive\": {\"evidence\": \"LYMPH NODE, LEFT SENTINEL, EXCISION\", \"status\": \"indeterminate\", \"value\": null}, \"lymphovascular_invasion\": {\"evidence\": \"Lymph nodes negative for metastatic carcinoma\", \"status\": \"absent\", \"value\": null}, \"margins\": {\"evidence\": null, \"status\": \"absent\", \"value\": null}, \"missing_fields\": [\"histologic_subtype\", \"perineural_invasion\", \"margins\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"indeterminate\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"absent\", \"value\": null}, \"primary_site\": {\"evidence\": \"BREAST\", \"status\": \"indeterminate\", \"value\": null}, \"tumor_size\": {\"evidence\": \"TUMOR SIZE: 3.5 cm\", \"raw\": \"TUMOR SIZE: 3.5 cm\", \"status\": \"indeterminate\", \"unit\": null, \"value\": null}}",
+  "input_tokens": 307,
+  "output_tokens": 540,
+  "latency": 10.30064454197418,
+  "truncated": false
+}

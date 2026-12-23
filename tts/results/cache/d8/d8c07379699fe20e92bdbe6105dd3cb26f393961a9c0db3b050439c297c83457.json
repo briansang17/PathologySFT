@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_20.txt",
+    "stage": "greedy"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Colonic adenocarcinoma\",\n    \"evidence\": \"Colonic adenocarcinoma\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"sigmoid colon\",\n    \"evidence\": \"sigmoid colon\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Colonic adenocarcinoma\",\n    \"evidence\": \"Colonic adenocarcinoma\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"adenocarcinoma\",\n    \"evidence\": \"Colonic adenocarcinoma\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"right\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 6.0,\n    \"unit\": \"cm\",\n    \"evidence\": \"6 cm\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"2\",\n    \"evidence\": \"Grade 2 out of 3\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 30,\n    \"evidence\": \"30 lymph nodes\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"T3\",\n    \"evidence\": \"T3 NO\"\n  }\n}\n```",
+  "input_tokens": 1418,
+  "output_tokens": 469,
+  "latency": 26.53378741699271,
+  "truncated": false
+}

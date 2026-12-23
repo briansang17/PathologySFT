@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_4.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"Adenocarcinoma mucocellulare ventriculi\",\n  \"primary_site\": \"ventriculi\",\n  \"histology\": \"Mucocellular adenocarcinoma\",\n  \"histologic_subtype\": \"Mucocellular adenocarcinoma of the stomach\",\n  \"laterality\": \"ventriculi\",\n  \"tumor_size\": \"unknown\",\n  \"histologic_grade\": \"G3\",\n  \"lymphovascular_invasion\": \"Invasion via vessels\",\n  \"perineural_invasion\": \"unknown\",\n  \"margins\": \"free of neoplastic lesions\",\n  \"lymph_nodes_positive\": \"yes\",\n  \"lymph_nodes_examined\": \"yes\",\n  \"pathologic_stage\": \"pT2\"\n}\n```",
+  "input_tokens": 386,
+  "output_tokens": 175,
+  "latency": 4.017025750014,
+  "truncated": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga1_8.txt",
+    "stage": "refinement"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"APOCRINE CARCINOMA\",\n  \"primary_site\": \"right breast\",\n  \"histology\": \"apo-cytoid subtype\",\n  \"histologic_subtype\": \"apo-cytoid\",\n  \"laterality\": \"right\",\n  \"tumor_size\": \"4.5 cm\",\n  \"histologic_grade\": \"moderately differentiated\",\n  \"lymphovascular_invasion\": \"present\",\n  \"perineural_invasion\": \"absent\",\n  \"margins\": \"negative\",\n  \"lymph_nodes_positive\": \"one positive\",\n  \"lymph_nodes_examined\": \"18 examined\",\n  \"pathologic_stage\": \"pT2 NO (i+)\"\n}\n```",
+  "input_tokens": 3105,
+  "output_tokens": 159,
+  "latency": 11.950179249979556,
+  "truncated": false
+}

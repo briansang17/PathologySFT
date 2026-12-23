@@ -1,0 +1,10 @@
+Extract structured pathology findings documented in this `{section_name}` section of a pathology report as a single valid JSON object.
+
+Rules:
+- Return ONLY a JSON object with keys: `cancer_type`, `primary_site`, `histology`, `histologic_subtype`, `laterality`, `tumor_size`, `histologic_grade`, `lymphovascular_invasion`, `perineural_invasion`, `margins`, `lymph_nodes_positive`, `lymph_nodes_examined`, `pathologic_stage`.
+- If a field is NOT explicitly documented in this section chunk, set `"status": "unknown"`, `"value": null`, `"evidence": null`.
+- Never infer `"absent"` unless this section explicitly states a negative finding (e.g., margins uninvolved, invasion not identified, 0 positive nodes).
+- Copy `"evidence"` verbatim from this section chunk.
+
+Section ({section_name}):
+{report_text}

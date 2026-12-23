@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga3_23.txt::r1",
+    "stage": "critic"
+  },
+  "text": "{\"evidence\": \"Adenocarcinoma\", \"status\": \"present\", \"unit\": null, \"value\": \"adenocarcinoma\", \"clinical_context\": \"Adenocarcinoma\", \"primary_site\": \"gastroesophageal junction\", \"histology\": \"adenocarcinoma\", \"laterality\": \"left\", \"lymphovascular_invasion\": \"absent\", \"margins\": \"negatively free of tumor\", \"lymph_nodes_positive\": \"indeterminate\", \"lymph_nodes_examined\": \"indeterminate\", \"lymph_nodes_striking\": \"0/21\", \"lymph_nodes_positive\": \"indeterminate\", \"lymphovascular_invasion\": \"absent\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"pathologic_stage\": \"pT1BN0\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"pathologic_stage\": \"pT1BN0\", \"perineural_invasion\": \"absent\", \"",
+  "input_tokens": 1417,
+  "output_tokens": 640,
+  "latency": 14.634129250014666,
+  "truncated": true
+}

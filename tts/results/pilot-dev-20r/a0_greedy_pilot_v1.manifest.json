@@ -1,0 +1,113 @@
+{
+  "experiment_id": "a0_greedy_pilot_v1",
+  "timestamp_utc": "2026-12-20T17:32:47.658824+00:00",
+  "git": {
+    "commit": "2aac6c51ba9e9e9c522d6a7f0c60ed2b902d290b",
+    "dirty": true
+  },
+  "hardware": {
+    "platform": "macOS-14.6.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python_version": "3.11.6",
+    "total_ram_gib": 16.0,
+    "available_ram_gib": 3.49,
+    "mlx_version": "0.32.5",
+    "mlx_lm_version": "0.32.2"
+  },
+  "model": {
+    "backend": "mlx",
+    "model_name": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "quantization": "4bit_g64",
+    "tokenizer_class": "TokenizerWrapper",
+    "adapter_state": {
+      "adapter_expected": false,
+      "lora_module_count": 0,
+      "lora_module_samples": [],
+      "adapter_attached": false,
+      "adapter_path": null,
+      "weights_sha256": "NONE",
+      "config_sha256": "NONE"
+    }
+  },
+  "prompt_sha256": "871244a3a1ea7d48a412aa4255d468746b509c9cfe1980235776707d86fc3b12",
+  "resolved_config_path": "/Users/briansang/Desktop/pathology_text/tts/results/pilot-dev-20r/a0_greedy_pilot_v1.resolved_config.yaml",
+  "resolved_config": {
+    "experiment_id": "a0_greedy_pilot_v1",
+    "description": "Model A (Original Pretrained Qwen2.5-1.5B-Instruct-4bit) primary equal-prompt (v1) greedy pilot on dev_pilot (n=20)",
+    "seed": 42,
+    "model": {
+      "backend": "mlx",
+      "label": "Model_A_Pretrained",
+      "name": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+      "adapter_path": null
+    },
+    "dataset": {
+      "name": "tcga242",
+      "split": "dev_pilot",
+      "prompt_version": "v1",
+      "schema_path": "configs/schemas/pathology_default.yaml",
+      "allow_final_split": false
+    },
+    "strategy": {
+      "name": "greedy",
+      "max_new_tokens": 1280,
+      "repetition_penalty": 1.0
+    },
+    "output": {
+      "results_dir": "results/pilot-dev-20r",
+      "cache_dir": "results/cache",
+      "use_cache": true,
+      "resume": true,
+      "audit_sample_size": 30
+    }
+  },
+  "slice_counts": {
+    "n_examples": 20,
+    "n_unique_patients": 20
+  },
+  "example_ids": [
+    "tcga1_8.txt",
+    "tcga2_14.txt",
+    "tcga5_23.txt",
+    "tcga3_8.txt",
+    "tcga4_4.txt",
+    "tcga1_24.txt",
+    "tcga2_16.txt",
+    "tcga5_31.txt",
+    "tcga3_21.txt",
+    "tcga4_6.txt",
+    "tcga1_26.txt",
+    "tcga2_18.txt",
+    "tcga5_73.txt",
+    "tcga3_23.txt",
+    "tcga4_7.txt",
+    "tcga1_30.txt",
+    "tcga2_20.txt",
+    "tcga5_79.txt",
+    "tcga3_29.txt",
+    "tcga4_11.txt"
+  ],
+  "unique_patient_ids": [
+    "TCGA-5R-AA1C",
+    "TCGA-A2-A04W",
+    "TCGA-A2-A0CY",
+    "TCGA-A2-A0D0",
+    "TCGA-A2-A0D4",
+    "TCGA-A6-2684",
+    "TCGA-A6-2686",
+    "TCGA-A6-3808",
+    "TCGA-A6-3810",
+    "TCGA-BC-A10U",
+    "TCGA-D7-6519",
+    "TCGA-D7-6521",
+    "TCGA-D7-6522",
+    "TCGA-D7-6527",
+    "TCGA-DD-A39Z",
+    "TCGA-DD-A3A6",
+    "TCGA-IG-A50L",
+    "TCGA-IN-A6RO",
+    "TCGA-IN-A6RS",
+    "TCGA-JY-A6FG"
+  ]
+}

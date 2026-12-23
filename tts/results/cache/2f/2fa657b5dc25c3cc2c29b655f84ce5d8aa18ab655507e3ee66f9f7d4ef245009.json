@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga1_8.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n    \"cancer_type\": {\n        \"status\": \"present\",\n        \"value\": \"APOCRINE CARCINOMA\",\n        \"evidence\": \"NOTTINGHAM GRADE: MODERATELY DIFFERENTIATED (G2)\"\n    },\n    \"primary_site\": {\n        \"status\": \"present\",\n        \"value\": \"RIGHT BREAST\",\n        \"evidence\": \"SPECIMEN: A: RIGHT BREAST AND AXILLARY CONTENTS\"\n    },\n    \"histology\": {\n        \"status\": \"present\",\n        \"value\": \"APOCRINE CARCINOMA\",\n        \"evidence\": \"HISTOLOGIC SUBTYPE\"\n    },\n    \"histologic_subtype\": {\n        \"status\": \"present\",\n        \"value\": \"APOCRINE CARCINOMA\",\n        \"evidence\": \"HISTOLOGIC SUBTYPE\"\n    },\n    \"laterality\": {\n        \"status\": \"present\",\n        \"value\": \"right\",\n        \"evidence\": \"SPECIMEN: A: RIGHT BREAST AND AXILLARY CONTENTS\"\n    },\n    \"tumor_size\": {\n        \"status\": \"present\",\n        \"value\": 4.5,\n        \"unit\": \"CM\",\n        \"evidence\": \"TUMOR SIZE (GREATEST DIMENSION) : 4.5 CM (MEASURED GROSSLY; See. comment)\"\n    },\n    \"histologic_grade\": {\n        \"status\": \"present\",\n        \"value\": \"2\",\n        \"evidence\": \"NOTTINGHAM GRADE: MODERATELY DIFFERENTIATED (G2)\"\n    },\n    \"lymphovascular_invasion\": {\n        \"status\": \"present\",\n        \"value\": null,\n        \"evidence\": \"VENOUS / LYMPHATIC INVASION: PRESENT (A10,A14)\"\n    },\n    \"perineural_invasion\": {\n        \"status\": \"present\",\n        \"value\": null,\n        \"evidence\": \"COMMENT #2\"\n    },\n    \"margins\": {\n        \"status\": \"absent\",\n        \"value\": null,\n        \"evidence\": \"COMMENT #2\"\n    },\n    \"lymph_nodes_positive\": {\n        \"status\": \"absent\",\n        \"value\": null,\n        \"evidence\": \"COMMENT #2\"\n    },\n    \"lymph_nodes_examined\": {\n        \"status\": \"present\",\n        \"value\": 18,\n        \"evidence\": \"COMMENT #2\"\n    },\n    \"pathologic_stage\": {\n        \"status\": \"present\",\n        \"value\": \"pT2 NO (i+) MX\",\n        \"evidence\": \"PATHOLOGIC STAGE: pT2 NO (i+) MX (AJCC Stage II)\"\n    }\n}\n```",
+  "input_tokens": 2193,
+  "output_tokens": 599,
+  "latency": 28.242106792051345,
+  "truncated": false
+}

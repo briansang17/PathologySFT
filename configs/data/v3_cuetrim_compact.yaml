@@ -1,0 +1,8 @@
+# Unified pointer to active v3 data preparation config (CueTrim + Compact Targets)
+inherits: configs/v3/data_v3.yaml
+data_version: v3_cuetrim_compact
+manifest_path: data/processed/manifest.jsonl
+splits_path: data/processed/splits.jsonl
+tcga242_split_path: data/splits/tcga242_split_v1.json
+output_dir: data/processed/v3/cuetrim_compact
+schema_path: data/schemas/pathology_extraction.schema.json

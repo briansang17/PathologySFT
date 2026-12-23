@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_21.txt::chunk1",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"Adenocarcinoma\",\n  \"primary_site\": \"Esophagogastric junction\",\n  \"histology\": \"Adenocarcinoma\",\n  \"histologic_subtype\": \"G2\",\n  \"laterality\": \"Proximal and Distal\",\n  \"tumor_size\": {\n    \"greatest_dimension\": \"5 cm\",\n    \"additional_dimensions\": \"2.3 cm\"\n  },\n  \"histologic_grade\": \"G2\",\n  \"lymphovascular_invasion\": \"Absent\",\n  \"perineural_invasion\": null,\n  \"margins\": {\n    \"proximal_margin\": \"uninvolved by invasive carcinoma\",\n    \"distal_margin\": \"uninvolved by invasive carcinoma\",\n    \"circumferential_margin\": \"uninvolved by invasive carcinoma\"\n  },\n  \"lymph_nodes_positive\": null,\n  \"lymph_nodes_examined\": 22,\n  \"pathologic_stage\": \"pT1b\"\n}\n```",
+  "input_tokens": 671,
+  "output_tokens": 218,
+  "latency": 5.158473292016424,
+  "truncated": false
+}

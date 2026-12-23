@@ -1,0 +1,17 @@
+# Unified pointer to active v3 LoRA SFT training config (Mac M1 16 GB)
+# DPO is NOT used (archived in experiments/archived/dpo/WHY_NOT_USED.md).
+inherits: configs/v3/sft_v3_multitask_seed42.yaml
+method: lora_sft
+model: mlx-community/gemma-3-1b-it-qat-4bit
+data: data/processed/v3/cuetrim_compact
+adapter_path: adapters/v3/multitask_seed42
+result_dir: results/v3/runs/multitask_seed42
+hardware:
+  platform: apple_silicon_m1
+  unified_memory_gb: 16
+  batch_size: 1
+  grad_accumulation_steps: 4
+  max_seq_length: 1024
+  grad_checkpoint: true
+  lora_rank: 8
+  num_layers: 8

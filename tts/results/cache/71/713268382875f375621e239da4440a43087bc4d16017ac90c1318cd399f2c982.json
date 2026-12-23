@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga5_73.txt::r0",
+    "stage": "critic"
+  },
+  "text": "{\"evidence\": \"Lymphovascular invasion is not identified\", \"status\": \"absent\", \"value\": null, \"unit\": null, \"verdict\": \"unsupported\", \"suggested_value\": null, \"explanation\": \"The state is assigned only from the report.\", \"cancer_type\": \"hepatocellular carcinoma\", \"primary_site\": \"liver\", \"histology\": \"hepatocellular carcinoma\", \"laterality\": \"left\", \"tumor_size\": \"tumor size is 10.5 cm in greatest dimension\", \"histologic_grade\": \"Grade 2\", \"lymphovascular_invasion\": \"Lymphovascular invasion is not identified\", \"margins\": \"margins are uninvolved\"}",
+  "input_tokens": 778,
+  "output_tokens": 158,
+  "latency": 4.33738770801574,
+  "truncated": false
+}

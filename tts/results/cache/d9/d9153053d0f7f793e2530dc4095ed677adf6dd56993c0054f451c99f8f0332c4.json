@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga3_8.txt",
+    "stage": "greedy"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"Squamous cell carcinoma\", \"status\": \"present\", \"value\": \"squamous cell carcinoma\"}, \"evidence\": {\"cancer_type\": \"Squamous cell carcinoma\", \"histology\": \"Squamous cell carcinoma\", \"laterality\": \"Abdominal esophagus\", \"lymph_nodes_examined\": \"Lymph nodes: 1/1 positive for metastasis (Lymph node, groupvii 1/1)\", \"lymph_nodes_positive\": \"Lymph node, groupvii 1/1\", \"lymphovascular_invasion\": \"Lymphatic invasion: Not specified\", \"margins\": \"Margins: Not specified\", \"primary_site\": \"Esophagus\", \"tumor_size\": \"Tumor size: 6 x 3 X 0.7 cm\"}, \"histologic_grade\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histology\": {\"evidence\": \"Squamous cell carcinoma\", \"status\": \"present\", \"value\": \"squamous cell carcinoma\"}, \"laterality\": {\"evidence\": \"Abdominal esophagus\", \"status\": \"present\", \"value\": \"Abdominal\"}, \"lymph_nodes_examined\": {\"evidence\": \"Lymph nodes: 1/1 positive for metastasis (Lymph node, groupvii 1/1)\", \"status\": \"present\", \"value\": 1}, \"lymph_nodes_positive\": {\"evidence\": \"Lymph node, groupvii 1/1\", \"status\": \"present\", \"value\": 1}, \"lymphovascular_invasion\": {\"evidence\": \"Lymphatic invasion: Not specified\", \"status\": \"absent\", \"value\": null}, \"margins\": {\"evidence\": \"Margins: Not specified\", \"status\": \"absent\", \"value\": null}, \"missing_fields\": [\"histologic_subtype\", \"tumor_size\", \"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"primary_site\": {\"evidence\": \"Esophagus\", \"status\": \"present\", \"value\": \"esophagus\"}, \"tumor_size\": {\"evidence\": \"Tumor size: 6 x 3 X 0.7 cm\", \"raw\": \"Tumor size: 6 x 3 X 0.7 cm\", \"status\": \"present\", \"unit\": \"cm\", \"value\": 6.0}}",
+  "input_tokens": 493,
+  "output_tokens": 593,
+  "latency": 22.31657558400184,
+  "truncated": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga3_21.txt",
+    "stage": "sample"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"Adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"evidence\": {\"cancer_type\": \"Adenocarcinoma\", \"histology\": \"Adenocarcinoma\", \"laterality\": \"Esophagus\", \"lymph_nodes_examined\": \"22\", \"lymph_nodes_positive\": \"0\", \"primary_site\": \"Esophagogastric junction\", \"tumor_size\": \"Greatest dimension: 5.0 cm\"}, \"histologic_grade\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histology\": {\"evidence\": \"Adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"laterality\": {\"evidence\": \"Esophagus\", \"status\": \"present\", \"value\": \"Esophago\"}, \"lymph_nodes_examined\": {\"evidence\": \"22\", \"status\": \"present\", \"value\": 22}, \"lymph_nodes_positive\": {\"evidence\": \"0/9\", \"status\": \"absent\", \"value\": 0}, \"lymphovascular_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"margins\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"missing_fields\": [\"histologic_subtype\", \"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"primary_site\": {\"evidence\": \"Esophagogastric junction\", \"status\": \"present\", \"value\": \"Esophagogastric\"}, \"tumor_size\": {\"evidence\": \"Greatest dimension: 5.0 cm\", \"raw\": \"Greatest dimension: 5.0 cm\", \"status\": \"indeterminate\", \"unit\": null, \"value\": null}}",
+  "input_tokens": 1607,
+  "output_tokens": 478,
+  "latency": 14.179912082967348,
+  "truncated": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga3_21.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"adenocarcinoma\", \"histology\": \"adenocarcinoma\", \"laterality\": \"esophagus\", \"lymph_nodes_examined\": \"lymph nodes, perineural_invasion, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"primary_site\": \"esophagus\", \"tumor_size\": \"tumors larger than 1.0cm in diameter\"}, \"histologic_grade\": {\"evidence\": null, \"status\": \"indeterminate\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"histologic_subtype\": \"adenocarcinoma\", \"laterality\": \"esophagus\", \"lymphovascular_invasion\": \"Lymphatic invasion: explicitly absent\", \"margins\": \"margins: explicitly uninvolved\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"perineural_invasion\": \"Perineural invasion: explicitly absent\", \"margins\": \"margins: explicitly uninvolved\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT1BN0\", \"lymph_nodes_examined\": \"lymph nodes, pathologic_stage\", \"pathologic_stage\": \"pT",
+  "input_tokens": 1093,
+  "output_tokens": 960,
+  "latency": 20.12770204100525,
+  "truncated": true
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_21.txt",
+    "stage": "refinement"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"Adenocarcinoma, Moderately differentiated, SCM\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"Esophagogastric junction\",\n    \"evidence\": \"Esophagogastric junction (EGJ) region\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"Adenocarcinoma, Moderately differentiated, SCM\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"G2\",\n    \"evidence\": \"HISTOLOGIC GRADE: G2\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"The tumor comes within 0.2 cm of the radial/surgical resection margin\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 5.0,\n    \"evidence\": \"The 5.0cm present at the gastroesophageal junction\",\n    \"unit\": \"cm\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"2\",\n    \"evidence\": \"HISTOLOGIC GRADE: G2\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"present\",\n    \"value\": \"involved\",\n    \"evidence\": \"The tumor comes within 0.2 cm of the radial/surgical resection margin\"\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"absent\",\n    \"value\": 0,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 22,\n    \"evidence\": null\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"PT1B\",\n    \"evidence\": \"pT1b\"\n  }\n}\n```",
+  "input_tokens": 2434,
+  "output_tokens": 540,
+  "latency": 57.38078033301281,
+  "truncated": false
+}

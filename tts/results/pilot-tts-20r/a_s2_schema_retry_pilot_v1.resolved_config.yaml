@@ -1,0 +1,28 @@
+experiment_id: a_s2_schema_retry_pilot_v1
+description: Model A + S2 (Deterministic CompositeVerifier + 1 repair retry + abstention
+  gate) on dev_pilot (v1)
+seed: 42
+model:
+  backend: mlx
+  label: Model_A_Pretrained
+  name: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+  adapter_path: null
+dataset:
+  name: tcga242
+  split: dev_pilot
+  prompt_version: v1
+  schema_path: configs/schemas/pathology_default.yaml
+  allow_final_split: false
+strategy:
+  name: schema_retry
+  max_retries: 1
+  max_new_tokens: 1280
+  repetition_penalty: 1.0
+  retry_repetition_penalty: 1.08
+  apply_verifier_gate: true
+output:
+  results_dir: results/pilot-tts-20r
+  cache_dir: results/cache
+  use_cache: true
+  resume: true
+  audit_sample_size: 30

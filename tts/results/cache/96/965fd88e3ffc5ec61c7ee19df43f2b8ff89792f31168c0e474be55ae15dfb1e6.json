@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga2_16.txt::r0",
+    "stage": "critic"
+  },
+  "text": "{\"evidence\": \"Adenocarcinoma\", \"status\": \"present\", \"unit\": null, \"verdict\": \"supported\", \"value\": \"adenocarcinoma\", \"confidence\": \"high\", \"reason\": \"The statement is followed by the cancer_type, histology, histologic_subtype, histologic_grade, pathologic_stage, perineural_invasion, margins, lymph_nodes_positive, lymph_nodes_examined, pathologic_stage, pathologic_name, pathologic_tumor_size, pathologic_histologic_grade, pathologic_pathologic_stage, pathologic_perineural_invasion, pathologic_lymph_nodes_positive, pathologic_lymph_nodes_examined, pathologic_pathologic_stage, pathologic_pathologic_name, pathologic_tumor_size, pathologic_histologic_subtype, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic_biomarker, pathologic",
+  "input_tokens": 1223,
+  "output_tokens": 640,
+  "latency": 14.298875125008635,
+  "truncated": true
+}

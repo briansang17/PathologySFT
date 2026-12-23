@@ -1,0 +1,5582 @@
+{
+  "split": "final",
+  "n_cases_in_split": 119,
+  "systems": {
+    "gemma_base": {
+      "n_reports": 119,
+      "parse_validity_rate": 0.4958,
+      "primary": {
+        "balanced_accuracy": 0.3333,
+        "macro_f1": 0.1953,
+        "mean_per_category_macro_f1": 0.2161,
+        "verified_extraction_f1": 0.0,
+        "verified_extraction_f1_ci95": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "secondary": {
+        "micro_f1": 0.4143,
+        "weighted_f1": 0.2427,
+        "exact_match_accuracy": 0.4143,
+        "field_level_status_accuracy": 0.4143,
+        "field_level_status_accuracy_ci95": {
+          "mean": 0.4137,
+          "ci_low": 0.3889,
+          "ci_high": 0.4372
+        },
+        "per_status_class": {
+          "present": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "support": 508,
+            "tp": 0,
+            "fp": 0,
+            "fn": 508
+          },
+          "absent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "support": 189,
+            "tp": 0,
+            "fp": 0,
+            "fn": 189
+          },
+          "unknown": {
+            "precision": 0.4143,
+            "recall": 1.0,
+            "specificity": 0.0,
+            "f1": 0.5859,
+            "support": 493,
+            "tp": 493,
+            "fp": 697,
+            "fn": 0
+          }
+        },
+        "overall_confusion_matrix": {
+          "present": {
+            "present": 0,
+            "absent": 0,
+            "unknown": 508
+          },
+          "absent": {
+            "present": 0,
+            "absent": 0,
+            "unknown": 189
+          },
+          "unknown": {
+            "present": 0,
+            "absent": 0,
+            "unknown": 493
+          }
+        }
+      },
+      "extraction_specific": {
+        "numerical_extraction_accuracy": 0.0,
+        "categorical_extraction_accuracy": 0.0,
+        "evidence_grounding_rate": 0.0,
+        "unsupported_extraction_rate": 0.0,
+        "missing_value_accuracy": 1.0,
+        "negation_accuracy": 0.0,
+        "verified_precision": 0.0,
+        "verified_recall": 0.0
+      },
+      "per_category": {
+        "histologic_grade": {
+          "n_samples": 119,
+          "gold_known": 109,
+          "status_balanced_accuracy": 0.5,
+          "status_macro_f1": 0.0775,
+          "status_weighted_f1": 0.013,
+          "exact_match_accuracy": 0.084,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 109,
+              "tp": 0,
+              "fp": 0,
+              "fn": 109
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.084,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.155,
+              "support": 10,
+              "tp": 10,
+              "fp": 109,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 109
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 10
+            }
+          }
+        },
+        "tumor_size": {
+          "n_samples": 119,
+          "gold_known": 48,
+          "status_balanced_accuracy": 0.5,
+          "status_macro_f1": 0.3737,
+          "status_weighted_f1": 0.4459,
+          "exact_match_accuracy": 0.5966,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 48,
+              "tp": 0,
+              "fp": 0,
+              "fn": 48
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.5966,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.7474,
+              "support": 71,
+              "tp": 71,
+              "fp": 48,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 48
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 71
+            }
+          }
+        },
+        "lymph_nodes_positive": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.3333,
+          "status_macro_f1": 0.0918,
+          "status_weighted_f1": 0.044,
+          "exact_match_accuracy": 0.1597,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 57,
+              "tp": 0,
+              "fp": 0,
+              "fn": 57
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 43,
+              "tp": 0,
+              "fp": 0,
+              "fn": 43
+            },
+            "unknown": {
+              "precision": 0.1597,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.2754,
+              "support": 19,
+              "tp": 19,
+              "fp": 100,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 57
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 43
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 19
+            }
+          }
+        },
+        "lymph_nodes_examined": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.5,
+          "status_macro_f1": 0.1377,
+          "status_weighted_f1": 0.044,
+          "exact_match_accuracy": 0.1597,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 100,
+              "tp": 0,
+              "fp": 0,
+              "fn": 100
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.1597,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.2754,
+              "support": 19,
+              "tp": 19,
+              "fp": 100,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 100
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 19
+            }
+          }
+        },
+        "margins": {
+          "n_samples": 119,
+          "gold_known": 115,
+          "status_balanced_accuracy": 0.3333,
+          "status_macro_f1": 0.0217,
+          "status_weighted_f1": 0.0022,
+          "exact_match_accuracy": 0.0336,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 13,
+              "tp": 0,
+              "fp": 0,
+              "fn": 13
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 102,
+              "tp": 0,
+              "fp": 0,
+              "fn": 102
+            },
+            "unknown": {
+              "precision": 0.0336,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.065,
+              "support": 4,
+              "tp": 4,
+              "fp": 115,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 13
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 102
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 4
+            }
+          }
+        },
+        "lymphovascular_invasion": {
+          "n_samples": 119,
+          "gold_known": 64,
+          "status_balanced_accuracy": 0.3333,
+          "status_macro_f1": 0.2107,
+          "status_weighted_f1": 0.2922,
+          "exact_match_accuracy": 0.4622,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 27,
+              "tp": 0,
+              "fp": 0,
+              "fn": 27
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 37,
+              "tp": 0,
+              "fp": 0,
+              "fn": 37
+            },
+            "unknown": {
+              "precision": 0.4622,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.6322,
+              "support": 55,
+              "tp": 55,
+              "fp": 64,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 27
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 37
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 55
+            }
+          }
+        },
+        "perineural_invasion": {
+          "n_samples": 119,
+          "gold_known": 13,
+          "status_balanced_accuracy": 0.3333,
+          "status_macro_f1": 0.3141,
+          "status_weighted_f1": 0.8393,
+          "exact_match_accuracy": 0.8908,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 6,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 7,
+              "tp": 0,
+              "fp": 0,
+              "fn": 7
+            },
+            "unknown": {
+              "precision": 0.8908,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.9422,
+              "support": 106,
+              "tp": 106,
+              "fp": 13,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 6
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 7
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 106
+            }
+          }
+        },
+        "pathologic_stage": {
+          "n_samples": 119,
+          "gold_known": 5,
+          "status_balanced_accuracy": 0.5,
+          "status_macro_f1": 0.4893,
+          "status_weighted_f1": 0.9374,
+          "exact_match_accuracy": 0.958,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 5
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.958,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.9785,
+              "support": 114,
+              "tp": 114,
+              "fp": 5,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 5
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 114
+            }
+          }
+        },
+        "laterality": {
+          "n_samples": 119,
+          "gold_known": 24,
+          "status_balanced_accuracy": 0.5,
+          "status_macro_f1": 0.444,
+          "status_weighted_f1": 0.7088,
+          "exact_match_accuracy": 0.7983,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 24,
+              "tp": 0,
+              "fp": 0,
+              "fn": 24
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.7983,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.8879,
+              "support": 95,
+              "tp": 95,
+              "fp": 24,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 24
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 95
+            }
+          }
+        },
+        "histology": {
+          "n_samples": 119,
+          "gold_known": 119,
+          "status_balanced_accuracy": 0.0,
+          "status_macro_f1": 0.0,
+          "status_weighted_f1": 0.0,
+          "exact_match_accuracy": 0.0,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.0,
+              "f1": 0.0,
+              "support": 119,
+              "tp": 0,
+              "fp": 0,
+              "fn": 119
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 119,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 119
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            }
+          }
+        }
+      }
+    },
+    "e1_gemma3_ceoa": {
+      "n_reports": 119,
+      "parse_validity_rate": 0.8992,
+      "primary": {
+        "balanced_accuracy": 0.4759,
+        "macro_f1": 0.4736,
+        "mean_per_category_macro_f1": 0.4145,
+        "verified_extraction_f1": 0.2268,
+        "verified_extraction_f1_ci95": {
+          "mean": 0.2267,
+          "ci_low": 0.1818,
+          "ci_high": 0.2703
+        }
+      },
+      "secondary": {
+        "micro_f1": 0.4916,
+        "weighted_f1": 0.4793,
+        "exact_match_accuracy": 0.4345,
+        "field_level_status_accuracy": 0.4916,
+        "field_level_status_accuracy_ci95": {
+          "mean": 0.4916,
+          "ci_low": 0.4678,
+          "ci_high": 0.5149
+        },
+        "per_status_class": {
+          "present": {
+            "precision": 0.5903,
+            "recall": 0.3346,
+            "specificity": 0.827,
+            "f1": 0.4271,
+            "support": 508,
+            "tp": 170,
+            "fp": 118,
+            "fn": 338
+          },
+          "absent": {
+            "precision": 0.5,
+            "recall": 0.4074,
+            "specificity": 0.9231,
+            "f1": 0.449,
+            "support": 189,
+            "tp": 77,
+            "fp": 77,
+            "fn": 112
+          },
+          "unknown": {
+            "precision": 0.4519,
+            "recall": 0.6856,
+            "specificity": 0.4118,
+            "f1": 0.5447,
+            "support": 493,
+            "tp": 338,
+            "fp": 410,
+            "fn": 155
+          }
+        },
+        "overall_confusion_matrix": {
+          "present": {
+            "present": 170,
+            "absent": 36,
+            "unknown": 302
+          },
+          "absent": {
+            "present": 4,
+            "absent": 77,
+            "unknown": 108
+          },
+          "unknown": {
+            "present": 114,
+            "absent": 41,
+            "unknown": 338
+          }
+        }
+      },
+      "extraction_specific": {
+        "numerical_extraction_accuracy": 0.1492,
+        "categorical_extraction_accuracy": 0.3163,
+        "evidence_grounding_rate": 0.4751,
+        "unsupported_extraction_rate": 0.5249,
+        "missing_value_accuracy": 0.6856,
+        "negation_accuracy": 0.4074,
+        "verified_precision": 0.7121,
+        "verified_recall": 0.1349
+      },
+      "per_category": {
+        "histologic_grade": {
+          "n_samples": 119,
+          "gold_known": 109,
+          "status_balanced_accuracy": 0.4463,
+          "status_macro_f1": 0.2246,
+          "status_weighted_f1": 0.3005,
+          "exact_match_accuracy": 0.1765,
+          "known_value_accuracy": 0.1284,
+          "verified_precision": 0.7778,
+          "verified_recall": 0.0642,
+          "verified_f1": 0.1186,
+          "per_class": {
+            "present": {
+              "precision": 0.875,
+              "recall": 0.1927,
+              "specificity": 0.7,
+              "f1": 0.3158,
+              "support": 109,
+              "tp": 21,
+              "fp": 3,
+              "fn": 88
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.0737,
+              "recall": 0.7,
+              "specificity": 0.1927,
+              "f1": 0.1333,
+              "support": 10,
+              "tp": 7,
+              "fp": 88,
+              "fn": 3
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 21,
+              "absent": 0,
+              "unknown": 88
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 3,
+              "absent": 0,
+              "unknown": 7
+            }
+          }
+        },
+        "tumor_size": {
+          "n_samples": 119,
+          "gold_known": 48,
+          "status_balanced_accuracy": 0.6584,
+          "status_macro_f1": 0.6614,
+          "status_weighted_f1": 0.6801,
+          "exact_match_accuracy": 0.6134,
+          "known_value_accuracy": 0.3125,
+          "verified_precision": 0.5,
+          "verified_recall": 0.0625,
+          "verified_f1": 0.1111,
+          "per_class": {
+            "present": {
+              "precision": 0.6486,
+              "recall": 0.5,
+              "specificity": 0.8169,
+              "f1": 0.5647,
+              "support": 48,
+              "tp": 24,
+              "fp": 13,
+              "fn": 24
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.7073,
+              "recall": 0.8169,
+              "specificity": 0.5,
+              "f1": 0.7582,
+              "support": 71,
+              "tp": 58,
+              "fp": 24,
+              "fn": 13
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 24,
+              "absent": 0,
+              "unknown": 24
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 13,
+              "absent": 0,
+              "unknown": 58
+            }
+          }
+        },
+        "lymph_nodes_positive": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.3971,
+          "status_macro_f1": 0.2546,
+          "status_weighted_f1": 0.2275,
+          "exact_match_accuracy": 0.2521,
+          "known_value_accuracy": 0.14,
+          "verified_precision": 1.0,
+          "verified_recall": 0.04,
+          "verified_f1": 0.0769,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.0702,
+              "specificity": 1.0,
+              "f1": 0.1311,
+              "support": 57,
+              "tp": 4,
+              "fp": 0,
+              "fn": 53
+            },
+            "absent": {
+              "precision": 0.3636,
+              "recall": 0.2791,
+              "specificity": 0.7237,
+              "f1": 0.3158,
+              "support": 43,
+              "tp": 12,
+              "fp": 21,
+              "fn": 31
+            },
+            "unknown": {
+              "precision": 0.1951,
+              "recall": 0.8421,
+              "specificity": 0.34,
+              "f1": 0.3168,
+              "support": 19,
+              "tp": 16,
+              "fp": 66,
+              "fn": 3
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 4,
+              "absent": 18,
+              "unknown": 35
+            },
+            "absent": {
+              "present": 0,
+              "absent": 12,
+              "unknown": 31
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 3,
+              "unknown": 16
+            }
+          }
+        },
+        "lymph_nodes_examined": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.5184,
+          "status_macro_f1": 0.3762,
+          "status_weighted_f1": 0.4295,
+          "exact_match_accuracy": 0.1849,
+          "known_value_accuracy": 0.08,
+          "verified_precision": 1.0,
+          "verified_recall": 0.04,
+          "verified_f1": 0.0769,
+          "per_class": {
+            "present": {
+              "precision": 0.9375,
+              "recall": 0.3,
+              "specificity": 0.8947,
+              "f1": 0.4545,
+              "support": 100,
+              "tp": 30,
+              "fp": 2,
+              "fn": 70
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.8992,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 12,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.1867,
+              "recall": 0.7368,
+              "specificity": 0.39,
+              "f1": 0.2979,
+              "support": 19,
+              "tp": 14,
+              "fp": 61,
+              "fn": 5
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 30,
+              "absent": 9,
+              "unknown": 61
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 2,
+              "absent": 3,
+              "unknown": 14
+            }
+          }
+        },
+        "margins": {
+          "n_samples": 119,
+          "gold_known": 115,
+          "status_balanced_accuracy": 0.1438,
+          "status_macro_f1": 0.188,
+          "status_weighted_f1": 0.4835,
+          "exact_match_accuracy": 0.3697,
+          "known_value_accuracy": 0.3826,
+          "verified_precision": 1.0,
+          "verified_recall": 0.1391,
+          "verified_f1": 0.2443,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9811,
+              "f1": 0.0,
+              "support": 13,
+              "tp": 0,
+              "fp": 2,
+              "fn": 13
+            },
+            "absent": {
+              "precision": 0.8148,
+              "recall": 0.4314,
+              "specificity": 0.4118,
+              "f1": 0.5641,
+              "support": 102,
+              "tp": 44,
+              "fp": 10,
+              "fn": 58
+            },
+            "unknown": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.4522,
+              "f1": 0.0,
+              "support": 4,
+              "tp": 0,
+              "fp": 63,
+              "fn": 4
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 6,
+              "unknown": 7
+            },
+            "absent": {
+              "present": 2,
+              "absent": 44,
+              "unknown": 56
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 4,
+              "unknown": 0
+            }
+          }
+        },
+        "lymphovascular_invasion": {
+          "n_samples": 119,
+          "gold_known": 64,
+          "status_balanced_accuracy": 0.5045,
+          "status_macro_f1": 0.5123,
+          "status_weighted_f1": 0.5129,
+          "exact_match_accuracy": 0.5126,
+          "known_value_accuracy": 0.4844,
+          "verified_precision": 0.8667,
+          "verified_recall": 0.2031,
+          "verified_f1": 0.3291,
+          "per_class": {
+            "present": {
+              "precision": 0.5909,
+              "recall": 0.4815,
+              "specificity": 0.9022,
+              "f1": 0.5306,
+              "support": 27,
+              "tp": 13,
+              "fp": 9,
+              "fn": 14
+            },
+            "absent": {
+              "precision": 0.4737,
+              "recall": 0.4865,
+              "specificity": 0.7561,
+              "f1": 0.48,
+              "support": 37,
+              "tp": 18,
+              "fp": 20,
+              "fn": 19
+            },
+            "unknown": {
+              "precision": 0.5085,
+              "recall": 0.5455,
+              "specificity": 0.5469,
+              "f1": 0.5263,
+              "support": 55,
+              "tp": 30,
+              "fp": 29,
+              "fn": 25
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 13,
+              "absent": 2,
+              "unknown": 12
+            },
+            "absent": {
+              "present": 2,
+              "absent": 18,
+              "unknown": 17
+            },
+            "unknown": {
+              "present": 7,
+              "absent": 18,
+              "unknown": 30
+            }
+          }
+        },
+        "perineural_invasion": {
+          "n_samples": 119,
+          "gold_known": 13,
+          "status_balanced_accuracy": 0.4353,
+          "status_macro_f1": 0.385,
+          "status_weighted_f1": 0.8119,
+          "exact_match_accuracy": 0.8067,
+          "known_value_accuracy": 0.2308,
+          "verified_precision": 1.0,
+          "verified_recall": 0.0769,
+          "verified_f1": 0.1429,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9912,
+              "f1": 0.0,
+              "support": 6,
+              "tp": 0,
+              "fp": 1,
+              "fn": 6
+            },
+            "absent": {
+              "precision": 0.1875,
+              "recall": 0.4286,
+              "specificity": 0.8839,
+              "f1": 0.2609,
+              "support": 7,
+              "tp": 3,
+              "fp": 13,
+              "fn": 4
+            },
+            "unknown": {
+              "precision": 0.9118,
+              "recall": 0.8774,
+              "specificity": 0.3077,
+              "f1": 0.8942,
+              "support": 106,
+              "tp": 93,
+              "fp": 9,
+              "fn": 13
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 1,
+              "unknown": 5
+            },
+            "absent": {
+              "present": 0,
+              "absent": 3,
+              "unknown": 4
+            },
+            "unknown": {
+              "present": 1,
+              "absent": 12,
+              "unknown": 93
+            }
+          }
+        },
+        "pathologic_stage": {
+          "n_samples": 119,
+          "gold_known": 5,
+          "status_balanced_accuracy": 0.6035,
+          "status_macro_f1": 0.5116,
+          "status_weighted_f1": 0.8494,
+          "exact_match_accuracy": 0.7815,
+          "known_value_accuracy": 0.2,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.087,
+              "recall": 0.4,
+              "specificity": 0.8158,
+              "f1": 0.1429,
+              "support": 5,
+              "tp": 2,
+              "fp": 21,
+              "fn": 3
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9916,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.9684,
+              "recall": 0.807,
+              "specificity": 0.4,
+              "f1": 0.8804,
+              "support": 114,
+              "tp": 92,
+              "fp": 3,
+              "fn": 22
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 2,
+              "absent": 0,
+              "unknown": 3
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 21,
+              "absent": 1,
+              "unknown": 92
+            }
+          }
+        },
+        "laterality": {
+          "n_samples": 119,
+          "gold_known": 24,
+          "status_balanced_accuracy": 0.4598,
+          "status_macro_f1": 0.3536,
+          "status_weighted_f1": 0.3957,
+          "exact_match_accuracy": 0.3529,
+          "known_value_accuracy": 0.5833,
+          "verified_precision": 0.5455,
+          "verified_recall": 0.5,
+          "verified_f1": 0.5217,
+          "per_class": {
+            "present": {
+              "precision": 0.1829,
+              "recall": 0.625,
+              "specificity": 0.2947,
+              "f1": 0.283,
+              "support": 24,
+              "tp": 15,
+              "fp": 67,
+              "fn": 9
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.7568,
+              "recall": 0.2947,
+              "specificity": 0.625,
+              "f1": 0.4242,
+              "support": 95,
+              "tp": 28,
+              "fp": 9,
+              "fn": 67
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 15,
+              "absent": 0,
+              "unknown": 9
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 67,
+              "absent": 0,
+              "unknown": 28
+            }
+          }
+        },
+        "histology": {
+          "n_samples": 119,
+          "gold_known": 119,
+          "status_balanced_accuracy": 0.5126,
+          "status_macro_f1": 0.6778,
+          "status_weighted_f1": 0.6778,
+          "exact_match_accuracy": 0.2941,
+          "known_value_accuracy": 0.2941,
+          "verified_precision": 0.6182,
+          "verified_recall": 0.2857,
+          "verified_f1": 0.3908,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.5126,
+              "specificity": 0.0,
+              "f1": 0.6778,
+              "support": 119,
+              "tp": 61,
+              "fp": 0,
+              "fn": 58
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.5126,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 58,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 61,
+              "absent": 0,
+              "unknown": 58
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            }
+          }
+        }
+      }
+    },
+    "v2_multitask_seed42": {
+      "n_reports": 119,
+      "parse_validity_rate": 0.0168,
+      "primary": {
+        "balanced_accuracy": 0.334,
+        "macro_f1": 0.1968,
+        "mean_per_category_macro_f1": 0.2186,
+        "verified_extraction_f1": 0.0,
+        "verified_extraction_f1_ci95": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "secondary": {
+        "micro_f1": 0.4151,
+        "weighted_f1": 0.2447,
+        "exact_match_accuracy": 0.4151,
+        "field_level_status_accuracy": 0.4151,
+        "field_level_status_accuracy_ci95": {
+          "mean": 0.4145,
+          "ci_low": 0.389,
+          "ci_high": 0.4381
+        },
+        "per_status_class": {
+          "present": {
+            "precision": 0.5,
+            "recall": 0.002,
+            "specificity": 0.9985,
+            "f1": 0.0039,
+            "support": 508,
+            "tp": 1,
+            "fp": 1,
+            "fn": 507
+          },
+          "absent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "support": 189,
+            "tp": 0,
+            "fp": 0,
+            "fn": 189
+          },
+          "unknown": {
+            "precision": 0.415,
+            "recall": 1.0,
+            "specificity": 0.0029,
+            "f1": 0.5866,
+            "support": 493,
+            "tp": 493,
+            "fp": 695,
+            "fn": 0
+          }
+        },
+        "overall_confusion_matrix": {
+          "present": {
+            "present": 1,
+            "absent": 0,
+            "unknown": 507
+          },
+          "absent": {
+            "present": 1,
+            "absent": 0,
+            "unknown": 188
+          },
+          "unknown": {
+            "present": 0,
+            "absent": 0,
+            "unknown": 493
+          }
+        }
+      },
+      "extraction_specific": {
+        "numerical_extraction_accuracy": 0.0,
+        "categorical_extraction_accuracy": 0.0022,
+        "evidence_grounding_rate": 0.0,
+        "unsupported_extraction_rate": 1.0,
+        "missing_value_accuracy": 1.0,
+        "negation_accuracy": 0.0,
+        "verified_precision": 0.0,
+        "verified_recall": 0.0
+      },
+      "per_category": {
+        "histologic_grade": {
+          "n_samples": 119,
+          "gold_known": 109,
+          "status_balanced_accuracy": 0.5,
+          "status_macro_f1": 0.0775,
+          "status_weighted_f1": 0.013,
+          "exact_match_accuracy": 0.084,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 109,
+              "tp": 0,
+              "fp": 0,
+              "fn": 109
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.084,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.155,
+              "support": 10,
+              "tp": 10,
+              "fp": 109,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 109
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 10
+            }
+          }
+        },
+        "tumor_size": {
+          "n_samples": 119,
+          "gold_known": 48,
+          "status_balanced_accuracy": 0.5,
+          "status_macro_f1": 0.3737,
+          "status_weighted_f1": 0.4459,
+          "exact_match_accuracy": 0.5966,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 48,
+              "tp": 0,
+              "fp": 0,
+              "fn": 48
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.5966,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.7474,
+              "support": 71,
+              "tp": 71,
+              "fp": 48,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 48
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 71
+            }
+          }
+        },
+        "lymph_nodes_positive": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.3333,
+          "status_macro_f1": 0.0918,
+          "status_weighted_f1": 0.044,
+          "exact_match_accuracy": 0.1597,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 57,
+              "tp": 0,
+              "fp": 0,
+              "fn": 57
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 43,
+              "tp": 0,
+              "fp": 0,
+              "fn": 43
+            },
+            "unknown": {
+              "precision": 0.1597,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.2754,
+              "support": 19,
+              "tp": 19,
+              "fp": 100,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 57
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 43
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 19
+            }
+          }
+        },
+        "lymph_nodes_examined": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.5,
+          "status_macro_f1": 0.1377,
+          "status_weighted_f1": 0.044,
+          "exact_match_accuracy": 0.1597,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 100,
+              "tp": 0,
+              "fp": 0,
+              "fn": 100
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.1597,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.2754,
+              "support": 19,
+              "tp": 19,
+              "fp": 100,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 100
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 19
+            }
+          }
+        },
+        "margins": {
+          "n_samples": 119,
+          "gold_known": 115,
+          "status_balanced_accuracy": 0.3333,
+          "status_macro_f1": 0.0219,
+          "status_weighted_f1": 0.0022,
+          "exact_match_accuracy": 0.0336,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9906,
+              "f1": 0.0,
+              "support": 13,
+              "tp": 0,
+              "fp": 1,
+              "fn": 13
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 102,
+              "tp": 0,
+              "fp": 0,
+              "fn": 102
+            },
+            "unknown": {
+              "precision": 0.0339,
+              "recall": 1.0,
+              "specificity": 0.0087,
+              "f1": 0.0656,
+              "support": 4,
+              "tp": 4,
+              "fp": 114,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 13
+            },
+            "absent": {
+              "present": 1,
+              "absent": 0,
+              "unknown": 101
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 4
+            }
+          }
+        },
+        "lymphovascular_invasion": {
+          "n_samples": 119,
+          "gold_known": 64,
+          "status_balanced_accuracy": 0.3457,
+          "status_macro_f1": 0.2357,
+          "status_weighted_f1": 0.3101,
+          "exact_match_accuracy": 0.4706,
+          "known_value_accuracy": 0.0156,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.037,
+              "specificity": 1.0,
+              "f1": 0.0714,
+              "support": 27,
+              "tp": 1,
+              "fp": 0,
+              "fn": 26
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 37,
+              "tp": 0,
+              "fp": 0,
+              "fn": 37
+            },
+            "unknown": {
+              "precision": 0.4661,
+              "recall": 1.0,
+              "specificity": 0.0156,
+              "f1": 0.6358,
+              "support": 55,
+              "tp": 55,
+              "fp": 63,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 1,
+              "absent": 0,
+              "unknown": 26
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 37
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 55
+            }
+          }
+        },
+        "perineural_invasion": {
+          "n_samples": 119,
+          "gold_known": 13,
+          "status_balanced_accuracy": 0.3333,
+          "status_macro_f1": 0.3141,
+          "status_weighted_f1": 0.8393,
+          "exact_match_accuracy": 0.8908,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 6,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 7,
+              "tp": 0,
+              "fp": 0,
+              "fn": 7
+            },
+            "unknown": {
+              "precision": 0.8908,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.9422,
+              "support": 106,
+              "tp": 106,
+              "fp": 13,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 6
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 7
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 106
+            }
+          }
+        },
+        "pathologic_stage": {
+          "n_samples": 119,
+          "gold_known": 5,
+          "status_balanced_accuracy": 0.5,
+          "status_macro_f1": 0.4893,
+          "status_weighted_f1": 0.9374,
+          "exact_match_accuracy": 0.958,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 5
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.958,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.9785,
+              "support": 114,
+              "tp": 114,
+              "fp": 5,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 5
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 114
+            }
+          }
+        },
+        "laterality": {
+          "n_samples": 119,
+          "gold_known": 24,
+          "status_balanced_accuracy": 0.5,
+          "status_macro_f1": 0.444,
+          "status_weighted_f1": 0.7088,
+          "exact_match_accuracy": 0.7983,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 24,
+              "tp": 0,
+              "fp": 0,
+              "fn": 24
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.7983,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "f1": 0.8879,
+              "support": 95,
+              "tp": 95,
+              "fp": 24,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 24
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 95
+            }
+          }
+        },
+        "histology": {
+          "n_samples": 119,
+          "gold_known": 119,
+          "status_balanced_accuracy": 0.0,
+          "status_macro_f1": 0.0,
+          "status_weighted_f1": 0.0,
+          "exact_match_accuracy": 0.0,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.0,
+              "f1": 0.0,
+              "support": 119,
+              "tp": 0,
+              "fp": 0,
+              "fn": 119
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 119,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 119
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            }
+          }
+        }
+      }
+    },
+    "v3_seed42_greedy": {
+      "n_reports": 119,
+      "parse_validity_rate": 1.0,
+      "primary": {
+        "balanced_accuracy": 0.6095,
+        "macro_f1": 0.6334,
+        "mean_per_category_macro_f1": 0.5231,
+        "verified_extraction_f1": 0.3888,
+        "verified_extraction_f1_ci95": {
+          "mean": 0.3888,
+          "ci_low": 0.3461,
+          "ci_high": 0.4301
+        }
+      },
+      "secondary": {
+        "micro_f1": 0.6655,
+        "weighted_f1": 0.6559,
+        "exact_match_accuracy": 0.6143,
+        "field_level_status_accuracy": 0.6655,
+        "field_level_status_accuracy_ci95": {
+          "mean": 0.6657,
+          "ci_low": 0.6345,
+          "ci_high": 0.6975
+        },
+        "per_status_class": {
+          "present": {
+            "precision": 0.8631,
+            "recall": 0.5335,
+            "specificity": 0.937,
+            "f1": 0.6594,
+            "support": 508,
+            "tp": 271,
+            "fp": 43,
+            "fn": 237
+          },
+          "absent": {
+            "precision": 0.9359,
+            "recall": 0.3862,
+            "specificity": 0.995,
+            "f1": 0.5468,
+            "support": 189,
+            "tp": 73,
+            "fp": 5,
+            "fn": 116
+          },
+          "unknown": {
+            "precision": 0.5614,
+            "recall": 0.9087,
+            "specificity": 0.4978,
+            "f1": 0.694,
+            "support": 493,
+            "tp": 448,
+            "fp": 350,
+            "fn": 45
+          }
+        },
+        "overall_confusion_matrix": {
+          "present": {
+            "present": 271,
+            "absent": 2,
+            "unknown": 235
+          },
+          "absent": {
+            "present": 1,
+            "absent": 73,
+            "unknown": 115
+          },
+          "unknown": {
+            "present": 42,
+            "absent": 3,
+            "unknown": 448
+          }
+        }
+      },
+      "extraction_specific": {
+        "numerical_extraction_accuracy": 0.1411,
+        "categorical_extraction_accuracy": 0.5523,
+        "evidence_grounding_rate": 0.6429,
+        "unsupported_extraction_rate": 0.3571,
+        "missing_value_accuracy": 0.9087,
+        "negation_accuracy": 0.3862,
+        "verified_precision": 0.7735,
+        "verified_recall": 0.2597
+      },
+      "per_category": {
+        "histologic_grade": {
+          "n_samples": 119,
+          "gold_known": 109,
+          "status_balanced_accuracy": 0.522,
+          "status_macro_f1": 0.5091,
+          "status_weighted_f1": 0.818,
+          "exact_match_accuracy": 0.6891,
+          "known_value_accuracy": 0.7339,
+          "verified_precision": 0.8906,
+          "verified_recall": 0.5229,
+          "verified_f1": 0.659,
+          "per_class": {
+            "present": {
+              "precision": 0.92,
+              "recall": 0.844,
+              "specificity": 0.2,
+              "f1": 0.8804,
+              "support": 109,
+              "tp": 92,
+              "fp": 8,
+              "fn": 17
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.1053,
+              "recall": 0.2,
+              "specificity": 0.844,
+              "f1": 0.1379,
+              "support": 10,
+              "tp": 2,
+              "fp": 17,
+              "fn": 8
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 92,
+              "absent": 0,
+              "unknown": 17
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 8,
+              "absent": 0,
+              "unknown": 2
+            }
+          }
+        },
+        "tumor_size": {
+          "n_samples": 119,
+          "gold_known": 48,
+          "status_balanced_accuracy": 0.547,
+          "status_macro_f1": 0.5415,
+          "status_weighted_f1": 0.5698,
+          "exact_match_accuracy": 0.5546,
+          "known_value_accuracy": 0.25,
+          "verified_precision": 0.4667,
+          "verified_recall": 0.1458,
+          "verified_f1": 0.2222,
+          "per_class": {
+            "present": {
+              "precision": 0.4848,
+              "recall": 0.3333,
+              "specificity": 0.7606,
+              "f1": 0.3951,
+              "support": 48,
+              "tp": 16,
+              "fp": 17,
+              "fn": 32
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.6279,
+              "recall": 0.7606,
+              "specificity": 0.3333,
+              "f1": 0.6879,
+              "support": 71,
+              "tp": 54,
+              "fp": 32,
+              "fn": 17
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 16,
+              "absent": 0,
+              "unknown": 32
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 17,
+              "absent": 0,
+              "unknown": 54
+            }
+          }
+        },
+        "lymph_nodes_positive": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.4402,
+          "status_macro_f1": 0.2871,
+          "status_weighted_f1": 0.2799,
+          "exact_match_accuracy": 0.2689,
+          "known_value_accuracy": 0.13,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.1579,
+              "specificity": 1.0,
+              "f1": 0.2727,
+              "support": 57,
+              "tp": 9,
+              "fp": 0,
+              "fn": 48
+            },
+            "absent": {
+              "precision": 0.875,
+              "recall": 0.1628,
+              "specificity": 0.9868,
+              "f1": 0.2745,
+              "support": 43,
+              "tp": 7,
+              "fp": 1,
+              "fn": 36
+            },
+            "unknown": {
+              "precision": 0.1863,
+              "recall": 1.0,
+              "specificity": 0.17,
+              "f1": 0.314,
+              "support": 19,
+              "tp": 19,
+              "fp": 83,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 9,
+              "absent": 1,
+              "unknown": 47
+            },
+            "absent": {
+              "present": 0,
+              "absent": 7,
+              "unknown": 36
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 19
+            }
+          }
+        },
+        "lymph_nodes_examined": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.61,
+          "status_macro_f1": 0.3442,
+          "status_weighted_f1": 0.3554,
+          "exact_match_accuracy": 0.2437,
+          "known_value_accuracy": 0.1,
+          "verified_precision": 1.0,
+          "verified_recall": 0.04,
+          "verified_f1": 0.0769,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.22,
+              "specificity": 1.0,
+              "f1": 0.3607,
+              "support": 100,
+              "tp": 22,
+              "fp": 0,
+              "fn": 78
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.1959,
+              "recall": 1.0,
+              "specificity": 0.22,
+              "f1": 0.3276,
+              "support": 19,
+              "tp": 19,
+              "fp": 78,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 22,
+              "absent": 0,
+              "unknown": 78
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 19
+            }
+          }
+        },
+        "margins": {
+          "n_samples": 119,
+          "gold_known": 115,
+          "status_balanced_accuracy": 0.4869,
+          "status_macro_f1": 0.2445,
+          "status_weighted_f1": 0.5408,
+          "exact_match_accuracy": 0.4286,
+          "known_value_accuracy": 0.4087,
+          "verified_precision": 1.0,
+          "verified_recall": 0.1739,
+          "verified_f1": 0.2963,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 13,
+              "tp": 0,
+              "fp": 0,
+              "fn": 13
+            },
+            "absent": {
+              "precision": 0.9792,
+              "recall": 0.4608,
+              "specificity": 0.9412,
+              "f1": 0.6267,
+              "support": 102,
+              "tp": 47,
+              "fp": 1,
+              "fn": 55
+            },
+            "unknown": {
+              "precision": 0.0563,
+              "recall": 1.0,
+              "specificity": 0.4174,
+              "f1": 0.1067,
+              "support": 4,
+              "tp": 4,
+              "fp": 67,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 1,
+              "unknown": 12
+            },
+            "absent": {
+              "present": 0,
+              "absent": 47,
+              "unknown": 55
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 4
+            }
+          }
+        },
+        "lymphovascular_invasion": {
+          "n_samples": 119,
+          "gold_known": 64,
+          "status_balanced_accuracy": 0.5305,
+          "status_macro_f1": 0.5439,
+          "status_weighted_f1": 0.5794,
+          "exact_match_accuracy": 0.605,
+          "known_value_accuracy": 0.375,
+          "verified_precision": 0.6,
+          "verified_recall": 0.0938,
+          "verified_f1": 0.1622,
+          "per_class": {
+            "present": {
+              "precision": 0.5833,
+              "recall": 0.2593,
+              "specificity": 0.9457,
+              "f1": 0.359,
+              "support": 27,
+              "tp": 7,
+              "fp": 5,
+              "fn": 20
+            },
+            "absent": {
+              "precision": 0.85,
+              "recall": 0.4595,
+              "specificity": 0.9634,
+              "f1": 0.5965,
+              "support": 37,
+              "tp": 17,
+              "fp": 3,
+              "fn": 20
+            },
+            "unknown": {
+              "precision": 0.5517,
+              "recall": 0.8727,
+              "specificity": 0.3906,
+              "f1": 0.6761,
+              "support": 55,
+              "tp": 48,
+              "fp": 39,
+              "fn": 7
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 7,
+              "absent": 0,
+              "unknown": 20
+            },
+            "absent": {
+              "present": 1,
+              "absent": 17,
+              "unknown": 19
+            },
+            "unknown": {
+              "present": 4,
+              "absent": 3,
+              "unknown": 48
+            }
+          }
+        },
+        "perineural_invasion": {
+          "n_samples": 119,
+          "gold_known": 13,
+          "status_balanced_accuracy": 0.481,
+          "status_macro_f1": 0.5482,
+          "status_weighted_f1": 0.8851,
+          "exact_match_accuracy": 0.9076,
+          "known_value_accuracy": 0.2308,
+          "verified_precision": 1.0,
+          "verified_recall": 0.1538,
+          "verified_f1": 0.2667,
+          "per_class": {
+            "present": {
+              "precision": 0.5,
+              "recall": 0.1667,
+              "specificity": 0.9912,
+              "f1": 0.25,
+              "support": 6,
+              "tp": 1,
+              "fp": 1,
+              "fn": 5
+            },
+            "absent": {
+              "precision": 1.0,
+              "recall": 0.2857,
+              "specificity": 1.0,
+              "f1": 0.4444,
+              "support": 7,
+              "tp": 2,
+              "fp": 0,
+              "fn": 5
+            },
+            "unknown": {
+              "precision": 0.913,
+              "recall": 0.9906,
+              "specificity": 0.2308,
+              "f1": 0.9502,
+              "support": 106,
+              "tp": 105,
+              "fp": 10,
+              "fn": 1
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 1,
+              "absent": 0,
+              "unknown": 5
+            },
+            "absent": {
+              "present": 0,
+              "absent": 2,
+              "unknown": 5
+            },
+            "unknown": {
+              "present": 1,
+              "absent": 0,
+              "unknown": 105
+            }
+          }
+        },
+        "pathologic_stage": {
+          "n_samples": 119,
+          "gold_known": 5,
+          "status_balanced_accuracy": 0.4956,
+          "status_macro_f1": 0.487,
+          "status_weighted_f1": 0.9332,
+          "exact_match_accuracy": 0.9496,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9912,
+              "f1": 0.0,
+              "support": 5,
+              "tp": 0,
+              "fp": 1,
+              "fn": 5
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.9576,
+              "recall": 0.9912,
+              "specificity": 0.0,
+              "f1": 0.9741,
+              "support": 114,
+              "tp": 113,
+              "fp": 5,
+              "fn": 1
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 5
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 1,
+              "absent": 0,
+              "unknown": 113
+            }
+          }
+        },
+        "laterality": {
+          "n_samples": 119,
+          "gold_known": 24,
+          "status_balanced_accuracy": 0.7963,
+          "status_macro_f1": 0.7785,
+          "status_weighted_f1": 0.8529,
+          "exact_match_accuracy": 0.8403,
+          "known_value_accuracy": 0.6667,
+          "verified_precision": 0.5,
+          "verified_recall": 0.2917,
+          "verified_f1": 0.3684,
+          "per_class": {
+            "present": {
+              "precision": 0.6071,
+              "recall": 0.7083,
+              "specificity": 0.8842,
+              "f1": 0.6538,
+              "support": 24,
+              "tp": 17,
+              "fp": 11,
+              "fn": 7
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.9231,
+              "recall": 0.8842,
+              "specificity": 0.7083,
+              "f1": 0.9032,
+              "support": 95,
+              "tp": 84,
+              "fp": 7,
+              "fn": 11
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 17,
+              "absent": 0,
+              "unknown": 7
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 11,
+              "absent": 0,
+              "unknown": 84
+            }
+          }
+        },
+        "histology": {
+          "n_samples": 119,
+          "gold_known": 119,
+          "status_balanced_accuracy": 0.8992,
+          "status_macro_f1": 0.9469,
+          "status_weighted_f1": 0.9469,
+          "exact_match_accuracy": 0.6555,
+          "known_value_accuracy": 0.6555,
+          "verified_precision": 0.7573,
+          "verified_recall": 0.6555,
+          "verified_f1": 0.7027,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.8992,
+              "specificity": 0.0,
+              "f1": 0.9469,
+              "support": 119,
+              "tp": 107,
+              "fp": 0,
+              "fn": 12
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.8992,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 12,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 107,
+              "absent": 0,
+              "unknown": 12
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            }
+          }
+        }
+      }
+    },
+    "v3_seed42_vote5": {
+      "n_reports": 119,
+      "parse_validity_rate": 1.0,
+      "primary": {
+        "balanced_accuracy": 0.5606,
+        "macro_f1": 0.5735,
+        "mean_per_category_macro_f1": 0.4676,
+        "verified_extraction_f1": 0.487,
+        "verified_extraction_f1_ci95": {
+          "mean": 0.4871,
+          "ci_low": 0.4421,
+          "ci_high": 0.531
+        }
+      },
+      "secondary": {
+        "micro_f1": 0.6252,
+        "weighted_f1": 0.6037,
+        "exact_match_accuracy": 0.5992,
+        "field_level_status_accuracy": 0.6252,
+        "field_level_status_accuracy_ci95": {
+          "mean": 0.6249,
+          "ci_low": 0.5907,
+          "ci_high": 0.6583
+        },
+        "per_status_class": {
+          "present": {
+            "precision": 0.8988,
+            "recall": 0.437,
+            "specificity": 0.9633,
+            "f1": 0.5881,
+            "support": 508,
+            "tp": 222,
+            "fp": 25,
+            "fn": 286
+          },
+          "absent": {
+            "precision": 0.9344,
+            "recall": 0.3016,
+            "specificity": 0.996,
+            "f1": 0.456,
+            "support": 189,
+            "tp": 57,
+            "fp": 4,
+            "fn": 132
+          },
+          "unknown": {
+            "precision": 0.5272,
+            "recall": 0.9432,
+            "specificity": 0.4017,
+            "f1": 0.6764,
+            "support": 493,
+            "tp": 465,
+            "fp": 417,
+            "fn": 28
+          }
+        },
+        "overall_confusion_matrix": {
+          "present": {
+            "present": 222,
+            "absent": 1,
+            "unknown": 285
+          },
+          "absent": {
+            "present": 0,
+            "absent": 57,
+            "unknown": 132
+          },
+          "unknown": {
+            "present": 25,
+            "absent": 3,
+            "unknown": 465
+          }
+        }
+      },
+      "extraction_specific": {
+        "numerical_extraction_accuracy": 0.0927,
+        "categorical_extraction_accuracy": 0.5011,
+        "evidence_grounding_rate": 0.9351,
+        "unsupported_extraction_rate": 0.0649,
+        "missing_value_accuracy": 0.9432,
+        "negation_accuracy": 0.3016,
+        "verified_precision": 0.8073,
+        "verified_recall": 0.3486
+      },
+      "per_category": {
+        "histologic_grade": {
+          "n_samples": 119,
+          "gold_known": 109,
+          "status_balanced_accuracy": 0.7032,
+          "status_macro_f1": 0.5503,
+          "status_weighted_f1": 0.7703,
+          "exact_match_accuracy": 0.6723,
+          "known_value_accuracy": 0.6697,
+          "verified_precision": 0.92,
+          "verified_recall": 0.633,
+          "verified_f1": 0.75,
+          "per_class": {
+            "present": {
+              "precision": 0.9625,
+              "recall": 0.7064,
+              "specificity": 0.7,
+              "f1": 0.8148,
+              "support": 109,
+              "tp": 77,
+              "fp": 3,
+              "fn": 32
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.1795,
+              "recall": 0.7,
+              "specificity": 0.7064,
+              "f1": 0.2857,
+              "support": 10,
+              "tp": 7,
+              "fp": 32,
+              "fn": 3
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 77,
+              "absent": 0,
+              "unknown": 32
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 3,
+              "absent": 0,
+              "unknown": 7
+            }
+          }
+        },
+        "tumor_size": {
+          "n_samples": 119,
+          "gold_known": 48,
+          "status_balanced_accuracy": 0.52,
+          "status_macro_f1": 0.4815,
+          "status_weighted_f1": 0.527,
+          "exact_match_accuracy": 0.5798,
+          "known_value_accuracy": 0.1458,
+          "verified_precision": 0.4118,
+          "verified_recall": 0.1458,
+          "verified_f1": 0.2154,
+          "per_class": {
+            "present": {
+              "precision": 0.4706,
+              "recall": 0.1667,
+              "specificity": 0.8732,
+              "f1": 0.2462,
+              "support": 48,
+              "tp": 8,
+              "fp": 9,
+              "fn": 40
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.6078,
+              "recall": 0.8732,
+              "specificity": 0.1667,
+              "f1": 0.7168,
+              "support": 71,
+              "tp": 62,
+              "fp": 40,
+              "fn": 9
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 8,
+              "absent": 0,
+              "unknown": 40
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 9,
+              "absent": 0,
+              "unknown": 62
+            }
+          }
+        },
+        "lymph_nodes_positive": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.3879,
+          "status_macro_f1": 0.1958,
+          "status_weighted_f1": 0.1814,
+          "exact_match_accuracy": 0.2353,
+          "known_value_accuracy": 0.09,
+          "verified_precision": 0.9,
+          "verified_recall": 0.09,
+          "verified_f1": 0.1636,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.1404,
+              "specificity": 1.0,
+              "f1": 0.2462,
+              "support": 57,
+              "tp": 8,
+              "fp": 0,
+              "fn": 49
+            },
+            "absent": {
+              "precision": 0.5,
+              "recall": 0.0233,
+              "specificity": 0.9868,
+              "f1": 0.0444,
+              "support": 43,
+              "tp": 1,
+              "fp": 1,
+              "fn": 42
+            },
+            "unknown": {
+              "precision": 0.1743,
+              "recall": 1.0,
+              "specificity": 0.1,
+              "f1": 0.2969,
+              "support": 19,
+              "tp": 19,
+              "fp": 90,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 8,
+              "absent": 1,
+              "unknown": 48
+            },
+            "absent": {
+              "present": 0,
+              "absent": 1,
+              "unknown": 42
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 19
+            }
+          }
+        },
+        "lymph_nodes_examined": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.54,
+          "status_macro_f1": 0.2202,
+          "status_weighted_f1": 0.1711,
+          "exact_match_accuracy": 0.2185,
+          "known_value_accuracy": 0.07,
+          "verified_precision": 0.875,
+          "verified_recall": 0.07,
+          "verified_f1": 0.1296,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.08,
+              "specificity": 1.0,
+              "f1": 0.1481,
+              "support": 100,
+              "tp": 8,
+              "fp": 0,
+              "fn": 92
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.1712,
+              "recall": 1.0,
+              "specificity": 0.08,
+              "f1": 0.2923,
+              "support": 19,
+              "tp": 19,
+              "fp": 92,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 8,
+              "absent": 0,
+              "unknown": 92
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 19
+            }
+          }
+        },
+        "margins": {
+          "n_samples": 119,
+          "gold_known": 115,
+          "status_balanced_accuracy": 0.4706,
+          "status_macro_f1": 0.2274,
+          "status_weighted_f1": 0.5033,
+          "exact_match_accuracy": 0.3866,
+          "known_value_accuracy": 0.3652,
+          "verified_precision": 1.0,
+          "verified_recall": 0.3652,
+          "verified_f1": 0.535,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 13,
+              "tp": 0,
+              "fp": 0,
+              "fn": 13
+            },
+            "absent": {
+              "precision": 1.0,
+              "recall": 0.4118,
+              "specificity": 1.0,
+              "f1": 0.5833,
+              "support": 102,
+              "tp": 42,
+              "fp": 0,
+              "fn": 60
+            },
+            "unknown": {
+              "precision": 0.0519,
+              "recall": 1.0,
+              "specificity": 0.3652,
+              "f1": 0.0988,
+              "support": 4,
+              "tp": 4,
+              "fp": 73,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 13
+            },
+            "absent": {
+              "present": 0,
+              "absent": 42,
+              "unknown": 60
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 4
+            }
+          }
+        },
+        "lymphovascular_invasion": {
+          "n_samples": 119,
+          "gold_known": 64,
+          "status_balanced_accuracy": 0.4605,
+          "status_macro_f1": 0.4525,
+          "status_weighted_f1": 0.5006,
+          "exact_match_accuracy": 0.5546,
+          "known_value_accuracy": 0.25,
+          "verified_precision": 0.75,
+          "verified_recall": 0.2344,
+          "verified_f1": 0.3571,
+          "per_class": {
+            "present": {
+              "precision": 0.6667,
+              "recall": 0.1481,
+              "specificity": 0.9783,
+              "f1": 0.2424,
+              "support": 27,
+              "tp": 4,
+              "fp": 2,
+              "fn": 23
+            },
+            "absent": {
+              "precision": 0.8,
+              "recall": 0.3243,
+              "specificity": 0.9634,
+              "f1": 0.4615,
+              "support": 37,
+              "tp": 12,
+              "fp": 3,
+              "fn": 25
+            },
+            "unknown": {
+              "precision": 0.5102,
+              "recall": 0.9091,
+              "specificity": 0.25,
+              "f1": 0.6536,
+              "support": 55,
+              "tp": 50,
+              "fp": 48,
+              "fn": 5
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 4,
+              "absent": 0,
+              "unknown": 23
+            },
+            "absent": {
+              "present": 0,
+              "absent": 12,
+              "unknown": 25
+            },
+            "unknown": {
+              "present": 2,
+              "absent": 3,
+              "unknown": 50
+            }
+          }
+        },
+        "perineural_invasion": {
+          "n_samples": 119,
+          "gold_known": 13,
+          "status_balanced_accuracy": 0.4286,
+          "status_macro_f1": 0.465,
+          "status_weighted_f1": 0.873,
+          "exact_match_accuracy": 0.9076,
+          "known_value_accuracy": 0.1538,
+          "verified_precision": 1.0,
+          "verified_recall": 0.1538,
+          "verified_f1": 0.2667,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 6,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6
+            },
+            "absent": {
+              "precision": 1.0,
+              "recall": 0.2857,
+              "specificity": 1.0,
+              "f1": 0.4444,
+              "support": 7,
+              "tp": 2,
+              "fp": 0,
+              "fn": 5
+            },
+            "unknown": {
+              "precision": 0.906,
+              "recall": 1.0,
+              "specificity": 0.1538,
+              "f1": 0.9507,
+              "support": 106,
+              "tp": 106,
+              "fp": 11,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 6
+            },
+            "absent": {
+              "present": 0,
+              "absent": 2,
+              "unknown": 5
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 106
+            }
+          }
+        },
+        "pathologic_stage": {
+          "n_samples": 119,
+          "gold_known": 5,
+          "status_balanced_accuracy": 0.4956,
+          "status_macro_f1": 0.487,
+          "status_weighted_f1": 0.9332,
+          "exact_match_accuracy": 0.9496,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9912,
+              "f1": 0.0,
+              "support": 5,
+              "tp": 0,
+              "fp": 1,
+              "fn": 5
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.9576,
+              "recall": 0.9912,
+              "specificity": 0.0,
+              "f1": 0.9741,
+              "support": 114,
+              "tp": 113,
+              "fp": 5,
+              "fn": 1
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 5
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 1,
+              "absent": 0,
+              "unknown": 113
+            }
+          }
+        },
+        "laterality": {
+          "n_samples": 119,
+          "gold_known": 24,
+          "status_balanced_accuracy": 0.6349,
+          "status_macro_f1": 0.6452,
+          "status_weighted_f1": 0.7804,
+          "exact_match_accuracy": 0.7899,
+          "known_value_accuracy": 0.375,
+          "verified_precision": 0.5,
+          "verified_recall": 0.375,
+          "verified_f1": 0.4286,
+          "per_class": {
+            "present": {
+              "precision": 0.4737,
+              "recall": 0.375,
+              "specificity": 0.8947,
+              "f1": 0.4186,
+              "support": 24,
+              "tp": 9,
+              "fp": 10,
+              "fn": 15
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.85,
+              "recall": 0.8947,
+              "specificity": 0.375,
+              "f1": 0.8718,
+              "support": 95,
+              "tp": 85,
+              "fp": 15,
+              "fn": 10
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 9,
+              "absent": 0,
+              "unknown": 15
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 10,
+              "absent": 0,
+              "unknown": 85
+            }
+          }
+        },
+        "histology": {
+          "n_samples": 119,
+          "gold_known": 119,
+          "status_balanced_accuracy": 0.9076,
+          "status_macro_f1": 0.9515,
+          "status_weighted_f1": 0.9515,
+          "exact_match_accuracy": 0.6975,
+          "known_value_accuracy": 0.6975,
+          "verified_precision": 0.7685,
+          "verified_recall": 0.6975,
+          "verified_f1": 0.7313,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.9076,
+              "specificity": 0.0,
+              "f1": 0.9515,
+              "support": 119,
+              "tp": 108,
+              "fp": 0,
+              "fn": 11
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9076,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 11,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 108,
+              "absent": 0,
+              "unknown": 11
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            }
+          }
+        }
+      }
+    },
+    "v3_seed137_greedy": {
+      "n_reports": 119,
+      "parse_validity_rate": 1.0,
+      "primary": {
+        "balanced_accuracy": 0.646,
+        "macro_f1": 0.6724,
+        "mean_per_category_macro_f1": 0.5779,
+        "verified_extraction_f1": 0.4256,
+        "verified_extraction_f1_ci95": {
+          "mean": 0.4256,
+          "ci_low": 0.3822,
+          "ci_high": 0.4728
+        }
+      },
+      "secondary": {
+        "micro_f1": 0.695,
+        "weighted_f1": 0.6922,
+        "exact_match_accuracy": 0.6261,
+        "field_level_status_accuracy": 0.695,
+        "field_level_status_accuracy_ci95": {
+          "mean": 0.695,
+          "ci_low": 0.6692,
+          "ci_high": 0.7224
+        },
+        "per_status_class": {
+          "present": {
+            "precision": 0.8063,
+            "recall": 0.6555,
+            "specificity": 0.8827,
+            "f1": 0.7231,
+            "support": 508,
+            "tp": 333,
+            "fp": 80,
+            "fn": 175
+          },
+          "absent": {
+            "precision": 0.8687,
+            "recall": 0.455,
+            "specificity": 0.987,
+            "f1": 0.5972,
+            "support": 189,
+            "tp": 86,
+            "fp": 13,
+            "fn": 103
+          },
+          "unknown": {
+            "precision": 0.6018,
+            "recall": 0.8276,
+            "specificity": 0.6126,
+            "f1": 0.6968,
+            "support": 493,
+            "tp": 408,
+            "fp": 270,
+            "fn": 85
+          }
+        },
+        "overall_confusion_matrix": {
+          "present": {
+            "present": 333,
+            "absent": 5,
+            "unknown": 170
+          },
+          "absent": {
+            "present": 3,
+            "absent": 86,
+            "unknown": 100
+          },
+          "unknown": {
+            "present": 77,
+            "absent": 8,
+            "unknown": 408
+          }
+        }
+      },
+      "extraction_specific": {
+        "numerical_extraction_accuracy": 0.2177,
+        "categorical_extraction_accuracy": 0.6303,
+        "evidence_grounding_rate": 0.5977,
+        "unsupported_extraction_rate": 0.4023,
+        "missing_value_accuracy": 0.8276,
+        "negation_accuracy": 0.455,
+        "verified_precision": 0.7899,
+        "verified_recall": 0.2912
+      },
+      "per_category": {
+        "histologic_grade": {
+          "n_samples": 119,
+          "gold_known": 109,
+          "status_balanced_accuracy": 0.6041,
+          "status_macro_f1": 0.5909,
+          "status_weighted_f1": 0.8654,
+          "exact_match_accuracy": 0.6891,
+          "known_value_accuracy": 0.7248,
+          "verified_precision": 0.9667,
+          "verified_recall": 0.5321,
+          "verified_f1": 0.6864,
+          "per_class": {
+            "present": {
+              "precision": 0.934,
+              "recall": 0.9083,
+              "specificity": 0.3,
+              "f1": 0.9209,
+              "support": 109,
+              "tp": 99,
+              "fp": 7,
+              "fn": 10
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.2308,
+              "recall": 0.3,
+              "specificity": 0.9083,
+              "f1": 0.2609,
+              "support": 10,
+              "tp": 3,
+              "fp": 10,
+              "fn": 7
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 99,
+              "absent": 0,
+              "unknown": 10
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 7,
+              "absent": 0,
+              "unknown": 3
+            }
+          }
+        },
+        "tumor_size": {
+          "n_samples": 119,
+          "gold_known": 48,
+          "status_balanced_accuracy": 0.6223,
+          "status_macro_f1": 0.6165,
+          "status_weighted_f1": 0.6253,
+          "exact_match_accuracy": 0.563,
+          "known_value_accuracy": 0.4792,
+          "verified_precision": 0.4783,
+          "verified_recall": 0.2292,
+          "verified_f1": 0.3099,
+          "per_class": {
+            "present": {
+              "precision": 0.5263,
+              "recall": 0.625,
+              "specificity": 0.6197,
+              "f1": 0.5714,
+              "support": 48,
+              "tp": 30,
+              "fp": 27,
+              "fn": 18
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.7097,
+              "recall": 0.6197,
+              "specificity": 0.625,
+              "f1": 0.6617,
+              "support": 71,
+              "tp": 44,
+              "fp": 18,
+              "fn": 27
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 30,
+              "absent": 0,
+              "unknown": 18
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 27,
+              "absent": 0,
+              "unknown": 44
+            }
+          }
+        },
+        "lymph_nodes_positive": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.4889,
+          "status_macro_f1": 0.3581,
+          "status_weighted_f1": 0.3693,
+          "exact_match_accuracy": 0.3361,
+          "known_value_accuracy": 0.21,
+          "verified_precision": 1.0,
+          "verified_recall": 0.07,
+          "verified_f1": 0.1308,
+          "per_class": {
+            "present": {
+              "precision": 0.9412,
+              "recall": 0.2807,
+              "specificity": 0.9839,
+              "f1": 0.4324,
+              "support": 57,
+              "tp": 16,
+              "fp": 1,
+              "fn": 41
+            },
+            "absent": {
+              "precision": 0.7273,
+              "recall": 0.186,
+              "specificity": 0.9605,
+              "f1": 0.2963,
+              "support": 43,
+              "tp": 8,
+              "fp": 3,
+              "fn": 35
+            },
+            "unknown": {
+              "precision": 0.2088,
+              "recall": 1.0,
+              "specificity": 0.28,
+              "f1": 0.3455,
+              "support": 19,
+              "tp": 19,
+              "fp": 72,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 16,
+              "absent": 3,
+              "unknown": 38
+            },
+            "absent": {
+              "present": 1,
+              "absent": 8,
+              "unknown": 34
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 19
+            }
+          }
+        },
+        "lymph_nodes_examined": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.655,
+          "status_macro_f1": 0.4142,
+          "status_weighted_f1": 0.4544,
+          "exact_match_accuracy": 0.2437,
+          "known_value_accuracy": 0.1,
+          "verified_precision": 1.0,
+          "verified_recall": 0.02,
+          "verified_f1": 0.0392,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.31,
+              "specificity": 1.0,
+              "f1": 0.4733,
+              "support": 100,
+              "tp": 31,
+              "fp": 0,
+              "fn": 69
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.2159,
+              "recall": 1.0,
+              "specificity": 0.31,
+              "f1": 0.3551,
+              "support": 19,
+              "tp": 19,
+              "fp": 69,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 31,
+              "absent": 0,
+              "unknown": 69
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 19
+            }
+          }
+        },
+        "margins": {
+          "n_samples": 119,
+          "gold_known": 115,
+          "status_balanced_accuracy": 0.3399,
+          "status_macro_f1": 0.2431,
+          "status_weighted_f1": 0.5736,
+          "exact_match_accuracy": 0.4622,
+          "known_value_accuracy": 0.4609,
+          "verified_precision": 1.0,
+          "verified_recall": 0.1652,
+          "verified_f1": 0.2836,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9811,
+              "f1": 0.0,
+              "support": 13,
+              "tp": 0,
+              "fp": 2,
+              "fn": 13
+            },
+            "absent": {
+              "precision": 0.9298,
+              "recall": 0.5196,
+              "specificity": 0.7647,
+              "f1": 0.6667,
+              "support": 102,
+              "tp": 53,
+              "fp": 4,
+              "fn": 49
+            },
+            "unknown": {
+              "precision": 0.0333,
+              "recall": 0.5,
+              "specificity": 0.4957,
+              "f1": 0.0625,
+              "support": 4,
+              "tp": 2,
+              "fp": 58,
+              "fn": 2
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 2,
+              "unknown": 11
+            },
+            "absent": {
+              "present": 2,
+              "absent": 53,
+              "unknown": 47
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 2,
+              "unknown": 2
+            }
+          }
+        },
+        "lymphovascular_invasion": {
+          "n_samples": 119,
+          "gold_known": 64,
+          "status_balanced_accuracy": 0.6678,
+          "status_macro_f1": 0.6913,
+          "status_weighted_f1": 0.7021,
+          "exact_match_accuracy": 0.7059,
+          "known_value_accuracy": 0.5938,
+          "verified_precision": 0.8,
+          "verified_recall": 0.1875,
+          "verified_f1": 0.3038,
+          "per_class": {
+            "present": {
+              "precision": 0.7778,
+              "recall": 0.5185,
+              "specificity": 0.9565,
+              "f1": 0.6222,
+              "support": 27,
+              "tp": 14,
+              "fp": 4,
+              "fn": 13
+            },
+            "absent": {
+              "precision": 0.8276,
+              "recall": 0.6486,
+              "specificity": 0.939,
+              "f1": 0.7273,
+              "support": 37,
+              "tp": 24,
+              "fp": 5,
+              "fn": 13
+            },
+            "unknown": {
+              "precision": 0.6389,
+              "recall": 0.8364,
+              "specificity": 0.5938,
+              "f1": 0.7244,
+              "support": 55,
+              "tp": 46,
+              "fp": 26,
+              "fn": 9
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 14,
+              "absent": 0,
+              "unknown": 13
+            },
+            "absent": {
+              "present": 0,
+              "absent": 24,
+              "unknown": 13
+            },
+            "unknown": {
+              "present": 4,
+              "absent": 5,
+              "unknown": 46
+            }
+          }
+        },
+        "perineural_invasion": {
+          "n_samples": 119,
+          "gold_known": 13,
+          "status_balanced_accuracy": 0.643,
+          "status_macro_f1": 0.6109,
+          "status_weighted_f1": 0.8875,
+          "exact_match_accuracy": 0.8992,
+          "known_value_accuracy": 0.4615,
+          "verified_precision": 1.0,
+          "verified_recall": 0.0769,
+          "verified_f1": 0.1429,
+          "per_class": {
+            "present": {
+              "precision": 0.5556,
+              "recall": 0.8333,
+              "specificity": 0.9646,
+              "f1": 0.6667,
+              "support": 6,
+              "tp": 5,
+              "fp": 4,
+              "fn": 1
+            },
+            "absent": {
+              "precision": 0.5,
+              "recall": 0.1429,
+              "specificity": 0.9911,
+              "f1": 0.2222,
+              "support": 7,
+              "tp": 1,
+              "fp": 1,
+              "fn": 6
+            },
+            "unknown": {
+              "precision": 0.9352,
+              "recall": 0.9528,
+              "specificity": 0.4615,
+              "f1": 0.9439,
+              "support": 106,
+              "tp": 101,
+              "fp": 7,
+              "fn": 5
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 5,
+              "absent": 0,
+              "unknown": 1
+            },
+            "absent": {
+              "present": 0,
+              "absent": 1,
+              "unknown": 6
+            },
+            "unknown": {
+              "present": 4,
+              "absent": 1,
+              "unknown": 101
+            }
+          }
+        },
+        "pathologic_stage": {
+          "n_samples": 119,
+          "gold_known": 5,
+          "status_balanced_accuracy": 0.5868,
+          "status_macro_f1": 0.5958,
+          "status_weighted_f1": 0.938,
+          "exact_match_accuracy": 0.9412,
+          "known_value_accuracy": 0.2,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.25,
+              "recall": 0.2,
+              "specificity": 0.9737,
+              "f1": 0.2222,
+              "support": 5,
+              "tp": 1,
+              "fp": 3,
+              "fn": 4
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.9652,
+              "recall": 0.9737,
+              "specificity": 0.2,
+              "f1": 0.9694,
+              "support": 114,
+              "tp": 111,
+              "fp": 4,
+              "fn": 3
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 1,
+              "absent": 0,
+              "unknown": 4
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 3,
+              "absent": 0,
+              "unknown": 111
+            }
+          }
+        },
+        "laterality": {
+          "n_samples": 119,
+          "gold_known": 24,
+          "status_balanced_accuracy": 0.7899,
+          "status_macro_f1": 0.6758,
+          "status_weighted_f1": 0.7424,
+          "exact_match_accuracy": 0.7059,
+          "known_value_accuracy": 0.875,
+          "verified_precision": 0.44,
+          "verified_recall": 0.4583,
+          "verified_f1": 0.449,
+          "per_class": {
+            "present": {
+              "precision": 0.4074,
+              "recall": 0.9167,
+              "specificity": 0.6632,
+              "f1": 0.5641,
+              "support": 24,
+              "tp": 22,
+              "fp": 32,
+              "fn": 2
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.9692,
+              "recall": 0.6632,
+              "specificity": 0.9167,
+              "f1": 0.7875,
+              "support": 95,
+              "tp": 63,
+              "fp": 2,
+              "fn": 32
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 22,
+              "absent": 0,
+              "unknown": 2
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 32,
+              "absent": 0,
+              "unknown": 63
+            }
+          }
+        },
+        "histology": {
+          "n_samples": 119,
+          "gold_known": 119,
+          "status_balanced_accuracy": 0.9664,
+          "status_macro_f1": 0.9829,
+          "status_weighted_f1": 0.9829,
+          "exact_match_accuracy": 0.7143,
+          "known_value_accuracy": 0.7143,
+          "verified_precision": 0.781,
+          "verified_recall": 0.6891,
+          "verified_f1": 0.7321,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.9664,
+              "specificity": 0.0,
+              "f1": 0.9829,
+              "support": 119,
+              "tp": 115,
+              "fp": 0,
+              "fn": 4
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9664,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 4,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 115,
+              "absent": 0,
+              "unknown": 4
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            }
+          }
+        }
+      }
+    },
+    "v3_seed2026_greedy": {
+      "n_reports": 119,
+      "parse_validity_rate": 1.0,
+      "primary": {
+        "balanced_accuracy": 0.6307,
+        "macro_f1": 0.6552,
+        "mean_per_category_macro_f1": 0.5242,
+        "verified_extraction_f1": 0.4194,
+        "verified_extraction_f1_ci95": {
+          "mean": 0.4194,
+          "ci_low": 0.377,
+          "ci_high": 0.4618
+        }
+      },
+      "secondary": {
+        "micro_f1": 0.6773,
+        "weighted_f1": 0.6712,
+        "exact_match_accuracy": 0.621,
+        "field_level_status_accuracy": 0.6773,
+        "field_level_status_accuracy_ci95": {
+          "mean": 0.6773,
+          "ci_low": 0.6462,
+          "ci_high": 0.7075
+        },
+        "per_status_class": {
+          "present": {
+            "precision": 0.8593,
+            "recall": 0.5531,
+            "specificity": 0.9326,
+            "f1": 0.6731,
+            "support": 508,
+            "tp": 281,
+            "fp": 46,
+            "fn": 227
+          },
+          "absent": {
+            "precision": 0.8936,
+            "recall": 0.4444,
+            "specificity": 0.99,
+            "f1": 0.5936,
+            "support": 189,
+            "tp": 84,
+            "fp": 10,
+            "fn": 105
+          },
+          "unknown": {
+            "precision": 0.5735,
+            "recall": 0.8945,
+            "specificity": 0.5294,
+            "f1": 0.6989,
+            "support": 493,
+            "tp": 441,
+            "fp": 328,
+            "fn": 52
+          }
+        },
+        "overall_confusion_matrix": {
+          "present": {
+            "present": 281,
+            "absent": 4,
+            "unknown": 223
+          },
+          "absent": {
+            "present": 0,
+            "absent": 84,
+            "unknown": 105
+          },
+          "unknown": {
+            "present": 46,
+            "absent": 6,
+            "unknown": 441
+          }
+        }
+      },
+      "extraction_specific": {
+        "numerical_extraction_accuracy": 0.1411,
+        "categorical_extraction_accuracy": 0.5857,
+        "evidence_grounding_rate": 0.6603,
+        "unsupported_extraction_rate": 0.3397,
+        "missing_value_accuracy": 0.8945,
+        "negation_accuracy": 0.4444,
+        "verified_precision": 0.7897,
+        "verified_recall": 0.2855
+      },
+      "per_category": {
+        "histologic_grade": {
+          "n_samples": 119,
+          "gold_known": 109,
+          "status_balanced_accuracy": 0.5312,
+          "status_macro_f1": 0.5195,
+          "status_weighted_f1": 0.8286,
+          "exact_match_accuracy": 0.6975,
+          "known_value_accuracy": 0.7431,
+          "verified_precision": 0.9394,
+          "verified_recall": 0.5688,
+          "verified_f1": 0.7086,
+          "per_class": {
+            "present": {
+              "precision": 0.9216,
+              "recall": 0.8624,
+              "specificity": 0.2,
+              "f1": 0.891,
+              "support": 109,
+              "tp": 94,
+              "fp": 8,
+              "fn": 15
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.1176,
+              "recall": 0.2,
+              "specificity": 0.8624,
+              "f1": 0.1481,
+              "support": 10,
+              "tp": 2,
+              "fp": 15,
+              "fn": 8
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 94,
+              "absent": 0,
+              "unknown": 15
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 8,
+              "absent": 0,
+              "unknown": 2
+            }
+          }
+        },
+        "tumor_size": {
+          "n_samples": 119,
+          "gold_known": 48,
+          "status_balanced_accuracy": 0.6443,
+          "status_macro_f1": 0.6467,
+          "status_weighted_f1": 0.6651,
+          "exact_match_accuracy": 0.6218,
+          "known_value_accuracy": 0.375,
+          "verified_precision": 0.4545,
+          "verified_recall": 0.2083,
+          "verified_f1": 0.2857,
+          "per_class": {
+            "present": {
+              "precision": 0.6154,
+              "recall": 0.5,
+              "specificity": 0.7887,
+              "f1": 0.5517,
+              "support": 48,
+              "tp": 24,
+              "fp": 15,
+              "fn": 24
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.7,
+              "recall": 0.7887,
+              "specificity": 0.5,
+              "f1": 0.7417,
+              "support": 71,
+              "tp": 56,
+              "fp": 24,
+              "fn": 15
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 24,
+              "absent": 0,
+              "unknown": 24
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 15,
+              "absent": 0,
+              "unknown": 56
+            }
+          }
+        },
+        "lymph_nodes_positive": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.4402,
+          "status_macro_f1": 0.2871,
+          "status_weighted_f1": 0.2799,
+          "exact_match_accuracy": 0.2689,
+          "known_value_accuracy": 0.13,
+          "verified_precision": 1.0,
+          "verified_recall": 0.04,
+          "verified_f1": 0.0769,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.1579,
+              "specificity": 1.0,
+              "f1": 0.2727,
+              "support": 57,
+              "tp": 9,
+              "fp": 0,
+              "fn": 48
+            },
+            "absent": {
+              "precision": 0.875,
+              "recall": 0.1628,
+              "specificity": 0.9868,
+              "f1": 0.2745,
+              "support": 43,
+              "tp": 7,
+              "fp": 1,
+              "fn": 36
+            },
+            "unknown": {
+              "precision": 0.1863,
+              "recall": 1.0,
+              "specificity": 0.17,
+              "f1": 0.314,
+              "support": 19,
+              "tp": 19,
+              "fp": 83,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 9,
+              "absent": 1,
+              "unknown": 47
+            },
+            "absent": {
+              "present": 0,
+              "absent": 7,
+              "unknown": 36
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 19
+            }
+          }
+        },
+        "lymph_nodes_examined": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.585,
+          "status_macro_f1": 0.3023,
+          "status_weighted_f1": 0.2943,
+          "exact_match_accuracy": 0.1933,
+          "known_value_accuracy": 0.04,
+          "verified_precision": 1.0,
+          "verified_recall": 0.01,
+          "verified_f1": 0.0198,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.17,
+              "specificity": 1.0,
+              "f1": 0.2906,
+              "support": 100,
+              "tp": 17,
+              "fp": 0,
+              "fn": 83
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.1863,
+              "recall": 1.0,
+              "specificity": 0.17,
+              "f1": 0.314,
+              "support": 19,
+              "tp": 19,
+              "fp": 83,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 17,
+              "absent": 0,
+              "unknown": 83
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 19
+            }
+          }
+        },
+        "margins": {
+          "n_samples": 119,
+          "gold_known": 115,
+          "status_balanced_accuracy": 0.433,
+          "status_macro_f1": 0.2622,
+          "status_weighted_f1": 0.5958,
+          "exact_match_accuracy": 0.4958,
+          "known_value_accuracy": 0.487,
+          "verified_precision": 1.0,
+          "verified_recall": 0.2,
+          "verified_f1": 0.3333,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 13,
+              "tp": 0,
+              "fp": 0,
+              "fn": 13
+            },
+            "absent": {
+              "precision": 0.9333,
+              "recall": 0.549,
+              "specificity": 0.7647,
+              "f1": 0.6914,
+              "support": 102,
+              "tp": 56,
+              "fp": 4,
+              "fn": 46
+            },
+            "unknown": {
+              "precision": 0.0508,
+              "recall": 0.75,
+              "specificity": 0.513,
+              "f1": 0.0952,
+              "support": 4,
+              "tp": 3,
+              "fp": 56,
+              "fn": 1
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 3,
+              "unknown": 10
+            },
+            "absent": {
+              "present": 0,
+              "absent": 56,
+              "unknown": 46
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 1,
+              "unknown": 3
+            }
+          }
+        },
+        "lymphovascular_invasion": {
+          "n_samples": 119,
+          "gold_known": 64,
+          "status_balanced_accuracy": 0.5207,
+          "status_macro_f1": 0.5267,
+          "status_weighted_f1": 0.5673,
+          "exact_match_accuracy": 0.5966,
+          "known_value_accuracy": 0.3906,
+          "verified_precision": 0.6667,
+          "verified_recall": 0.0938,
+          "verified_f1": 0.1644,
+          "per_class": {
+            "present": {
+              "precision": 0.5556,
+              "recall": 0.1852,
+              "specificity": 0.9565,
+              "f1": 0.2778,
+              "support": 27,
+              "tp": 5,
+              "fp": 4,
+              "fn": 22
+            },
+            "absent": {
+              "precision": 0.8,
+              "recall": 0.5405,
+              "specificity": 0.939,
+              "f1": 0.6452,
+              "support": 37,
+              "tp": 20,
+              "fp": 5,
+              "fn": 17
+            },
+            "unknown": {
+              "precision": 0.5412,
+              "recall": 0.8364,
+              "specificity": 0.3906,
+              "f1": 0.6571,
+              "support": 55,
+              "tp": 46,
+              "fp": 39,
+              "fn": 9
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 5,
+              "absent": 0,
+              "unknown": 22
+            },
+            "absent": {
+              "present": 0,
+              "absent": 20,
+              "unknown": 17
+            },
+            "unknown": {
+              "present": 4,
+              "absent": 5,
+              "unknown": 46
+            }
+          }
+        },
+        "perineural_invasion": {
+          "n_samples": 119,
+          "gold_known": 13,
+          "status_balanced_accuracy": 0.4302,
+          "status_macro_f1": 0.4711,
+          "status_weighted_f1": 0.8643,
+          "exact_match_accuracy": 0.8908,
+          "known_value_accuracy": 0.1538,
+          "verified_precision": 1.0,
+          "verified_recall": 0.0769,
+          "verified_f1": 0.1429,
+          "per_class": {
+            "present": {
+              "precision": 0.3333,
+              "recall": 0.1667,
+              "specificity": 0.9823,
+              "f1": 0.2222,
+              "support": 6,
+              "tp": 1,
+              "fp": 2,
+              "fn": 5
+            },
+            "absent": {
+              "precision": 1.0,
+              "recall": 0.1429,
+              "specificity": 1.0,
+              "f1": 0.25,
+              "support": 7,
+              "tp": 1,
+              "fp": 0,
+              "fn": 6
+            },
+            "unknown": {
+              "precision": 0.9043,
+              "recall": 0.9811,
+              "specificity": 0.1538,
+              "f1": 0.9412,
+              "support": 106,
+              "tp": 104,
+              "fp": 11,
+              "fn": 2
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 1,
+              "absent": 0,
+              "unknown": 5
+            },
+            "absent": {
+              "present": 0,
+              "absent": 1,
+              "unknown": 6
+            },
+            "unknown": {
+              "present": 2,
+              "absent": 0,
+              "unknown": 104
+            }
+          }
+        },
+        "pathologic_stage": {
+          "n_samples": 119,
+          "gold_known": 5,
+          "status_balanced_accuracy": 0.4913,
+          "status_macro_f1": 0.4849,
+          "status_weighted_f1": 0.929,
+          "exact_match_accuracy": 0.9412,
+          "known_value_accuracy": 0.0,
+          "verified_precision": 0.0,
+          "verified_recall": 0.0,
+          "verified_f1": 0.0,
+          "per_class": {
+            "present": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9825,
+              "f1": 0.0,
+              "support": 5,
+              "tp": 0,
+              "fp": 2,
+              "fn": 5
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.9573,
+              "recall": 0.9825,
+              "specificity": 0.0,
+              "f1": 0.9697,
+              "support": 114,
+              "tp": 112,
+              "fp": 5,
+              "fn": 2
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 5
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 2,
+              "absent": 0,
+              "unknown": 112
+            }
+          }
+        },
+        "laterality": {
+          "n_samples": 119,
+          "gold_known": 24,
+          "status_balanced_accuracy": 0.8169,
+          "status_macro_f1": 0.7721,
+          "status_weighted_f1": 0.8418,
+          "exact_match_accuracy": 0.8151,
+          "known_value_accuracy": 0.7083,
+          "verified_precision": 0.619,
+          "verified_recall": 0.5417,
+          "verified_f1": 0.5778,
+          "per_class": {
+            "present": {
+              "precision": 0.5588,
+              "recall": 0.7917,
+              "specificity": 0.8421,
+              "f1": 0.6552,
+              "support": 24,
+              "tp": 19,
+              "fp": 15,
+              "fn": 5
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.9412,
+              "recall": 0.8421,
+              "specificity": 0.7917,
+              "f1": 0.8889,
+              "support": 95,
+              "tp": 80,
+              "fp": 5,
+              "fn": 15
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 19,
+              "absent": 0,
+              "unknown": 5
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 15,
+              "absent": 0,
+              "unknown": 80
+            }
+          }
+        },
+        "histology": {
+          "n_samples": 119,
+          "gold_known": 119,
+          "status_balanced_accuracy": 0.9412,
+          "status_macro_f1": 0.9697,
+          "status_weighted_f1": 0.9697,
+          "exact_match_accuracy": 0.6891,
+          "known_value_accuracy": 0.6891,
+          "verified_precision": 0.7596,
+          "verified_recall": 0.6639,
+          "verified_f1": 0.7085,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.9412,
+              "specificity": 0.0,
+              "f1": 0.9697,
+              "support": 119,
+              "tp": 112,
+              "fp": 0,
+              "fn": 7
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9412,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 7,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 112,
+              "absent": 0,
+              "unknown": 7
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            }
+          }
+        }
+      }
+    },
+    "rules_v2_tool": {
+      "n_reports": 119,
+      "parse_validity_rate": 1.0,
+      "primary": {
+        "balanced_accuracy": 0.6975,
+        "macro_f1": 0.7239,
+        "mean_per_category_macro_f1": 0.6486,
+        "verified_extraction_f1": 0.6429,
+        "verified_extraction_f1_ci95": {
+          "mean": 0.6423,
+          "ci_low": 0.6037,
+          "ci_high": 0.6841
+        }
+      },
+      "secondary": {
+        "micro_f1": 0.7311,
+        "weighted_f1": 0.7311,
+        "exact_match_accuracy": 0.6857,
+        "field_level_status_accuracy": 0.7311,
+        "field_level_status_accuracy_ci95": {
+          "mean": 0.7304,
+          "ci_low": 0.7034,
+          "ci_high": 0.7566
+        },
+        "per_status_class": {
+          "present": {
+            "precision": 0.8109,
+            "recall": 0.7008,
+            "specificity": 0.8783,
+            "f1": 0.7518,
+            "support": 508,
+            "tp": 356,
+            "fp": 83,
+            "fn": 152
+          },
+          "absent": {
+            "precision": 0.9068,
+            "recall": 0.5661,
+            "specificity": 0.989,
+            "f1": 0.6971,
+            "support": 189,
+            "tp": 107,
+            "fp": 11,
+            "fn": 82
+          },
+          "unknown": {
+            "precision": 0.643,
+            "recall": 0.8256,
+            "specificity": 0.6758,
+            "f1": 0.7229,
+            "support": 493,
+            "tp": 407,
+            "fp": 226,
+            "fn": 86
+          }
+        },
+        "overall_confusion_matrix": {
+          "present": {
+            "present": 356,
+            "absent": 3,
+            "unknown": 149
+          },
+          "absent": {
+            "present": 5,
+            "absent": 107,
+            "unknown": 77
+          },
+          "unknown": {
+            "present": 78,
+            "absent": 8,
+            "unknown": 407
+          }
+        }
+      },
+      "extraction_specific": {
+        "numerical_extraction_accuracy": 0.3911,
+        "categorical_extraction_accuracy": 0.6949,
+        "evidence_grounding_rate": 0.9641,
+        "unsupported_extraction_rate": 0.0359,
+        "missing_value_accuracy": 0.8256,
+        "negation_accuracy": 0.5661,
+        "verified_precision": 0.7379,
+        "verified_recall": 0.5696
+      },
+      "per_category": {
+        "histologic_grade": {
+          "n_samples": 119,
+          "gold_known": 109,
+          "status_balanced_accuracy": 0.6904,
+          "status_macro_f1": 0.6357,
+          "status_weighted_f1": 0.8675,
+          "exact_match_accuracy": 0.8067,
+          "known_value_accuracy": 0.8349,
+          "verified_precision": 0.901,
+          "verified_recall": 0.8349,
+          "verified_f1": 0.8667,
+          "per_class": {
+            "present": {
+              "precision": 0.9505,
+              "recall": 0.8807,
+              "specificity": 0.5,
+              "f1": 0.9143,
+              "support": 109,
+              "tp": 96,
+              "fp": 5,
+              "fn": 13
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.2778,
+              "recall": 0.5,
+              "specificity": 0.8807,
+              "f1": 0.3571,
+              "support": 10,
+              "tp": 5,
+              "fp": 13,
+              "fn": 5
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 96,
+              "absent": 0,
+              "unknown": 13
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 5,
+              "absent": 0,
+              "unknown": 5
+            }
+          }
+        },
+        "tumor_size": {
+          "n_samples": 119,
+          "gold_known": 48,
+          "status_balanced_accuracy": 0.5838,
+          "status_macro_f1": 0.5762,
+          "status_weighted_f1": 0.5838,
+          "exact_match_accuracy": 0.4958,
+          "known_value_accuracy": 0.3958,
+          "verified_precision": 0.2857,
+          "verified_recall": 0.3333,
+          "verified_f1": 0.3077,
+          "per_class": {
+            "present": {
+              "precision": 0.4833,
+              "recall": 0.6042,
+              "specificity": 0.5634,
+              "f1": 0.537,
+              "support": 48,
+              "tp": 29,
+              "fp": 31,
+              "fn": 19
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.678,
+              "recall": 0.5634,
+              "specificity": 0.6042,
+              "f1": 0.6154,
+              "support": 71,
+              "tp": 40,
+              "fp": 19,
+              "fn": 31
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 29,
+              "absent": 0,
+              "unknown": 19
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 31,
+              "absent": 0,
+              "unknown": 40
+            }
+          }
+        },
+        "lymph_nodes_positive": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.6171,
+          "status_macro_f1": 0.5264,
+          "status_weighted_f1": 0.561,
+          "exact_match_accuracy": 0.4958,
+          "known_value_accuracy": 0.4,
+          "verified_precision": 0.8864,
+          "verified_recall": 0.39,
+          "verified_f1": 0.5417,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.4561,
+              "specificity": 1.0,
+              "f1": 0.6265,
+              "support": 57,
+              "tp": 26,
+              "fp": 0,
+              "fn": 31
+            },
+            "absent": {
+              "precision": 0.85,
+              "recall": 0.3953,
+              "specificity": 0.9605,
+              "f1": 0.5397,
+              "support": 43,
+              "tp": 17,
+              "fp": 3,
+              "fn": 26
+            },
+            "unknown": {
+              "precision": 0.2603,
+              "recall": 1.0,
+              "specificity": 0.46,
+              "f1": 0.413,
+              "support": 19,
+              "tp": 19,
+              "fp": 54,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 26,
+              "absent": 3,
+              "unknown": 28
+            },
+            "absent": {
+              "present": 0,
+              "absent": 17,
+              "unknown": 26
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 19
+            }
+          }
+        },
+        "lymph_nodes_examined": {
+          "n_samples": 119,
+          "gold_known": 100,
+          "status_balanced_accuracy": 0.73,
+          "status_macro_f1": 0.5215,
+          "status_weighted_f1": 0.5954,
+          "exact_match_accuracy": 0.479,
+          "known_value_accuracy": 0.38,
+          "verified_precision": 0.8261,
+          "verified_recall": 0.38,
+          "verified_f1": 0.5205,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.46,
+              "specificity": 1.0,
+              "f1": 0.6301,
+              "support": 100,
+              "tp": 46,
+              "fp": 0,
+              "fn": 54
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.2603,
+              "recall": 1.0,
+              "specificity": 0.46,
+              "f1": 0.413,
+              "support": 19,
+              "tp": 19,
+              "fp": 54,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 46,
+              "absent": 0,
+              "unknown": 54
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 19
+            }
+          }
+        },
+        "margins": {
+          "n_samples": 119,
+          "gold_known": 115,
+          "status_balanced_accuracy": 0.728,
+          "status_macro_f1": 0.4981,
+          "status_weighted_f1": 0.6938,
+          "exact_match_accuracy": 0.5882,
+          "known_value_accuracy": 0.5739,
+          "verified_precision": 0.9206,
+          "verified_recall": 0.5043,
+          "verified_f1": 0.6517,
+          "per_class": {
+            "present": {
+              "precision": 0.6154,
+              "recall": 0.6154,
+              "specificity": 0.9528,
+              "f1": 0.6154,
+              "support": 13,
+              "tp": 8,
+              "fp": 5,
+              "fn": 5
+            },
+            "absent": {
+              "precision": 1.0,
+              "recall": 0.5686,
+              "specificity": 1.0,
+              "f1": 0.725,
+              "support": 102,
+              "tp": 58,
+              "fp": 0,
+              "fn": 44
+            },
+            "unknown": {
+              "precision": 0.0833,
+              "recall": 1.0,
+              "specificity": 0.6174,
+              "f1": 0.1538,
+              "support": 4,
+              "tp": 4,
+              "fp": 44,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 8,
+              "absent": 0,
+              "unknown": 5
+            },
+            "absent": {
+              "present": 5,
+              "absent": 58,
+              "unknown": 39
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 4
+            }
+          }
+        },
+        "lymphovascular_invasion": {
+          "n_samples": 119,
+          "gold_known": 64,
+          "status_balanced_accuracy": 0.6794,
+          "status_macro_f1": 0.6977,
+          "status_weighted_f1": 0.7091,
+          "exact_match_accuracy": 0.7143,
+          "known_value_accuracy": 0.6406,
+          "verified_precision": 0.7885,
+          "verified_recall": 0.6406,
+          "verified_f1": 0.7069,
+          "per_class": {
+            "present": {
+              "precision": 0.8125,
+              "recall": 0.4815,
+              "specificity": 0.9674,
+              "f1": 0.6047,
+              "support": 27,
+              "tp": 13,
+              "fp": 3,
+              "fn": 14
+            },
+            "absent": {
+              "precision": 0.7778,
+              "recall": 0.7568,
+              "specificity": 0.9024,
+              "f1": 0.7671,
+              "support": 37,
+              "tp": 28,
+              "fp": 8,
+              "fn": 9
+            },
+            "unknown": {
+              "precision": 0.6567,
+              "recall": 0.8,
+              "specificity": 0.6406,
+              "f1": 0.7213,
+              "support": 55,
+              "tp": 44,
+              "fp": 23,
+              "fn": 11
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 13,
+              "absent": 0,
+              "unknown": 14
+            },
+            "absent": {
+              "present": 0,
+              "absent": 28,
+              "unknown": 9
+            },
+            "unknown": {
+              "present": 3,
+              "absent": 8,
+              "unknown": 44
+            }
+          }
+        },
+        "perineural_invasion": {
+          "n_samples": 119,
+          "gold_known": 13,
+          "status_balanced_accuracy": 0.6349,
+          "status_macro_f1": 0.7318,
+          "status_weighted_f1": 0.9302,
+          "exact_match_accuracy": 0.9412,
+          "known_value_accuracy": 0.4615,
+          "verified_precision": 1.0,
+          "verified_recall": 0.4615,
+          "verified_f1": 0.6316,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.3333,
+              "specificity": 1.0,
+              "f1": 0.5,
+              "support": 6,
+              "tp": 2,
+              "fp": 0,
+              "fn": 4
+            },
+            "absent": {
+              "precision": 1.0,
+              "recall": 0.5714,
+              "specificity": 1.0,
+              "f1": 0.7273,
+              "support": 7,
+              "tp": 4,
+              "fp": 0,
+              "fn": 3
+            },
+            "unknown": {
+              "precision": 0.9381,
+              "recall": 1.0,
+              "specificity": 0.4615,
+              "f1": 0.968,
+              "support": 106,
+              "tp": 106,
+              "fp": 7,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 2,
+              "absent": 0,
+              "unknown": 4
+            },
+            "absent": {
+              "present": 0,
+              "absent": 4,
+              "unknown": 3
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 106
+            }
+          }
+        },
+        "pathologic_stage": {
+          "n_samples": 119,
+          "gold_known": 5,
+          "status_balanced_accuracy": 0.7649,
+          "status_macro_f1": 0.665,
+          "status_weighted_f1": 0.9306,
+          "exact_match_accuracy": 0.916,
+          "known_value_accuracy": 0.6,
+          "verified_precision": 0.5,
+          "verified_recall": 0.6,
+          "verified_f1": 0.5455,
+          "per_class": {
+            "present": {
+              "precision": 0.2727,
+              "recall": 0.6,
+              "specificity": 0.9298,
+              "f1": 0.375,
+              "support": 5,
+              "tp": 3,
+              "fp": 8,
+              "fn": 2
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.9815,
+              "recall": 0.9298,
+              "specificity": 0.6,
+              "f1": 0.955,
+              "support": 114,
+              "tp": 106,
+              "fp": 2,
+              "fn": 8
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 3,
+              "absent": 0,
+              "unknown": 2
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 8,
+              "absent": 0,
+              "unknown": 106
+            }
+          }
+        },
+        "laterality": {
+          "n_samples": 119,
+          "gold_known": 24,
+          "status_balanced_accuracy": 0.7535,
+          "status_macro_f1": 0.6593,
+          "status_weighted_f1": 0.7345,
+          "exact_match_accuracy": 0.7059,
+          "known_value_accuracy": 0.8333,
+          "verified_precision": 0.3922,
+          "verified_recall": 0.8333,
+          "verified_f1": 0.5333,
+          "per_class": {
+            "present": {
+              "precision": 0.3922,
+              "recall": 0.8333,
+              "specificity": 0.6737,
+              "f1": 0.5333,
+              "support": 24,
+              "tp": 20,
+              "fp": 31,
+              "fn": 4
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.9412,
+              "recall": 0.6737,
+              "specificity": 0.8333,
+              "f1": 0.7853,
+              "support": 95,
+              "tp": 64,
+              "fp": 4,
+              "fn": 31
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 20,
+              "absent": 0,
+              "unknown": 4
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 31,
+              "absent": 0,
+              "unknown": 64
+            }
+          }
+        },
+        "histology": {
+          "n_samples": 119,
+          "gold_known": 119,
+          "status_balanced_accuracy": 0.9496,
+          "status_macro_f1": 0.9741,
+          "status_weighted_f1": 0.9741,
+          "exact_match_accuracy": 0.7143,
+          "known_value_accuracy": 0.7143,
+          "verified_precision": 0.7522,
+          "verified_recall": 0.7143,
+          "verified_f1": 0.7328,
+          "per_class": {
+            "present": {
+              "precision": 1.0,
+              "recall": 0.9496,
+              "specificity": 0.0,
+              "f1": 0.9741,
+              "support": 119,
+              "tp": 113,
+              "fp": 0,
+              "fn": 6
+            },
+            "absent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "unknown": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9496,
+              "f1": 0.0,
+              "support": 0,
+              "tp": 0,
+              "fp": 6,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "present": {
+              "present": 113,
+              "absent": 0,
+              "unknown": 6
+            },
+            "absent": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "present": 0,
+              "absent": 0,
+              "unknown": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

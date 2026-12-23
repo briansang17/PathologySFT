@@ -1,0 +1,73 @@
+{
+  "gemma3_1b_base": {
+    "n_done": 20,
+    "strict_json_valid": 0.0,
+    "strict_macro_f1": 0.0,
+    "lenient_json_valid": 0.65,
+    "lenient_macro_f1": 0.283396,
+    "lenient_bal_acc": 0.255974,
+    "lenient_halluc_rate": 0.277778,
+    "latency_mean_sec": 9.1649,
+    "latency_p95_sec": 13.8626,
+    "tokens_mean": 1142.75
+  },
+  "qwen25_15b_base": {
+    "n_done": 20,
+    "strict_json_valid": 0.05,
+    "strict_macro_f1": 0.0426,
+    "lenient_json_valid": 0.95,
+    "lenient_macro_f1": 0.43856,
+    "lenient_bal_acc": 0.402283,
+    "lenient_halluc_rate": 0.351852,
+    "latency_mean_sec": 15.0351,
+    "latency_p95_sec": 24.1846,
+    "tokens_mean": 1081.6
+  },
+  "llama32_1b_base": {
+    "n_done": 20,
+    "strict_json_valid": 0.15,
+    "strict_macro_f1": 0.068629,
+    "lenient_json_valid": 0.75,
+    "lenient_macro_f1": 0.096255,
+    "lenient_bal_acc": 0.112061,
+    "lenient_halluc_rate": 0.722222,
+    "latency_mean_sec": 13.7893,
+    "latency_p95_sec": 17.2536,
+    "tokens_mean": 1243.3
+  },
+  "qwen25_3b_base": {
+    "n_done": 20,
+    "strict_json_valid": 0.2,
+    "strict_macro_f1": 0.126168,
+    "lenient_json_valid": 0.9,
+    "lenient_macro_f1": 0.539134,
+    "lenient_bal_acc": 0.478021,
+    "lenient_halluc_rate": 0.314815,
+    "latency_mean_sec": 48.179,
+    "latency_p95_sec": 51.7368,
+    "tokens_mean": 1292.2
+  },
+  "rules_v2_ref": {
+    "n_done": 20,
+    "strict_json_valid": null,
+    "strict_macro_f1": null,
+    "lenient_json_valid": 1.0,
+    "lenient_macro_f1": 0.615763,
+    "lenient_bal_acc": 0.678063,
+    "lenient_halluc_rate": 0.12963,
+    "latency_mean_sec": 0.01,
+    "latency_p95_sec": 0.01,
+    "tokens_mean": 0
+  },
+  "E3_4slm_majority_lenient_preview": {
+    "lenient_macro_f1": 0.494139,
+    "lenient_bal_acc": 0.456871,
+    "lenient_halluc_rate": 0.333333,
+    "mean_pairwise_disagreement": 0.7883
+  },
+  "E3_hybrid_4slm_plus_rules_preview": {
+    "lenient_macro_f1": 0.641583,
+    "lenient_bal_acc": 0.653621,
+    "lenient_halluc_rate": 0.148148
+  }
+}

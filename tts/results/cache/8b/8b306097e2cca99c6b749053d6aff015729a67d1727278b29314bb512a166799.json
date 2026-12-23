@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_21.txt::chunk1",
+    "stage": "chunk"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"adenocarcinoma\"}, \"primary_site\": {\"evidence\": \"Esophagus\"}, \"histology\": {\"evidence\": \"adenocarcinoma\"}, \"histologic_subtype\": {\"evidence\": \"Adenocarcinoma\"}, \"laterality\": {\"evidence\": \"Left\"}, \"tumor_size\": {\"evidence\": \"Greatest dimension: 5 cm\"}, \"histologic_grade\": {\"evidence\": \"G2\"}, \"lymphovascular_invasion\": {\"evidence\": \"Angiolymphatic Invasion: Absent\"}, \"perineural_invasion\": {\"evidence\": \"Angiolymphatic Invasion: Absent\"}, \"margins\": {\"evidence\": \"Margins: uninvolved\"}, \"lymph_nodes_positive\": {\"evidence\": \"Lymph nodes: 0 positive out of 22 examined\"}, \"lymph_nodes_examined\": {\"evidence\": \"Lymph nodes: 22 examined\"}, \"pathologic_stage\": {\"evidence\": \"pT1BN0\"}}",
+  "input_tokens": 671,
+  "output_tokens": 224,
+  "latency": 6.7615257920115255,
+  "truncated": false
+}

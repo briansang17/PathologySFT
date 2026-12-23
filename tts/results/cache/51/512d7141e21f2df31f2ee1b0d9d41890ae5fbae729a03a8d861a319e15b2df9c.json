@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_20.txt::r0",
+    "stage": "critic"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Colonic adenocarcinoma\",\n    \"reason\": \"The report clearly states 'Colonic adenocarcinoma' as the primary diagnosis.\"\n  },\n  \"primary_site\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"sigmoid colon\",\n    \"reason\": \"The report specifies 'sigmoid colon' as the site of the primary lesion.\"\n  },\n  \"histology\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Colonic adenocarcinoma\",\n    \"reason\": \"The report confirms 'Colonic adenocarcinoma' as the histological diagnosis.\"\n  },\n  \"histologic_subtype\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"adenocarcinoma\",\n    \"reason\": \"The report explicitly states 'adenocarcinoma' as the subtype.\"\n  },\n  \"laterality\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"right\",\n    \"reason\": \"The report specifies 'right' as the laterality.\"\n  },\n  \"tumor_size\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"6 cm\",\n    \"reason\": \"The report states '6 cm' as the greatest tumor dimension.\"\n  },\n  \"histologic_grade\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"2\",\n    \"reason\": \"The report indicates 'Grade 2 out of 3' as the histologic grade.\"\n  },\n  \"lymphovascular_invasion\": {\n    \"verdict\": \"unsupported\",\n    \"suggested_status\": \"absent\",\n    \"suggested_value\": null,\n    \"reason\": \"The report does not mention lymphovascular invasion.\"\n  },\n  \"perineural_invasion\": {\n    \"verdict\": \"unsupported\",\n    \"suggested_status\": \"absent\",\n    \"suggested_value\": null,\n    \"reason\": \"The report does not mention perineural invasion.\"\n  },\n  \"margins\": {\n    \"verdict\": \"unsupported\",\n    \"suggested_status\": \"absent\",\n    \"suggested_value\": null,\n    \"reason\": \"The report does not mention tumor margins.\"\n  },\n  \"lymph_nodes_positive\": {\n    \"verdict\": \"unsupported\",\n    \"suggested_status\": \"absent\",\n    \"suggested_value\": null,\n    \"reason\": \"The report does not mention positive lymph nodes.\"\n  },\n  \"lymph_nodes_examined\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value",
+  "input_tokens": 1480,
+  "output_tokens": 640,
+  "latency": 15.665723583020736,
+  "truncated": true
+}

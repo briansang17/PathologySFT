@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga2_18.txt",
+    "stage": "greedy"
+  },
+  "text": "```json\n{\n  \"status\": \"unknown\",\n  \"tumor_size\": \"4.4 x 4.0 cm\",\n  \"tumor_type\": \"Adenocarcinoma with mucinous differentiation\",\n  \"tumor_grade\": \"Moderately-differentiated\",\n  \"tumor_stage\": \"pT3\",\n  \"tumor_margin\": \"Negative\",\n  \"tumor_vascular_invasion\": \"Negative\",\n  \"tumor_resection_margin\": \"Negative\",\n  \"tumor_lymph_nodes\": \"24 lymph nodes are negative for metastatic carcinoma (pN0)\",\n  \"tumor_distant_metastasis\": \"Cannot be assessed (pMx)\"\n}\n```",
+  "input_tokens": 794,
+  "output_tokens": 148,
+  "latency": 10.174168166005984,
+  "truncated": false
+}

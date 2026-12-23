@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga2_14.txt",
+    "stage": "sample"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"evidence\": {\"cancer_type\": \"adenocarcinoma\", \"histologic_grade\": \"adenocarcinoma\", \"histologic_subtype\": \"adenocarcinoma\", \"tumor_size\": \"0.5 cm in diameter\"}, \"histologic_subtype\": {\"evidence\": \"adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"histologic_grade\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"margins\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"pathologic_stage\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"primary_site\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"tumor_size\": {\"evidence\": \"0.5 cm in diameter\", \"raw\": \"0.5 cm in diameter\", \"status\": \"indeterminate\", \"unit\": \"cm\", \"value\": 0.5}}",
+  "input_tokens": 940,
+  "output_tokens": 253,
+  "latency": 7.444324915995821,
+  "truncated": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga3_23.txt",
+    "stage": "sample"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"ADENOCARCINOMA\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"evidence\": {\"cancer_type\": \"ADENOCARCINOMA\", \"histology\": \"Adenocarcinoma\", \"laterality\": \"Esophagus\", \"lymph_nodes_examined\": \"Number of lymph nodes examined: 27\", \"lymph_nodes_positive\": \"0\", \"lymphovascular_invasion\": \"Angiolymphatic invasion: Absent\", \"margins\": \"Margins: margins are free of tumor\", \"pathologic_stage\": \"pT1b\", \"primary_site\": \"Esophagus\"}, \"histologic_grade\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histology\": {\"evidence\": \"ADENOCARCINOMA\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"laterality\": {\"evidence\": \"Esophagus\", \"status\": \"present\", \"value\": \"Esophagus\"}, \"lymph_nodes_examined\": {\"evidence\": \"Number of lymph nodes examined: 27\", \"status\": \"present\", \"value\": 27}, \"lymph_nodes_positive\": {\"evidence\": \"Number of lymph nodes examined: 27\", \"status\": \"indeterminate\", \"value\": 0}, \"lymphovascular_invasion\": {\"evidence\": \"Angiolymphatic invasion: Absent\", \"status\": \"absent\", \"value\": null}, \"margins\": {\"evidence\": \"Margins: margins are free of tumor\", \"status\": \"absent\", \"value\": null}, \"missing_fields\": [\"histologic_subtype\", \"tumor_size\", \"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": \"pT1B\", \"status\": \"present\", \"value\": \"pT1B\"}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"primary_site\": {\"evidence\": \"Esophagus\", \"status\": \"present\", \"value\": \"Esophagus\"}, \"tumor_size\": {\"evidence\": null, \"raw\": null, \"status\": \"unknown\", \"unit\": null, \"value\": null}}",
+  "input_tokens": 973,
+  "output_tokens": 527,
+  "latency": 12.42467029101681,
+  "truncated": false
+}

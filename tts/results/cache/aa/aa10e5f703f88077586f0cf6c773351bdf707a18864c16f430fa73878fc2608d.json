@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_16.txt::chunk2",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"Carcinoma\",\n  \"primary_site\": \"Colon\",\n  \"histology\": \"Adenocarcinoma\",\n  \"histologic_subtype\": \"Undifferentiated\",\n  \"laterality\": \"Right\",\n  \"tumor_size\": \"6x4.5x1.2 cm\",\n  \"histologic_grade\": \"High-grade\",\n  \"lymphovascular_invasion\": \"Absent\",\n  \"perineural_invasion\": \"Absent\",\n  \"margins\": \"Uninvolved\",\n  \"lymph_nodes_positive\": \"0\",\n  \"lymph_nodes_examined\": \"8-13\"\n}\n```",
+  "input_tokens": 598,
+  "output_tokens": 144,
+  "latency": 4.203852500009816,
+  "truncated": false
+}

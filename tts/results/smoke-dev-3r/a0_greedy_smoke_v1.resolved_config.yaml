@@ -1,0 +1,25 @@
+experiment_id: a0_greedy_smoke_v1
+description: Model A (Original Pretrained Qwen2.5-1.5B-Instruct-4bit, zero adapters)
+  greedy smoke test on dev_smoke (n=3)
+seed: 42
+model:
+  backend: mlx
+  label: Model_A_Pretrained
+  name: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+  adapter_path: null
+dataset:
+  name: tcga242
+  split: dev_smoke
+  prompt_version: v1
+  schema_path: configs/schemas/pathology_default.yaml
+  allow_final_split: false
+strategy:
+  name: greedy
+  max_new_tokens: 768
+  repetition_penalty: 1.0
+output:
+  results_dir: results/smoke-dev-3r
+  cache_dir: results/cache
+  use_cache: true
+  resume: true
+  audit_sample_size: 15

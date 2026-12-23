@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_18.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"colorectal\",\n  \"primary_site\": \"right and terminal ileum\",\n  \"histology\": \"adenocarcinoma with mucinous differentiation\",\n  \"histologic_subtype\": \"moderately-differentiated\",\n  \"laterality\": \"right and terminal ileum\",\n  \"tumor_size\": \"invasive\",\n  \"histologic_grade\": \"moderately-differentiated\",\n  \"lymphovascular_invasion\": \"negative\",\n  \"perineural_invasion\": \"absent\",\n  \"margins\": {\n    \"proximal\": \"negative\",\n    \"distal\": \"negative\",\n    \"circumferential\": \"negative\"\n  },\n  \"lymph_nodes_positive\": \"0/24\",\n  \"lymph_nodes_examined\": \"24\",\n  \"pathologic_stage\": \"pT3 pN0 pMx\"\n}\n```",
+  "input_tokens": 449,
+  "output_tokens": 196,
+  "latency": 4.656190209032502,
+  "truncated": false
+}

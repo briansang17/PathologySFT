@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga1_8.txt",
+    "stage": "sample"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"ADENOCARCINOMA\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"evidence\": {\"cancer_type\": \"ADENOCARCINOMA\", \"histologic_grade\": \"GRADE 2\", \"histology\": \"ADENOCARCINOMA\", \"laterality\": \"right\", \"lymph_nodes_examined\": \"Lymph nodes are examined: 18 positive out of 18 examined\", \"lymph_nodes_positive\": \"Lymph node A10 positive\", \"lymphovascular_invasion\": \"Lymphatic invasion: present\", \"margins\": \"Margins are negative\", \"primary_site\": \"breast\", \"tumor_size\": \"Tumor size: 4.5 cm\"}, \"histologic_grade\": {\"evidence\": \"GRADE 2\", \"status\": \"present\", \"value\": \"2\"}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histology\": {\"evidence\": \"ADENOCARCINOMA\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"laterality\": {\"evidence\": \"RIGHT BREAST\", \"status\": \"indeterminate\", \"value\": null}, \"lymph_nodes_examined\": {\"evidence\": \"Lymph nodes are examined: 18 positive out of 18 examined\", \"status\": \"indeterminate\", \"value\": null}, \"lymph_nodes_positive\": {\"evidence\": \"Lymph node A10 positive\", \"status\": \"indeterminate\", \"value\": null}, \"lymphovascular_invasion\": {\"evidence\": \"Lymphatic invasion: present\", \"status\": \"indeterminate\", \"value\": null}, \"margins\": {\"evidence\": \"Margins are negative\", \"status\": \"absent\", \"value\": null}, \"missing_fields\": [\"cancer_type\", \"histologic_subtype\", \"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"primary_site\": {\"evidence\": \"BREAST\", \"status\": \"indeterminate\", \"value\": null}, \"tumor_size\": {\"evidence\": \"Tumor size: 4.5 cm\", \"raw\": \"TUMOR SIZE (GREATEST DIMENSION) : 4.5 CM\", \"status\": \"indeterminate\", \"unit\": null, \"value\": null}}",
+  "input_tokens": 1587,
+  "output_tokens": 563,
+  "latency": 14.341376041993499,
+  "truncated": false
+}

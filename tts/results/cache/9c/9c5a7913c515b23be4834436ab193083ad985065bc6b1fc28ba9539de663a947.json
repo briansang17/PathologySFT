@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga2_18.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"adenocarcinoma\", \"histology\": \"Adenocarcinoma\", \"laterality\": \"Colon\"}, \"evidence\": \"adenocarcinoma\", \"histology\": \"Adenocarcinoma\", \"primary_site\": \"colon\", \"tumor_size\": \"Colon\", \"margins\": \"Margins uninvolved\", \"lymph_nodes_examined\": \"Lymph nodes positive out of 24 examined\", \"lymph_nodes_positive\": \"Lymph nodes positive out of 24 examined\", \"pathologic_stage\": \"pT3\", \"pathologic_stage_expansion\": \"Tumor invades through the muscularis propria\", \"pathologic_stage_expansion\": \"Tumor invades through the muscularis propria\", \"lymph_nodes_examined\": \"Lymph nodes positive out of 24 examined\", \"lymph_nodes_positive\": \"Lymph nodes positive out of 24 examined\", \"pathologic_stage\": \"pT3\", \"lymphovascular_invasion\": \"Lymph nodes positive out of 24 examined\", \"perineural_invasion\": \"Perineural invasion: Not identified\"}",
+  "input_tokens": 309,
+  "output_tokens": 253,
+  "latency": 5.168169874988962,
+  "truncated": false
+}

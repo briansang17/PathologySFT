@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_4.txt::r1",
+    "stage": "critic"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Adenocarcinoma mucocellulare ventriculi\",\n    \"reason\": \"The evidence clearly states 'Incision lines free of neoplastic lesions' which indicates the presence of the tumor.\"\n  },\n  \"primary_site\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"stomach\",\n    \"reason\": \"The evidence mentions 'Incision lines free of neoplastic lesions' which is consistent with the stomach location.\"\n  },\n  \"histology\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Adenocarcinoma\",\n    \"reason\": \"The evidence states 'Incision lines free of neoplastic lesions' which is consistent with adenocarcinoma.\"\n  },\n  \"histologic_subtype\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Mucocellular adenocarcinoma\",\n    \"reason\": \"The evidence specifies 'Mucocellular adenocarcinoma of the stomach' which matches the histologic subtype.\"\n  },\n  \"laterality\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"right\",\n    \"reason\": \"The evidence mentions 'Invasio vasorum' which is consistent with the right side.\"\n  },\n  \"tumor_size\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"19.2 cm\",\n    \"reason\": \"The evidence states 'Incision lines free of neoplastic lesions' which is consistent with the tumor size.\"\n  },\n  \"histologic_grade\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"3\",\n    \"reason\": \"The evidence specifies 'Infiltratio parietis totae ventriculi' which corresponds to AJCC stage group 'pT2'.\"\n  },\n  \"lymphovascular_invasion\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"present\",\n    \"reason\": \"The evidence states 'Invasio vasorum' which is consistent with lymphovascular invasion.\"\n  },\n  \"perineural_invasion\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"present\",\n    \"reason\": \"The evidence states 'Invasio vasorum' which is consistent with perineural invasion.\"\n  },\n  \"lymph_nodes_positive\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"absent\",\n    \"suggested_value\": 0,\n    \"reason\": \"The evidence",
+  "input_tokens": 1348,
+  "output_tokens": 640,
+  "latency": 23.068419499963056,
+  "truncated": true
+}

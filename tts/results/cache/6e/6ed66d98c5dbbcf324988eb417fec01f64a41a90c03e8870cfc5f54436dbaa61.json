@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_16.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"Poorly differentiated adenocarcinoma\",\n  \"primary_site\": \"Terminal ileum, appendix, and right colon\",\n  \"histology\": \"Adenocarcinoma\",\n  \"histologic_subtype\": \"Poorly differentiated\",\n  \"laterality\": \"Primary tumor invades through the full thickness of the bowel wall and into surrounding adipose tissue.\",\n  \"tumor_size\": \"See gross description\",\n  \"histologic_grade\": \"Poorly differentiated\",\n  \"lymphovascular_invasion\": \"Not definitively identified\",\n  \"perineural_invasion\": \"Unknown\",\n  \"margins\": {\n    \"positive\": false,\n    \"negative\": true\n  },\n  \"lymph_nodes_positive\": {\n    \"positive\": false,\n    \"examined\": true\n  },\n  \"lymph_nodes_examined\": 33,\n  \"pathologic_stage\": \"pMX\"\n}\n```",
+  "input_tokens": 467,
+  "output_tokens": 201,
+  "latency": 4.586781083024107,
+  "truncated": false
+}

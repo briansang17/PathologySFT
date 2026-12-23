@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga1_24.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"invasive ductal carcinoma\"}, \"primary_site\": {\"evidence\": \"breast\"}, \"histology\": {\"evidence\": \"invasive ductal carcinoma\"}, \"histologic_subtype\": {\"evidence\": \"invasive ductal carcinoma\"}, \"laterality\": {\"evidence\": \"right\"}, \"tumor_size\": {\"evidence\": \"3.5 cm\"}, \"histologic_grade\": {\"evidence\": \"grade III/III\"}, \"lymphovascular_invasion\": {\"evidence\": \"IDENTIFIED\"}, \"perineural_invasion\": {\"evidence\": \"UNKNOWN (not documented in the report\")}, \"margins\": {\"evidence\": \"DISTANCE OF TUMOR FROM NEAREST MARGIN IS 0.4 CM\"}, \"lymph_nodes_positive\": {\"evidence\": \"1 OF 22 POSITIVE FOR TUMOR\"}, \"lymph_nodes_examined\": {\"evidence\": \"22 POSITIVE FOR TUMOR\"}, \"pathologic_stage\": {\"evidence\": \"stage III\"} }",
+  "input_tokens": 611,
+  "output_tokens": 223,
+  "latency": 6.607217707962263,
+  "truncated": false
+}

@@ -1,0 +1,14 @@
+experiment_id: E2_tfidf_lgbm
+approach: tfidf_lgbm
+schema: common
+seed: 42
+model:
+  ngram_range: [1, 2]
+  max_features: 8000
+  fallback_to_histgb: true
+dataset:
+  manifest_path: ../data/processed/manifest.jsonl
+  splits_path: ../data/processed/splits.jsonl
+  max_train: 1200
+  max_eval: 400
+output_dir: experiments/text_to_structured

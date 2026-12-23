@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga1_8.txt::chunk1",
+    "stage": "chunk"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"adenocarcinoma\"}, \"primary_site\": {\"evidence\": \"breast\"}, \"histology\": {\"evidence\": \"adenocarcinoma\"}, \"histologic_subtype\": {\"evidence\": \"adenocarcinoma\"}, \"laterality\": {\"evidence\": \"bilateral\"}, \"tumor_size\": {\"evidence\": null}, \"histologic_grade\": {\"evidence\": null}, \"lymphovascular_invasion\": {\"evidence\": null}, \"perineural_invasion\": {\"evidence\": null}, \"margins\": {\"evidence\": null}, \"lymph_nodes_positive\": {\"evidence\": null}, \"lymph_nodes_examined\": {\"evidence\": null}, \"pathologic_stage\": {\"status\": \"pT2\", \"value\": null, \"confidence\": null}}",
+  "input_tokens": 281,
+  "output_tokens": 179,
+  "latency": 4.5354912909679115,
+  "truncated": false
+}

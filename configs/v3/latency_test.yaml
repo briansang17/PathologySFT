@@ -1,0 +1,21 @@
+# Latency test: wall-clock time per report for each pipeline, with and without the evidence check
+# (src/evaluation/latency_test.py). Runs the model on the GPU (MLX).
+#
+# Run:
+#   PYTHONPATH=src .venv/bin/python -m evaluation.latency_test --config configs/v3/latency_test.yaml
+#
+# Each step is timed on the same report; a pipeline's latency = sum of the steps it uses.
+model: mlx-community/gemma-3-1b-it-qat-4bit
+adapter_path: adapters/v3/multitask_seed42
+prompts: results/v3/prompts/dev_ext_prompts.jsonl   # dev half only
+n_reports: 30            # reports timed (after warmup)
+warmup: 2                # untimed reports to warm Metal kernels / caches
+seed: 42
+k: 5                     # temperature samples (greedy is the 6th answer)
+max_tokens: 320
+temperature: 0.7
+top_p: 0.95
+try_batch: true          # use mlx_lm.batch_generate for the k samples; falls back to a loop if unavailable
+
+order_test_config: configs/v3/order_test.yaml   # vote weights / min_agreement for the decision rules
+out_dir: results/v3/latency

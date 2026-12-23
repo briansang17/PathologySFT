@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_14.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"Adenocarcinoma\",\n  \"primary_site\": \"Right colon\",\n  \"histology\": \"Moderately differentiated\",\n  \"histologic_subtype\": null,\n  \"laterality\": \"Apical\",\n  \"tumor_size\": \"5.3 cm.\",\n  \"histologic_grade\": \"Moderately differentiated\",\n  \"lymphovascular_invasion\": null,\n  \"perineural_invasion\": null,\n  \"margins\": {\n    \"negative\": [\"circumferential\", \"proximal\", \"distal\"],\n    \"positive\": []\n  },\n  \"lymph_nodes_positive\": null,\n  \"lymph_nodes_examined\": 32,\n  \"pathologic_stage\": \"No evidence of metastasis\"\n}\n```",
+  "input_tokens": 519,
+  "output_tokens": 166,
+  "latency": 4.270533374976367,
+  "truncated": false
+}

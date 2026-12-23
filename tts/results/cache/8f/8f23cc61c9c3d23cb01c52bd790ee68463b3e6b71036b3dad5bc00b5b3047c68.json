@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_8.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"squamous cell carcinoma\",\n    \"evidence\": \"Microscopic Description: Squamous cell are hyperplastic and ulcerated.\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"lower esophagus\",\n    \"evidence\": \"Gross Description: Tumor is located in lower esophagus.\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"squamous cell carcinoma\",\n    \"evidence\": \"Microscopic Description: Squamous cell are hyperplastic and ulcerated.\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"squamous cell carcinoma\",\n    \"evidence\": \"Microscopic Description: Squamous cell are hyperplastic and ulcerated.\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"Gross Description: Tumor is located in lower esophagus.\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 0.7,\n    \"unit\": \"cm\",\n    \"evidence\": \"Gross Description: Tumor is located in lower esophagus. It is ulcerated and invasive, making esophagus narrow, with 6x3x0.7cm in size.\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"Moderately differentiated\",\n    \"evidence\": \"Microscopic Description: Squamous cell are hyperplastic and ulcerated.\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 1,\n    \"evidence\": \"Lymph nodes: 1/1 positive for metastasis (Lymph node, groupvii 1/1).\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  }\n}\n```",
+  "input_tokens": 1099,
+  "output_tokens": 566,
+  "latency": 25.18007616698742,
+  "truncated": false
+}

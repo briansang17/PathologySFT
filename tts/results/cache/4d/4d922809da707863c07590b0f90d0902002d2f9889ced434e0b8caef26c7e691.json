@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga1_8.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"BREAST\", \"histologic_grade\": \"GRADE: 2\", \"lymph_nodes_examined\": \"LYMPH NODES: ONE OF 18 POSITIVE FOR TUMOR\", \"primary_site\": \"BREAST, RIGHT\", \"tumor_size\": \"TUMOR SIZE: 4.5 CM\"}, \"histologic_grade\": {\"evidence\": \"GRADE: 2\"}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"INDETERMINATE\", \"value\": null}, \"histology\": {\"evidence\": null, \"status\": \"UNKNOWN\", \"value\": null}, \"laterality\": {\"evidence\": \"BREAST, RIGHT\"}, \"lymph_nodes_examined\": {\"evidence\": \"LYMPH NODES: ONE OF 18 POSITIVE FOR TUMOR\", \"status\": \"PRESENT\", \"value\": null}, \"margins\": {\"evidence\": null, \"status\": \"NEGATIVE\", \"value\": null}, \"missing_fields\": [\"histologic_subtype\", \"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"UNKNOWN\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"UNKNOWN\", \"value\": null}, \"primary_site\": {\"evidence\": \"BREAST, RIGHT\"}, \"tumor_size\": {\"evidence\": \"TUMOR SIZE: 4.5 CM\"}, \"vascular_invasion\": {\"evidence\": null, \"status\": \"ABSENT\", \"value\": null}, \"witness\": {\"evidence\": null, \"status\": \"UNKNOWN\", \"value\": null}}",
+  "input_tokens": 494,
+  "output_tokens": 367,
+  "latency": 7.586529166030232,
+  "truncated": false
+}

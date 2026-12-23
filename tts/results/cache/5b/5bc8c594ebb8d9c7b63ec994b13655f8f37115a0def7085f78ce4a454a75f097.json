@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga5_23.txt",
+    "stage": "greedy"
+  },
+  "text": "```json\n{\n  \"procedure\": \"Right hemihepatectomy, cholecystectomy\",\n  \"preoperative_diagnosis\": \"CARCINOMA OF THE LIVER\",\n  \"postoperative_diagnosis\": \"SEE MICROSCOPIC DIAGNOSIS BELOW\",\n  \"specimen\": [\n    {\n      \"name\": \"LIVER, RIGHT LOBE\",\n      \"tumor\": {\n        \"status\": \"Moderately differentiated hepatocellular carcinoma\",\n        \"size\": \"22.5 x 20.0 x 8.5 cm\",\n        \"tumor_invasion\": \"vascular invasion is present\",\n        \"remaining_tissue\": \"fatty dystrophy\",\n        \"fibrosis_score\": \"Metavir fibrosis score 1, Knodell histological activity index score 1, Ishak fibrosis score 1\",\n        \"resection_margin\": \"free of tumor\"\n      },\n      \"gross_description\": {\n        \"tumor\": \"flabby lobulated yellowish-brown tumor 15.0 x 9.5 x 9.5 cm\",\n        \"remaining_tissue\": \"flabby and yellowish-brown\"\n      }\n    },\n    {\n      \"name\": \"GALLBLADDER\",\n      \"tumor\": \"Autolysis of the mucosa\",\n      \"gross_description\": {\n        \"tumor\": \"smooth greenish serosa\",\n        \"remaining_tissue\": \"plush greenish mucosa\"\n      }\n    },\n    {\n      \"name\": \"HEPATODUODENAL LYMPH NODES\",\n      \"tumor\": \"Lymph node is negative for metastatic carcinoma\",\n      \"gross_description\": {\n        \"tumor\": \"portion of adipose tissue with a lymph node 0.7 cm in diameter\"\n      }\n    }\n  ]\n}\n```",
+  "input_tokens": 551,
+  "output_tokens": 388,
+  "latency": 19.978708999988157,
+  "truncated": false
+}

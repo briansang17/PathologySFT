@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga1_24.txt::r0",
+    "stage": "critic"
+  },
+  "text": "{\"evidence\": \"LYMPHATIC INVASION: IDENTIFIED\", \"status\": \"present\", \"unit\": null, \"value\": \"LYMPHATIC INVASION: IDENTIFIED\", \"context\": \"Lymphatic Invasion: identified\", \"queried\": \"LYMPHATIC INVASION: IDENTIFIED\", \"synopsis\": \"Lymphatic Invasion: identified\", \"pathology\": \"Lymphatic Invasion: identified\", \"primary_site\": \"BREAST\", \"tumor_size\": \"3.5 cm\", \"histologic_grade\": \"3\", \"lymphovascular_invasion\": \"lymphatic invasion: identified\", \"margins\": null, \"lymph_nodes_positive\": null, \"lymph_nodes_examined\": null}",
+  "input_tokens": 2581,
+  "output_tokens": 161,
+  "latency": 7.92972908297088,
+  "truncated": false
+}

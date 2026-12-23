@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_6.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"Adenocarcinoma male differentiatum partim mucocellulare\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"stomach\",\n    \"evidence\": \"Sent material consisting of the stomach, cut out along the greater curvature\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"mucocellulare\",\n    \"evidence\": \"Incision lines free of neoplastic lesions\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"mucocellulare\",\n    \"evidence\": \"Part of the omentum free of neoplastic lesions\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"Infiltratio carcinomatosa capsulae lymphonodorum\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 6.0,\n    \"unit\": \"cm\",\n    \"evidence\": \"6 x 2 x 2.5 cm in the greater curvature\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"3\",\n    \"evidence\": \"Poorly differentiated and partially mucocellular adenocarcinoma of the stomach\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"\"\n  },\n  \"perineural_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"\"\n  },\n  \"margins\": {\n    \"status\": \"present\",\n    \"value\": \"involved\",\n    \"evidence\": \"Incision lines free of neoplastic lesions\"\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"present\",\n    \"value\": 3,\n    \"evidence\": \"2 - (periorificial): metastases carcinomatosae in lymphonodis No 11/11\"\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 3,\n    \"evidence\": \"Incision lines free of neoplastic lesions\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"pT2b\",\n    \"evidence\": \"(G3, pT2b, pN2 typus)\"\n  }\n}\n```",
+  "input_tokens": 1215,
+  "output_tokens": 579,
+  "latency": 14.809881417022552,
+  "truncated": false
+}

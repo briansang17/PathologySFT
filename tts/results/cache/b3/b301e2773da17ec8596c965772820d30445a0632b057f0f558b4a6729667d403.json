@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_11.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"Adenocarcinoma\",\n  \"primary_site\": \"Stomach\",\n  \"histology\": \"Adenocarcinoma\",\n  \"histologic_subtype\": \"Papillary\",\n  \"laterality\": \"Left\",\n  \"tumor_size\": \"Unknown\",\n  \"histologic_grade\": \"G2\",\n  \"lymphovascular_invasion\": \"Unknown\",\n  \"perineural_invasion\": \"Unknown\",\n  \"margins\": \"Normal\",\n  \"lymph_nodes_positive\": \"Yes\",\n  \"lymph_nodes_examined\": \"All\",\n  \"pathologic_stage\": \"pT2\"\n}\n```",
+  "input_tokens": 501,
+  "output_tokens": 145,
+  "latency": 3.6341275409795344,
+  "truncated": false
+}

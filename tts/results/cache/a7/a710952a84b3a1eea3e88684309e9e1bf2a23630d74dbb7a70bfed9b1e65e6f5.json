@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga5_73.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"Grade 2 (of 4) hepatocellular carcinoma forming a 10.5 x 10.1 x 8.1. cm mass\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"Left lobe liver\",\n    \"evidence\": \"Left lobe liver (655 grams; 13 x 12.5 x 7.5 cm)\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"hepatic carcinoma\",\n    \"evidence\": \"Grade 2 (of 4) hepatocellular carcinoma\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"hepatic carcinoma\",\n    \"evidence\": \"hepatic carcinoma-forming a 10.5 x 10.1 x 8.1. cm mass\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"left\",\n    \"evidence\": \"tumor of left lobe\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 10.5,\n    \"unit\": \"cm\",\n    \"evidence\": \"10.5 x 10.1 x 8.1. cm mass\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"4\",\n    \"evidence\": \"Grade 2 (of 4) hepatocellular carcinoma\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 0,\n    \"evidence\": \"No positive lymph nodes examined\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  }\n}\n```",
+  "input_tokens": 905,
+  "output_tokens": 556,
+  "latency": 13.523381041013636,
+  "truncated": false
+}

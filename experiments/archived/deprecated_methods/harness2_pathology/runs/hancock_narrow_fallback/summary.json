@@ -1,0 +1,74 @@
+{
+  "dataset": "HANCOCK_external_grade_cue",
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "n_cases": 106,
+  "elapsed_s": 43.42,
+  "regex_only": {
+    "answered": 27,
+    "hits": 18,
+    "exact_match": 0.1698,
+    "precision_when_answered": 0.6667
+  },
+  "hybrid_narrow_fallback": {
+    "slm_calls": 79,
+    "slm_accepted": 79,
+    "slm_hits": 63,
+    "answered": 106,
+    "hits": 81,
+    "exact_match": 0.7642,
+    "precision_when_answered": 0.7642,
+    "evidence_exact_precision": 1.0,
+    "evidence_checked": 106
+  },
+  "em_delta": 0.5943,
+  "samples": [
+    {
+      "report_id": "hancock_248",
+      "gold": "G3",
+      "n_cands": 1,
+      "slm_raw": "A",
+      "final_val": "G3",
+      "hit": true
+    },
+    {
+      "report_id": "hancock_009",
+      "gold": "G2",
+      "n_cands": 1,
+      "slm_raw": "A",
+      "final_val": "G2",
+      "hit": true
+    },
+    {
+      "report_id": "hancock_526",
+      "gold": "G3",
+      "n_cands": 1,
+      "slm_raw": "A",
+      "final_val": "G3",
+      "hit": true
+    },
+    {
+      "report_id": "hancock_351",
+      "gold": "G3",
+      "n_cands": 1,
+      "slm_raw": "A",
+      "final_val": "G3",
+      "hit": true
+    },
+    {
+      "report_id": "hancock_178",
+      "gold": "G2",
+      "n_cands": 1,
+      "slm_raw": "A",
+      "final_val": "G2",
+      "hit": true
+    },
+    {
+      "report_id": "hancock_532",
+      "gold": "G3",
+      "n_cands": 1,
+      "slm_raw": "A",
+      "final_val": "G2",
+      "hit": false
+    }
+  ]
+}

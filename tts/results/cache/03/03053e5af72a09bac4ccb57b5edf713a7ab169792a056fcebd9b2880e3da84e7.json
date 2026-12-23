@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga5_23.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"CARCINOMA OF THE LIVER\",\n    \"evidence\": \"See Microscopic Diagnosis Below.\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"RIGHT LOBE\",\n    \"evidence\": \"Received fresh, is a right lobe of the liver\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"HEPATOCELLULAR CARCINOMA\",\n    \"evidence\": \"Received fresh, is a gallbladder\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"MODERATELY DIFFERENTIATED\",\n    \"evidence\": \"Remaining hepatic tissue shows fatty dystrophy\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"RIGHT\",\n    \"evidence\": \"Right lobe of the liver\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 15.0,\n    \"unit\": \"cm\",\n    \"evidence\": \"At a distance of 2.5 cm from the resection margin the flabby lobulated yellowish-brown tumor\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"3\",\n    \"evidence\": \"Resection margin is free of tumor\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 1,\n    \"evidence\": \"Lymph node is negative for metastatic carcinoma\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"T1a\",\n    \"evidence\": \"Received fresh, is a portion of adipose tissue\"\n  }\n}\n```",
+  "input_tokens": 1157,
+  "output_tokens": 526,
+  "latency": 23.725155458028894,
+  "truncated": false
+}

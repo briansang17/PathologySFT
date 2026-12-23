@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_18.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Invasive moderately-differentiated colonic adenocarcinoma with mucinous differentiation\",\n    \"evidence\": \"Histologic type: Adenocarcinoma with mucinous differentiation\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"Right colon\",\n    \"evidence\": \"Received fresh for tissue procurement labeled \\\"right. colon\\\"\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma with mucinous differentiation\",\n    \"evidence\": \"Histologic type: Adenocarcinoma with mucinous differentiation\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"Colonic adenocarcinoma\",\n    \"evidence\": \"Histologic type: Adenocarcinoma with mucinous differentiation\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"Received fresh for tissue procurement labeled \\\"right. colon\\\"\"\n  },\n  \"tumor_size\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"Moderately-differentiated\",\n    \"evidence\": \"Histologic grade: Moderately-differentiated\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 24,\n    \"evidence\": \"Twenty four mesenteric lymph nodes are negative for. metastatic carcinoma (0/24)\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  }\n}\n```",
+  "input_tokens": 1400,
+  "output_tokens": 524,
+  "latency": 14.355421459011268,
+  "truncated": false
+}

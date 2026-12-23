@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga1_24.txt",
+    "stage": "greedy"
+  },
+  "text": "```json\n{\n  \"status\": \"unknown\",\n  \"sex\": \"WHITE\",\n  \"specimen\": {\n    \"right\": {\n      \"mammogram\": {\n        \"tumor\": {\n          \"type\": \"INVASIVE DUCTAL CARCINOMA\",\n          \"grade\": \"III/III\",\n          \"stage\": \"pT2 N1 MX\",\n          \"clinical\": {\n            \"tumor_size\": \"3.5 CM\",\n            \"tumor_necrosis\": \"PRESENT\",\n            \"lymph_nodes\": \"IDENTIFIED\",\n            \"margins\": \"DISTANCE OF TUMOR FROM NEAREST MARGIN IS 0.4 CM, FROM THE SUPERFICIAL LOWER OUTER QUADRANT (BLUE INK) MARGIN\"\n          }\n        },\n        \"tumor\": {\n          \"size\": \"3.5 CM\",\n          \"tumor_necrosis\": \"PRESENT\",\n          \"lymph_nodes\": \"TWENTY (20) LYMPH NODES NEGATIVE FOR METASTATIC CARCINOMA\"\n        },\n        \"lymph_nodes\": {\n          \"sentinel\": {\n            \"tumor\": {\n              \"size\": \"2.0 x 1.7 x 1.0 cm\",\n              \"tumor_necrosis\": \"PRESENT\",\n              \"lymph_nodes\": \"NEGATIVE FOR METASTATIC CARCINOMA\"\n            },\n            \"non-sentinel\": {\n              \"tumor\": {\n                \"size\": \"1.7 x 1.5 x 1.3 cm\",\n                \"tumor_necrosis\": \"PRESENT\",\n                \"lymph_nodes\": \"NEGATIVE FOR METASTATIC CARCINOMA\"\n              }\n            }\n          }\n        }\n      }\n    },\n    \"left\": {\n      \"mammogram\": {\n        \"tumor\": {\n          \"type\": \"INVASIVE DUCTAL CARCINOMA\",\n          \"grade\": \"III/III\",\n          \"stage\": \"pT2 N1 MX\",\n          \"clinical\": {\n            \"tumor_size\": \"3.5 CM\",\n            \"tumor_necrosis\": \"PRESENT\",\n            \"lymph_nodes\": \"TWENTY (20) LYMPH NODES NEGATIVE FOR METASTATIC CARCINOMA\"\n          }\n        },\n        \"lymph_nodes\": {\n          \"sentinel\": {\n            \"tumor\": {\n              \"size\": \"2.0 x 1.7 x 1.0 cm\",\n              \"tumor_necrosis\": \"PRESENT\",\n              \"lymph_nodes\": \"NEGATIVE FOR METASTATIC CARCINOMA\"\n            },\n            \"non-sentinel\": {\n              \"tumor\": {\n                \"size\": \"1.7 x 1.5 x 1.3 cm\",\n                \"tumor_necrosis\": \"PRESENT\",\n                \"lymph_nodes\": \"NEGATIVE FOR METASTATIC CARCINOMA\"\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n```",
+  "input_tokens": 1933,
+  "output_tokens": 643,
+  "latency": 37.26428970799316,
+  "truncated": false
+}

@@ -1,0 +1,192 @@
+# PathologySFT Ensemble Benchmark Plan (Phase 2 Draft — Freeze before Phase 5 test run)
+# NOTE: No test set (TCGA-242 final) results are read or used before Phase 5.
+
+benchmark:
+  name: pathologysft_ensemble_benchmark
+  dataset: data/raw/tcga242.zip
+  split_file: data/splits/tcga242_split_v1.json
+  validation_split: dev   # 120 reports, 119 unique patients (1 exact-dup same-patient pair)
+  test_split: final       # 119 reports, 116 unique patients (3 exact-dup same-patient pairs)
+  prior_exposure_note: >-
+    TCGA-242 scores were examined earlier in this project (Dec 6-15),
+    so the final half is not a pristine unseen test set.
+  excluded_models:
+    - e1_gemma3_ceoa  # historical train/val overlap with 16 TCGA-242 patients
+    - all_dpo_adapters  # archived due to measured regression/collapse
+
+output_format: strict_json
+
+fields:
+  scored:
+    - histologic_grade
+    - histology
+    - laterality
+    - lymph_nodes_examined
+    - lymph_nodes_positive
+    - lymphovascular_invasion
+    - margins
+    - pathologic_stage
+    - perineural_invasion
+    - tumor_size
+  categorical_for_bal_acc:
+    - histologic_grade
+    - histology
+    - laterality
+    - lymphovascular_invasion
+    - margins
+    - pathologic_stage
+    - perineural_invasion
+  statuses:
+    - present
+    - absent
+    - unknown
+    - indeterminate
+
+matching_rules:
+  polarity: "Exact status match (present/absent/unknown/indeterminate) for LVI, PNI, margins."
+  categorical: "Exact (status, canonical_value) match for laterality, histology, histologic_grade, pathologic_stage."
+  count: "Exact (status, integer_value) match for lymph_nodes_positive (0 -> absent, value=0) and lymph_nodes_examined."
+  numeric: "Exact status match and |pred_cm - gold_cm| <= 0.1 cm (or 1% relative, whichever is larger) for tumor_size."
+  multi_specimen:
+    tumor_size: "Take maximum (largest primary tumor dimension) in cm."
+    histologic_grade: "Take highest (worst) numeric grade."
+    lymph_nodes_positive: "Sum across distinct nodal stations if reported as a list."
+    lymph_nodes_examined: "Sum across distinct nodal stations if reported as a list."
+    polarity_fields: "Precedence: present > indeterminate > absent > unknown."
+    laterality: "If both left and right appear -> bilateral."
+    histology: "Take primary/first listed non-null histology; if tie keep lexicographically first canonical."
+    pathologic_stage: "Take highest AJCC stage group."
+
+models:
+  gemma3_1b_v3_sft_42:
+    hf_id: mlx-community/gemma-3-1b-it-qat-4bit
+    adapter: adapters/v3/multitask_seed42
+    type: sft
+    params_b: 1.0
+  gemma3_1b_v3_sft_137:
+    hf_id: mlx-community/gemma-3-1b-it-qat-4bit
+    adapter: adapters/v3/multitask_seed137
+    type: sft
+    params_b: 1.0
+  gemma3_1b_v3_sft_2026:
+    hf_id: mlx-community/gemma-3-1b-it-qat-4bit
+    adapter: adapters/v3/multitask_seed2026
+    type: sft
+    params_b: 1.0
+  gemma3_1b_base:
+    hf_id: mlx-community/gemma-3-1b-it-qat-4bit
+    adapter: null
+    type: base
+    params_b: 1.0
+  qwen25_15b_mac_sft:
+    hf_id: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+    adapter: results/mac_ablation_suite/_adapters/qwen25_15b/sft
+    type: sft
+    params_b: 1.5
+  qwen25_15b_base:
+    hf_id: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+    adapter: null
+    type: base
+    params_b: 1.5
+  llama32_1b_e1_sft:
+    hf_id: mlx-community/Llama-3.2-1B-Instruct-4bit
+    adapter: adapters/e1_llama32
+    type: sft
+    params_b: 1.0
+  llama32_1b_base:
+    hf_id: mlx-community/Llama-3.2-1B-Instruct-4bit
+    adapter: null
+    type: base
+    params_b: 1.0
+  qwen25_3b_base:
+    hf_id: mlx-community/Qwen2.5-3B-Instruct-4bit
+    adapter: null
+    type: base
+    params_b: 3.0
+  rules_v2:
+    hf_id: deterministic_rules_v2
+    adapter: null
+    type: deterministic_rule
+    params_b: 0.0
+
+arms:
+  E0:
+    description: "Best single model on validation, greedy decoding (t=0.0)."
+    k: 1
+  E1_t03:
+    description: "Same model & prompt as E0, 5 samples at temperature 0.3 (5 realizations)."
+    k: 5
+    temperature: 0.3
+    realizations: 5
+  E1_t07:
+    description: "Same model & prompt as E0, 5 samples at temperature 0.7 (5 realizations)."
+    k: 5
+    temperature: 0.7
+    realizations: 5
+  E2:
+    description: "Same model as E0, 5 equivalent strict-JSON prompts (P1-P5), greedy."
+    k: 5
+    prompts: [P1, P2, P3, P4, P5]
+  E3:
+    description: "4 distinct SLM architectures (selected best variant per family on val), same prompt P1, greedy. Explicitly adjusted k=4 (no silent duplication)."
+    k: 4
+    families: [gemma3_1b, qwen25_15b, llama32_1b, qwen25_3b]
+  E4:
+    description: "4 distinct SLM architectures across balanced prompts (P1-P4, rotated), greedy. Explicitly adjusted k=4."
+    k: 4
+    families: [gemma3_1b, qwen25_15b, llama32_1b, qwen25_3b]
+  E3_hybrid:
+    description: "Secondary hybrid arm: 4 distinct SLMs + rules_v2, same prompt P1 (k=5)."
+    k: 5
+  E4_hybrid:
+    description: "Secondary hybrid arm: 4 distinct SLMs (balanced prompts) + rules_v2 (k=5)."
+    k: 5
+  B1:
+    description: "Per-category routing to best single model on validation (no voting)."
+    k: 1_per_category
+
+voting:
+  primary: majority
+  secondary: weighted  # weights fit strictly on validation (dev) macro-F1 / per-field F1
+  tie_break_order:
+    - "1. Highest total weight among valid parsed votes"
+    - "2. Vote matching highest-weighted / primary member in the tied set"
+    - "3. Conservative status order: indeterminate > unknown > absent > present"
+    - "4. Lexicographically first canonical value"
+  invalid_output_policy: "Invalid JSON counts as a member error and contributes 0 valid votes (if all members invalid, ensemble output is INVALID and scored wrong on all fields)."
+  abstention_thresholds: [0.0, 0.4, 0.6, 0.8, 1.0]
+
+metrics:
+  primary: macro_f1  # Unweighted mean of per-field macro-F1 across the 10 scored fields
+  secondary:
+    - per_category_f1
+    - balanced_accuracy_categorical
+    - hallucination_rate
+    - json_validity_rate
+    - latency_sec
+    - total_tokens
+    - pairwise_disagreement
+    - error_correlation
+
+statistics:
+  unit: patient
+  alpha: 0.05
+  n_permutations: 10000
+  n_bootstrap: 10000
+  seed: 42
+  primary_test: "validation-selected ensemble vs validation-selected single model (E0), two-sided paired patient-level permutation test + 95% paired bootstrap CI"
+  secondary_holm_family:
+    - "E1_t03 vs E0"
+    - "E1_t07 vs E0"
+    - "E2 vs E0"
+    - "E3 vs E0"
+    - "E4 vs E0"
+    - "E2 vs E1_best"
+    - "E3 vs E2"
+    - "weighted vs majority"
+    - "selected_ensemble vs B1"
+  per_category_holm: true
+  mcnemar_cochran_q_policy: "One preselected report per patient (lexicographically first report_id)."
+  realization_aggregation: "Average metric across the 5 realizations within each patient resample; realizations do NOT add sample size."
+  smallest_adequate_size_rule: "lower_95_ci(smaller - best) > -0.01"
+  nonsignificant_wording: "not shown"

@@ -1,0 +1,1689 @@
+{
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "traces": [
+    {
+      "dataset": "TCGA-242",
+      "report_id": "tcga1_18",
+      "cancer_type": "breast",
+      "report_len_chars": 4024,
+      "report_excerpt": "patient_filename: TCGA-A2-A0CS.A985FB5C-9E91-40E1-864E-CEA887B3866D\r\ntext: Specimen #: F. Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: INTERPECTORAL NODE B: LEFT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT INTERPECTORAL, EXCISION: - METASTATIC DUCTAL CARCINOMA WITH EXTRACAPSULAR EXTENSION. SIZE OF DEPOSIT: 0.6 CM. EXTENT OF EXTRANODAL TUMOR: 4 MM (See comment;. ONE LYMPH NODE EXAMINED. B. BREAST AND AXILLARY CONTENTS, LEFT, MASTECTOMY WITH REGIONAL LYMPH NODE. DISSECTION: INVASIVE DUCTAL CARCINOMA, WELL DIFFERENTIATED (NOTTINGHAM SCORE 5). TUBULE FORMATION 20% = 2. NUCLEAR PLEOMORPHISM = 2. MITOSES 9 per 10 HPF AT 40X FIELD AREA 0.2376 SQ. MM = 1. - INVOLVING THE DERMIS, EPIDERMIS, AND NIPPLE; WITH ULCERATION. - SIZE = 7.0 CM (GROSS DIMENSION). - DEEP (SKELETAL MUSCLE) MARGIN IS INVOLVED BY TUMOR. - LYMPH VASCULAR AND PERINEURAL INVASION IS IDENTIFIED. - SEVEN OF ELEVEN EXAMINED LYMPH NODES WITH METASTATIC CARCINOMA;. EXTRACAPSULAR EXTENSION IS PRESENT, EXTENT OF EXTRANODAL TUMOR : AT LEAST 6 MM (See comment;. MAXIMUM DIMENSION OF LARGEST DEPOSIT: 1.8 CM. - AJCC CLASSIFICATON pT4b (ulceration) N2aMX. COMMENT: The report is amended on. to add the extent ",
+      "runtime_sec": 86.5,
+      "exact_match": 0.2727,
+      "correct_count": 3,
+      "total_vars": 11,
+      "ev_claimed": 5,
+      "ev_verified": 5,
+      "stage1_error": null,
+      "stage1_verified_count": 7,
+      "stage1_rejected_count": 0,
+      "stage1_evidence_doc": "VERIFIED EVIDENCE SNIPPETS FROM REPORT:\n- tumor_size: \"0.6 cm\"\n- tumor_grade: \"well differentiated\"\n- margin_status: [no verbatim quote found]\n- lymphovascular_invasion: [no verbatim quote found]\n- perineural_invasion: [no verbatim quote found]\n- t_stage: \"pT4b\"\n- n_stage: \"N2a\"\n- m_stage: [no verbatim quote found]\n- lymph_node_status: \"seven of eleven examined\"\n- lymph_nodes_examined: \"eleven\"\n- lymph_nodes_positive: \"at least 6 mm\"",
+      "voters": [
+        {
+          "id": "voter_a_value_first",
+          "description": "Snippets only (value-first)",
+          "valid_json": true,
+          "error": null,
+          "raw_excerpt": "[\n  {\n    \"tumor_size\": {\n      \"value\": 0.6,\n      \"unit\": \"cm\"\n    },\n    \"tumor_grade\": {\n      \"value\": \"well differentiated\",\n      \"unit\": null\n    },\n    \"margin_status\": null,\n    \"lymphovascular_invasion\": null,\n    \"perineural_invasion\": null,\n    \"t_stage\": {\n      \"value\": \"pT4b\",\n      \"unit\": null\n    },\n    \"n_stage\": {\n      \"value\": \"N2a\",\n      \"unit\": null\n    },\n    \"m_stage\": null,\n    \"lymph_node_status\": {\n      \"value\": \"seven of eleven examined\",\n      \"unit\": null\n    },\n    \"lymph_nodes_examined\": {\n      \"value\": 11,\n      \"unit\": \"count\"\n    },\n    \"lymph_nodes_positive\": {\n      \"value\": \"at least 6 mm\",\n      \"unit\": null\n    }\n  }\n]",
+          "preds": {
+            "tumor_size": {
+              "value": 0.6,
+              "unit": "cm",
+              "status": "not_reported",
+              "evidence": null
+            },
+            "tumor_grade": {
+              "value": "G1",
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "margin_status": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymphovascular_invasion": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "perineural_invasion": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "t_stage": {
+              "value": "pT4b",
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "n_stage": {
+              "value": "pN2a",
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "m_stage": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_node_status": {
+              "value": "seven of eleven examined",
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_nodes_examined": {
+              "value": 11,
+              "unit": "count",
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_nodes_positive": {
+              "value": null,
+              "unit": "count",
+              "status": "not_reported",
+              "evidence": null
+            }
+          }
+        },
+        {
+          "id": "voter_b_ev_first_rev",
+          "description": "Snippets only (evidence-first, reversed)",
+          "valid_json": true,
+          "error": null,
+          "raw_excerpt": "```json\n{\n  \"tumor_size\": {\n    \"value\": \"0.6 cm\",\n    \"unit\": \"cm\",\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"tumor_size: \\\"0.6 cm\\\"\"\n  },\n  \"tumor_grade\": {\n    \"value\": \"well differentiated\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"tumor_grade: \\\"well differentiated\\\"\"\n  },\n  \"margin_status\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": \"margin_status: [no verbatim quote found]\"\n  },\n  \"lymphovascular_invasion\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": \"lymphovascular_invasion: [no verbatim quote found]\"\n  },\n  \"perineural_invasion\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": \"perineural_invasion: [no verbatim quote found]\"\n  },\n  \"t_stage\": {\n    \"value\": \"pT4b\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",",
+          "preds": {
+            "tumor_size": {
+              "value": 0.6,
+              "unit": "cm",
+              "status": "explicitly_negative",
+              "evidence": "tumor_size: \"0.6 cm\""
+            },
+            "tumor_grade": {
+              "value": "G1",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "tumor_grade: \"well differentiated\""
+            },
+            "margin_status": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": "margin_status: [no verbatim quote found]"
+            },
+            "lymphovascular_invasion": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": "lymphovascular_invasion: [no verbatim quote found]"
+            },
+            "perineural_invasion": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": "perineural_invasion: [no verbatim quote found]"
+            },
+            "t_stage": {
+              "value": "pT4b",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "t_stage: \"pT4b\""
+            },
+            "n_stage": {
+              "value": "pN2a",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "n_stage: \"N2a\""
+            },
+            "m_stage": {
+              "value": null,
+              "unit": null,
+              "status": "not_applicable",
+              "evidence": "m_stage: [no verbatim quote found]"
+            },
+            "lymph_node_status": {
+              "value": "seven of eleven examined",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "lymph_node_status: \"seven of eleven examined\""
+            },
+            "lymph_nodes_examined": {
+              "value": null,
+              "unit": "count",
+              "status": "explicitly_negative",
+              "evidence": "lymph_nodes_examined: \"eleven\""
+            },
+            "lymph_nodes_positive": {
+              "value": null,
+              "unit": "count",
+              "status": "explicitly_negative",
+              "evidence": "lymph_nodes_positive: \"at least 6 mm\""
+            }
+          }
+        },
+        {
+          "id": "voter_c_full_safety",
+          "description": "Full report (missingness-strict, rotated)",
+          "valid_json": true,
+          "error": null,
+          "raw_excerpt": "{\n  \"t_stage\": {\"value\": \"pT4b\", \"unit\": null, \"status\": \"explicitly_negative\", \"evidence\": \"AJCC CLASSIFICATON pT4b (ulceration) N2aMX\"},\n  \"n_stage\": {\"value\": \"pN2a\", \"unit\": null, \"status\": \"explicitly_negative\", \"evidence\": \"AJCC CLASSIFICATON pN2a\"},\n  \"m_stage\": {\"value\": \"pM1a\", \"unit\": null, \"status\": \"explicitly_negative\", \"evidence\": \"AJCC CLASSIFICATON pM1a\"},\n  \"lymph_node_status\": {\"value\": \"positive\", \"unit\": null, \"status\": \"explicitly_negative\", \"evidence\": \"LYMPH VASCULAR AND PERINEURAL INVASION IS IDENTIFIED\"},\n  \"lymph_nodes_examined\": {\"value\": 7, \"unit\": null, \"status\": \"explicitly_negative\", \"evidence\": \"EXTRACTION OF ONE LYMPH NODE EXAMINED\"},\n  \"lymph_nodes_positive\": {\"value\": 1, \"unit\": null, \"status\": \"explicitly_negative\", \"evidence\": \"ONE LYMPH NODE EXAMINED\"},\n  \"tumor_size\": {\"value\": 0.6, \"unit\": \"cm\", \"status\": \"explicitly_negative\", \"evidence\": \"SIZE OF",
+          "preds": {
+            "tumor_size": {
+              "value": 0.6,
+              "unit": "cm",
+              "status": "explicitly_negative",
+              "evidence": "SIZE OF DEPOSIT: 0.6 CM"
+            },
+            "tumor_grade": {
+              "value": "G4",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "NOTTINGHAM SCORE 5"
+            },
+            "margin_status": {
+              "value": "negative",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "INVOLVING THE DERMIS, EPIDERMIS, AND NIPPLE; WITH ULCERATION"
+            },
+            "lymphovascular_invasion": {
+              "value": "present",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "LYMPH VASCULAR AND PERINEURAL INVASION IS IDENTIFIED"
+            },
+            "perineural_invasion": {
+              "value": "absent",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "PERINEURAL INVASION IS IDENTIFIED"
+            },
+            "t_stage": {
+              "value": "pT4b",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "AJCC CLASSIFICATON pT4b (ulceration) N2aMX"
+            },
+            "n_stage": {
+              "value": "pN2a",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "AJCC CLASSIFICATON pN2a"
+            },
+            "m_stage": {
+              "value": "pM1a",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "AJCC CLASSIFICATON pM1a"
+            },
+            "lymph_node_status": {
+              "value": "positive",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "LYMPH VASCULAR AND PERINEURAL INVASION IS IDENTIFIED"
+            },
+            "lymph_nodes_examined": {
+              "value": 7,
+              "unit": "count",
+              "status": "explicitly_negative",
+              "evidence": "EXTRACTION OF ONE LYMPH NODE EXAMINED"
+            },
+            "lymph_nodes_positive": {
+              "value": 1,
+              "unit": "count",
+              "status": "explicitly_negative",
+              "evidence": "ONE LYMPH NODE EXAMINED"
+            }
+          }
+        }
+      ],
+      "fields": [
+        {
+          "variable": "tumor_size",
+          "gold_value": 7.0,
+          "gold_status": "reported",
+          "pred_value": 0.6,
+          "pred_unit": "cm",
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "SIZE OF DEPOSIT: 0.6 CM",
+          "confidence": 0.6667,
+          "exact_match": false,
+          "verified_quotes": [
+            "0.6 cm"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": 0.6,
+            "voter_b_ev_first_rev": 0.6,
+            "voter_c_full_safety": 0.6
+          }
+        },
+        {
+          "variable": "tumor_grade",
+          "gold_value": "G1",
+          "gold_status": "reported",
+          "pred_value": "G4",
+          "pred_unit": null,
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "NOTTINGHAM SCORE 5",
+          "confidence": 0.6667,
+          "exact_match": false,
+          "verified_quotes": [
+            "well differentiated"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "G1",
+            "voter_b_ev_first_rev": "G1",
+            "voter_c_full_safety": "G4"
+          }
+        },
+        {
+          "variable": "margin_status",
+          "gold_value": "positive",
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 0.5,
+          "exact_match": false,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "<not_reported>",
+            "voter_c_full_safety": "negative"
+          }
+        },
+        {
+          "variable": "lymphovascular_invasion",
+          "gold_value": "present",
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 0.5,
+          "exact_match": false,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "<not_reported>",
+            "voter_c_full_safety": "present"
+          }
+        },
+        {
+          "variable": "perineural_invasion",
+          "gold_value": "present",
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 0.5,
+          "exact_match": false,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "<not_reported>",
+            "voter_c_full_safety": "absent"
+          }
+        },
+        {
+          "variable": "t_stage",
+          "gold_value": "pT4b",
+          "gold_status": "reported",
+          "pred_value": "pT4b",
+          "pred_unit": null,
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "AJCC CLASSIFICATON pT4b (ulceration) N2aMX",
+          "confidence": 0.6667,
+          "exact_match": true,
+          "verified_quotes": [
+            "pT4b"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "pT4b",
+            "voter_b_ev_first_rev": "pT4b",
+            "voter_c_full_safety": "pT4b"
+          }
+        },
+        {
+          "variable": "n_stage",
+          "gold_value": "pN2a",
+          "gold_status": "reported",
+          "pred_value": "pN2a",
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": true,
+          "verified_quotes": [
+            "N2a"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "pN2a",
+            "voter_b_ev_first_rev": "pN2a",
+            "voter_c_full_safety": "pN2a"
+          }
+        },
+        {
+          "variable": "m_stage",
+          "gold_value": "pMX",
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "<not_applicable>",
+            "voter_c_full_safety": "pM1a"
+          }
+        },
+        {
+          "variable": "lymph_node_status",
+          "gold_value": "positive",
+          "gold_status": "reported",
+          "pred_value": "positive",
+          "pred_unit": null,
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "LYMPH VASCULAR AND PERINEURAL INVASION IS IDENTIFIED",
+          "confidence": 0.6667,
+          "exact_match": true,
+          "verified_quotes": [
+            "seven of eleven examined"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "seven of eleven examined",
+            "voter_b_ev_first_rev": "seven of eleven examined",
+            "voter_c_full_safety": "positive"
+          }
+        },
+        {
+          "variable": "lymph_nodes_examined",
+          "gold_value": 12,
+          "gold_status": "reported",
+          "pred_value": 11,
+          "pred_unit": "count",
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [
+            "eleven"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": 11,
+            "voter_b_ev_first_rev": "<explicitly_negative>",
+            "voter_c_full_safety": 7
+          }
+        },
+        {
+          "variable": "lymph_nodes_positive",
+          "gold_value": 8,
+          "gold_status": "reported",
+          "pred_value": 1,
+          "pred_unit": "count",
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "ONE LYMPH NODE EXAMINED",
+          "confidence": 0.6667,
+          "exact_match": false,
+          "verified_quotes": [
+            "at least 6 mm"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "<explicitly_negative>",
+            "voter_c_full_safety": 1
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "TCGA-242",
+      "report_id": "tcga3_33",
+      "cancer_type": "stomach",
+      "report_len_chars": 6324,
+      "report_excerpt": "patient_filename: TCGA-KB-A6F5.85EA626E-56D5-413B-9E90-1DD636BAAEE1\r\ntext: M. Facility: Specimen(s) Received. 1. Lymph-Node: Para Esophageal. 2. Stomach Resection: Total stomach and proximal esophagus qs on esophagus margin. 3. Esophagus: Final esophageal margin #1. 4. Esophagus: Final esophageal margin #2. Diagnosis. 1. Lymph-Node: Para Esophageal: - lymph node x1: negative for carcinoma. 2. Stomach and distal esophagus, total gastrectomy and distal esophagectomy: - adenocarcinoma of proximal stomach, moderately to poorly differentiated, intestinal type, extending into distal. oesophagus, invading perigastric fat - see synoptic data and comment. metastatic adenocarcinoma in 4/16 lymph nodes. - resection margins: negative for carcinoma. - chronic atrophic pan-gastritis with marked intestinal metaplasia. 3. Esophagus: Final esophageal margin #1: - negative for carcinoma. 4. Esophagus: Final esophageal margin #2: - negative for carcinoma. Comment. 2. The tumor has features of an intestinal type adenocarcinoma and is focally poorly differentiated. There is chronic. pangastritis with marked intestinal metaplasia. No H. pylori are identified. Synoptic Data. Clinical History: Not known. ",
+      "runtime_sec": 103.6,
+      "exact_match": 0.7273,
+      "correct_count": 8,
+      "total_vars": 11,
+      "ev_claimed": 7,
+      "ev_verified": 7,
+      "stage1_error": null,
+      "stage1_verified_count": 9,
+      "stage1_rejected_count": 0,
+      "stage1_evidence_doc": "VERIFIED EVIDENCE SNIPPETS FROM REPORT:\n- tumor_size: \"11.5 cm\" | \"7.5 cm\" | \"1.7 cm\"\n- tumor_grade: \"G3: Poorly differentiated\"\n- margin_status: \"Uninvolved by invasive carcinoma\"\n- lymphovascular_invasion: \"Present\"\n- perineural_invasion: \"Present\"\n- t_stage: \"pT3\"\n- n_stage: \"pN2\"\n- m_stage: \"Not applicable\"\n- lymph_node_status: \"Multiple perigastric lymph nodes\"\n- lymph_nodes_examined: [no verbatim quote found]\n- lymph_nodes_positive: [no verbatim quote found]",
+      "voters": [
+        {
+          "id": "voter_a_value_first",
+          "description": "Snippets only (value-first)",
+          "valid_json": true,
+          "error": null,
+          "raw_excerpt": "{\n  \"tumor_size\": {\n    \"value\": \"11.5 cm\",\n    \"unit\": \"cm\",\n    \"status\": \"reported\",\n    \"evidence\": \"tumor_size: \\\"11.5 cm\\\"\"\n  },\n  \"tumor_grade\": {\n    \"value\": \"G3\",\n    \"unit\": null,\n    \"status\": \"reported\",\n    \"evidence\": \"tumor_grade: \\\"G3: Poorly differentiated\\\"\"\n  },\n  \"margin_status\": {\n    \"value\": \"Uninvolved by invasive carcinoma\",\n    \"unit\": null,\n    \"status\": \"reported\",\n    \"evidence\": \"margin_status: \\\"Uninvolved by invasive carcinoma\\\"\"\n  },\n  \"lymphovascular_invasion\": {\n    \"value\": \"Present\",\n    \"unit\": null,\n    \"status\": \"reported\",\n    \"evidence\": \"lymphovascular_invasion: \\\"Present\\\"\"\n  },\n  \"perineural_invasion\": {\n    \"value\": \"Present\",\n    \"unit\": null,\n    \"status\": \"reported\",\n    \"evidence\": \"perineural_invasion: \\\"Present\\\"\"\n  },\n  \"t_stage\": {\n    \"value\": \"pT3\",\n    \"unit\": null,\n    \"status\": \"reported\",\n    \"evidence\": \"t_stage: \\\"pT3\\\"\"\n  },",
+          "preds": {
+            "tumor_size": {
+              "value": 11.5,
+              "unit": "cm",
+              "status": "reported",
+              "evidence": "tumor_size: \"11.5 cm\""
+            },
+            "tumor_grade": {
+              "value": "G3",
+              "unit": null,
+              "status": "reported",
+              "evidence": "tumor_grade: \"G3: Poorly differentiated\""
+            },
+            "margin_status": {
+              "value": "negative",
+              "unit": null,
+              "status": "reported",
+              "evidence": "margin_status: \"Uninvolved by invasive carcinoma\""
+            },
+            "lymphovascular_invasion": {
+              "value": "present",
+              "unit": null,
+              "status": "reported",
+              "evidence": "lymphovascular_invasion: \"Present\""
+            },
+            "perineural_invasion": {
+              "value": "present",
+              "unit": null,
+              "status": "reported",
+              "evidence": "perineural_invasion: \"Present\""
+            },
+            "t_stage": {
+              "value": "pT3",
+              "unit": null,
+              "status": "reported",
+              "evidence": "t_stage: \"pT3\""
+            },
+            "n_stage": {
+              "value": "pN2",
+              "unit": null,
+              "status": "reported",
+              "evidence": "n_stage: \"pN2\""
+            },
+            "m_stage": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_node_status": {
+              "value": "Multiple perigastric lymph nodes",
+              "unit": null,
+              "status": "reported",
+              "evidence": "lymph_node_status: \"Multiple perigastric lymph nodes\""
+            },
+            "lymph_nodes_examined": {
+              "value": null,
+              "unit": "count",
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_nodes_positive": {
+              "value": null,
+              "unit": "count",
+              "status": "not_reported",
+              "evidence": null
+            }
+          }
+        },
+        {
+          "id": "voter_b_ev_first_rev",
+          "description": "Snippets only (evidence-first, reversed)",
+          "valid_json": true,
+          "error": null,
+          "raw_excerpt": "```json\n{\n  \"tumor_size\": {\n    \"value\": \"11.5 cm\",\n    \"unit\": \"cm\",\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"tumor_size: \\\"11.5 cm\\\"\"\n  },\n  \"tumor_grade\": {\n    \"value\": \"G3\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"tumor_grade: \\\"G3: Poorly differentiated\\\"\"\n  },\n  \"margin_status\": {\n    \"value\": \"Uninvolved by invasive carcinoma\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"margin_status: \\\"Uninvolved by invasive carcinoma\\\"\"\n  },\n  \"lymphovascular_invasion\": {\n    \"value\": \"Present\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"lymphovascular_invasion: \\\"Present\\\"\"\n  },\n  \"perineural_invasion\": {\n    \"value\": \"Present\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"perineural_invasion: \\\"Present\\\"\"\n  },\n  \"t_stage\": {\n    \"value\": \"pT3\",\n    \"unit\": null,\n  ",
+          "preds": {
+            "tumor_size": {
+              "value": 11.5,
+              "unit": "cm",
+              "status": "explicitly_negative",
+              "evidence": "tumor_size: \"11.5 cm\""
+            },
+            "tumor_grade": {
+              "value": "G3",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "tumor_grade: \"G3: Poorly differentiated\""
+            },
+            "margin_status": {
+              "value": "negative",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "margin_status: \"Uninvolved by invasive carcinoma\""
+            },
+            "lymphovascular_invasion": {
+              "value": "present",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "lymphovascular_invasion: \"Present\""
+            },
+            "perineural_invasion": {
+              "value": "present",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "perineural_invasion: \"Present\""
+            },
+            "t_stage": {
+              "value": "pT3",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "t_stage: \"pT3\""
+            },
+            "n_stage": {
+              "value": "pN2",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "n_stage: \"pN2\""
+            },
+            "m_stage": {
+              "value": null,
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "m_stage: \"Not applicable\""
+            },
+            "lymph_node_status": {
+              "value": "Multiple perigastric lymph nodes",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "lymph_node_status: \"Multiple perigastric lymph nodes\""
+            },
+            "lymph_nodes_examined": {
+              "value": null,
+              "unit": null,
+              "status": "not_applicable",
+              "evidence": "lymph_nodes_examined: [no verbatim quote found]"
+            },
+            "lymph_nodes_positive": {
+              "value": null,
+              "unit": null,
+              "status": "not_applicable",
+              "evidence": "lymph_nodes_positive: [no verbatim quote found]"
+            }
+          }
+        },
+        {
+          "id": "voter_c_full_safety",
+          "description": "Full report (missingness-strict, rotated)",
+          "valid_json": true,
+          "error": null,
+          "raw_excerpt": "{\n  \"t_stage\": {\n    \"value\": \"pT3\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"The tumor invades subserosal connective tissue, without involvement of visceral peritoneum or adjacent structures.\"\n  },\n  \"n_stage\": {\n    \"value\": \"pN2\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"Metastasis in 3 to 6 perigastric lymph nodes.\"\n  },\n  \"m_stage\": {\n    \"value\": \"pM0\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"No distant metastasis.\"\n  },\n  \"lymph_node_status\": {\n    \"value\": \"positive\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"Multiple perigastric lymph nodes along the greater and lesser curvatures ranging in size from 0.3 to 3.0 cm.\"\n  },\n  \"lymph_nodes_examined\": {\n    \"value\": 16,\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"Number of lymph nodes",
+          "preds": {
+            "tumor_size": {
+              "value": 11.5,
+              "unit": "cm",
+              "status": "explicitly_negative",
+              "evidence": "Greatest dimension of the primary tumor."
+            },
+            "tumor_grade": {
+              "value": "G3",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "Histologic Grade: G3: Poorly differentiated."
+            },
+            "margin_status": {
+              "value": "negative",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "No gross abnormality noted."
+            },
+            "lymphovascular_invasion": {
+              "value": "present",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "No gross abnormality noted."
+            },
+            "perineural_invasion": {
+              "value": "present",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "No gross abnormality noted."
+            },
+            "t_stage": {
+              "value": "pT3",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "The tumor invades subserosal connective tissue, without involvement of visceral peritoneum or adjacent structures."
+            },
+            "n_stage": {
+              "value": "pN2",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "Metastasis in 3 to 6 perigastric lymph nodes."
+            },
+            "m_stage": {
+              "value": "pM0",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "No distant metastasis."
+            },
+            "lymph_node_status": {
+              "value": "positive",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "Multiple perigastric lymph nodes along the greater and lesser curvatures ranging in size from 0.3 to 3.0 cm."
+            },
+            "lymph_nodes_examined": {
+              "value": 16,
+              "unit": "count",
+              "status": "explicitly_negative",
+              "evidence": "Number of lymph nodes examined: 16."
+            },
+            "lymph_nodes_positive": {
+              "value": 4,
+              "unit": "count",
+              "status": "explicitly_negative",
+              "evidence": "Number of lymph nodes involved: 4."
+            }
+          }
+        }
+      ],
+      "fields": [
+        {
+          "variable": "tumor_size",
+          "gold_value": null,
+          "gold_status": "not_reported",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 0.25,
+          "exact_match": true,
+          "verified_quotes": [
+            "11.5 cm",
+            "7.5 cm",
+            "1.7 cm"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": 11.5,
+            "voter_b_ev_first_rev": 11.5,
+            "voter_c_full_safety": 11.5
+          }
+        },
+        {
+          "variable": "tumor_grade",
+          "gold_value": "G3",
+          "gold_status": "reported",
+          "pred_value": "G3",
+          "pred_unit": null,
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "Histologic Grade: G3: Poorly differentiated.",
+          "confidence": 1.0,
+          "exact_match": true,
+          "verified_quotes": [
+            "G3: Poorly differentiated"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "G3",
+            "voter_b_ev_first_rev": "G3",
+            "voter_c_full_safety": "G3"
+          }
+        },
+        {
+          "variable": "margin_status",
+          "gold_value": "negative",
+          "gold_status": "explicitly_negative",
+          "pred_value": "negative",
+          "pred_unit": null,
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "No gross abnormality noted.",
+          "confidence": 1.0,
+          "exact_match": true,
+          "verified_quotes": [
+            "Uninvolved by invasive carcinoma"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "negative",
+            "voter_b_ev_first_rev": "negative",
+            "voter_c_full_safety": "negative"
+          }
+        },
+        {
+          "variable": "lymphovascular_invasion",
+          "gold_value": "present",
+          "gold_status": "reported",
+          "pred_value": "present",
+          "pred_unit": null,
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "No gross abnormality noted.",
+          "confidence": 1.0,
+          "exact_match": true,
+          "verified_quotes": [
+            "Present"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "present",
+            "voter_b_ev_first_rev": "present",
+            "voter_c_full_safety": "present"
+          }
+        },
+        {
+          "variable": "perineural_invasion",
+          "gold_value": "present",
+          "gold_status": "reported",
+          "pred_value": "present",
+          "pred_unit": null,
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "No gross abnormality noted.",
+          "confidence": 1.0,
+          "exact_match": true,
+          "verified_quotes": [
+            "Present"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "present",
+            "voter_b_ev_first_rev": "present",
+            "voter_c_full_safety": "present"
+          }
+        },
+        {
+          "variable": "t_stage",
+          "gold_value": "pT3",
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 0.25,
+          "exact_match": false,
+          "verified_quotes": [
+            "pT3"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "pT3",
+            "voter_b_ev_first_rev": "pT3",
+            "voter_c_full_safety": "pT3"
+          }
+        },
+        {
+          "variable": "n_stage",
+          "gold_value": "pN2",
+          "gold_status": "reported",
+          "pred_value": "pN2",
+          "pred_unit": null,
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "Metastasis in 3 to 6 perigastric lymph nodes.",
+          "confidence": 1.0,
+          "exact_match": true,
+          "verified_quotes": [
+            "pN2"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "pN2",
+            "voter_b_ev_first_rev": "pN2",
+            "voter_c_full_safety": "pN2"
+          }
+        },
+        {
+          "variable": "m_stage",
+          "gold_value": "pMX",
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [
+            "Not applicable"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "<explicitly_negative>",
+            "voter_c_full_safety": "pM0"
+          }
+        },
+        {
+          "variable": "lymph_node_status",
+          "gold_value": "positive",
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 0.25,
+          "exact_match": false,
+          "verified_quotes": [
+            "Multiple perigastric lymph nodes"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "Multiple perigastric lymph nodes",
+            "voter_b_ev_first_rev": "Multiple perigastric lymph nodes",
+            "voter_c_full_safety": "positive"
+          }
+        },
+        {
+          "variable": "lymph_nodes_examined",
+          "gold_value": 16,
+          "gold_status": "reported",
+          "pred_value": 16,
+          "pred_unit": "count",
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "Number of lymph nodes examined: 16.",
+          "confidence": 0.6667,
+          "exact_match": true,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "<not_applicable>",
+            "voter_c_full_safety": 16
+          }
+        },
+        {
+          "variable": "lymph_nodes_positive",
+          "gold_value": 4,
+          "gold_status": "reported",
+          "pred_value": 4,
+          "pred_unit": "count",
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "Number of lymph nodes involved: 4.",
+          "confidence": 0.6667,
+          "exact_match": true,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "<not_applicable>",
+            "voter_c_full_safety": 4
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "HANCOCK",
+      "report_id": "hancock_006",
+      "cancer_type": "HNSC",
+      "report_len_chars": 9143,
+      "report_excerpt": "First of all, after preparation by the anesthetist, pharyngoscopy and laryngoscopy again: The tumor is confirmed, which is located in the area of the uvula and also in the area of the palatal arch on both sides up to the tonsil border and also extends to the posterior wall of the palatal arch. Therefore, the indication for surgery and flap coverage is now confirmed. The tracheostomy follows: a horizontal incision is made approx. 5 cm 2 QF above the jugulum, sharply cutting through the skin, subcutaneous tissue and the platysma. The prelaryngeal musculature and the infrahyoid musculature are exposed, entered in the midline and the thyroid gland is exposed. Dissection of the trachea between the cricoid cartilage and isthmus. The isthmus is bipolarly dissected. No major bleeding. Between the 2nd and 3rd tracheal cartilage clasp, the trachea is entered and a visual tracheotomy is created without a Bj\u00f6rk flap. The patient is intubated with an 8-gauge cannula. Completion of the procedure without complications. Subsequent PEG insertion: Start with insertion of the PEG tube. After entering the stomach and postoperative diaphanoscopy, the tube is inserted under visualization. This is perfor",
+      "runtime_sec": 92.8,
+      "exact_match": 0.1111,
+      "correct_count": 1,
+      "total_vars": 9,
+      "ev_claimed": 2,
+      "ev_verified": 2,
+      "stage1_error": null,
+      "stage1_verified_count": 6,
+      "stage1_rejected_count": 0,
+      "stage1_evidence_doc": "VERIFIED EVIDENCE SNIPPETS FROM REPORT:\n- tumor_grade: \"cT2-3\"\n- margin_status: \"safety margin of at least 1 to 1 1/2 cm on all sides\"\n- lymphovascular_invasion: [no verbatim quote found]\n- perineural_invasion: [no verbatim quote found]\n- lymph_node_status: \"cN2b\"\n- lymph_nodes_examined: \"cN2b\"\n- lymph_nodes_positive: [no verbatim quote found]\n- t_stage: \"cT2-3\"\n- n_stage: \"cN2b\"",
+      "voters": [
+        {
+          "id": "voter_a_value_first",
+          "description": "Snippets only (value-first)",
+          "valid_json": true,
+          "error": null,
+          "raw_excerpt": "{\n  \"tumor_grade\": {\n    \"value\": \"G3\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": null\n  },\n  \"margin_status\": {\n    \"value\": \"positive\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": null\n  },\n  \"lymphovascular_invasion\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"lymph_node_status\": {\n    \"value\": \"positive\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"value\": \"cN2b\",\n    \"unit\": \"count\",\n    \"status\": \"explicitly_negative\",\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"t_stage\": {\n    \"val",
+          "preds": {
+            "tumor_grade": {
+              "value": "G3",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": null
+            },
+            "margin_status": {
+              "value": "positive",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": null
+            },
+            "lymphovascular_invasion": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "perineural_invasion": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_node_status": {
+              "value": "positive",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": null
+            },
+            "lymph_nodes_examined": {
+              "value": null,
+              "unit": "count",
+              "status": "explicitly_negative",
+              "evidence": null
+            },
+            "lymph_nodes_positive": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "t_stage": {
+              "value": "pT3",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": null
+            },
+            "n_stage": {
+              "value": "pN2b",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": null
+            }
+          }
+        },
+        {
+          "id": "voter_b_ev_first_rev",
+          "description": "Snippets only (evidence-first, reversed)",
+          "valid_json": true,
+          "error": null,
+          "raw_excerpt": "```json\n{\n  \"n_stage\": {\n    \"value\": \"cN2b\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"cN2b\"\n  },\n  \"t_stage\": {\n    \"value\": \"cT2-3\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"cT2-3\"\n  },\n  \"lymph_nodes_positive\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"lymph_node_status\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"lymphovascular_invasion\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"margin_status\": {\n    \"value\": null,\n    \"u",
+          "preds": {
+            "tumor_grade": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "margin_status": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymphovascular_invasion": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "perineural_invasion": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_node_status": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_nodes_examined": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_nodes_positive": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "t_stage": {
+              "value": "pT2",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "cT2-3"
+            },
+            "n_stage": {
+              "value": "pN2b",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "cN2b"
+            }
+          }
+        },
+        {
+          "id": "voter_c_full_safety",
+          "description": "Full report (missingness-strict, rotated)",
+          "valid_json": true,
+          "error": null,
+          "raw_excerpt": "{\n  \"lymph_node_status\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"t_stage\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"n_stage\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"tumor_grade\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"margin_status\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"lymphovascular_invasion\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\"",
+          "preds": {
+            "tumor_grade": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "margin_status": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymphovascular_invasion": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "perineural_invasion": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_node_status": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_nodes_examined": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_nodes_positive": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "t_stage": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "n_stage": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            }
+          }
+        }
+      ],
+      "fields": [
+        {
+          "variable": "tumor_grade",
+          "gold_value": "G3",
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [
+            "cT2-3"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "G3",
+            "voter_b_ev_first_rev": "<not_reported>",
+            "voter_c_full_safety": "<not_reported>"
+          }
+        },
+        {
+          "variable": "margin_status",
+          "gold_value": "negative",
+          "gold_status": "explicitly_negative",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [
+            "safety margin of at least 1 to 1 1/2 cm on all sides"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "positive",
+            "voter_b_ev_first_rev": "<not_reported>",
+            "voter_c_full_safety": "<not_reported>"
+          }
+        },
+        {
+          "variable": "lymphovascular_invasion",
+          "gold_value": "absent",
+          "gold_status": "explicitly_negative",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "<not_reported>",
+            "voter_c_full_safety": "<not_reported>"
+          }
+        },
+        {
+          "variable": "perineural_invasion",
+          "gold_value": "absent",
+          "gold_status": "explicitly_negative",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "<not_reported>",
+            "voter_c_full_safety": "<not_reported>"
+          }
+        },
+        {
+          "variable": "lymph_node_status",
+          "gold_value": "positive",
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [
+            "cN2b"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "positive",
+            "voter_b_ev_first_rev": "<not_reported>",
+            "voter_c_full_safety": "<not_reported>"
+          }
+        },
+        {
+          "variable": "lymph_nodes_examined",
+          "gold_value": 41,
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [
+            "cN2b"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<explicitly_negative>",
+            "voter_b_ev_first_rev": "<not_reported>",
+            "voter_c_full_safety": "<not_reported>"
+          }
+        },
+        {
+          "variable": "lymph_nodes_positive",
+          "gold_value": 2,
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "<not_reported>",
+            "voter_c_full_safety": "<not_reported>"
+          }
+        },
+        {
+          "variable": "t_stage",
+          "gold_value": "pT2",
+          "gold_status": "reported",
+          "pred_value": "pT2",
+          "pred_unit": null,
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "cT2-3",
+          "confidence": 0.6667,
+          "exact_match": true,
+          "verified_quotes": [
+            "cT2-3"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "pT3",
+            "voter_b_ev_first_rev": "pT2",
+            "voter_c_full_safety": "<not_reported>"
+          }
+        },
+        {
+          "variable": "n_stage",
+          "gold_value": "pN3b",
+          "gold_status": "reported",
+          "pred_value": "pN2b",
+          "pred_unit": null,
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "cN2b",
+          "confidence": 0.6667,
+          "exact_match": false,
+          "verified_quotes": [
+            "cN2b"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "pN2b",
+            "voter_b_ev_first_rev": "pN2b",
+            "voter_c_full_safety": "<not_reported>"
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "HANCOCK",
+      "report_id": "hancock_002",
+      "cancer_type": "HNSC",
+      "report_len_chars": 7664,
+      "report_excerpt": "Initial consultation with the anesthesiologist. Dissection of the tumor, histologically confirmed as squamous cell carcinoma, with the spreading laryngoscope. Cleavage of the epiglottis in the midline and dissection along the vallecula. Dissection of the pharyngoepiglottic fold and successive resection of the tumor, including the pharyngoepiglottic fold, the aryepiglottic fold and the pouch ligament. In addition, the tip of the arytenoid cartilage is also resected so that ultimately only the vocal process and the muscular process of the arytenoid cartilage remain. Careful dissection outside the tumor manifestation. Removal of the tumor in the area of the arytenoid cartilage and directly in the area of the pouch ligament on the left side. Resection of part of the right-sided epiglottis as a resection and finally obtaining numerous marginal samples. Intraoperatively, one has the impression of having resected healthy tissue. The marginal samples are found to be tumor-free. Extremely difficult preparation conditions due to the size of the tumor. Several intraoperative consultations with the anaesthetist due to the localization of the tube and bleeding. Careful hemostasis. Advancement o",
+      "runtime_sec": 117.6,
+      "exact_match": 0.1111,
+      "correct_count": 1,
+      "total_vars": 9,
+      "ev_claimed": 3,
+      "ev_verified": 3,
+      "stage1_error": null,
+      "stage1_verified_count": 3,
+      "stage1_rejected_count": 0,
+      "stage1_evidence_doc": "VERIFIED EVIDENCE SNIPPETS FROM REPORT:\n- tumor_grade: \"squamous cell carcinoma\"\n- margin_status: [no verbatim quote found]\n- lymphovascular_invasion: [no verbatim quote found]\n- perineural_invasion: [no verbatim quote found]\n- lymph_node_status: [no verbatim quote found]\n- lymph_nodes_examined: [no verbatim quote found]\n- lymph_nodes_positive: [no verbatim quote found]\n- t_stage: \"modified radical neck dissection\"\n- n_stage: \"level Ib to V\"",
+      "voters": [
+        {
+          "id": "voter_a_value_first",
+          "description": "Snippets only (value-first)",
+          "valid_json": true,
+          "error": null,
+          "raw_excerpt": "{\n  \"tumor_grade\": {\n    \"value\": \"squamous cell carcinoma\",\n    \"unit\": null,\n    \"status\": \"reported\",\n    \"evidence\": null\n  },\n  \"margin_status\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"lymphovascular_invasion\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"lymph_node_status\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"value\": null,\n    \"unit\": \"count\",\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"value\": null,\n    \"unit\": \"count\",\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"t_stage\": {\n    \"value\": \"modified radical",
+          "preds": {
+            "tumor_grade": {
+              "value": "squamous cell carcinoma",
+              "unit": null,
+              "status": "reported",
+              "evidence": null
+            },
+            "margin_status": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymphovascular_invasion": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "perineural_invasion": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_node_status": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_nodes_examined": {
+              "value": null,
+              "unit": "count",
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_nodes_positive": {
+              "value": null,
+              "unit": "count",
+              "status": "not_reported",
+              "evidence": null
+            },
+            "t_stage": {
+              "value": "modified radical neck dissection",
+              "unit": null,
+              "status": "reported",
+              "evidence": null
+            },
+            "n_stage": {
+              "value": "level Ib to V",
+              "unit": null,
+              "status": "reported",
+              "evidence": null
+            }
+          }
+        },
+        {
+          "id": "voter_b_ev_first_rev",
+          "description": "Snippets only (evidence-first, reversed)",
+          "valid_json": true,
+          "error": null,
+          "raw_excerpt": "```json\n{\n  \"n_stage\": {\n    \"value\": \"level Ib to V\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"modified radical neck dissection\"\n  },\n  \"t_stage\": {\n    \"value\": \"pT2\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"modified radical neck dissection\"\n  },\n  \"lymph_nodes_positive\": {\n    \"value\": 0,\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"no verbatim quote found\"\n  },\n  \"lymph_nodes_examined\": {\n    \"value\": 12,\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"no verbatim quote found\"\n  },\n  \"lymph_node_status\": {\n    \"value\": \"negative\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"no verbatim quote found\"\n  },\n  \"perineural_invasion\": {\n    \"value\": \"absent\",\n    \"unit\": null,\n    \"status\": \"explicitly_negative\",\n    \"evidence\": \"no verbatim quote fou",
+          "preds": {
+            "tumor_grade": {
+              "value": "G2",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "squamous cell carcinoma"
+            },
+            "margin_status": {
+              "value": "negative",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "no verbatim quote found"
+            },
+            "lymphovascular_invasion": {
+              "value": "absent",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "no verbatim quote found"
+            },
+            "perineural_invasion": {
+              "value": "absent",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "no verbatim quote found"
+            },
+            "lymph_node_status": {
+              "value": "negative",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "no verbatim quote found"
+            },
+            "lymph_nodes_examined": {
+              "value": 12,
+              "unit": "count",
+              "status": "explicitly_negative",
+              "evidence": "no verbatim quote found"
+            },
+            "lymph_nodes_positive": {
+              "value": 0,
+              "unit": "count",
+              "status": "explicitly_negative",
+              "evidence": "no verbatim quote found"
+            },
+            "t_stage": {
+              "value": "pT2",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "modified radical neck dissection"
+            },
+            "n_stage": {
+              "value": "level Ib to V",
+              "unit": null,
+              "status": "explicitly_negative",
+              "evidence": "modified radical neck dissection"
+            }
+          }
+        },
+        {
+          "id": "voter_c_full_safety",
+          "description": "Full report (missingness-strict, rotated)",
+          "valid_json": true,
+          "error": null,
+          "raw_excerpt": "{\n  \"lymph_node_status\": {\n    \"value\": null,\n    \"unit\": null,\n    \"status\": \"not_reported\",\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"value\": 12,\n    \"unit\": \"count\",\n    \"status\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"value\": 1,\n    \"unit\": \"count\",\n    \"status\": null,\n    \"evidence\": null\n  },\n  \"t_stage\": {\n    \"value\": \"pT3a\",\n    \"unit\": null,\n    \"status\": null,\n    \"evidence\": null\n  },\n  \"n_stage\": {\n    \"value\": \"pN1a\",\n    \"unit\": null,\n    \"status\": null,\n    \"evidence\": null\n  },\n  \"tumor_grade\": {\n    \"value\": \"G3\",\n    \"unit\": null,\n    \"status\": null,\n    \"evidence\": null\n  },\n  \"margin_status\": {\n    \"value\": \"negative\",\n    \"unit\": null,\n    \"status\": null,\n    \"evidence\": null\n  },\n  \"lymphovascular_invasion\": {\n    \"value\": \"present\",\n    \"unit\": null,\n    \"status\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {",
+          "preds": {
+            "tumor_grade": {
+              "value": "G3",
+              "unit": null,
+              "status": "unsupported",
+              "evidence": null
+            },
+            "margin_status": {
+              "value": "negative",
+              "unit": null,
+              "status": "unsupported",
+              "evidence": null
+            },
+            "lymphovascular_invasion": {
+              "value": "present",
+              "unit": null,
+              "status": "unsupported",
+              "evidence": null
+            },
+            "perineural_invasion": {
+              "value": "absent",
+              "unit": null,
+              "status": "unsupported",
+              "evidence": null
+            },
+            "lymph_node_status": {
+              "value": null,
+              "unit": null,
+              "status": "not_reported",
+              "evidence": null
+            },
+            "lymph_nodes_examined": {
+              "value": 12,
+              "unit": "count",
+              "status": "unsupported",
+              "evidence": null
+            },
+            "lymph_nodes_positive": {
+              "value": 1,
+              "unit": "count",
+              "status": "unsupported",
+              "evidence": null
+            },
+            "t_stage": {
+              "value": "pT3a",
+              "unit": null,
+              "status": "unsupported",
+              "evidence": null
+            },
+            "n_stage": {
+              "value": "pN1a",
+              "unit": null,
+              "status": "unsupported",
+              "evidence": null
+            }
+          }
+        }
+      ],
+      "fields": [
+        {
+          "variable": "tumor_grade",
+          "gold_value": "G3",
+          "gold_status": "reported",
+          "pred_value": "G2",
+          "pred_unit": null,
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "squamous cell carcinoma",
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [
+            "squamous cell carcinoma"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "squamous cell carcinoma",
+            "voter_b_ev_first_rev": "G2",
+            "voter_c_full_safety": "G3"
+          }
+        },
+        {
+          "variable": "margin_status",
+          "gold_value": "negative",
+          "gold_status": "explicitly_negative",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "negative",
+            "voter_c_full_safety": "negative"
+          }
+        },
+        {
+          "variable": "lymphovascular_invasion",
+          "gold_value": "present",
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "absent",
+            "voter_c_full_safety": "present"
+          }
+        },
+        {
+          "variable": "perineural_invasion",
+          "gold_value": "absent",
+          "gold_status": "explicitly_negative",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "absent",
+            "voter_c_full_safety": "absent"
+          }
+        },
+        {
+          "variable": "lymph_node_status",
+          "gold_value": "positive",
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": null,
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": "negative",
+            "voter_c_full_safety": "<not_reported>"
+          }
+        },
+        {
+          "variable": "lymph_nodes_examined",
+          "gold_value": 48,
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": "count",
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": 12,
+            "voter_c_full_safety": 12
+          }
+        },
+        {
+          "variable": "lymph_nodes_positive",
+          "gold_value": 3,
+          "gold_status": "reported",
+          "pred_value": null,
+          "pred_unit": "count",
+          "pred_status": "not_reported",
+          "pred_evidence": null,
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "<not_reported>",
+            "voter_b_ev_first_rev": 0,
+            "voter_c_full_safety": 1
+          }
+        },
+        {
+          "variable": "t_stage",
+          "gold_value": "pT2",
+          "gold_status": "reported",
+          "pred_value": "pT2",
+          "pred_unit": null,
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "modified radical neck dissection",
+          "confidence": 1.0,
+          "exact_match": true,
+          "verified_quotes": [
+            "modified radical neck dissection"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "modified radical neck dissection",
+            "voter_b_ev_first_rev": "pT2",
+            "voter_c_full_safety": "pT3a"
+          }
+        },
+        {
+          "variable": "n_stage",
+          "gold_value": "pN2c",
+          "gold_status": "reported",
+          "pred_value": "level Ib to V",
+          "pred_unit": null,
+          "pred_status": "explicitly_negative",
+          "pred_evidence": "modified radical neck dissection",
+          "confidence": 1.0,
+          "exact_match": false,
+          "verified_quotes": [
+            "level Ib to V"
+          ],
+          "rejected_quotes": [],
+          "voter_summary": {
+            "voter_a_value_first": "level Ib to V",
+            "voter_b_ev_first_rev": "level Ib to V",
+            "voter_c_full_safety": "pN1a"
+          }
+        }
+      ]
+    }
+  ]
+}

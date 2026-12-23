@@ -1,0 +1,35 @@
+# Unified evaluation configuration for PathologySFT
+# Enforces strict dev vs locked final separation.
+tcga242_zip: data/raw/tcga242.zip
+tcga242_split: data/splits/tcga242_split_v1.json
+eval_v3_config: configs/v3/eval_v3.yaml
+bootstrap_samples: 1000
+seed: 42
+primary_metrics:
+  - balanced_accuracy
+  - macro_f1
+  - per_category_f1
+  - verified_extraction_f1
+  - json_validity_rate
+  - unsupported_extraction_rate
+systems:
+  dev:
+    rules_v2_tool: results/v3/preds/dev_ext_rules_v2.jsonl
+    v3_seed42_greedy: results/v3/preds/dev_ext_v3_seed42_greedy.jsonl
+    v3_seed137_greedy: results/v3/preds/dev_ext_v3_seed137_greedy.jsonl
+    v3_seed2026_greedy: results/v3/preds/dev_ext_v3_seed2026_greedy.jsonl
+  final:
+    gemma_base: results/v2/final_eval/final_ext_gemma_base.jsonl
+    e1_gemma3_ceoa: results/v2/final_eval/final_ext_e1_gemma3_ceoa.jsonl
+    v2_multitask_seed42: results/v2/final_eval/final_ext_v2_multitask_seed42.jsonl
+    v3_seed42_greedy: results/v3/preds/final_ext_v3_seed42_greedy.jsonl
+    v3_seed42_vote5: results/v3/preds/final_ext_v3_seed42_vote5.jsonl
+    v3_seed137_greedy: results/v3/preds/final_ext_v3_seed137_greedy.jsonl
+    v3_seed2026_greedy: results/v3/preds/final_ext_v3_seed2026_greedy.jsonl
+    rules_v2_tool: results/v3/preds/final_ext_rules_v2.jsonl
+output_dirs:
+  internal_validation: evaluation/internal_validation
+  held_out_testing: evaluation/held_out_testing
+  error_analysis: evaluation/error_analysis
+  reports: evaluation/reports
+  comparisons: results/comparisons

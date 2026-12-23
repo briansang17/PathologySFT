@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga1_26.txt",
+    "stage": "refinement"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Infiltrating ductal carcinoma\",\n    \"evidence\": \"NOTTINGHAM GRADE: POORLY DIFFERENTIATED (G3)\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"Left breast\",\n    \"evidence\": \"SPECIMEN: A: LEFT BREAST\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Infiltrating ductal carcinoma\",\n    \"evidence\": \"NOTTINGHAM GRADE: POORLY DIFFERENTIATED (G3)\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"Infiltrating ductal carcinoma\",\n    \"evidence\": \"NOTTINGHAM GRADE: POORLY DIFFERENTIATED (G3)\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"left\",\n    \"evidence\": \"SPECIMEN: A: LEFT BREAST\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 3.5,\n    \"evidence\": \"TUMOR SIZE (GREATEST DIMENSION): 3.5 CM\",\n    \"unit\": \"cm\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"3\",\n    \"evidence\": \"NOTTINGHAM GRADE: POORLY DIFFERENTIATED (G3)\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 10,\n    \"evidence\": \"TEN (10) LYMPH NODES NEGATIVE FOR TUMOR\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"PT2\",\n    \"evidence\": \"PATHOLOGIC STAGE: pT2 NO MX\"\n  }\n}\n```",
+  "input_tokens": 2092,
+  "output_tokens": 555,
+  "latency": 63.216710457985755,
+  "truncated": false
+}

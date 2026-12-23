@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga3_21.txt",
+    "stage": "sample"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"Adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"evidence\": {\"cancer_type\": \"Adenocarcinoma\", \"histologic_grade\": \"G2\", \"histology\": \"adenocarcinoma\", \"laterality\": \"Esophago(oesophagus)\", \"lymph_nodes_examined\": \"22\", \"lymph_nodes_positive\": \"0\", \"primary_site\": \"Esophagus\"}, \"histologic_grade\": {\"evidence\": \"G2\", \"status\": \"present\", \"value\": null}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histology\": {\"evidence\": \"adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"laterality\": {\"evidence\": \"Esophago(oesophagus)\", \"status\": \"present\", \"value\": \"esophagus\"}, \"lymph_nodes_examined\": {\"evidence\": \"22\", \"status\": \"indeterminate\", \"value\": null}, \"lymph_nodes_positive\": {\"evidence\": \"0\", \"status\": \"absent\", \"value\": null}, \"lymphovascular_invasion\": {\"evidence\": null, \"status\": \"absent\", \"value\": null}, \"margins\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"missing_fields\": [\"histologic_subtype\", \"tumor_size\", \"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"primary_site\": {\"evidence\": \"Esophagus\", \"status\": \"indeterminate\", \"value\": null}, \"tumor_size\": {\"evidence\": null, \"raw\": null, \"status\": \"unknown\", \"unit\": null, \"value\": null}}",
+  "input_tokens": 1607,
+  "output_tokens": 449,
+  "latency": 13.143478917016182,
+  "truncated": false
+}

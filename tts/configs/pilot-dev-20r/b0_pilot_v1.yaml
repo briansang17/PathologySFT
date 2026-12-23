@@ -1,0 +1,28 @@
+experiment_id: b0_greedy_pilot_v1
+description: "Model B (PathologySFT Qwen2.5-1.5B-Instruct-4bit LoRA SFT) primary equal-prompt (v1) greedy pilot on dev_pilot (n=20)"
+seed: 42
+
+model:
+  backend: mlx
+  label: "Model_B_PathologySFT"
+  name: "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
+  adapter_path: "results/mac_ablation_suite/_adapters/qwen25_15b/sft"
+
+dataset:
+  name: tcga242
+  split: dev_pilot
+  prompt_version: v1
+  schema_path: configs/schemas/pathology_default.yaml
+  allow_final_split: false
+
+strategy:
+  name: greedy
+  max_new_tokens: 1280
+  repetition_penalty: 1.0
+
+output:
+  results_dir: results/pilot-dev-20r
+  cache_dir: results/cache
+  use_cache: true
+  resume: true
+  audit_sample_size: 30

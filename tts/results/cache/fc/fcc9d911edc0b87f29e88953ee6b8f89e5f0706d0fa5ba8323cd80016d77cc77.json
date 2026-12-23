@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga3_8.txt::chunk1",
+    "stage": "chunk"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"Tumor\", \"histology\": \"adenocarcinoma\", \"primary_site\": \"esophagus\"}, \"evidence\": {\"cancer_type\": \"adenocarcinoma\", \"histology\": \"adenocarcinoma\", \"laterality\": \"left\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"margins\": \"Margins are involved\", \"perineural_invasion\": \"Perineural invasion is present\", \"pathologic_stage\": \"pT3N1M0\", \"margins\": \"Margins are involved\", \"pathologic_stage\": \"pT3N1M0\", \"margins\": \"Margins are involved\", \"pathologic_stage\": \"pT3N1M0\", \"margins\": \"Margins are involved\", \"pathologic_stage\": \"pT3N1M0\", \"margins\": \"Margins are involved\", \"pathologic_stage\": \"pT3N1M0\", \"margins\": \"Margins are involved\", \"perineural_invasion\": \"Perineural invasion is present\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are negative for metastasis\", \"pathologic_stage\": \"pT3N1M0\", \"lymph_nodes_examined\": \"Lymph nodes are",
+  "input_tokens": 166,
+  "output_tokens": 960,
+  "latency": 17.743023000017274,
+  "truncated": true
+}

@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Qwen Evidence Agent — Zero-Shot Pathology Extraction (TCGA-242 &amp; HANCOCK)</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #121a30;
+    --panel2: #18223d;
+    --border: #273459;
+    --text: #e6ecf8;
+    --muted: #93a4c6;
+    --accent: #60a5fa;
+    --green: #34d399;
+    --red: #f87171;
+    --amber: #fbbf24;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  header {
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, #111b36 0%, #192447 100%);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .badge-zero { background: rgba(52,211,153,.15); color: var(--green); border: 1px solid rgba(52,211,153,.35); }
+  .badge-tcga { background: rgba(96,165,250,.15); color: var(--accent); border: 1px solid rgba(96,165,250,.35); }
+  .badge-hancock { background: rgba(167,139,250,.18); color: var(--purple); border: 1px solid rgba(167,139,250,.4); }
+  .badge-neutral { background: rgba(148,163,184,.15); color: var(--muted); border: 1px solid rgba(148,163,184,.25); }
+  h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+  h2 { margin: 28px 0 12px; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  h3 { margin: 0; font-size: 17px; }
+  h4 { margin: 0 0 8px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  p.lead { margin: 0; color: var(--muted); max-width: 820px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin: 20px 0 8px;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .kpi .val { font-size: 26px; font-weight: 700; color: var(--green); }
+  .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; background: var(--panel2); }
+  .th-sub { font-weight: 400; color: #7f91b5; font-size: 11px; }
+  tr.highlight td { background: rgba(52,211,153,.08); }
+  .ok-cell { color: var(--green); font-weight: 700; text-align: center; }
+  .miss-cell { color: var(--red); font-weight: 700; text-align: center; }
+  .ok-row td:first-child { border-left: 3px solid var(--green); }
+  .miss-row td:first-child { border-left: 3px solid var(--red); }
+  .muted { color: var(--muted); }
+  .tiny { font-size: 11px; color: var(--muted); }
+  .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #cbd5f5; }
+  .quote { font-size: 11.5px; color: #a7f3d0; margin-top: 3px; font-style: italic; }
+  .pill-ev {
+    display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px;
+    background: rgba(52,211,153,.14); color: var(--green); border: 1px solid rgba(52,211,153,.3);
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-btn {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+  }
+  .tab-btn.active { background: var(--accent); color: #0b1020; border-color: var(--accent); }
+  .trace-panel { display: none; }
+  .trace-panel.active { display: block; }
+  .trace-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .trace-kpis { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .subcard { background: #0e1529; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  pre {
+    margin: 0; white-space: pre-wrap; word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px; line-height: 1.45; color: #dbe6fb; max-height: 260px; overflow-y: auto;
+  }
+  .raw-box { margin-top: 8px; background: #0e1529; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+  .raw-box summary { cursor: pointer; font-size: 12.5px; }
+  .caveat {
+    background: rgba(251,191,36,.08);
+    border: 1px solid rgba(251,191,36,.35);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 13.5px;
+  }
+  .caveat strong { color: var(--amber); }
+  svg.arch { width: 100%; height: auto; display: block; }
+  footer { margin-top: 32px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--border); padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="tag-row">
+      <span class="badge badge-zero">100% Zero-Shot · No Fine-Tuning · No Regex</span>
+      <span class="badge badge-tcga">TCGA-242 Gold</span>
+      <span class="badge badge-hancock">HANCOCK External (Erlangen, Germany)</span>
+      <span class="badge badge-neutral">Local Apple M1 · MLX-LM 4-bit</span>
+    </div>
+    <h1>Qwen Evidence Agent: Pure Zero-Shot Extraction Across TCGA &amp; HANCOCK</h1>
+    <p class="lead">
+      A 2-stage, zero-dataset-knowledge pipeline using frozen <code>mlx-community/Qwen2.5-1.5B-Instruct-4bit</code>:
+      Stage 1 copies only exact verbatim quotes (gated by deterministic substring verification), then Stage 2 runs
+      three structurally diverse prompt voters aggregated by verifier-weighted majority vote.
+    </p>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">TCGA-242 Dev (n=5)</div>
+      <div class="val">0.5091</div>
+      <div class="sub">vs 0.2545 greedy (+0.2546)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">TCGA-242 Holdout (n=10)</div>
+      <div class="val">0.3909</div>
+      <div class="sub">tumor_size: 0.7000 vs 0.3000 regex</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Verbatim Evidence Prec</div>
+      <div class="val">1.0000</div>
+      <div class="sub">Across all TCGA-242 dev &amp; holdout runs</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">HANCOCK Grade (n=29)</div>
+      <div class="val">0.6552</div>
+      <div class="sub">Pure zero-shot (no regex, no CAND_RE)</div>
+    </div>
+  </div>
+
+  <h2>1. How the 2-Stage Qwen Evidence Agent Works</h2>
+  <div class="card">
+    <svg class="arch" viewBox="0 0 980 210" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#60a5fa"/>
+        </marker>
+      </defs>
+      <rect x="10" y="65" width="150" height="80" rx="12" fill="#18223d" stroke="#273459"/>
+      <text x="85" y="99" fill="#e6ecf8" font-size="13" font-weight="700" text-anchor="middle">Raw Report</text>
+      <text x="85" y="119" fill="#93a4c6" font-size="11" text-anchor="middle">TCGA or HANCOCK</text>
+
+      <line x1="160" y1="105" x2="198" y2="105" stroke="#60a5fa" stroke-width="2" marker-end="url(#arr)"/>
+
+      <rect x="200" y="55" width="175" height="100" rx="12" fill="#16294a" stroke="#60a5fa"/>
+      <text x="287" y="85" fill="#60a5fa" font-size="12" font-weight="700" text-anchor="middle">Stage 1 · Qwen #1</text>
+      <text x="287" y="106" fill="#e6ecf8" font-size="13" font-weight="700" text-anchor="middle">Evidence Finder</text>
+      <text x="287" y="126" fill="#93a4c6" font-size="11" text-anchor="middle">ONLY copy exact quotes</text>
+      <text x="287" y="142" fill="#93a4c6" font-size="10.5" text-anchor="middle">(no classification)</text>
+
+      <line x1="375" y1="105" x2="413" y2="105" stroke="#60a5fa" stroke-width="2" marker-end="url(#arr)"/>
+
+      <rect x="415" y="65" width="130" height="80" rx="12" fill="#14302b" stroke="#34d399"/>
+      <text x="480" y="98" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">Substring Gate</text>
+      <text x="480" y="118" fill="#dbe6fb" font-size="11" text-anchor="middle">exact match in</text>
+      <text x="480" y="133" fill="#dbe6fb" font-size="11" text-anchor="middle">original_text</text>
+
+      <line x1="545" y1="105" x2="583" y2="55" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#arr)"/>
+      <line x1="545" y1="105" x2="583" y2="105" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#arr)"/>
+      <line x1="160" y1="125" x2="583" y2="165" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+
+      <rect x="585" y="18" width="190" height="48" rx="10" fill="#18223d" stroke="#273459"/>
+      <text x="680" y="39" fill="#e6ecf8" font-size="12" font-weight="700" text-anchor="middle">Voter A · value-first</text>
+      <text x="680" y="55" fill="#93a4c6" font-size="10.5" text-anchor="middle">reads verified snippets only</text>
+
+      <rect x="585" y="81" width="190" height="48" rx="10" fill="#18223d" stroke="#273459"/>
+      <text x="680" y="102" fill="#e6ecf8" font-size="12" font-weight="700" text-anchor="middle">Voter B · ev-first reversed</text>
+      <text x="680" y="118" fill="#93a4c6" font-size="10.5" text-anchor="middle">reads verified snippets only</text>
+
+      <rect x="585" y="144" width="190" height="48" rx="10" fill="#231c3d" stroke="#a78bfa"/>
+      <text x="680" y="165" fill="#e6ecf8" font-size="12" font-weight="700" text-anchor="middle">Voter C · safety net</text>
+      <text x="680" y="181" fill="#c4b5fd" font-size="10.5" text-anchor="middle">full report · missingness-strict</text>
+
+      <line x1="775" y1="42" x2="812" y2="105" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#arr)"/>
+      <line x1="775" y1="105" x2="812" y2="105" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#arr)"/>
+      <line x1="775" y1="168" x2="812" y2="105" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arr)"/>
+
+      <rect x="815" y="55" width="155" height="100" rx="12" fill="#14302b" stroke="#34d399"/>
+      <text x="892" y="85" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">Weighted Vote</text>
+      <text x="892" y="106" fill="#e6ecf8" font-size="11" text-anchor="middle">verified quote = 1.0</text>
+      <text x="892" y="123" fill="#e6ecf8" font-size="11" text-anchor="middle">not_reported = 0.5</text>
+      <text x="892" y="140" fill="#f87171" font-size="11" text-anchor="middle">hallucinated = 0.0</text>
+    </svg>
+    <p class="tiny" style="margin-top:10px;">
+      Source implementation: <code>flagit_pathology/src/flagit_pathology/extraction/llm_extractor.py</code>
+      (<code>find_evidence()</code>, <code>extract_with_evidence_agent_voting()</code>, <code>_weighted_vote()</code>).
+      No regex rules, no candidate pre-extractors, and no fine-tuning weights are used in the pure zero-shot configuration.
+    </p>
+  </div>
+
+  <h2>2. Zero-Knowledge-Only Benchmark Results (No Regex, No Fine-Tuning)</h2>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dataset &amp; Slice</th>
+            <th>Pure Zero-Shot Approach</th>
+            <th>EM</th>
+            <th>Status Acc</th>
+            <th>Macro F1</th>
+            <th>Ev. Prec</th>
+            <th>ECE</th>
+            <th>ms/rpt</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-tcga">TCGA-242</span> dev (n=5, 11 vars)</td>
+            <td><code>Llama-3.2-1B</code> (1 prompt, greedy)</td>
+            <td>0.2364</td>
+            <td>0.2545</td>
+            <td>0.1859</td>
+            <td>0.1395</td>
+            <td>0.1858</td>
+            <td>37609</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-tcga">TCGA-242</span> dev (n=5, 11 vars)</td>
+            <td><code>Qwen2.5-1.5B</code> (1 prompt, greedy)</td>
+            <td>0.2545</td>
+            <td>0.1636</td>
+            <td>0.2224</td>
+            <td>0.2000</td>
+            <td>0.0898</td>
+            <td>32667</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-tcga">TCGA-242</span> dev (n=5, 11 vars)</td>
+            <td><code>Qwen2.5-3B</code> (1 prompt, greedy)</td>
+            <td>0.2909</td>
+            <td>0.2909</td>
+            <td>0.1337</td>
+            <td>0.3333</td>
+            <td>0.1467</td>
+            <td>56455</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-tcga">TCGA-242</span> dev (n=5, 11 vars)</td>
+            <td><code>Qwen2.5-1.5B</code> + 3 diverse prompts</td>
+            <td>0.4727</td>
+            <td>0.4000</td>
+            <td>0.3687</td>
+            <td><strong>1.0000</strong></td>
+            <td>0.4237</td>
+            <td>47270</td>
+          </tr>
+          <tr class="highlight">
+            <td><span class="badge badge-tcga">TCGA-242</span> dev (n=5, 11 vars)</td>
+            <td><strong>Qwen Evidence Agent + 3 prompts</strong></td>
+            <td><strong>0.5091</strong></td>
+            <td><strong>0.4364</strong></td>
+            <td><strong>0.3830</strong></td>
+            <td><strong>1.0000</strong></td>
+            <td>0.5455</td>
+            <td>76611</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-tcga">TCGA-242</span> holdout (n=10, 2×5 cancers)</td>
+            <td><strong>Qwen Evidence Agent + 3 prompts</strong></td>
+            <td><strong>0.3909</strong></td>
+            <td>0.2364</td>
+            <td>0.2892</td>
+            <td><strong>1.0000</strong></td>
+            <td>0.2809</td>
+            <td>45452</td>
+          </tr>
+          <tr class="highlight">
+            <td><span class="badge badge-hancock">HANCOCK</span> grade-cue (n=29, 1 var)</td>
+            <td><strong>Pure <code>Qwen2.5-1.5B</code> zero-shot (raw note → label)</strong></td>
+            <td><strong>0.6552</strong></td>
+            <td>0.6552</td>
+            <td>—</td>
+            <td>n/a (label only)</td>
+            <td>—</td>
+            <td>1331</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>3. Reference Context: Adding Regex Rules &amp; Comparing TCGA Fine-Tuned Models</h2>
+  <div class="card">
+    <p class="muted" style="margin-top:0;font-size:13.5px;">
+      Shown separately so zero-knowledge numbers are never conflated with dataset-informed rules or TCGA fine-tuning:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dataset &amp; Slice</th>
+            <th>Approach (Uses Dataset Rules or Training)</th>
+            <th>EM</th>
+            <th>Status Acc</th>
+            <th>Ev. Prec</th>
+            <th>Routing / Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-tcga">TCGA-242</span> holdout (n=10)</td>
+            <td><code>E0_regex</code> alone (TCGA rules)</td>
+            <td><strong>0.5727</strong></td>
+            <td><strong>0.6636</strong></td>
+            <td>1.0000</td>
+            <td>4.5 ms/rpt (but 0.30 on <code>tumor_size</code> vs 0.70 Qwen Evidence Agent)</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-tcga">TCGA-242</span> holdout (n=10)</td>
+            <td>Qwen Evidence Agent + <code>E0_regex</code> voter</td>
+            <td>0.5000</td>
+            <td>0.4182</td>
+            <td>1.0000</td>
+            <td>+0.1091 EM over LLM-only on holdout</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-hancock">HANCOCK</span> (n=10, 9 vars)</td>
+            <td><code>E0_regex</code> alone (untouched TCGA rules)</td>
+            <td>0.0778</td>
+            <td>0.0889</td>
+            <td>1.0000</td>
+            <td><strong>10/10 auto-accepted silently</strong> (only 2 claims!)</td>
+          </tr>
+          <tr class="highlight">
+            <td><span class="badge badge-hancock">HANCOCK</span> (n=10, 9 vars)</td>
+            <td>Qwen Evidence Agent + <code>E0_regex</code> voter</td>
+            <td><strong>0.1222</strong></td>
+            <td>0.0778</td>
+            <td>0.9000</td>
+            <td><strong>30/30 valid JSON · 10/10 safely abstained</strong></td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-hancock">HANCOCK</span> grade (n=29)</td>
+            <td><code>Gemma-3-1B</code> FT (<code>adapters/v3/multitask_seed42</code>)</td>
+            <td>0.2759</td>
+            <td>0.3500</td>
+            <td>n/a</td>
+            <td>TCGA fine-tuned model degraded OOD</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-hancock">HANCOCK</span> grade (n=29)</td>
+            <td><code>Gemma-3-1B</code> FT (<code>e1_gemma3_choice_curated</code>)</td>
+            <td>0.0345</td>
+            <td>0.0435</td>
+            <td>n/a</td>
+            <td>Severe OOD drop on German operative reports</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-hancock">HANCOCK</span> grade (n=29)</td>
+            <td><code>Regex + pick_first_cand</code> (<code>CAND_RE</code>)</td>
+            <td>0.7241</td>
+            <td>0.7241</td>
+            <td>—</td>
+            <td>0.0s · ties Approach #2 (LLM picked [A] 29/29)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>4. Real End-to-End Traces (Actual Inputs, Stage 1 Quotes &amp; Voter Outputs)</h2>
+  <p class="muted" style="margin-top:0;font-size:13.5px;">
+    Captured directly from frozen <code>mlx-community/Qwen2.5-1.5B-Instruct-4bit</code> (zero regex, zero fine-tuning) via
+    <code>flagit_pathology/scripts/capture_evidence_agent_traces.py</code>. Select a report to inspect every step:
+  </p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTrace(0, this)">TCGA-242 · tcga1_18 (0.27 EM)</button><button class="tab-btn" onclick="showTrace(1, this)">TCGA-242 · tcga3_33 (0.73 EM)</button><button class="tab-btn" onclick="showTrace(2, this)">HANCOCK · hancock_006 (0.11 EM)</button><button class="tab-btn" onclick="showTrace(3, this)">HANCOCK · hancock_002 (0.11 EM)</button>
+  </div>
+  <div class="card">
+    
+    <div class="trace-panel active" id="trace-0">
+      <div class="trace-header">
+        <div>
+          <span class="badge badge-tcga">TCGA-242</span>
+          <span class="badge badge-neutral">breast</span>
+          <h3 style="display:inline;margin-left:8px;">tcga1_18</h3>
+        </div>
+        <div class="trace-kpis">
+          <span><strong>EM:</strong> 0.2727 (3/11)</span>
+          <span><strong>Stage 1 Ev:</strong> 7/11 verified</span>
+          <span><strong>Ev. Prec:</strong> 5/5</span>
+          <span><strong>Runtime:</strong> 86.5s</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="subcard">
+          <h4>Raw Report Excerpt (4024 chars total)</h4>
+          <pre class="report-pre">patient_filename: TCGA-A2-A0CS.A985FB5C-9E91-40E1-864E-CEA887B3866D
+text: Specimen #: F. Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: INTERPECTORAL NODE B: LEFT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT INTERPECTORAL, EXCISION: - METASTATIC DUCTAL CARCINOMA WITH EXTRACAPSULAR EXTENSION. SIZE OF DEPOSIT: 0.6 CM. EXTENT OF EXTRANODAL TUMOR: 4 MM (See comment;. ONE LYMPH NODE EXAMINED. B. BREAST AND AXILLARY CONTENTS, LEFT, MASTECTOMY WITH REGIONAL LYMPH NODE. DISSECTION: INVASIVE DUCTAL CARCINOMA, WELL DIFFERENTIATED (NOTTINGHAM SCORE 5). TUBULE FORMATION 20% = 2. NUCLEAR PLEOMORPHISM = 2. MITOSES 9 per 10 HPF AT 40X FIELD AREA 0.2376 SQ. MM = 1. - INVOLVING THE DERMIS, EPIDERMIS, AND NIPPLE; WITH ULCERATION. - SIZE = 7.0 CM (GROSS DIMENSION). - DEEP (SKELETAL MUSCLE) MARGIN IS INVOLVED BY TUMOR. - LYMPH VASCULAR AND PERINEURAL INVASION IS IDENTIFIED. - SEVEN OF ELEVEN EXAMINED LYMPH NODES WITH METASTATIC CARCINOMA;. EXTRACAPSULAR EXTENSION IS PRESENT, EXTENT OF EXTRANODAL TUMOR : AT LEAST 6 MM (See comment;. MAXIMUM DIMENSION OF LARGEST DEPOSIT: 1.8 CM. - AJCC CLASSIFICATON pT4b (ulceration) N2aMX. COMMENT: The report is amended on. to add the extent …</pre>
+        </div>
+        <div class="subcard">
+          <h4>Stage 1 Output — Verified Evidence Snippets (Substring-Gated)</h4>
+          <pre class="evidence-pre">VERIFIED EVIDENCE SNIPPETS FROM REPORT:
+- tumor_size: &quot;0.6 cm&quot;
+- tumor_grade: &quot;well differentiated&quot;
+- margin_status: [no verbatim quote found]
+- lymphovascular_invasion: [no verbatim quote found]
+- perineural_invasion: [no verbatim quote found]
+- t_stage: &quot;pT4b&quot;
+- n_stage: &quot;N2a&quot;
+- m_stage: [no verbatim quote found]
+- lymph_node_status: &quot;seven of eleven examined&quot;
+- lymph_nodes_examined: &quot;eleven&quot;
+- lymph_nodes_positive: &quot;at least 6 mm&quot;</pre>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Variable</th>
+              <th>Stage 1</th>
+              <th>Voter A<br><span class="th-sub">snippets · value-first</span></th>
+              <th>Voter B<br><span class="th-sub">snippets · ev-first rev</span></th>
+              <th>Voter C<br><span class="th-sub">full report · safety</span></th>
+              <th>Final Voted Output</th>
+              <th>Gold Label</th>
+              <th>Match</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr class="miss-row">
+          <td><code>tumor_size</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">0.6</td>
+          <td class="mono-sm">0.6</td>
+          <td class="mono-sm">0.6</td>
+          <td><strong>0.6</strong><div class="tiny">conf 0.67</div><div class="quote">"SIZE OF DEPOSIT: 0.6 CM"</div></td>
+          <td>7.0</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>tumor_grade</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">G1</td>
+          <td class="mono-sm">G1</td>
+          <td class="mono-sm">G4</td>
+          <td><strong>G4</strong><div class="tiny">conf 0.67</div><div class="quote">"NOTTINGHAM SCORE 5"</div></td>
+          <td>G1</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>margin_status</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">negative</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 0.50</div><span class="muted">—</span></td>
+          <td>positive</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>lymphovascular_invasion</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">present</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 0.50</div><span class="muted">—</span></td>
+          <td>present</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>perineural_invasion</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">absent</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 0.50</div><span class="muted">—</span></td>
+          <td>present</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="ok-row">
+          <td><code>t_stage</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">pT4b</td>
+          <td class="mono-sm">pT4b</td>
+          <td class="mono-sm">pT4b</td>
+          <td><strong>pT4b</strong><div class="tiny">conf 0.67</div><div class="quote">"AJCC CLASSIFICATON pT4b (ulceration) N2aMX"</div></td>
+          <td>pT4b</td>
+          <td class="ok-cell">✓</td>
+        </tr>
+        <tr class="ok-row">
+          <td><code>n_stage</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">pN2a</td>
+          <td class="mono-sm">pN2a</td>
+          <td class="mono-sm">pN2a</td>
+          <td><strong>pN2a</strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>pN2a</td>
+          <td class="ok-cell">✓</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>m_stage</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_applicable&gt;</td>
+          <td class="mono-sm">pM1a</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>pMX</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="ok-row">
+          <td><code>lymph_node_status</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">seven of eleven examined</td>
+          <td class="mono-sm">seven of eleven examined</td>
+          <td class="mono-sm">positive</td>
+          <td><strong>positive</strong><div class="tiny">conf 0.67</div><div class="quote">"LYMPH VASCULAR AND PERINEURAL INVASION IS IDENTIFIED"</div></td>
+          <td>positive</td>
+          <td class="ok-cell">✓</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>lymph_nodes_examined</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">11</td>
+          <td class="mono-sm">&lt;explicitly_negative&gt;</td>
+          <td class="mono-sm">7</td>
+          <td><strong>11</strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>12</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>lymph_nodes_positive</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;explicitly_negative&gt;</td>
+          <td class="mono-sm">1</td>
+          <td><strong>1</strong><div class="tiny">conf 0.67</div><div class="quote">"ONE LYMPH NODE EXAMINED"</div></td>
+          <td>8</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="voters-details">
+        
+        <details class="raw-box">
+          <summary><strong>voter_a_value_first</strong> — Snippets only (value-first) <span class="muted">(valid JSON)</span></summary>
+          <pre>[
+  {
+    &quot;tumor_size&quot;: {
+      &quot;value&quot;: 0.6,
+      &quot;unit&quot;: &quot;cm&quot;
+    },
+    &quot;tumor_grade&quot;: {
+      &quot;value&quot;: &quot;well differentiated&quot;,
+      &quot;unit&quot;: null
+    },
+    &quot;margin_status&quot;: null,
+    &quot;lymphovascular_invasion&quot;: null,
+    &quot;perineural_invasion&quot;: null,
+    &quot;t_stage&quot;: {
+      &quot;value&quot;: &quot;pT4b&quot;,
+      &quot;unit&quot;: null
+    },
+    &quot;n_stage&quot;: {
+      &quot;value&quot;: &quot;N2a&quot;,
+      &quot;unit&quot;: null
+    },
+    &quot;m_stage&quot;: null,
+    &quot;lymph_node_status&quot;: {
+      &quot;value&quot;: &quot;seven of eleven examined&quot;,
+      &quot;unit&quot;: null
+    },
+    &quot;lymph_nodes_examined&quot;: {
+      &quot;value&quot;: 11,
+      &quot;unit&quot;: &quot;count&quot;
+    },
+    &quot;lymph_nodes_positive&quot;: {
+      &quot;value&quot;: &quot;at least 6 mm&quot;,
+      &quot;unit&quot;: null
+    }
+  }
+]</pre>
+        </details>
+        <details class="raw-box">
+          <summary><strong>voter_b_ev_first_rev</strong> — Snippets only (evidence-first, reversed) <span class="muted">(valid JSON)</span></summary>
+          <pre>```json
+{
+  &quot;tumor_size&quot;: {
+    &quot;value&quot;: &quot;0.6 cm&quot;,
+    &quot;unit&quot;: &quot;cm&quot;,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;tumor_size: \&quot;0.6 cm\&quot;&quot;
+  },
+  &quot;tumor_grade&quot;: {
+    &quot;value&quot;: &quot;well differentiated&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;tumor_grade: \&quot;well differentiated\&quot;&quot;
+  },
+  &quot;margin_status&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: &quot;margin_status: [no verbatim quote found]&quot;
+  },
+  &quot;lymphovascular_invasion&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: &quot;lymphovascular_invasion: [no verbatim quote found]&quot;
+  },
+  &quot;perineural_invasion&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: &quot;perineural_invasion: [no verbatim quote found]&quot;
+  },
+  &quot;t_stage&quot;: {
+    &quot;value&quot;: &quot;pT4b&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,</pre>
+        </details>
+        <details class="raw-box">
+          <summary><strong>voter_c_full_safety</strong> — Full report (missingness-strict, rotated) <span class="muted">(valid JSON)</span></summary>
+          <pre>{
+  &quot;t_stage&quot;: {&quot;value&quot;: &quot;pT4b&quot;, &quot;unit&quot;: null, &quot;status&quot;: &quot;explicitly_negative&quot;, &quot;evidence&quot;: &quot;AJCC CLASSIFICATON pT4b (ulceration) N2aMX&quot;},
+  &quot;n_stage&quot;: {&quot;value&quot;: &quot;pN2a&quot;, &quot;unit&quot;: null, &quot;status&quot;: &quot;explicitly_negative&quot;, &quot;evidence&quot;: &quot;AJCC CLASSIFICATON pN2a&quot;},
+  &quot;m_stage&quot;: {&quot;value&quot;: &quot;pM1a&quot;, &quot;unit&quot;: null, &quot;status&quot;: &quot;explicitly_negative&quot;, &quot;evidence&quot;: &quot;AJCC CLASSIFICATON pM1a&quot;},
+  &quot;lymph_node_status&quot;: {&quot;value&quot;: &quot;positive&quot;, &quot;unit&quot;: null, &quot;status&quot;: &quot;explicitly_negative&quot;, &quot;evidence&quot;: &quot;LYMPH VASCULAR AND PERINEURAL INVASION IS IDENTIFIED&quot;},
+  &quot;lymph_nodes_examined&quot;: {&quot;value&quot;: 7, &quot;unit&quot;: null, &quot;status&quot;: &quot;explicitly_negative&quot;, &quot;evidence&quot;: &quot;EXTRACTION OF ONE LYMPH NODE EXAMINED&quot;},
+  &quot;lymph_nodes_positive&quot;: {&quot;value&quot;: 1, &quot;unit&quot;: null, &quot;status&quot;: &quot;explicitly_negative&quot;, &quot;evidence&quot;: &quot;ONE LYMPH NODE EXAMINED&quot;},
+  &quot;tumor_size&quot;: {&quot;value&quot;: 0.6, &quot;unit&quot;: &quot;cm&quot;, &quot;status&quot;: &quot;explicitly_negative&quot;, &quot;evidence&quot;: &quot;SIZE OF</pre>
+        </details>
+      </div>
+    </div>
+    <div class="trace-panel" id="trace-1">
+      <div class="trace-header">
+        <div>
+          <span class="badge badge-tcga">TCGA-242</span>
+          <span class="badge badge-neutral">stomach</span>
+          <h3 style="display:inline;margin-left:8px;">tcga3_33</h3>
+        </div>
+        <div class="trace-kpis">
+          <span><strong>EM:</strong> 0.7273 (8/11)</span>
+          <span><strong>Stage 1 Ev:</strong> 9/11 verified</span>
+          <span><strong>Ev. Prec:</strong> 7/7</span>
+          <span><strong>Runtime:</strong> 103.6s</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="subcard">
+          <h4>Raw Report Excerpt (6324 chars total)</h4>
+          <pre class="report-pre">patient_filename: TCGA-KB-A6F5.85EA626E-56D5-413B-9E90-1DD636BAAEE1
+text: M. Facility: Specimen(s) Received. 1. Lymph-Node: Para Esophageal. 2. Stomach Resection: Total stomach and proximal esophagus qs on esophagus margin. 3. Esophagus: Final esophageal margin #1. 4. Esophagus: Final esophageal margin #2. Diagnosis. 1. Lymph-Node: Para Esophageal: - lymph node x1: negative for carcinoma. 2. Stomach and distal esophagus, total gastrectomy and distal esophagectomy: - adenocarcinoma of proximal stomach, moderately to poorly differentiated, intestinal type, extending into distal. oesophagus, invading perigastric fat - see synoptic data and comment. metastatic adenocarcinoma in 4/16 lymph nodes. - resection margins: negative for carcinoma. - chronic atrophic pan-gastritis with marked intestinal metaplasia. 3. Esophagus: Final esophageal margin #1: - negative for carcinoma. 4. Esophagus: Final esophageal margin #2: - negative for carcinoma. Comment. 2. The tumor has features of an intestinal type adenocarcinoma and is focally poorly differentiated. There is chronic. pangastritis with marked intestinal metaplasia. No H. pylori are identified. Synoptic Data. Clinical History: Not known. …</pre>
+        </div>
+        <div class="subcard">
+          <h4>Stage 1 Output — Verified Evidence Snippets (Substring-Gated)</h4>
+          <pre class="evidence-pre">VERIFIED EVIDENCE SNIPPETS FROM REPORT:
+- tumor_size: &quot;11.5 cm&quot; | &quot;7.5 cm&quot; | &quot;1.7 cm&quot;
+- tumor_grade: &quot;G3: Poorly differentiated&quot;
+- margin_status: &quot;Uninvolved by invasive carcinoma&quot;
+- lymphovascular_invasion: &quot;Present&quot;
+- perineural_invasion: &quot;Present&quot;
+- t_stage: &quot;pT3&quot;
+- n_stage: &quot;pN2&quot;
+- m_stage: &quot;Not applicable&quot;
+- lymph_node_status: &quot;Multiple perigastric lymph nodes&quot;
+- lymph_nodes_examined: [no verbatim quote found]
+- lymph_nodes_positive: [no verbatim quote found]</pre>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Variable</th>
+              <th>Stage 1</th>
+              <th>Voter A<br><span class="th-sub">snippets · value-first</span></th>
+              <th>Voter B<br><span class="th-sub">snippets · ev-first rev</span></th>
+              <th>Voter C<br><span class="th-sub">full report · safety</span></th>
+              <th>Final Voted Output</th>
+              <th>Gold Label</th>
+              <th>Match</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr class="ok-row">
+          <td><code>tumor_size</code></td>
+          <td><span class="pill-ev">3 verified</span></td>
+          <td class="mono-sm">11.5</td>
+          <td class="mono-sm">11.5</td>
+          <td class="mono-sm">11.5</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 0.25</div><span class="muted">—</span></td>
+          <td><span class="muted">&lt;not_reported&gt;</span></td>
+          <td class="ok-cell">✓</td>
+        </tr>
+        <tr class="ok-row">
+          <td><code>tumor_grade</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">G3</td>
+          <td class="mono-sm">G3</td>
+          <td class="mono-sm">G3</td>
+          <td><strong>G3</strong><div class="tiny">conf 1.00</div><div class="quote">"Histologic Grade: G3: Poorly differentiated."</div></td>
+          <td>G3</td>
+          <td class="ok-cell">✓</td>
+        </tr>
+        <tr class="ok-row">
+          <td><code>margin_status</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">negative</td>
+          <td class="mono-sm">negative</td>
+          <td class="mono-sm">negative</td>
+          <td><strong>negative</strong><div class="tiny">conf 1.00</div><div class="quote">"No gross abnormality noted."</div></td>
+          <td>negative</td>
+          <td class="ok-cell">✓</td>
+        </tr>
+        <tr class="ok-row">
+          <td><code>lymphovascular_invasion</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">present</td>
+          <td class="mono-sm">present</td>
+          <td class="mono-sm">present</td>
+          <td><strong>present</strong><div class="tiny">conf 1.00</div><div class="quote">"No gross abnormality noted."</div></td>
+          <td>present</td>
+          <td class="ok-cell">✓</td>
+        </tr>
+        <tr class="ok-row">
+          <td><code>perineural_invasion</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">present</td>
+          <td class="mono-sm">present</td>
+          <td class="mono-sm">present</td>
+          <td><strong>present</strong><div class="tiny">conf 1.00</div><div class="quote">"No gross abnormality noted."</div></td>
+          <td>present</td>
+          <td class="ok-cell">✓</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>t_stage</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">pT3</td>
+          <td class="mono-sm">pT3</td>
+          <td class="mono-sm">pT3</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 0.25</div><span class="muted">—</span></td>
+          <td>pT3</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="ok-row">
+          <td><code>n_stage</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">pN2</td>
+          <td class="mono-sm">pN2</td>
+          <td class="mono-sm">pN2</td>
+          <td><strong>pN2</strong><div class="tiny">conf 1.00</div><div class="quote">"Metastasis in 3 to 6 perigastric lymph nodes."</div></td>
+          <td>pN2</td>
+          <td class="ok-cell">✓</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>m_stage</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;explicitly_negative&gt;</td>
+          <td class="mono-sm">pM0</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>pMX</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>lymph_node_status</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">Multiple perigastric lymph nodes</td>
+          <td class="mono-sm">Multiple perigastric lymph nodes</td>
+          <td class="mono-sm">positive</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 0.25</div><span class="muted">—</span></td>
+          <td>positive</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="ok-row">
+          <td><code>lymph_nodes_examined</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_applicable&gt;</td>
+          <td class="mono-sm">16</td>
+          <td><strong>16</strong><div class="tiny">conf 0.67</div><div class="quote">"Number of lymph nodes examined: 16."</div></td>
+          <td>16</td>
+          <td class="ok-cell">✓</td>
+        </tr>
+        <tr class="ok-row">
+          <td><code>lymph_nodes_positive</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_applicable&gt;</td>
+          <td class="mono-sm">4</td>
+          <td><strong>4</strong><div class="tiny">conf 0.67</div><div class="quote">"Number of lymph nodes involved: 4."</div></td>
+          <td>4</td>
+          <td class="ok-cell">✓</td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="voters-details">
+        
+        <details class="raw-box">
+          <summary><strong>voter_a_value_first</strong> — Snippets only (value-first) <span class="muted">(valid JSON)</span></summary>
+          <pre>{
+  &quot;tumor_size&quot;: {
+    &quot;value&quot;: &quot;11.5 cm&quot;,
+    &quot;unit&quot;: &quot;cm&quot;,
+    &quot;status&quot;: &quot;reported&quot;,
+    &quot;evidence&quot;: &quot;tumor_size: \&quot;11.5 cm\&quot;&quot;
+  },
+  &quot;tumor_grade&quot;: {
+    &quot;value&quot;: &quot;G3&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;reported&quot;,
+    &quot;evidence&quot;: &quot;tumor_grade: \&quot;G3: Poorly differentiated\&quot;&quot;
+  },
+  &quot;margin_status&quot;: {
+    &quot;value&quot;: &quot;Uninvolved by invasive carcinoma&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;reported&quot;,
+    &quot;evidence&quot;: &quot;margin_status: \&quot;Uninvolved by invasive carcinoma\&quot;&quot;
+  },
+  &quot;lymphovascular_invasion&quot;: {
+    &quot;value&quot;: &quot;Present&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;reported&quot;,
+    &quot;evidence&quot;: &quot;lymphovascular_invasion: \&quot;Present\&quot;&quot;
+  },
+  &quot;perineural_invasion&quot;: {
+    &quot;value&quot;: &quot;Present&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;reported&quot;,
+    &quot;evidence&quot;: &quot;perineural_invasion: \&quot;Present\&quot;&quot;
+  },
+  &quot;t_stage&quot;: {
+    &quot;value&quot;: &quot;pT3&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;reported&quot;,
+    &quot;evidence&quot;: &quot;t_stage: \&quot;pT3\&quot;&quot;
+  },</pre>
+        </details>
+        <details class="raw-box">
+          <summary><strong>voter_b_ev_first_rev</strong> — Snippets only (evidence-first, reversed) <span class="muted">(valid JSON)</span></summary>
+          <pre>```json
+{
+  &quot;tumor_size&quot;: {
+    &quot;value&quot;: &quot;11.5 cm&quot;,
+    &quot;unit&quot;: &quot;cm&quot;,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;tumor_size: \&quot;11.5 cm\&quot;&quot;
+  },
+  &quot;tumor_grade&quot;: {
+    &quot;value&quot;: &quot;G3&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;tumor_grade: \&quot;G3: Poorly differentiated\&quot;&quot;
+  },
+  &quot;margin_status&quot;: {
+    &quot;value&quot;: &quot;Uninvolved by invasive carcinoma&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;margin_status: \&quot;Uninvolved by invasive carcinoma\&quot;&quot;
+  },
+  &quot;lymphovascular_invasion&quot;: {
+    &quot;value&quot;: &quot;Present&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;lymphovascular_invasion: \&quot;Present\&quot;&quot;
+  },
+  &quot;perineural_invasion&quot;: {
+    &quot;value&quot;: &quot;Present&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;perineural_invasion: \&quot;Present\&quot;&quot;
+  },
+  &quot;t_stage&quot;: {
+    &quot;value&quot;: &quot;pT3&quot;,
+    &quot;unit&quot;: null,
+  </pre>
+        </details>
+        <details class="raw-box">
+          <summary><strong>voter_c_full_safety</strong> — Full report (missingness-strict, rotated) <span class="muted">(valid JSON)</span></summary>
+          <pre>{
+  &quot;t_stage&quot;: {
+    &quot;value&quot;: &quot;pT3&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;The tumor invades subserosal connective tissue, without involvement of visceral peritoneum or adjacent structures.&quot;
+  },
+  &quot;n_stage&quot;: {
+    &quot;value&quot;: &quot;pN2&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;Metastasis in 3 to 6 perigastric lymph nodes.&quot;
+  },
+  &quot;m_stage&quot;: {
+    &quot;value&quot;: &quot;pM0&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;No distant metastasis.&quot;
+  },
+  &quot;lymph_node_status&quot;: {
+    &quot;value&quot;: &quot;positive&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;Multiple perigastric lymph nodes along the greater and lesser curvatures ranging in size from 0.3 to 3.0 cm.&quot;
+  },
+  &quot;lymph_nodes_examined&quot;: {
+    &quot;value&quot;: 16,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;Number of lymph nodes</pre>
+        </details>
+      </div>
+    </div>
+    <div class="trace-panel" id="trace-2">
+      <div class="trace-header">
+        <div>
+          <span class="badge badge-hancock">HANCOCK</span>
+          <span class="badge badge-neutral">HNSC</span>
+          <h3 style="display:inline;margin-left:8px;">hancock_006</h3>
+        </div>
+        <div class="trace-kpis">
+          <span><strong>EM:</strong> 0.1111 (1/9)</span>
+          <span><strong>Stage 1 Ev:</strong> 6/9 verified</span>
+          <span><strong>Ev. Prec:</strong> 2/2</span>
+          <span><strong>Runtime:</strong> 92.8s</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="subcard">
+          <h4>Raw Report Excerpt (9143 chars total)</h4>
+          <pre class="report-pre">First of all, after preparation by the anesthetist, pharyngoscopy and laryngoscopy again: The tumor is confirmed, which is located in the area of the uvula and also in the area of the palatal arch on both sides up to the tonsil border and also extends to the posterior wall of the palatal arch. Therefore, the indication for surgery and flap coverage is now confirmed. The tracheostomy follows: a horizontal incision is made approx. 5 cm 2 QF above the jugulum, sharply cutting through the skin, subcutaneous tissue and the platysma. The prelaryngeal musculature and the infrahyoid musculature are exposed, entered in the midline and the thyroid gland is exposed. Dissection of the trachea between the cricoid cartilage and isthmus. The isthmus is bipolarly dissected. No major bleeding. Between the 2nd and 3rd tracheal cartilage clasp, the trachea is entered and a visual tracheotomy is created without a Björk flap. The patient is intubated with an 8-gauge cannula. Completion of the procedure without complications. Subsequent PEG insertion: Start with insertion of the PEG tube. After entering the stomach and postoperative diaphanoscopy, the tube is inserted under visualization. This is perfor…</pre>
+        </div>
+        <div class="subcard">
+          <h4>Stage 1 Output — Verified Evidence Snippets (Substring-Gated)</h4>
+          <pre class="evidence-pre">VERIFIED EVIDENCE SNIPPETS FROM REPORT:
+- tumor_grade: &quot;cT2-3&quot;
+- margin_status: &quot;safety margin of at least 1 to 1 1/2 cm on all sides&quot;
+- lymphovascular_invasion: [no verbatim quote found]
+- perineural_invasion: [no verbatim quote found]
+- lymph_node_status: &quot;cN2b&quot;
+- lymph_nodes_examined: &quot;cN2b&quot;
+- lymph_nodes_positive: [no verbatim quote found]
+- t_stage: &quot;cT2-3&quot;
+- n_stage: &quot;cN2b&quot;</pre>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Variable</th>
+              <th>Stage 1</th>
+              <th>Voter A<br><span class="th-sub">snippets · value-first</span></th>
+              <th>Voter B<br><span class="th-sub">snippets · ev-first rev</span></th>
+              <th>Voter C<br><span class="th-sub">full report · safety</span></th>
+              <th>Final Voted Output</th>
+              <th>Gold Label</th>
+              <th>Match</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr class="miss-row">
+          <td><code>tumor_grade</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">G3</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>G3</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>margin_status</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">positive</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>negative</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>lymphovascular_invasion</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>absent</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>perineural_invasion</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>absent</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>lymph_node_status</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">positive</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>positive</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>lymph_nodes_examined</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">&lt;explicitly_negative&gt;</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>41</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>lymph_nodes_positive</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>2</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="ok-row">
+          <td><code>t_stage</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">pT3</td>
+          <td class="mono-sm">pT2</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td><strong>pT2</strong><div class="tiny">conf 0.67</div><div class="quote">"cT2-3"</div></td>
+          <td>pT2</td>
+          <td class="ok-cell">✓</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>n_stage</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">pN2b</td>
+          <td class="mono-sm">pN2b</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td><strong>pN2b</strong><div class="tiny">conf 0.67</div><div class="quote">"cN2b"</div></td>
+          <td>pN3b</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="voters-details">
+        
+        <details class="raw-box">
+          <summary><strong>voter_a_value_first</strong> — Snippets only (value-first) <span class="muted">(valid JSON)</span></summary>
+          <pre>{
+  &quot;tumor_grade&quot;: {
+    &quot;value&quot;: &quot;G3&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;margin_status&quot;: {
+    &quot;value&quot;: &quot;positive&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymphovascular_invasion&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;perineural_invasion&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymph_node_status&quot;: {
+    &quot;value&quot;: &quot;positive&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymph_nodes_examined&quot;: {
+    &quot;value&quot;: &quot;cN2b&quot;,
+    &quot;unit&quot;: &quot;count&quot;,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymph_nodes_positive&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;t_stage&quot;: {
+    &quot;val</pre>
+        </details>
+        <details class="raw-box">
+          <summary><strong>voter_b_ev_first_rev</strong> — Snippets only (evidence-first, reversed) <span class="muted">(valid JSON)</span></summary>
+          <pre>```json
+{
+  &quot;n_stage&quot;: {
+    &quot;value&quot;: &quot;cN2b&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;cN2b&quot;
+  },
+  &quot;t_stage&quot;: {
+    &quot;value&quot;: &quot;cT2-3&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;cT2-3&quot;
+  },
+  &quot;lymph_nodes_positive&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymph_nodes_examined&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymph_node_status&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;perineural_invasion&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymphovascular_invasion&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;margin_status&quot;: {
+    &quot;value&quot;: null,
+    &quot;u</pre>
+        </details>
+        <details class="raw-box">
+          <summary><strong>voter_c_full_safety</strong> — Full report (missingness-strict, rotated) <span class="muted">(valid JSON)</span></summary>
+          <pre>{
+  &quot;lymph_node_status&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymph_nodes_examined&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymph_nodes_positive&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;t_stage&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;n_stage&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;tumor_grade&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;margin_status&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymphovascular_invasion&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;</pre>
+        </details>
+      </div>
+    </div>
+    <div class="trace-panel" id="trace-3">
+      <div class="trace-header">
+        <div>
+          <span class="badge badge-hancock">HANCOCK</span>
+          <span class="badge badge-neutral">HNSC</span>
+          <h3 style="display:inline;margin-left:8px;">hancock_002</h3>
+        </div>
+        <div class="trace-kpis">
+          <span><strong>EM:</strong> 0.1111 (1/9)</span>
+          <span><strong>Stage 1 Ev:</strong> 3/9 verified</span>
+          <span><strong>Ev. Prec:</strong> 3/3</span>
+          <span><strong>Runtime:</strong> 117.6s</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="subcard">
+          <h4>Raw Report Excerpt (7664 chars total)</h4>
+          <pre class="report-pre">Initial consultation with the anesthesiologist. Dissection of the tumor, histologically confirmed as squamous cell carcinoma, with the spreading laryngoscope. Cleavage of the epiglottis in the midline and dissection along the vallecula. Dissection of the pharyngoepiglottic fold and successive resection of the tumor, including the pharyngoepiglottic fold, the aryepiglottic fold and the pouch ligament. In addition, the tip of the arytenoid cartilage is also resected so that ultimately only the vocal process and the muscular process of the arytenoid cartilage remain. Careful dissection outside the tumor manifestation. Removal of the tumor in the area of the arytenoid cartilage and directly in the area of the pouch ligament on the left side. Resection of part of the right-sided epiglottis as a resection and finally obtaining numerous marginal samples. Intraoperatively, one has the impression of having resected healthy tissue. The marginal samples are found to be tumor-free. Extremely difficult preparation conditions due to the size of the tumor. Several intraoperative consultations with the anaesthetist due to the localization of the tube and bleeding. Careful hemostasis. Advancement o…</pre>
+        </div>
+        <div class="subcard">
+          <h4>Stage 1 Output — Verified Evidence Snippets (Substring-Gated)</h4>
+          <pre class="evidence-pre">VERIFIED EVIDENCE SNIPPETS FROM REPORT:
+- tumor_grade: &quot;squamous cell carcinoma&quot;
+- margin_status: [no verbatim quote found]
+- lymphovascular_invasion: [no verbatim quote found]
+- perineural_invasion: [no verbatim quote found]
+- lymph_node_status: [no verbatim quote found]
+- lymph_nodes_examined: [no verbatim quote found]
+- lymph_nodes_positive: [no verbatim quote found]
+- t_stage: &quot;modified radical neck dissection&quot;
+- n_stage: &quot;level Ib to V&quot;</pre>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Variable</th>
+              <th>Stage 1</th>
+              <th>Voter A<br><span class="th-sub">snippets · value-first</span></th>
+              <th>Voter B<br><span class="th-sub">snippets · ev-first rev</span></th>
+              <th>Voter C<br><span class="th-sub">full report · safety</span></th>
+              <th>Final Voted Output</th>
+              <th>Gold Label</th>
+              <th>Match</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr class="miss-row">
+          <td><code>tumor_grade</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">squamous cell carcinoma</td>
+          <td class="mono-sm">G2</td>
+          <td class="mono-sm">G3</td>
+          <td><strong>G2</strong><div class="tiny">conf 1.00</div><div class="quote">"squamous cell carcinoma"</div></td>
+          <td>G3</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>margin_status</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">negative</td>
+          <td class="mono-sm">negative</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>negative</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>lymphovascular_invasion</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">absent</td>
+          <td class="mono-sm">present</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>present</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>perineural_invasion</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">absent</td>
+          <td class="mono-sm">absent</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>absent</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>lymph_node_status</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">negative</td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>positive</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>lymph_nodes_examined</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">12</td>
+          <td class="mono-sm">12</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>48</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>lymph_nodes_positive</code></td>
+          <td><span class="muted">none</span></td>
+          <td class="mono-sm">&lt;not_reported&gt;</td>
+          <td class="mono-sm">0</td>
+          <td class="mono-sm">1</td>
+          <td><strong><span class="muted">&lt;not_reported&gt;</span></strong><div class="tiny">conf 1.00</div><span class="muted">—</span></td>
+          <td>3</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+        <tr class="ok-row">
+          <td><code>t_stage</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">modified radical neck dissection</td>
+          <td class="mono-sm">pT2</td>
+          <td class="mono-sm">pT3a</td>
+          <td><strong>pT2</strong><div class="tiny">conf 1.00</div><div class="quote">"modified radical neck dissection"</div></td>
+          <td>pT2</td>
+          <td class="ok-cell">✓</td>
+        </tr>
+        <tr class="miss-row">
+          <td><code>n_stage</code></td>
+          <td><span class="pill-ev">1 verified</span></td>
+          <td class="mono-sm">level Ib to V</td>
+          <td class="mono-sm">level Ib to V</td>
+          <td class="mono-sm">pN1a</td>
+          <td><strong>level Ib to V</strong><div class="tiny">conf 1.00</div><div class="quote">"modified radical neck dissection"</div></td>
+          <td>pN2c</td>
+          <td class="miss-cell">✗</td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="voters-details">
+        
+        <details class="raw-box">
+          <summary><strong>voter_a_value_first</strong> — Snippets only (value-first) <span class="muted">(valid JSON)</span></summary>
+          <pre>{
+  &quot;tumor_grade&quot;: {
+    &quot;value&quot;: &quot;squamous cell carcinoma&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;margin_status&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymphovascular_invasion&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;perineural_invasion&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymph_node_status&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymph_nodes_examined&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: &quot;count&quot;,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymph_nodes_positive&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: &quot;count&quot;,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;t_stage&quot;: {
+    &quot;value&quot;: &quot;modified radical</pre>
+        </details>
+        <details class="raw-box">
+          <summary><strong>voter_b_ev_first_rev</strong> — Snippets only (evidence-first, reversed) <span class="muted">(valid JSON)</span></summary>
+          <pre>```json
+{
+  &quot;n_stage&quot;: {
+    &quot;value&quot;: &quot;level Ib to V&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;modified radical neck dissection&quot;
+  },
+  &quot;t_stage&quot;: {
+    &quot;value&quot;: &quot;pT2&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;modified radical neck dissection&quot;
+  },
+  &quot;lymph_nodes_positive&quot;: {
+    &quot;value&quot;: 0,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;no verbatim quote found&quot;
+  },
+  &quot;lymph_nodes_examined&quot;: {
+    &quot;value&quot;: 12,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;no verbatim quote found&quot;
+  },
+  &quot;lymph_node_status&quot;: {
+    &quot;value&quot;: &quot;negative&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;no verbatim quote found&quot;
+  },
+  &quot;perineural_invasion&quot;: {
+    &quot;value&quot;: &quot;absent&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;explicitly_negative&quot;,
+    &quot;evidence&quot;: &quot;no verbatim quote fou</pre>
+        </details>
+        <details class="raw-box">
+          <summary><strong>voter_c_full_safety</strong> — Full report (missingness-strict, rotated) <span class="muted">(valid JSON)</span></summary>
+          <pre>{
+  &quot;lymph_node_status&quot;: {
+    &quot;value&quot;: null,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: &quot;not_reported&quot;,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymph_nodes_examined&quot;: {
+    &quot;value&quot;: 12,
+    &quot;unit&quot;: &quot;count&quot;,
+    &quot;status&quot;: null,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymph_nodes_positive&quot;: {
+    &quot;value&quot;: 1,
+    &quot;unit&quot;: &quot;count&quot;,
+    &quot;status&quot;: null,
+    &quot;evidence&quot;: null
+  },
+  &quot;t_stage&quot;: {
+    &quot;value&quot;: &quot;pT3a&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: null,
+    &quot;evidence&quot;: null
+  },
+  &quot;n_stage&quot;: {
+    &quot;value&quot;: &quot;pN1a&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: null,
+    &quot;evidence&quot;: null
+  },
+  &quot;tumor_grade&quot;: {
+    &quot;value&quot;: &quot;G3&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: null,
+    &quot;evidence&quot;: null
+  },
+  &quot;margin_status&quot;: {
+    &quot;value&quot;: &quot;negative&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: null,
+    &quot;evidence&quot;: null
+  },
+  &quot;lymphovascular_invasion&quot;: {
+    &quot;value&quot;: &quot;present&quot;,
+    &quot;unit&quot;: null,
+    &quot;status&quot;: null,
+    &quot;evidence&quot;: null
+  },
+  &quot;perineural_invasion&quot;: {</pre>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="caveat">
+    <strong>Honest Scientific Caveats:</strong>
+    <ul style="margin:6px 0 0;padding-left:20px;">
+      <li><strong>Small slice sizes:</strong> <code>TCGA-242</code> LLM slices are <code>n = 5</code> (dev) and <code>n = 10</code> (stratified holdout); <code>HANCOCK</code> multi-field is <code>n = 10</code> and grade-cue is <code>n = 29</code>. Treat differences of ±0.02–0.05 EM carefully.</li>
+      <li><strong>Document mismatch on HANCOCK:</strong> <code>HANCOCK/TextData/reports_english/</code> contains English-translated <em>operative/surgery reports</em> paired with <code>pathological_data.json</code> ground truth — so many pathology-only fields (LVI, PNI, exact node counts) are absent from the note text itself.</li>
+      <li><strong>Confidence calibration:</strong> Raw vote-agreement scores are overconfident on wrong predictions (<code>ECE = 0.42–0.55</code> on <code>TCGA-242</code> dev). Use agreement for selection and routing, not as a calibrated probability.</li>
+      <li><strong><code>CAND_RE</code> caveat on Approach #2:</strong> The narrow-choice pre-extractor relaxed regex word boundaries (catching tokens like <code>pT2G3</code>), so <code>Regex + pick_first_cand</code> tied Approach #2 exactly (<code>21/29</code>) when <code>n_cands &ge; 2</code> was <code>0</code>.</li>
+      <li><strong>Latency:</strong> Running 4 local 1.5B passes per report takes ~45–118s on M1 vs ~4.5 ms for regex.</li>
+    </ul>
+  </div>
+
+  <footer>
+    Reproducible local artifacts:
+    <code>evidence_agent_traces.json</code> ·
+    <code>llm_baselines.json</code> ·
+    <code>llm_prompt_voting.json</code> ·
+    <code>llm_evidence_agent_voting.json</code> ·
+    <code>llm_evidence_agent_holdout10.json</code> ·
+    <code>llm_ev_agent_plus_rules_holdout10.json</code> ·
+    <code>hancock_llm_eval10.json</code> ·
+    <code>hancock_finetuned_vs_zeroshot_grade.json</code>.
+  </footer>
+</div>
+<script>
+function showTrace(idx, btn) {
+  document.querySelectorAll('.trace-panel').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('trace-' + idx).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

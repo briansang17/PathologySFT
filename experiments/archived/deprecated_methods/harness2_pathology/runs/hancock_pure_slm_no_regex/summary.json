@@ -1,0 +1,73 @@
+{
+  "dataset": "HANCOCK_external_grade_cue_same_106",
+  "method": "pure_slm_no_regex",
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "n_cases": 106,
+  "elapsed_s": 285.33,
+  "answered": 96,
+  "not_reported": 10,
+  "unparsed": 0,
+  "hits": 61,
+  "exact_match": 0.5755,
+  "precision_when_answered": 0.6354,
+  "evidence_exact_precision": null,
+  "note": "No regex extraction or candidate selection used; raw report text fed directly to SLM.",
+  "samples": [
+    {
+      "report_id": "hancock_089",
+      "gold": "G3",
+      "slm_raw": "NOT_REPORTED",
+      "pred": null,
+      "hit": false
+    },
+    {
+      "report_id": "hancock_248",
+      "gold": "G3",
+      "slm_raw": "G3",
+      "pred": "G3",
+      "hit": true
+    },
+    {
+      "report_id": "hancock_037",
+      "gold": "G2",
+      "slm_raw": "G3",
+      "pred": "G3",
+      "hit": false
+    },
+    {
+      "report_id": "hancock_009",
+      "gold": "G2",
+      "slm_raw": "G2",
+      "pred": "G2",
+      "hit": true
+    },
+    {
+      "report_id": "hancock_526",
+      "gold": "G3",
+      "slm_raw": "G3",
+      "pred": "G3",
+      "hit": true
+    },
+    {
+      "report_id": "hancock_351",
+      "gold": "G3",
+      "slm_raw": "G3",
+      "pred": "G3",
+      "hit": true
+    },
+    {
+      "report_id": "hancock_178",
+      "gold": "G2",
+      "slm_raw": "G3",
+      "pred": "G3",
+      "hit": false
+    },
+    {
+      "report_id": "hancock_532",
+      "gold": "G3",
+      "slm_raw": "G3",
+      "pred": "G3",
+      "hit": true
+    }
+  ]
+}

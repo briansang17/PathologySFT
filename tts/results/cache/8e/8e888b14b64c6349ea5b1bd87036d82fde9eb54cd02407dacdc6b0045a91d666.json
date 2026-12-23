@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga2_14.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"evidence\": {\"cancer_type\": \"adenocarcinoma\", \"histology\": \"adenocarcinoma\", \"laterality\": \"right colon\", \"margins\": \"surgical margins uninvolved\", \"lymph_nodes_examined\": \"lymph nodes examined: 32\", \"lymph_nodes_positive\": \"lymph nodes examined: 32\", \"lymphovascular_invasion\": \"vascular invasion: explicitly absent\", \"perineural_invasion\": \"perineural invasion: explicitly absent\", \"margins\": \"margins: explicitly uninvolved\", \"primary_site\": \"colon\", \"tumor_size\": \"tumor size: 5.3 cm\"}, \"histologic_grade\": {\"evidence\": null, \"status\": \"absent\", \"value\": null}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"absent\", \"value\": null}, \"histology\": {\"evidence\": \"adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"laterality\": {\"evidence\": \"right colon\", \"status\": \"present\", \"value\": \"right colon\"}, \"lymph_nodes_examined\": {\"evidence\": \"lymph nodes examined: 32\", \"status\": \"indeterminate\", \"value\": null}, \"lymph_nodes_positive\": {\"evidence\": \"lymph nodes examined: 32\", \"status\": \"indeterminate\", \"value\": null}, \"lymphovascular_invasion\": {\"evidence\": \"lymphovascular_invasion: explicitly absent\", \"status\": \"absent\", \"value\": null}, \"margins\": {\"evidence\": \"margins: explicitly uninvolved\", \"status\": \"absent\", \"value\": null}, \"missing_fields\": [\"histologic_subtype\", \"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"absent\", \"value\": null}, \"primary_site\": {\"evidence\": \"colon\", \"status\": \"indeterminate\", \"value\": null}, \"tumor_size\": {\"evidence\": \"tumor size: 5.3 cm\", \"raw\": \"5.3 cm\", \"status\": \"indeterminate\", \"unit\": null, \"value\": null}}",
+  "input_tokens": 379,
+  "output_tokens": 524,
+  "latency": 26.435782250016928,
+  "truncated": false
+}

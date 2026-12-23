@@ -1,0 +1,31 @@
+schema_id: lung
+version: "1.0.0"
+extends: common
+description: "Lung carcinoma schema extending the common ontology."
+variables:
+  visceral_pleural_invasion:
+    description: "Presence or absence of visceral pleural invasion (PL0-PL3)."
+    data_type: categorical
+    allowed_values: [absent, present, PL0, PL1, PL2, PL3, indeterminate]
+    normalization: lowercase_strip
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check]
+    priority_sections: [synoptic_report, final_diagnosis, microscopic_description]
+
+  egfr_status:
+    description: "EGFR mutation status."
+    data_type: categorical
+    allowed_values: [mutated, wild_type, indeterminate, pending]
+    normalization: lowercase_strip
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check]
+    priority_sections: [molecular_findings, immunohistochemistry, synoptic_report, final_diagnosis]
+
+  pdl1_status:
+    description: "PD-L1 expression status."
+    data_type: categorical
+    allowed_values: [positive, negative, high, low, indeterminate, pending]
+    normalization: lowercase_strip
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check]
+    priority_sections: [immunohistochemistry, molecular_findings, synoptic_report, final_diagnosis]

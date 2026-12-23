@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_7.txt",
+    "stage": "sample"
+  },
+  "text": "{\"cancer_type\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"primary_site\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"histology\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"histologic_subtype\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"laterality\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"tumor_size\": {\"status\": \"unknown\", \"value\": null, \"unit\": null, \"evidence\": null}, \"histologic_grade\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"lymphovascular_invasion\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"perineural_invasion\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"margins\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"lymph_nodes_positive\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"lymph_nodes_examined\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"pathologic_stage\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}]",
+  "input_tokens": 1024,
+  "output_tokens": 296,
+  "latency": 9.396004292008001,
+  "truncated": false
+}

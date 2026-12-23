@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_18.txt::chunk2",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"Colorectal Cancer\",\n  \"primary_site\": \"Right Colon\",\n  \"histology\": \"Adenocarcinoma\",\n  \"histologic_subtype\": \"Rubbery Tumor Mass\",\n  \"laterality\": \"Right\",\n  \"tumor_size\": \"4.4 x 4.0 cm.\",\n  \"histologic_grade\": \"Unknown\",\n  \"lymphovascular_invasion\": \"Absent\",\n  \"perineural_invasion\": \"Absent\",\n  \"margins\": \"Well Circumscribed\",\n  \"lymph_nodes_positive\": \"0 Positive Nodes\",\n  \"lymph_nodes_examined\": \"8 Whole Lymph Nodes\",\n  \"pathologic_stage\": \"Stage II\"\n}\n```",
+  "input_tokens": 618,
+  "output_tokens": 159,
+  "latency": 4.316983290947974,
+  "truncated": false
+}

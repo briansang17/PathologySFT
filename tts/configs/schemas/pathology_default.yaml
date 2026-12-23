@@ -1,0 +1,98 @@
+# Default Pathology Extraction Schema (extends PathologySFT v1 schema without replacing it)
+schema_name: pathology_default
+schema_version: "1.0"
+size_tolerance_cm: 0.15
+
+statuses:
+  - PRESENT
+  - ABSENT
+  - NOT_REPORTED
+  - INDETERMINATE
+  - CONFLICTING
+
+status_aliases:
+  present: PRESENT
+  explicit: PRESENT
+  positive: PRESENT
+  absent: ABSENT
+  negative: ABSENT
+  unknown: NOT_REPORTED
+  not_reported: NOT_REPORTED
+  not_mentioned: NOT_REPORTED
+  not_documented: NOT_REPORTED
+  not_applicable: NOT_REPORTED
+  indeterminate: INDETERMINATE
+  equivocal: INDETERMINATE
+  conflicting: CONFLICTING
+
+fields:
+  cancer_type:
+    category: tumor_characteristics
+    value_type: categorical
+    scored_in_tcga242: false
+    allow_absent: false
+  primary_site:
+    category: tumor_characteristics
+    value_type: categorical
+    scored_in_tcga242: false
+    allow_absent: false
+  histology:
+    category: tumor_characteristics
+    value_type: categorical
+    scored_in_tcga242: true
+    allow_absent: false
+  histologic_subtype:
+    category: tumor_characteristics
+    value_type: categorical
+    scored_in_tcga242: false
+    allow_absent: false
+  laterality:
+    category: tumor_characteristics
+    value_type: enum
+    allowed_values: ["left", "right", "bilateral"]
+    scored_in_tcga242: true
+    allow_absent: false
+  tumor_size:
+    category: tumor_characteristics
+    value_type: numeric_measurement
+    canonical_unit: cm
+    tolerance: 0.15
+    scored_in_tcga242: true
+    allow_absent: false
+  histologic_grade:
+    category: tumor_characteristics
+    value_type: grade
+    allowed_values: ["1", "2", "3", "4"]
+    scored_in_tcga242: true
+    allow_absent: false
+  lymphovascular_invasion:
+    category: invasion
+    value_type: polarity
+    scored_in_tcga242: true
+    allow_absent: true
+  perineural_invasion:
+    category: invasion
+    value_type: polarity
+    scored_in_tcga242: true
+    allow_absent: true
+  margins:
+    category: margins
+    value_type: polarity
+    present_canonical_value: involved
+    scored_in_tcga242: true
+    allow_absent: true
+  lymph_nodes_positive:
+    category: lymph_nodes
+    value_type: integer_count
+    scored_in_tcga242: true
+    allow_absent: true
+  lymph_nodes_examined:
+    category: lymph_nodes
+    value_type: integer_count
+    scored_in_tcga242: true
+    allow_absent: false
+  pathologic_stage:
+    category: staging
+    value_type: stage
+    scored_in_tcga242: true
+    allow_absent: false

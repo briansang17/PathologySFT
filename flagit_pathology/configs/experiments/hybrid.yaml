@@ -1,0 +1,10 @@
+experiment_id: E9_hybrid_validated_abstain
+approach: hybrid
+schema: common
+seed: 42
+abstention_threshold: 0.65
+enable_evidence_validation: true
+enable_clinical_validation: true
+primary_sources: [regex, tfidf_logreg]
+llm_optional: true
+output_dir: experiments/text_to_structured

@@ -1,0 +1,784 @@
+{
+  "split": "final",
+  "system": "rules_v2_tool",
+  "total_errors": 394,
+  "by_error_type": {
+    "missing_value_error": 226,
+    "hallucinated_information": 86,
+    "histological_confusion": 28,
+    "evidence_attribution_error": 20,
+    "incorrect_numerical_extraction": 16,
+    "negation_error": 8,
+    "multi_specimen_or_nodal_summation": 5,
+    "incorrect_categorical_value": 5
+  },
+  "by_category": {
+    "histologic_grade": {
+      "evidence_attribution_error": 20,
+      "missing_value_error": 13,
+      "hallucinated_information": 5,
+      "incorrect_categorical_value": 5
+    },
+    "histology": {
+      "histological_confusion": 28,
+      "missing_value_error": 6
+    },
+    "laterality": {
+      "hallucinated_information": 31,
+      "missing_value_error": 4
+    },
+    "lymph_nodes_examined": {
+      "missing_value_error": 54,
+      "incorrect_numerical_extraction": 5,
+      "multi_specimen_or_nodal_summation": 3
+    },
+    "lymph_nodes_positive": {
+      "missing_value_error": 54,
+      "negation_error": 3,
+      "multi_specimen_or_nodal_summation": 2,
+      "incorrect_numerical_extraction": 1
+    },
+    "lymphovascular_invasion": {
+      "missing_value_error": 23,
+      "hallucinated_information": 11
+    },
+    "margins": {
+      "missing_value_error": 44,
+      "negation_error": 5
+    },
+    "pathologic_stage": {
+      "hallucinated_information": 8,
+      "missing_value_error": 2
+    },
+    "perineural_invasion": {
+      "missing_value_error": 7
+    },
+    "tumor_size": {
+      "hallucinated_information": 31,
+      "missing_value_error": 19,
+      "incorrect_numerical_extraction": 10
+    }
+  },
+  "sample_errors": [
+    {
+      "report_id": "tcga1_14.txt",
+      "patient_id": "TCGA-A2-A0CO",
+      "category": "tumor_size",
+      "error_type": "incorrect_numerical_extraction",
+      "ground_truth": {
+        "status": "present",
+        "value": 5.2
+      },
+      "prediction": {
+        "status": "present",
+        "value": 2.0,
+        "evidence": "2.0 cm in greatest dimension"
+      },
+      "explanation": "Numeric value mismatch: predicted 2.0 vs gold 5.2.",
+      "corrective_action": "Normalize cm/mm units, distinguish tumor size from margin/specimen dimensions, or route numeric field to deterministic rules_v2.",
+      "report_excerpt": "Specimen #: (Age. F. Race WHITE. Physician (s) : AMENDED. SPECIMEN: RIGHT BREAST AND AXILLARY CONTENTS Site: breast, NOS C50.9 1/24/11 to. FINAL DIAGNOSIS: BREAST AND AXILLARY CONTENTS, RIGHT, MASTECTOMY: - INFILTRATING LOBULAR CARCINOMA. FOCAL LOBULAR CARCINOMA IN SITU AND CANCERIZATION OF TERMINAL DUCTS. - FOCAL DUCTAL CARCINOMA IN SITU,SOLID AND"
+    },
+    {
+      "report_id": "tcga1_16.txt",
+      "patient_id": "TCGA-A2-A0CQ",
+      "category": "tumor_size",
+      "error_type": "incorrect_numerical_extraction",
+      "ground_truth": {
+        "status": "present",
+        "value": 1.8
+      },
+      "prediction": {
+        "status": "present",
+        "value": 1.2,
+        "evidence": "TUMOR SIZE: 1.2 CM"
+      },
+      "explanation": "Numeric value mismatch: predicted 1.2 vs gold 1.8.",
+      "corrective_action": "Normalize cm/mm units, distinguish tumor size from margin/specimen dimensions, or route numeric field to deterministic rules_v2.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : AMENDED. SPECIMEN: A: RIGHT SENTINEL LYMPH NODE #1. B: LEFT SENTINEL LYMPH NODE #1 C: LEFT BREAST LUMPECTOMY. D: LEFT BREAST FINAL SUPERIOR MARGIN. E: RIGHT BREAST LUMPECTOMY. FINAL DIAGNOSIS: A. LYMPH NODE, RIGHT SENTINEL #1, EXCISION: - NEGATIVE FOR MALIGNANCY BY H&E AND CYTOKERATIN IMMUNOHISTOCHEMISTRY. B"
+    },
+    {
+      "report_id": "tcga1_16.txt",
+      "patient_id": "TCGA-A2-A0CQ",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": 0
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=0.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : AMENDED. SPECIMEN: A: RIGHT SENTINEL LYMPH NODE #1. B: LEFT SENTINEL LYMPH NODE #1 C: LEFT BREAST LUMPECTOMY. D: LEFT BREAST FINAL SUPERIOR MARGIN. E: RIGHT BREAST LUMPECTOMY. FINAL DIAGNOSIS: A. LYMPH NODE, RIGHT SENTINEL #1, EXCISION: - NEGATIVE FOR MALIGNANCY BY H&E AND CYTOKERATIN IMMUNOHISTOCHEMISTRY. B"
+    },
+    {
+      "report_id": "tcga1_16.txt",
+      "patient_id": "TCGA-A2-A0CQ",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 2
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=2.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : AMENDED. SPECIMEN: A: RIGHT SENTINEL LYMPH NODE #1. B: LEFT SENTINEL LYMPH NODE #1 C: LEFT BREAST LUMPECTOMY. D: LEFT BREAST FINAL SUPERIOR MARGIN. E: RIGHT BREAST LUMPECTOMY. FINAL DIAGNOSIS: A. LYMPH NODE, RIGHT SENTINEL #1, EXCISION: - NEGATIVE FOR MALIGNANCY BY H&E AND CYTOKERATIN IMMUNOHISTOCHEMISTRY. B"
+    },
+    {
+      "report_id": "tcga1_16.txt",
+      "patient_id": "TCGA-A2-A0CQ",
+      "category": "laterality",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "right"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "BREAST, LEFT"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='right'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : AMENDED. SPECIMEN: A: RIGHT SENTINEL LYMPH NODE #1. B: LEFT SENTINEL LYMPH NODE #1 C: LEFT BREAST LUMPECTOMY. D: LEFT BREAST FINAL SUPERIOR MARGIN. E: RIGHT BREAST LUMPECTOMY. FINAL DIAGNOSIS: A. LYMPH NODE, RIGHT SENTINEL #1, EXCISION: - NEGATIVE FOR MALIGNANCY BY H&E AND CYTOKERATIN IMMUNOHISTOCHEMISTRY. B"
+    },
+    {
+      "report_id": "tcga1_16.txt",
+      "patient_id": "TCGA-A2-A0CQ",
+      "category": "histology",
+      "error_type": "histological_confusion",
+      "ground_truth": {
+        "status": "present",
+        "value": "invasive_carcinoma_no_special_type"
+      },
+      "prediction": {
+        "status": "present",
+        "value": "adenocarcinoma",
+        "evidence": "ADENOCARCINOMA"
+      },
+      "explanation": "Histology mismatch: predicted 'adenocarcinoma' vs gold 'invasive_carcinoma_no_special_type'.",
+      "corrective_action": "Standardize WHO histology terminology and expand rare subtype examples in training data.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : AMENDED. SPECIMEN: A: RIGHT SENTINEL LYMPH NODE #1. B: LEFT SENTINEL LYMPH NODE #1 C: LEFT BREAST LUMPECTOMY. D: LEFT BREAST FINAL SUPERIOR MARGIN. E: RIGHT BREAST LUMPECTOMY. FINAL DIAGNOSIS: A. LYMPH NODE, RIGHT SENTINEL #1, EXCISION: - NEGATIVE FOR MALIGNANCY BY H&E AND CYTOKERATIN IMMUNOHISTOCHEMISTRY. B"
+    },
+    {
+      "report_id": "tcga1_18.txt",
+      "patient_id": "TCGA-A2-A0CS",
+      "category": "tumor_size",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 7.0
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=7.0.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: F. Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: INTERPECTORAL NODE B: LEFT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT INTERPECTORAL, EXCISION: - METASTATIC DUCTAL CARCINOMA WITH EXTRACAPSULAR EXTENSION. SIZE OF DEPOSIT: 0.6 CM. EXTENT OF EXTRANODAL TUMOR: 4 MM (See comment;. ONE LYMPH NODE EXAMINED. B. BREA"
+    },
+    {
+      "report_id": "tcga1_18.txt",
+      "patient_id": "TCGA-A2-A0CS",
+      "category": "lymph_nodes_positive",
+      "error_type": "multi_specimen_or_nodal_summation",
+      "ground_truth": {
+        "status": "present",
+        "value": 8
+      },
+      "prediction": {
+        "status": "present",
+        "value": 7,
+        "evidence": "SEVEN OF ELEVEN EXAMINED LYMPH NODES WITH METASTATIC CARCINOMA;"
+      },
+      "explanation": "Predicted 7 vs gold 8 in a multi-station/multi-specimen report.",
+      "corrective_action": "Add multi-station lymph-node summation logic in rules_v2 and train with multi-part specimen examples.",
+      "report_excerpt": "Specimen #: F. Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: INTERPECTORAL NODE B: LEFT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT INTERPECTORAL, EXCISION: - METASTATIC DUCTAL CARCINOMA WITH EXTRACAPSULAR EXTENSION. SIZE OF DEPOSIT: 0.6 CM. EXTENT OF EXTRANODAL TUMOR: 4 MM (See comment;. ONE LYMPH NODE EXAMINED. B. BREA"
+    },
+    {
+      "report_id": "tcga1_18.txt",
+      "patient_id": "TCGA-A2-A0CS",
+      "category": "lymph_nodes_examined",
+      "error_type": "multi_specimen_or_nodal_summation",
+      "ground_truth": {
+        "status": "present",
+        "value": 12
+      },
+      "prediction": {
+        "status": "present",
+        "value": 11,
+        "evidence": "SEVEN OF ELEVEN EXAMINED LYMPH NODES WITH METASTATIC CARCINOMA;"
+      },
+      "explanation": "Predicted 11 vs gold 12 in a multi-station/multi-specimen report.",
+      "corrective_action": "Add multi-station lymph-node summation logic in rules_v2 and train with multi-part specimen examples.",
+      "report_excerpt": "Specimen #: F. Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: INTERPECTORAL NODE B: LEFT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT INTERPECTORAL, EXCISION: - METASTATIC DUCTAL CARCINOMA WITH EXTRACAPSULAR EXTENSION. SIZE OF DEPOSIT: 0.6 CM. EXTENT OF EXTRANODAL TUMOR: 4 MM (See comment;. ONE LYMPH NODE EXAMINED. B. BREA"
+    },
+    {
+      "report_id": "tcga1_33.txt",
+      "patient_id": "TCGA-A2-A0EO",
+      "category": "tumor_size",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1.5
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.5.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : I. SPECIMEN: A: SENTINAL LYMPH NODE #1. B: SENTINAL LYMPH NODE #2. C: LEFT BREAST TISSUE. FINAL DIAGNOSIS: A. LYMPH NODE, SENTINEL #1, EXCISIONAL BIOPSY: - TWO (2) LYMPH NODES NEGATIVE FOR MALIGNANCY BY ROUTINE AND. IMMUNOHISTOCHEMICAL STAINS. B. LYMPH NODE, SENTINEL #2, EXCISIONAL BIOPSY: - ONE (1) LYMPH NO"
+    },
+    {
+      "report_id": "tcga1_33.txt",
+      "patient_id": "TCGA-A2-A0EO",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": 0
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "TWO (2) LYMPH NODES NEGATIVE"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=0.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : I. SPECIMEN: A: SENTINAL LYMPH NODE #1. B: SENTINAL LYMPH NODE #2. C: LEFT BREAST TISSUE. FINAL DIAGNOSIS: A. LYMPH NODE, SENTINEL #1, EXCISIONAL BIOPSY: - TWO (2) LYMPH NODES NEGATIVE FOR MALIGNANCY BY ROUTINE AND. IMMUNOHISTOCHEMICAL STAINS. B. LYMPH NODE, SENTINEL #2, EXCISIONAL BIOPSY: - ONE (1) LYMPH NO"
+    },
+    {
+      "report_id": "tcga1_33.txt",
+      "patient_id": "TCGA-A2-A0EO",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 3
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "TWO (2) LYMPH NODES NEGATIVE"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=3.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : I. SPECIMEN: A: SENTINAL LYMPH NODE #1. B: SENTINAL LYMPH NODE #2. C: LEFT BREAST TISSUE. FINAL DIAGNOSIS: A. LYMPH NODE, SENTINEL #1, EXCISIONAL BIOPSY: - TWO (2) LYMPH NODES NEGATIVE FOR MALIGNANCY BY ROUTINE AND. IMMUNOHISTOCHEMICAL STAINS. B. LYMPH NODE, SENTINEL #2, EXCISIONAL BIOPSY: - ONE (1) LYMPH NO"
+    },
+    {
+      "report_id": "tcga1_34.txt",
+      "patient_id": "TCGA-A2-A0EP",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: ,Age: )F Race: WHITE. SPECIMEN: A: RIGHT AXILLIARY SENTINAL L.N. B: RIGHT BREAST MASTECTOMY C: RIGHT BREAST TISSUE. D: LEFT BREAST MASTECTOMY. FINAL DIAGNOSIS: A. RIGHT AXILLIARY SENTINEL LYMPH NODE, BIOPSY: - ONE LYMPH NODE WITH RARE INDIVIDUAL CYTOKERATIN-POSITIVE CELLS. BY IMMUNOHISTOCHEMISTRY, (LESS THAN 0.2 MM IN DIAMETER) . B. RIG"
+    },
+    {
+      "report_id": "tcga1_34.txt",
+      "patient_id": "TCGA-A2-A0EP",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: ,Age: )F Race: WHITE. SPECIMEN: A: RIGHT AXILLIARY SENTINAL L.N. B: RIGHT BREAST MASTECTOMY C: RIGHT BREAST TISSUE. D: LEFT BREAST MASTECTOMY. FINAL DIAGNOSIS: A. RIGHT AXILLIARY SENTINEL LYMPH NODE, BIOPSY: - ONE LYMPH NODE WITH RARE INDIVIDUAL CYTOKERATIN-POSITIVE CELLS. BY IMMUNOHISTOCHEMISTRY, (LESS THAN 0.2 MM IN DIAMETER) . B. RIG"
+    },
+    {
+      "report_id": "tcga1_34.txt",
+      "patient_id": "TCGA-A2-A0EP",
+      "category": "laterality",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "right"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "LEFT BREAST"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='right'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: ,Age: )F Race: WHITE. SPECIMEN: A: RIGHT AXILLIARY SENTINAL L.N. B: RIGHT BREAST MASTECTOMY C: RIGHT BREAST TISSUE. D: LEFT BREAST MASTECTOMY. FINAL DIAGNOSIS: A. RIGHT AXILLIARY SENTINEL LYMPH NODE, BIOPSY: - ONE LYMPH NODE WITH RARE INDIVIDUAL CYTOKERATIN-POSITIVE CELLS. BY IMMUNOHISTOCHEMISTRY, (LESS THAN 0.2 MM IN DIAMETER) . B. RIG"
+    },
+    {
+      "report_id": "tcga1_36.txt",
+      "patient_id": "TCGA-A2-A0ER",
+      "category": "tumor_size",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1.4
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.4.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: SENTINEL LYMPH NODE #1 B: SENTINEL LYMPH NODE #2. C: RIGHT BREAST TISSUE D: FINAL DEEP MARGIN. FINAL DIAGNOSIS: A. LYMPH NODE, SENTINEL #1, BIOPSY: - POSTIVE FOR MICROME'TASTASIS (largest deposit 0.6 mm). IN ONE OF TWO LYMPH NODES (1 of 2). B. LYMPH NODE, SENTINEL #2, BIOPSY: - NEGATIVE"
+    },
+    {
+      "report_id": "tcga1_36.txt",
+      "patient_id": "TCGA-A2-A0ER",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: SENTINEL LYMPH NODE #1 B: SENTINEL LYMPH NODE #2. C: RIGHT BREAST TISSUE D: FINAL DEEP MARGIN. FINAL DIAGNOSIS: A. LYMPH NODE, SENTINEL #1, BIOPSY: - POSTIVE FOR MICROME'TASTASIS (largest deposit 0.6 mm). IN ONE OF TWO LYMPH NODES (1 of 2). B. LYMPH NODE, SENTINEL #2, BIOPSY: - NEGATIVE"
+    },
+    {
+      "report_id": "tcga1_36.txt",
+      "patient_id": "TCGA-A2-A0ER",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 3
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=3.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: SENTINEL LYMPH NODE #1 B: SENTINEL LYMPH NODE #2. C: RIGHT BREAST TISSUE D: FINAL DEEP MARGIN. FINAL DIAGNOSIS: A. LYMPH NODE, SENTINEL #1, BIOPSY: - POSTIVE FOR MICROME'TASTASIS (largest deposit 0.6 mm). IN ONE OF TWO LYMPH NODES (1 of 2). B. LYMPH NODE, SENTINEL #2, BIOPSY: - NEGATIVE"
+    },
+    {
+      "report_id": "tcga1_4.txt",
+      "patient_id": "TCGA-A2-A04R",
+      "category": "histologic_grade",
+      "error_type": "hallucinated_information",
+      "ground_truth": {
+        "status": "unknown",
+        "value": null
+      },
+      "prediction": {
+        "status": "present",
+        "value": "2",
+        "evidence": "NUCLEAR GRADE 2"
+      },
+      "explanation": "Predicted present='2' on a field marked unknown (not reported) by expert gold.",
+      "corrective_action": "Apply deterministic substring verifier + verifier-weighted voting; increase negative/unknown supervision for this field.",
+      "report_excerpt": "Specimen # : F. Race: BLACK. AMENDED. SPECIMEN: A: LEFT SENTINEL LYMPH NODE B: LEFT BREAST TISSUE. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT SENTINEL, EXCISION: - NEGATIVE FOR MALIGNANCY BY IMMUNOHISTOCHEMISTRY. B. BREAST, LEFT, LUMPECTOMY: - INFILTRATING DUCTAL CARCINOMA, MODERATELY DIFFERENTIATED BY COMBINED. HISTOLOGIC CRITERIA. - MAXIMUM TUMOR DIMEN"
+    },
+    {
+      "report_id": "tcga1_4.txt",
+      "patient_id": "TCGA-A2-A04R",
+      "category": "tumor_size",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 2.0
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=2.0.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen # : F. Race: BLACK. AMENDED. SPECIMEN: A: LEFT SENTINEL LYMPH NODE B: LEFT BREAST TISSUE. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT SENTINEL, EXCISION: - NEGATIVE FOR MALIGNANCY BY IMMUNOHISTOCHEMISTRY. B. BREAST, LEFT, LUMPECTOMY: - INFILTRATING DUCTAL CARCINOMA, MODERATELY DIFFERENTIATED BY COMBINED. HISTOLOGIC CRITERIA. - MAXIMUM TUMOR DIMEN"
+    },
+    {
+      "report_id": "tcga1_4.txt",
+      "patient_id": "TCGA-A2-A04R",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": 0
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=0.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen # : F. Race: BLACK. AMENDED. SPECIMEN: A: LEFT SENTINEL LYMPH NODE B: LEFT BREAST TISSUE. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT SENTINEL, EXCISION: - NEGATIVE FOR MALIGNANCY BY IMMUNOHISTOCHEMISTRY. B. BREAST, LEFT, LUMPECTOMY: - INFILTRATING DUCTAL CARCINOMA, MODERATELY DIFFERENTIATED BY COMBINED. HISTOLOGIC CRITERIA. - MAXIMUM TUMOR DIMEN"
+    },
+    {
+      "report_id": "tcga1_4.txt",
+      "patient_id": "TCGA-A2-A04R",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen # : F. Race: BLACK. AMENDED. SPECIMEN: A: LEFT SENTINEL LYMPH NODE B: LEFT BREAST TISSUE. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT SENTINEL, EXCISION: - NEGATIVE FOR MALIGNANCY BY IMMUNOHISTOCHEMISTRY. B. BREAST, LEFT, LUMPECTOMY: - INFILTRATING DUCTAL CARCINOMA, MODERATELY DIFFERENTIATED BY COMBINED. HISTOLOGIC CRITERIA. - MAXIMUM TUMOR DIMEN"
+    },
+    {
+      "report_id": "tcga1_40.txt",
+      "patient_id": "TCGA-A2-A0EV",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": 0
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "ONE LYMPH NODE NEGATIVE"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=0.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "1. M. Specimen # : Race: WHITE. Locatio. SPECIMEN: A: LEFT BREAST LUMPECTOMY B: SENTINEL LYMPH NODE #1. C: SENTINEL LYMPH NODE #2 D: SENTINEL LYMPH NODE #3. E: NON-SENTINEL NODE TISSUE. FINAL DIAGNOSIS: A. BREAST, LEFT, LUMPECTOMY: - TUMOR TYPE: INFILTRATING DUCTAL CARCINOMA. - NOTTINGHAM GRADE: 2 OF 3 (MODERATELY DIFFERENTIATED). - NOTTINGHAM SCOR"
+    },
+    {
+      "report_id": "tcga1_40.txt",
+      "patient_id": "TCGA-A2-A0EV",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 6
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "ONE LYMPH NODE NEGATIVE"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=6.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "1. M. Specimen # : Race: WHITE. Locatio. SPECIMEN: A: LEFT BREAST LUMPECTOMY B: SENTINEL LYMPH NODE #1. C: SENTINEL LYMPH NODE #2 D: SENTINEL LYMPH NODE #3. E: NON-SENTINEL NODE TISSUE. FINAL DIAGNOSIS: A. BREAST, LEFT, LUMPECTOMY: - TUMOR TYPE: INFILTRATING DUCTAL CARCINOMA. - NOTTINGHAM GRADE: 2 OF 3 (MODERATELY DIFFERENTIATED). - NOTTINGHAM SCOR"
+    },
+    {
+      "report_id": "tcga1_48.txt",
+      "patient_id": "TCGA-A2-A0SX",
+      "category": "tumor_size",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1.3
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.3.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race : WHITE. SPECIMEN: A: LEFT BREAST LUMPECTOMY B: LEFT AXILLARY CONTENTS. C: SENTINEL NODE #1. FINAL DIAGNOSIS: A. BREAST, LEFT, LUMPECTOMY: - TUMOR TYPE: INFILTRATING DUCTAL CARCINOMA. - NOTTINGHAM GRADE: POORLY DIFFERENTIATED (Grade 3). - NOTTINGHAM SCORE: 9 OF 9 (Tubules= 3, Nuclei= 3, Mitoses= 3 mitotic. count 24 per 10 high powe"
+    },
+    {
+      "report_id": "tcga1_48.txt",
+      "patient_id": "TCGA-A2-A0SX",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race : WHITE. SPECIMEN: A: LEFT BREAST LUMPECTOMY B: LEFT AXILLARY CONTENTS. C: SENTINEL NODE #1. FINAL DIAGNOSIS: A. BREAST, LEFT, LUMPECTOMY: - TUMOR TYPE: INFILTRATING DUCTAL CARCINOMA. - NOTTINGHAM GRADE: POORLY DIFFERENTIATED (Grade 3). - NOTTINGHAM SCORE: 9 OF 9 (Tubules= 3, Nuclei= 3, Mitoses= 3 mitotic. count 24 per 10 high powe"
+    },
+    {
+      "report_id": "tcga1_48.txt",
+      "patient_id": "TCGA-A2-A0SX",
+      "category": "pathologic_stage",
+      "error_type": "hallucinated_information",
+      "ground_truth": {
+        "status": "unknown",
+        "value": null
+      },
+      "prediction": {
+        "status": "present",
+        "value": "I",
+        "evidence": "AJCC Stage I"
+      },
+      "explanation": "Predicted present='I' on a field marked unknown (not reported) by expert gold.",
+      "corrective_action": "Apply deterministic substring verifier + verifier-weighted voting; increase negative/unknown supervision for this field.",
+      "report_excerpt": "Specimen #: Race : WHITE. SPECIMEN: A: LEFT BREAST LUMPECTOMY B: LEFT AXILLARY CONTENTS. C: SENTINEL NODE #1. FINAL DIAGNOSIS: A. BREAST, LEFT, LUMPECTOMY: - TUMOR TYPE: INFILTRATING DUCTAL CARCINOMA. - NOTTINGHAM GRADE: POORLY DIFFERENTIATED (Grade 3). - NOTTINGHAM SCORE: 9 OF 9 (Tubules= 3, Nuclei= 3, Mitoses= 3 mitotic. count 24 per 10 high powe"
+    },
+    {
+      "report_id": "tcga1_52.txt",
+      "patient_id": "TCGA-A2-A0T2",
+      "category": "margins",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": null
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=None.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "SURGICAL REPORT. Sex: F. Date Collected: Date Received: M.R. Number. Doctor: Account Numbe. PRE-OPERATIVE DIAGNOSIS. CA RIGHT BREAST. POST-OPERATIVE DIAGNOSIS. CA RIGHT BREAST. PROCEDURE. MODIFIED RADICAL MASTECTOMY RIGHT BREAST, INSERTION MEDIPORT. TISSUES. BREAST MASTECTOMY (WMV) NODES - RIGHT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS. RIGHT "
+    },
+    {
+      "report_id": "tcga1_6.txt",
+      "patient_id": "TCGA-A2-A04U",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: (Age: F Race: WHITE. Physician (s) : SPECIMEN: A: SENTINEL LYMPH NODE #1 B: SENTINEL LYMPH NODE #2. C: SENTINEL LYMPH NODE #3 D: RIGHT BREAST. FINAL DIAGNOSIS: A. SENTINEL LYMPH NODE #1, EXCISIONAL BIOPSY : NEGATIVE FOR TUMOR BY H&E AND IMMUNOHISTOCHEMISTRY. B. SENTINEL LYMPH NODE #2, EXCISIONAL BIOPSY: RARE SINGLE CYTOKERATIN POSITIVE "
+    },
+    {
+      "report_id": "tcga1_6.txt",
+      "patient_id": "TCGA-A2-A04U",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 3
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=3.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: (Age: F Race: WHITE. Physician (s) : SPECIMEN: A: SENTINEL LYMPH NODE #1 B: SENTINEL LYMPH NODE #2. C: SENTINEL LYMPH NODE #3 D: RIGHT BREAST. FINAL DIAGNOSIS: A. SENTINEL LYMPH NODE #1, EXCISIONAL BIOPSY : NEGATIVE FOR TUMOR BY H&E AND IMMUNOHISTOCHEMISTRY. B. SENTINEL LYMPH NODE #2, EXCISIONAL BIOPSY: RARE SINGLE CYTOKERATIN POSITIVE "
+    },
+    {
+      "report_id": "tcga1_60.txt",
+      "patient_id": "TCGA-A2-A0YE",
+      "category": "histologic_grade",
+      "error_type": "evidence_attribution_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "3"
+      },
+      "prediction": {
+        "status": "present",
+        "value": "3",
+        "evidence": "G3"
+      },
+      "explanation": "Value (present='3') matches gold, but cited quote 'G3' is not a verbatim substring of the report.",
+      "corrective_action": "Enforce exact-span copy supervision in SFT targets so the model copies verbatim substrings instead of paraphrasing.",
+      "report_excerpt": "SURGICAL REPORT. Sex: F. Date Collected: Date Received: M.R. Number. Doctor: Account Number. PRE-OPERATIVE DIAGNOSIS. RIGHT BREAST CA. POST-OPERATIVE DIAGNOSIS. RIGHT BREAST CA. PROCEDURE. RIGHT BREAST LUMPECTOMY WITH SENTINEL LYMPH NODE BIOPSY, F.S., POSSIBLE AXILLARY DISSECTION, POSSIBLE. CED INSERTION. TISSUES. A. LYMPH NODE (S) - RIGHT SENTINEL"
+    },
+    {
+      "report_id": "tcga1_60.txt",
+      "patient_id": "TCGA-A2-A0YE",
+      "category": "tumor_size",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 4.7
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "mass of apparent fatty material measuring 1.5x 1 x 0.6 cm"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=4.7.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "SURGICAL REPORT. Sex: F. Date Collected: Date Received: M.R. Number. Doctor: Account Number. PRE-OPERATIVE DIAGNOSIS. RIGHT BREAST CA. POST-OPERATIVE DIAGNOSIS. RIGHT BREAST CA. PROCEDURE. RIGHT BREAST LUMPECTOMY WITH SENTINEL LYMPH NODE BIOPSY, F.S., POSSIBLE AXILLARY DISSECTION, POSSIBLE. CED INSERTION. TISSUES. A. LYMPH NODE (S) - RIGHT SENTINEL"
+    },
+    {
+      "report_id": "tcga1_60.txt",
+      "patient_id": "TCGA-A2-A0YE",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "LYMPH NODE (0/1)"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "SURGICAL REPORT. Sex: F. Date Collected: Date Received: M.R. Number. Doctor: Account Number. PRE-OPERATIVE DIAGNOSIS. RIGHT BREAST CA. POST-OPERATIVE DIAGNOSIS. RIGHT BREAST CA. PROCEDURE. RIGHT BREAST LUMPECTOMY WITH SENTINEL LYMPH NODE BIOPSY, F.S., POSSIBLE AXILLARY DISSECTION, POSSIBLE. CED INSERTION. TISSUES. A. LYMPH NODE (S) - RIGHT SENTINEL"
+    },
+    {
+      "report_id": "tcga1_60.txt",
+      "patient_id": "TCGA-A2-A0YE",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 19
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "LYMPH NODE (0/1)"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=19.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "SURGICAL REPORT. Sex: F. Date Collected: Date Received: M.R. Number. Doctor: Account Number. PRE-OPERATIVE DIAGNOSIS. RIGHT BREAST CA. POST-OPERATIVE DIAGNOSIS. RIGHT BREAST CA. PROCEDURE. RIGHT BREAST LUMPECTOMY WITH SENTINEL LYMPH NODE BIOPSY, F.S., POSSIBLE AXILLARY DISSECTION, POSSIBLE. CED INSERTION. TISSUES. A. LYMPH NODE (S) - RIGHT SENTINEL"
+    },
+    {
+      "report_id": "tcga1_60.txt",
+      "patient_id": "TCGA-A2-A0YE",
+      "category": "margins",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "involved"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='involved'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "SURGICAL REPORT. Sex: F. Date Collected: Date Received: M.R. Number. Doctor: Account Number. PRE-OPERATIVE DIAGNOSIS. RIGHT BREAST CA. POST-OPERATIVE DIAGNOSIS. RIGHT BREAST CA. PROCEDURE. RIGHT BREAST LUMPECTOMY WITH SENTINEL LYMPH NODE BIOPSY, F.S., POSSIBLE AXILLARY DISSECTION, POSSIBLE. CED INSERTION. TISSUES. A. LYMPH NODE (S) - RIGHT SENTINEL"
+    },
+    {
+      "report_id": "tcga1_60.txt",
+      "patient_id": "TCGA-A2-A0YE",
+      "category": "histology",
+      "error_type": "histological_confusion",
+      "ground_truth": {
+        "status": "present",
+        "value": "invasive_carcinoma_no_special_type"
+      },
+      "prediction": {
+        "status": "present",
+        "value": "adenocarcinoma",
+        "evidence": "ADENOCARCINOMA"
+      },
+      "explanation": "Histology mismatch: predicted 'adenocarcinoma' vs gold 'invasive_carcinoma_no_special_type'.",
+      "corrective_action": "Standardize WHO histology terminology and expand rare subtype examples in training data.",
+      "report_excerpt": "SURGICAL REPORT. Sex: F. Date Collected: Date Received: M.R. Number. Doctor: Account Number. PRE-OPERATIVE DIAGNOSIS. RIGHT BREAST CA. POST-OPERATIVE DIAGNOSIS. RIGHT BREAST CA. PROCEDURE. RIGHT BREAST LUMPECTOMY WITH SENTINEL LYMPH NODE BIOPSY, F.S., POSSIBLE AXILLARY DISSECTION, POSSIBLE. CED INSERTION. TISSUES. A. LYMPH NODE (S) - RIGHT SENTINEL"
+    },
+    {
+      "report_id": "tcga1_61.txt",
+      "patient_id": "TCGA-A2-A0YF",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Chief of Pathology. specimen. Status SOUT. spec Type: SURGICAL P. TREOPERATIVA. BREAST CANCER IN SITU/NIPPLE DISCHARGE/LT BREAST MACROMASTIA. OPERATION PERFORSED. DOCTOR (S) : PROCEDURE: SENTINEL NODE DEEP AXILLARY. TISSUE REGIOVED. A. LT BREAST TISSUE. B. RT SIMPLE MASTECTOMY. C. RT AXILLA SENTINEL NODE #1. PART A RECEIVED FRESH LABELED. LEFT BREA"
+    },
+    {
+      "report_id": "tcga1_61.txt",
+      "patient_id": "TCGA-A2-A0YF",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Chief of Pathology. specimen. Status SOUT. spec Type: SURGICAL P. TREOPERATIVA. BREAST CANCER IN SITU/NIPPLE DISCHARGE/LT BREAST MACROMASTIA. OPERATION PERFORSED. DOCTOR (S) : PROCEDURE: SENTINEL NODE DEEP AXILLARY. TISSUE REGIOVED. A. LT BREAST TISSUE. B. RT SIMPLE MASTECTOMY. C. RT AXILLA SENTINEL NODE #1. PART A RECEIVED FRESH LABELED. LEFT BREA"
+    },
+    {
+      "report_id": "tcga1_61.txt",
+      "patient_id": "TCGA-A2-A0YF",
+      "category": "margins",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": null
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=None.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Chief of Pathology. specimen. Status SOUT. spec Type: SURGICAL P. TREOPERATIVA. BREAST CANCER IN SITU/NIPPLE DISCHARGE/LT BREAST MACROMASTIA. OPERATION PERFORSED. DOCTOR (S) : PROCEDURE: SENTINEL NODE DEEP AXILLARY. TISSUE REGIOVED. A. LT BREAST TISSUE. B. RT SIMPLE MASTECTOMY. C. RT AXILLA SENTINEL NODE #1. PART A RECEIVED FRESH LABELED. LEFT BREA"
+    },
+    {
+      "report_id": "tcga1_61.txt",
+      "patient_id": "TCGA-A2-A0YF",
+      "category": "laterality",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "right"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "LEFT BREAST"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='right'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Chief of Pathology. specimen. Status SOUT. spec Type: SURGICAL P. TREOPERATIVA. BREAST CANCER IN SITU/NIPPLE DISCHARGE/LT BREAST MACROMASTIA. OPERATION PERFORSED. DOCTOR (S) : PROCEDURE: SENTINEL NODE DEEP AXILLARY. TISSUE REGIOVED. A. LT BREAST TISSUE. B. RT SIMPLE MASTECTOMY. C. RT AXILLA SENTINEL NODE #1. PART A RECEIVED FRESH LABELED. LEFT BREA"
+    }
+  ]
+}

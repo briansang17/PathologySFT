@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga1_24.txt::r0",
+    "stage": "critic"
+  },
+  "text": "{\"evidence\": \"invasive ductal carcinoma\", \"status\": \"present\", \"value\": \"invasive ductal carcinoma\", \"unit\": null, \"grade\": null, \"lymphovascular_invasion\": null, \"margins\": null, \"perineural_invasion\": null, \"pathologic_stage\": null}",
+  "input_tokens": 2371,
+  "output_tokens": 70,
+  "latency": 7.727491417026613,
+  "truncated": false
+}

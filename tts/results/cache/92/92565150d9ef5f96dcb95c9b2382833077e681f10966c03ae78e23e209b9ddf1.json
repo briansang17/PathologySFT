@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga1_26.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n    \"cancer_type\": {\n        \"status\": \"present\",\n        \"value\": \"Infiltrating ductal carcinoma\",\n        \"evidence\": \"\"\n    },\n    \"primary_site\": {\n        \"status\": \"present\",\n        \"value\": \"Left breast\",\n        \"evidence\": \"\"\n    },\n    \"histology\": {\n        \"status\": \"present\",\n        \"value\": \"Poorly differentiated\",\n        \"evidence\": \"\"\n    },\n    \"histologic_subtype\": {\n        \"status\": \"present\",\n        \"value\": \"\",\n        \"evidence\": \"\"\n    },\n    \"laterality\": {\n        \"status\": \"present\",\n        \"value\": \"left\",\n        \"evidence\": \"\"\n    },\n    \"tumor_size\": {\n        \"status\": \"present\",\n        \"value\": 3.5,\n        \"unit\": \"cm\",\n        \"evidence\": \"\"\n    },\n    \"histologic_grade\": {\n        \"status\": \"present\",\n        \"value\": \"3\",\n        \"evidence\": \"\"\n    },\n    \"lymphovascular_invasion\": {\n        \"status\": \"absent\",\n        \"value\": null,\n        \"evidence\": \"\"\n    },\n    \"perineural_invasion\": {\n        \"status\": \"absent\",\n        \"value\": null,\n        \"evidence\": \"\"\n    },\n    \"margins\": {\n        \"status\": \"absent\",\n        \"value\": null,\n        \"evidence\": \"\"\n    },\n    \"lymph_nodes_positive\": {\n        \"status\": \"absent\",\n        \"value\": null,\n        \"evidence\": \"\"\n    },\n    \"lymph_nodes_examined\": {\n        \"status\": \"present\",\n        \"value\": 10,\n        \"evidence\": \"\"\n    },\n    \"pathologic_stage\": {\n        \"status\": \"present\",\n        \"value\": \"pT2\",\n        \"evidence\": \"\"\n    }\n}\n```",
+  "input_tokens": 1955,
+  "output_tokens": 406,
+  "latency": 13.302912499988452,
+  "truncated": false
+}

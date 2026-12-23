@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_23.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma of the gastroesophageal junction\",\n    \"evidence\": \"\\\"2.5 cm\\\" TUMOR SIZE\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"GASTRIC\",\n    \"evidence\": \"\\\"GASTROESOPHAGEAL JUNCTION\\\" TUMOR SITE\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"\\\"WELL TO MODERATELY DIFFERENTIATED ADENOCARCINOMA\\\" HISTOLOGIC TYPE\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"\\\"EXOPHYTIC\\\" AND \\\"THE ADENOCARCINOMA FOCALLY INVADES INTO THE SUPERFICIAL SUBMUCOSA\\\" HISTOLOGIC GRADE\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"left\",\n    \"evidence\": \"\\\"LEFT GASTRIC\\\" AND \\\"EXCISION\\\"\n- TISSUE NEAR RIGHT CRUS, EXCISION\\\"\n- OMENTUM, EXCISION -\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 2.5,\n    \"unit\": \"cm\",\n    \"evidence\": \"\\\"GREATEST dimension: 2,5 cm\\\" TUMOR SIZE\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"G2\",\n    \"evidence\": \"\\\"G2\\\" HISTOLOGIC GRADE\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 27,\n    \"evidence\": \"\\\"NUMBER OF LYMPH NODES EXAMINED\\\"\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"pT1b NO.\",\n    \"evidence\": \"\\\"AJCC PATHOLOGIC STAGE: pT1b NO.\\\" PATHOLOGIC STAGING (pTNM)\"\n  },\n  \"margins\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": \"\\\"PROXIMAL margin uninvolved by invasive carcinoma\\\" AND \\\"DISTAL margin uninvolved by invasive carcinoma\\\" AND \\\"ADVENTICIAL margin uninvolved by invasive carcinoma\\\"\"\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 27,\n    \"evidence\": \"\\\"NUMBER OF LYMPH NODES EXAMINED\\\"\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": null\n  }\n}\n```",
+  "input_tokens": 1579,
+  "output_tokens": 762,
+  "latency": 20.145027999999,
+  "truncated": false
+}

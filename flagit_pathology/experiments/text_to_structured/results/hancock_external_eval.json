@@ -1,0 +1,154 @@
+{
+  "dataset": "HANCOCK (external German HNSC cohort, operative/surgery reports)",
+  "n_reports": 742,
+  "runtime_sec": 8.75,
+  "latency_ms_per_report": 11.79,
+  "extraction": {
+    "n_reports": 742,
+    "aggregate": {
+      "exact_match": 0.0693,
+      "status_accuracy": 0.0726,
+      "explicit_neg_vs_not_reported_acc": 0.1624,
+      "macro_f1_mean": 0.0292
+    },
+    "per_variable": {
+      "tumor_grade": {
+        "n": 742,
+        "exact_match": 0.1873,
+        "macro_f1": 0.0808,
+        "micro_f1": 0.1873,
+        "status_accuracy": 0.1873,
+        "status_macro_f1": 0.1595,
+        "gold_status_counts": {
+          "reported": 604,
+          "not_reported": 138
+        }
+      },
+      "margin_status": {
+        "n": 742,
+        "exact_match": 0.0094,
+        "macro_f1": 0.0052,
+        "micro_f1": 0.0094,
+        "status_accuracy": 0.0094,
+        "status_macro_f1": 0.0052,
+        "gold_status_counts": {
+          "explicitly_negative": 666,
+          "indeterminate": 24,
+          "reported": 52
+        }
+      },
+      "lymphovascular_invasion": {
+        "n": 742,
+        "exact_match": 0.0,
+        "macro_f1": 0.0,
+        "micro_f1": 0.0,
+        "status_accuracy": 0.0,
+        "status_macro_f1": 0.0,
+        "gold_status_counts": {
+          "reported": 140,
+          "explicitly_negative": 602
+        }
+      },
+      "perineural_invasion": {
+        "n": 742,
+        "exact_match": 0.0,
+        "macro_f1": 0.0,
+        "micro_f1": 0.0,
+        "status_accuracy": 0.0,
+        "status_macro_f1": 0.0,
+        "gold_status_counts": {
+          "explicitly_negative": 609,
+          "reported": 133
+        }
+      },
+      "lymph_node_status": {
+        "n": 742,
+        "exact_match": 0.1981,
+        "macro_f1": 0.1102,
+        "micro_f1": 0.1981,
+        "status_accuracy": 0.1981,
+        "status_macro_f1": 0.1102,
+        "gold_status_counts": {
+          "reported": 401,
+          "explicitly_negative": 194,
+          "not_reported": 147
+        }
+      },
+      "lymph_nodes_examined": {
+        "n": 742,
+        "exact_match": 0.0,
+        "macro_f1": 0.0,
+        "micro_f1": 0.0,
+        "status_accuracy": 0.0,
+        "status_macro_f1": 0.0,
+        "gold_status_counts": {
+          "reported": 742
+        },
+        "exact_numeric_match": 0.0,
+        "mae": null,
+        "unit_accuracy": 0.0
+      },
+      "lymph_nodes_positive": {
+        "n": 742,
+        "exact_match": 0.1981,
+        "macro_f1": 0.0132,
+        "micro_f1": 0.1981,
+        "status_accuracy": 0.1981,
+        "status_macro_f1": 0.1102,
+        "gold_status_counts": {
+          "reported": 401,
+          "explicitly_negative": 194,
+          "not_reported": 147
+        },
+        "exact_numeric_match": 0.0,
+        "mae": null,
+        "unit_accuracy": 0.0
+      },
+      "t_stage": {
+        "n": 742,
+        "exact_match": 0.0229,
+        "macro_f1": 0.0333,
+        "micro_f1": 0.0229,
+        "status_accuracy": 0.0431,
+        "status_macro_f1": 0.0413,
+        "gold_status_counts": {
+          "reported": 742
+        }
+      },
+      "n_stage": {
+        "n": 742,
+        "exact_match": 0.0081,
+        "macro_f1": 0.0201,
+        "micro_f1": 0.0081,
+        "status_accuracy": 0.0175,
+        "status_macro_f1": 0.0172,
+        "gold_status_counts": {
+          "reported": 742
+        }
+      }
+    }
+  },
+  "evidence": {
+    "total_claimed": 55,
+    "verified_substring": 55,
+    "missing_evidence": 0,
+    "unsupported_status": 0,
+    "evidence_precision": 1.0,
+    "unsupported_rate": 0.0,
+    "total_citations": 55,
+    "verified_citations": 55,
+    "authoritative_claims": 55,
+    "attribution_only_claims": 0,
+    "citation_coverage": 1.0
+  },
+  "routing": {
+    "auto_accept": 742,
+    "human_review": 0,
+    "abstain": 0
+  },
+  "validation_flags": {
+    "hard": 0,
+    "review": 0
+  },
+  "human_review_rate": 0.0
+}

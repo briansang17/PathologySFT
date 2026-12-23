@@ -1,0 +1,62 @@
+{
+  "slice_n": 29,
+  "n_cands_ge2": 0,
+  "results": {
+    "E0_regex_alone": {
+      "n": 29,
+      "answered": 0,
+      "correct": 2,
+      "exact_match": 0.069,
+      "precision_when_answered": 0.0,
+      "runtime_sec": 0.0
+    },
+    "ablation_regex_plus_pick_first_cand": {
+      "n": 29,
+      "answered": 29,
+      "correct": 21,
+      "exact_match": 0.7241,
+      "precision_when_answered": 0.7241,
+      "runtime_sec": 0.0
+    },
+    "pure_qwen25_15b_zeroshot": {
+      "n": 29,
+      "answered": 29,
+      "correct": 19,
+      "exact_match": 0.6552,
+      "precision_when_answered": 0.6552,
+      "runtime_sec": 38.61
+    },
+    "pure_qwen25_15b_ft_e1_multitask": {
+      "error": "RuntimeError: [load_safetensors] Failed to open file adapters/e1_multitask/adapters.safetensors"
+    },
+    "pure_gemma3_1b_ft_v3_seed42": {
+      "n": 29,
+      "answered": 20,
+      "correct": 8,
+      "exact_match": 0.2759,
+      "precision_when_answered": 0.35,
+      "runtime_sec": 25.14
+    },
+    "pure_gemma3_1b_ft_choice_curated": {
+      "n": 29,
+      "answered": 23,
+      "correct": 1,
+      "exact_match": 0.0345,
+      "precision_when_answered": 0.0435,
+      "runtime_sec": 23.03
+    },
+    "approach2_qwen25_15b_zeroshot": {
+      "n": 29,
+      "answered": 29,
+      "correct": 21,
+      "exact_match": 0.7241,
+      "precision_when_answered": 0.7241,
+      "runtime_sec": 7.2,
+      "fallback_calls": 29,
+      "picked_first_option_A": 29
+    },
+    "approach2_qwen25_15b_ft_e1_multitask": {
+      "error": "RuntimeError: [load_safetensors] Failed to open file adapters/e1_multitask/adapters.safetensors"
+    }
+  }
+}

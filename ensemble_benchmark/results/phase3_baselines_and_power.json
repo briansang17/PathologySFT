@@ -1,0 +1,344 @@
+{
+  "split": "TCGA-242 dev (validation only; final untouched)",
+  "n_reports": 120,
+  "n_patients": 119,
+  "baselines_compact_reference": {
+    "rules_v2_compact_ref": {
+      "n_reports": 120,
+      "macro_f1": 0.53079,
+      "balanced_accuracy_categorical": 0.635086,
+      "hallucination_rate": 0.196819,
+      "hallucination_num": 99,
+      "hallucination_den": 503,
+      "per_category_f1": {
+        "histologic_grade": 0.744585,
+        "histology": 0.359635,
+        "laterality": 0.551298,
+        "lymph_nodes_examined": 0.392904,
+        "lymph_nodes_positive": 0.346477,
+        "lymphovascular_invasion": 0.806173,
+        "margins": 0.417148,
+        "pathologic_stage": 0.407658,
+        "perineural_invasion": 0.929687,
+        "tumor_size": 0.352331
+      },
+      "per_category_accuracy": {
+        "histologic_grade": 0.833333,
+        "histology": 0.683333,
+        "laterality": 0.608333,
+        "lymph_nodes_examined": 0.475,
+        "lymph_nodes_positive": 0.525,
+        "lymphovascular_invasion": 0.8,
+        "margins": 0.558333,
+        "pathologic_stage": 0.9,
+        "perineural_invasion": 0.983333,
+        "tumor_size": 0.466667
+      },
+      "per_category_balanced_accuracy": {
+        "histologic_grade": 0.775219,
+        "histology": 0.368421,
+        "laterality": 0.715879,
+        "lymphovascular_invasion": 0.792723,
+        "margins": 0.535258,
+        "pathologic_stage": 0.378472,
+        "perineural_invasion": 0.87963
+      },
+      "compact_parse_validity_rate": 1.0,
+      "format_note": "compact_v3_line_format (reference baseline for power analysis; strict-JSON runs occur in Phase 3b/4)"
+    },
+    "gemma3_1b_v3_seed42_compact_ref": {
+      "n_reports": 120,
+      "macro_f1": 0.407857,
+      "balanced_accuracy_categorical": 0.495459,
+      "hallucination_rate": 0.093439,
+      "hallucination_num": 47,
+      "hallucination_den": 503,
+      "per_category_f1": {
+        "histologic_grade": 0.544861,
+        "histology": 0.243353,
+        "laterality": 0.677778,
+        "lymph_nodes_examined": 0.12866,
+        "lymph_nodes_positive": 0.141072,
+        "lymphovascular_invasion": 0.699173,
+        "margins": 0.287594,
+        "pathologic_stage": 0.16092,
+        "perineural_invasion": 0.716817,
+        "tumor_size": 0.478339
+      },
+      "per_category_accuracy": {
+        "histologic_grade": 0.725,
+        "histology": 0.616667,
+        "laterality": 0.791667,
+        "lymph_nodes_examined": 0.275,
+        "lymph_nodes_positive": 0.3,
+        "lymphovascular_invasion": 0.716667,
+        "margins": 0.466667,
+        "pathologic_stage": 0.933333,
+        "perineural_invasion": 0.933333,
+        "tumor_size": 0.658333
+      },
+      "per_category_balanced_accuracy": {
+        "histologic_grade": 0.607164,
+        "histology": 0.231778,
+        "laterality": 0.726676,
+        "lymphovascular_invasion": 0.671702,
+        "margins": 0.419192,
+        "pathologic_stage": 0.166667,
+        "perineural_invasion": 0.645033
+      },
+      "compact_parse_validity_rate": 0.991667,
+      "format_note": "compact_v3_line_format (reference baseline for power analysis; strict-JSON runs occur in Phase 3b/4)"
+    },
+    "gemma3_1b_v3_seed137_compact_ref": {
+      "n_reports": 120,
+      "macro_f1": 0.418468,
+      "balanced_accuracy_categorical": 0.525291,
+      "hallucination_rate": 0.188867,
+      "hallucination_num": 95,
+      "hallucination_den": 503,
+      "per_category_f1": {
+        "histologic_grade": 0.516926,
+        "histology": 0.265661,
+        "laterality": 0.569199,
+        "lymph_nodes_examined": 0.133412,
+        "lymph_nodes_positive": 0.208955,
+        "lymphovascular_invasion": 0.728108,
+        "margins": 0.353201,
+        "pathologic_stage": 0.244949,
+        "perineural_invasion": 0.688074,
+        "tumor_size": 0.476195
+      },
+      "per_category_accuracy": {
+        "histologic_grade": 0.75,
+        "histology": 0.641667,
+        "laterality": 0.641667,
+        "lymph_nodes_examined": 0.266667,
+        "lymph_nodes_positive": 0.308333,
+        "lymphovascular_invasion": 0.733333,
+        "margins": 0.5,
+        "pathologic_stage": 0.941667,
+        "perineural_invasion": 0.908333,
+        "tumor_size": 0.575
+      },
+      "per_category_balanced_accuracy": {
+        "histologic_grade": 0.54481,
+        "histology": 0.262839,
+        "laterality": 0.732051,
+        "lymphovascular_invasion": 0.713125,
+        "margins": 0.486087,
+        "pathologic_stage": 0.222222,
+        "perineural_invasion": 0.715905
+      },
+      "compact_parse_validity_rate": 0.958333,
+      "format_note": "compact_v3_line_format (reference baseline for power analysis; strict-JSON runs occur in Phase 3b/4)"
+    },
+    "gemma3_1b_v3_seed2026_compact_ref": {
+      "n_reports": 120,
+      "macro_f1": 0.393333,
+      "balanced_accuracy_categorical": 0.478325,
+      "hallucination_rate": 0.125249,
+      "hallucination_num": 63,
+      "hallucination_den": 503,
+      "per_category_f1": {
+        "histologic_grade": 0.540404,
+        "histology": 0.259499,
+        "laterality": 0.643921,
+        "lymph_nodes_examined": 0.046187,
+        "lymph_nodes_positive": 0.091661,
+        "lymphovascular_invasion": 0.726768,
+        "margins": 0.302344,
+        "pathologic_stage": 0.16092,
+        "perineural_invasion": 0.651515,
+        "tumor_size": 0.510115
+      },
+      "per_category_accuracy": {
+        "histologic_grade": 0.775,
+        "histology": 0.625,
+        "laterality": 0.775,
+        "lymph_nodes_examined": 0.225,
+        "lymph_nodes_positive": 0.266667,
+        "lymphovascular_invasion": 0.733333,
+        "margins": 0.516667,
+        "pathologic_stage": 0.933333,
+        "perineural_invasion": 0.916667,
+        "tumor_size": 0.633333
+      },
+      "per_category_balanced_accuracy": {
+        "histologic_grade": 0.574708,
+        "histology": 0.262786,
+        "laterality": 0.693252,
+        "lymphovascular_invasion": 0.715887,
+        "margins": 0.330093,
+        "pathologic_stage": 0.166667,
+        "perineural_invasion": 0.604881
+      },
+      "compact_parse_validity_rate": 0.991667,
+      "format_note": "compact_v3_line_format (reference baseline for power analysis; strict-JSON runs occur in Phase 3b/4)"
+    },
+    "gemma3_1b_v3_3seed_majority_ref": {
+      "n_reports": 120,
+      "macro_f1": 0.416644,
+      "balanced_accuracy_categorical": 0.506355,
+      "hallucination_rate": 0.119284,
+      "hallucination_num": 60,
+      "hallucination_den": 503,
+      "per_category_f1": {
+        "histologic_grade": 0.54479,
+        "histology": 0.269458,
+        "laterality": 0.679415,
+        "lymph_nodes_examined": 0.118117,
+        "lymph_nodes_positive": 0.16708,
+        "lymphovascular_invasion": 0.724757,
+        "margins": 0.300088,
+        "pathologic_stage": 0.16092,
+        "perineural_invasion": 0.69143,
+        "tumor_size": 0.510387
+      },
+      "per_category_accuracy": {
+        "histologic_grade": 0.766667,
+        "histology": 0.65,
+        "laterality": 0.783333,
+        "lymph_nodes_examined": 0.266667,
+        "lymph_nodes_positive": 0.308333,
+        "lymphovascular_invasion": 0.733333,
+        "margins": 0.491667,
+        "pathologic_stage": 0.933333,
+        "perineural_invasion": 0.925,
+        "tumor_size": 0.641667
+      },
+      "per_category_balanced_accuracy": {
+        "histologic_grade": 0.588596,
+        "histology": 0.267079,
+        "laterality": 0.745299,
+        "lymphovascular_invasion": 0.706303,
+        "margins": 0.428626,
+        "pathologic_stage": 0.166667,
+        "perineural_invasion": 0.641918
+      },
+      "compact_parse_validity_rate": 1.0
+    }
+  },
+  "disagreement_labels": [
+    "rules_v2_compact_ref",
+    "gemma3_1b_v3_seed42_compact_ref",
+    "gemma3_1b_v3_seed137_compact_ref",
+    "gemma3_1b_v3_seed2026_compact_ref"
+  ],
+  "pairwise_disagreement": [
+    [
+      0.0,
+      0.275,
+      0.2833,
+      0.2758
+    ],
+    [
+      0.275,
+      0.0,
+      0.165,
+      0.1308
+    ],
+    [
+      0.2833,
+      0.165,
+      0.0,
+      0.1442
+    ],
+    [
+      0.2758,
+      0.1308,
+      0.1442,
+      0.0
+    ]
+  ],
+  "pairwise_error_correlation": [
+    [
+      1.0,
+      0.5261,
+      0.5486,
+      0.527
+    ],
+    [
+      0.5261,
+      1.0,
+      0.7706,
+      0.8081
+    ],
+    [
+      0.5486,
+      0.7706,
+      1.0,
+      0.7922
+    ],
+    [
+      0.527,
+      0.8081,
+      0.7922,
+      1.0
+    ]
+  ],
+  "power_analysis_dev_field_accuracy": [
+    {
+      "pair": "gemma3_1b_v3_seed137_compact_ref - gemma3_1b_v3_seed42_compact_ref",
+      "mean_diff": -0.0151,
+      "sd_diff_patient": 0.1005,
+      "n_patients": 119,
+      "mdd_80_power_alpha05": 0.0258,
+      "mdd_90_power_alpha05": 0.0299,
+      "power_for_0.01": 0.192,
+      "power_for_0.02": 0.5832,
+      "power_for_0.03": 0.9024,
+      "power_for_0.05": 0.9997
+    },
+    {
+      "pair": "gemma3_1b_v3_3seed_majority_ref - gemma3_1b_v3_seed42_compact_ref",
+      "mean_diff": 0.0084,
+      "sd_diff_patient": 0.0576,
+      "n_patients": 119,
+      "mdd_80_power_alpha05": 0.0148,
+      "mdd_90_power_alpha05": 0.0171,
+      "power_for_0.01": 0.4736,
+      "power_for_0.02": 0.9662,
+      "power_for_0.03": 0.9999,
+      "power_for_0.05": 1.0
+    },
+    {
+      "pair": "rules_v2_compact_ref - gemma3_1b_v3_seed42_compact_ref",
+      "mean_diff": 0.042,
+      "sd_diff_patient": 0.1493,
+      "n_patients": 119,
+      "mdd_80_power_alpha05": 0.0383,
+      "mdd_90_power_alpha05": 0.0444,
+      "power_for_0.01": 0.1131,
+      "power_for_0.02": 0.3094,
+      "power_for_0.03": 0.5918,
+      "power_for_0.05": 0.9548
+    }
+  ],
+  "power_grid_test_n116": [
+    {
+      "sd_diff": 0.05,
+      "n_test_patients": 116,
+      "mdd_80_power": 0.013
+    },
+    {
+      "sd_diff": 0.08,
+      "n_test_patients": 116,
+      "mdd_80_power": 0.0208
+    },
+    {
+      "sd_diff": 0.1,
+      "n_test_patients": 116,
+      "mdd_80_power": 0.026
+    },
+    {
+      "sd_diff": 0.12,
+      "n_test_patients": 116,
+      "mdd_80_power": 0.0312
+    },
+    {
+      "sd_diff": 0.15,
+      "n_test_patients": 116,
+      "mdd_80_power": 0.039
+    }
+  ]
+}

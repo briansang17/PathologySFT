@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga1_24.txt",
+    "stage": "sample"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"INVASIVE DUCTAL CARCINOMA\", \"status\": \"present\", \"value\": \"invasive ductal carcinoma\"}, \"evidence\": {\"cancer_type\": \"INVASIVE DUCTAL CARCINOMA\", \"histologic_grade\": \"GRADE: III/III\", \"histology\": \"GRADE/GRADE: III/III\", \"histologic_subtype\": \"INVASIVE DUCTAL CARCINOMA\", \"laterality\": \"LEFT BREAST\", \"lymph_nodes_examined\": \"LYMPH NODES (22): NEGATIVE FOR METASTATIC CARCINOMA (1 NEGATIVE)\", \"lymph_nodes_positive\": \"LYMPH NODE (1): POSITIVE FOR METASTATIC CARCINOMA\", \"lymphovascular_invasion\": \"LYMPHATIC INVASION: IDENTIFIED\", \"margins\": \"MARGINS: DISTANCE OF TUMOR FROM NEAREST MARGIN IS 0.4 CM\", \"perineural_invasion\": \"NIPPLE INVOLVEMENT: NOT IDENTIFIED\", \"pathologic_stage\": \"pT2 N1 MX\", \"primary_site\": \"BREAST\", \"tumor_size\": \"TUMOR SIZE: 3.5 CM\"}, \"histologic_grade\": {\"evidence\": \"GRADE: III/III\", \"status\": \"indeterminate\", \"value\": null}, \"histologic_subtype\": {\"evidence\": \"INVASIVE DUCTAL CARCINOMA\", \"status\": \"present\", \"value\": \"invasive ductal carcinoma\"}, \"laterality\": {\"evidence\": \"LEFT BREAST\", \"status\": \"present\", \"value\": \"left\"}, \"lymph_nodes_examined\": {\"evidence\": \"LYMPH NODES (22): NEGATIVE FOR METASTATIC CARCINOMA (1 NEGATIVE)\", \"status\": \"indeterminate\", \"value\": null}, \"lymph_nodes_positive\": {\"evidence\": \"LYMPH NODE (1): POSITIVE FOR METASTATIC CARCINOMA\", \"status\": \"indeterminate\", \"value\": null}, \"lymphovascular_invasion\": {\"evidence\": \"LYMPHATIC INVASION: IDENTIFIED\", \"status\": \"present\", \"value\": \"present\"}, \"margins\": {\"evidence\": \"MARGINS: DISTANCE OF TUMOR FROM NEAREST MARGIN IS 0.4 CM\", \"status\": \"absent\", \"value\": null}, \"missing_fields\": [\"histologic_subtype\", \"histologic_grade\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": \"pT2 N1 MX\", \"status\": \"present\", \"value\": \"pT2 N1 MX\"}, \"perineural_invasion\": {\"evidence\": \"NIPPLE INVOLVEMENT: NOT IDENTIFIED\", \"status\": \"absent\", \"value\": null}, \"primary_site\": {\"evidence\": \"BREAST\", \"status\": \"present\", \"value\": \"b-reast\"}, \"tumor_size\": {\"evidence\": \"TUMOR SIZE: 3.5 CM\", \"raw\": \"TUMOR SIZE: 3.5 CM\", \"status\": \"indeterminate\", \"unit\": null, \"value\": null}}",
+  "input_tokens": 1933,
+  "output_tokens": 708,
+  "latency": 18.134875582996756,
+  "truncated": false
+}

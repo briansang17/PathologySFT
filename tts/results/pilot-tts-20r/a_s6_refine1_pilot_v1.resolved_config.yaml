@@ -1,0 +1,29 @@
+experiment_id: a_s6_refine1_pilot_v1
+description: Model A + S6 (Iterative Self-Critique V3 + Targeted Revision, 1 round)
+  on dev_pilot (v1)
+seed: 42
+model:
+  backend: mlx
+  label: Model_A_Pretrained
+  name: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+  adapter_path: null
+dataset:
+  name: tcga242
+  split: dev_pilot
+  prompt_version: v1
+  schema_path: configs/schemas/pathology_default.yaml
+  allow_final_split: false
+strategy:
+  name: iterative_refinement
+  max_rounds: 1
+  use_llm_critic: true
+  apply_verifier_gate: true
+  max_new_tokens: 1280
+  repetition_penalty: 1.0
+  refine_repetition_penalty: 1.08
+output:
+  results_dir: results/pilot-tts-20r
+  cache_dir: results/cache
+  use_cache: true
+  resume: true
+  audit_sample_size: 30

@@ -1,0 +1,49 @@
+# Model Registry for PathologySFT (Apple M1 16 GB Unified Memory, 4-bit MLX)
+models:
+  gemma3_1b:
+    hf_id: mlx-community/gemma-3-1b-it-qat-4bit
+    params_b: 1.0
+    quantization: 4bit_qat
+    role: primary_sft
+    adapters:
+      v3_seed42: adapters/v3/multitask_seed42
+      v3_seed137: adapters/v3/multitask_seed137
+      v3_seed2026: adapters/v3/multitask_seed2026
+      v1_ceoa: adapters/e1_gemma3_ceoa
+      v1_choice: adapters/e1_gemma3_choice
+    notes: "Primary v3 model. 1.000 parse validity, 0.480 verified Extraction F1 (vote5+rules), 0.604 Uncertainty Macro-F1."
+
+  qwen25_15b:
+    hf_id: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+    params_b: 1.5
+    quantization: 4bit
+    role: comparison_slm_and_tts
+    adapters:
+      mac_sft: results/mac_ablation_suite/_adapters/qwen25_15b/sft
+    notes: "Strong zero-shot + TTS baseline (0.600 canonical acc on TCGA-242 dev_pilot with adaptive EW-SC) and strong internal-test SFT summaries (0.686 silver fact cov). DPO archived due to collapse (0.686 -> 0.101)."
+
+  llama32_1b:
+    hf_id: mlx-community/Llama-3.2-1B-Instruct-4bit
+    params_b: 1.0
+    quantization: 4bit
+    role: comparison_slm
+    adapters:
+      v1_sft: adapters/e1_llama32
+      mac_sft: results/mac_ablation_suite/_adapters/llama32_1b/sft
+    notes: "Highest internal-test summary silver fact coverage in 3-SLM suite (0.705 vs 0.492 base)."
+
+  qwen25_3b:
+    hf_id: mlx-community/Qwen2.5-3B-Instruct-4bit
+    params_b: 3.0
+    quantization: 4bit
+    role: exploratory_zeroshot
+    adapters: {}
+    notes: "Evaluated zero-shot in flagit_pathology; higher latency (56s/report) on M1."
+
+  rules_v2:
+    hf_id: deterministic_rules_v2
+    params_b: 0.0
+    quantization: none
+    role: baseline_and_voter
+    implementation: src/data/extract_v2.py
+    notes: "Section-aware deterministic extractor. Strongest standalone extraction baseline (0.616 verified F1 on TCGA-242 final, <10 ms/report)."

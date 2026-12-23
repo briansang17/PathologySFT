@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_11.txt",
+    "stage": "greedy"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma tubulare\",\n    \"evidence\": \"Adenocarcinoma tubulare (G2)\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"cardia\",\n    \"evidence\": \"Cancer of the cardia\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma tubulare\",\n    \"evidence\": \"Adenocarcinoma tubulare (G2)\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"tubulare\",\n    \"evidence\": \"Adenocarcinoma tubulare (G2)\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"left\",\n    \"evidence\": \"Incised along the greater curvature\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 5.2,\n    \"unit\": \"cm\",\n    \"evidence\": \"5.2 x 4.1 x 0.4 cm\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"G2\",\n    \"evidence\": \"G2\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 4,\n    \"evidence\": \"Incised along the greater curvature\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"pT2\",\n    \"evidence\": \"pT2\"\n  }\n}\n```",
+  "input_tokens": 1176,
+  "output_tokens": 502,
+  "latency": 26.86848274996737,
+  "truncated": false
+}

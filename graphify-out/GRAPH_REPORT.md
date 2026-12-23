@@ -1,43 +1,48 @@
-# Graph Report - pathology_text  (2026-12-20)
+# Graph Report - pathology_text  (2026-12-22)
 
 ## Corpus Check
-- 391 files · ~251,153 words
+- 369 files · ~281,631 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 8, .ipynb 4)
 
 ## Summary
-- 6109 nodes · 12641 edges · 280 communities (247 shown, 33 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 757 edges (avg confidence: 0.91)
+- 6213 nodes · 12970 edges · 288 communities (251 shown, 37 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 821 edges (avg confidence: 0.91)
 - Token cost: 0 input · 0 output
 
+## Graph Freshness
+- Built from commit: `dd47f439`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
+
 ## Community Hubs (Navigation)
-- Dataset Build & Run Scaffolding
+- stage4_runner.py
 - Task Generators & Preference Pairs
-- Pipeline Runners (v2 GPU / v3 Round)
-- TTS Generation Cache
+- resolve_path
+- PathologyExample
 - TTS Compute Tracking & Tests
 - TTS Schemas & Verification Records
-- CEOA Ingestion & Synthetic Data
+- pandas
 - LLM Tasks & TCGA-242 Benchmark IO
-- TTS Model Backends & Strategies
+- fake_llm.py
 - CEOA Experiments & Evaluation
-- Narrative Task & QA Scoring
+- re
 - Visualization & Architecture Plots
 - CLI, Parsing & DPO Trainer
 - TTS Baseline A-vs-B Runner
-- Metrics, DPO Loss & Inference
+- utils/metrics.py
 - CEOA Salience Model (BioClinicalBERT)
-- CEOA Audit & Final Eval
-- CEOA-Filtered SFT (Gemma)
+- run_data_ablation.py
+- fit_prompt
 - Rule Extractor v1 & SFT Repair
 - FlagIt Ontology & Preprocessing
 - CEOA Preprocessing & Finding Tagger
-- Compact Targets & Self-Consistency Voting
+- argparse
 - HANCOCK External & Choice SFT
 - CEOA Baselines
 - FlagIt Validation & Missingness Taxonomy
 - FlagIt Evidence & Extraction Metrics
-- v3 Canonical Evaluator
+- run_phase2_synthetic_generation
 - CEOA Coverage Cross-Encoder
 - Config: v3 SFT seed137
 - Config: v3 SFT seed2026
@@ -46,7 +51,7 @@
 - CEOA Inference Auditor
 - Config: v3 Eval
 - FlagIt Schemas (YAML)
-- BM25 Retrieval & Chunker
+- normalize_report_text
 - TTS Config: A adaptive
 - TTS Config: B adaptive (sft_native)
 - TTS Config: B adaptive (v1)
@@ -80,7 +85,7 @@
 - Config: sft debug 0.5b
 - Config: data ablation
 - Config: self consistency
-- build dataset v3
+- build_report_rows
 - ontology
 - regex extractor
 - review queue
@@ -123,27 +128,27 @@
 - Config: data variants
 - Doc: v3-interview-guide
 - Doc: v3-interview-guide (2)
-- contracts
+- order_test.yaml
 - mac mlx ablation suite
 - Config: default config
 - Doc: latest-results
 - Doc: comparison report
-- verifier
-- test extract v2
-- manifest
-- Doc: ai-system-design-guide
+- run_v2_gpu_pipeline.py
+- run_report_pipeline
+- tts/manifest.py
+- AI System Design Field Guide
 - Doc: ai-system-design-guide (2)
 - Doc: complete-deep-dive
 - Doc: how-it-works
 - colab train sft dpo
 - Figure: scorecard bars
-- compare models
+- score_extraction_records
 - robustness
 - Doc: README
 - transformations
 - Doc: results
 - summarize results
-- test fairness and models
+- copy
 - Config: sft gemma3
 - Config: sft llama32
 - Doc: complete-deep-dive (2)
@@ -154,7 +159,7 @@
 - Config: data mix 30 20 35 15
 - Config: data mix 40 25 20 15
 - Doc: ai-system-design-guide (3)
-- extract
+- test_router_and_manifest.py
 - Doc: repo inspection
 - Config: internal test summaries
 - Config: round v3
@@ -178,7 +183,7 @@
 - Doc: README (2)
 - Config: baseline
 - Config: qwen zero shot
-- run v3 round
+- run_v3_round.py
 - Config: default config (4)
 - Config: narrative tasks
 - Doc: ai-system-design-guide (6)
@@ -186,15 +191,15 @@
 - choice sft
 - schema
 - ceoa fast cpu
-- cache
-- mlx llm
+- run_experiment
+- test_metrics_and_dpo.py
 - streamlit app
 - Doc: results (2)
 - Config: hybrid
 - Config: common
-- mlx capabilities
-- train sft
-- chunked hierarchical
+- src/verification/verifier.py verify_field_extraction
+- run_comparison
+- ._reconcile_chunks
 - Config: default config (5)
 - Doc: repo inspection (2)
 - Config: data (2)
@@ -204,7 +209,7 @@
 - Doc: README (3)
 - Doc: AGENTS
 - llm repair
-- local llm
+- hallucination.py
 - Config: default config (6)
 - Config: default config (7)
 - Config: data (3)
@@ -232,24 +237,25 @@
 - Doc: v3-interview-guide (4)
 - Config: common (16)
 - Doc: technical report
-- mac mlx ablation suite (2)
+- time_report
 - Config: pathology default (2)
 - Config: default config (9)
 - Doc: dataset documentation
 - Doc: research report
 - Doc: pathology-sft-complete-story (3)
-- eval adapters
+- _first_match
 - label quality
 - Config: pathology default (3)
 - Config: pathology default (4)
 - Config: pathology default (5)
 - Config: pathology default (6)
-- run tts sweep
+- qa.py
+- bootstrap
 - Config: data (4)
 - Config: data repaired (2)
 - Config: data (5)
 - Config: common (17)
-- build dataset v3 (2)
+- summarize
 - Config: pathology default (7)
 - Config: pathology default (8)
 - Config: pathology default (9)
@@ -262,7 +268,7 @@
 - Config: sft gemma3 (3)
 - Config: sft llama32 (3)
 - Doc: complete-deep-dive (5)
-- extract v2
+- training/train_sft.py
 - colab train sft dpo (3)
 - Doc: complete-deep-dive (6)
 - Doc: index (2)
@@ -276,26 +282,29 @@
 - pyproject (2)
 - pyproject (3)
 - pyproject (4)
+- _cap_conflicts
+- save_snapshot
+- write_stage4_sft_configs
 
 ## God Nodes (most connected - your core abstractions)
-1. `resolve_path()` - 148 edges
-2. `load_config()` - 110 edges
-3. `iter_jsonl()` - 108 edges
+1. `resolve_path()` - 153 edges
+2. `load_config()` - 114 edges
+3. `iter_jsonl()` - 112 edges
 4. `write_json()` - 93 edges
 5. `SchemaSpec` - 82 edges
 6. `extract_report()` - 76 edges
-7. `VariablePrediction` - 62 edges
+7. `VariablePrediction` - 67 edges
 8. `PathologyExample` - 62 edges
-9. `normalize_report_text()` - 58 edges
-10. `extract_report_v2()` - 54 edges
+9. `normalize_report_text()` - 60 edges
+10. `extract_report_v2()` - 56 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `S3 self_consistency k=3 (A: 0.495, NS; unsupported rate 0.505)` --semantically_similar_to--> `E9_hybrid_validated_abstain (EM 0.4636, ECE 0.3546, 35.54% routed to review)`  [AMBIGUOUS] [semantically similar]
   tts/EXPERIMENTS.md → flagit_pathology/EXPERIMENTS.md
-- `tts-finance (JustinaChano04; architectural reference)` --semantically_similar_to--> `Flag-It (JustinaChano04/Flag-It)`  [INFERRED] [semantically similar]
-  tts/AGENTS.md → flagit_pathology/README.md
 - `ExtractionStatus vocabulary (PRESENT/ABSENT/NOT_REPORTED/INDETERMINATE/CONFLICTING; NOT_REPORTED != ABSENT)` --semantically_similar_to--> `7-state missingness taxonomy (missing never collapses into negative)`  [INFERRED] [semantically similar]
   tts/AGENTS.md → flagit_pathology/STORY.md
+- `tts-finance (JustinaChano04; architectural reference)` --semantically_similar_to--> `Flag-It (JustinaChano04/Flag-It)`  [INFERRED] [semantically similar]
+  tts/AGENTS.md → flagit_pathology/README.md
 - `Evidence verification: +6 to +14 pts claim precision, halves hallucination on unknown fields, lowers recall` --semantically_similar_to--> `Deterministic verifier verify_field_extraction (false accept 0.9%, false reject 3.5%)`  [INFERRED] [semantically similar]
   flagit_pathology/experiments/text_to_structured/reports/comparison_report.html → docs/v3-interview-guide.md
 - `Rules extractor as one extra voter: outvoted 6:1 on lymph-node fields (recall ~0.09 vs ~0.40 rules alone)` --semantically_similar_to--> `Multi-station lymph node aggregation gap (~0.31-0.36 for all approaches on lymph_nodes_positive)`  [INFERRED] [semantically similar]
@@ -305,138 +314,138 @@
 - None detected.
 
 ## Hyperedges (group relationships)
-- **Tiered cascade: rules -> 1B LoRA + verifier -> escalate** — docs_ai_system_design_guide_extract_report_v2, docs_ai_system_design_guide_task_adapter_router, docs_ai_system_design_guide_verifier_py, docs_ai_system_design_guide_medgemma_4b [EXTRACTED 1.00]
+- **CEOA three-model omission detection pipeline** — clinical_evidence_omission_auditor_docs_architecture_diagram_salience_classifier, clinical_evidence_omission_auditor_docs_architecture_diagram_coverage_cross_encoder, clinical_evidence_omission_auditor_docs_architecture_diagram_omission_prioritizer, clinical_evidence_omission_auditor_docs_architecture_diagram_explainer_streamlit_ui [EXTRACTED 1.00]
+- **CEOA salience -> coverage -> prioritizer pipeline** — clinical_evidence_omission_auditor_readme_model_a_salience, clinical_evidence_omission_auditor_readme_model_b_coverage, clinical_evidence_omission_auditor_readme_model_c_prioritizer, clinical_evidence_omission_auditor_readme_explainability_dashboard [EXTRACTED 1.00]
+- **cli pipeline: ingest -> overlap -> split -> generate -> preferences -> audit** — docs_codebase_ingest_reports, docs_codebase_compute_overlap, docs_codebase_split_reports, docs_codebase_generate_datasets, docs_codebase_generate_preferences, docs_codebase_audit_datasets [EXTRACTED 1.00]
+- **v2 Stages 0-5 research pipeline** — docs_complete_deep_dive_stage0_firewall, docs_complete_deep_dive_rules_v2, docs_complete_deep_dive_stage2_context_problem, docs_complete_deep_dive_stage3_quality_filter, docs_complete_deep_dive_stage4_negative_transfer, docs_complete_deep_dive_stage5_frozen_eval [EXTRACTED 1.00]
 - **CEOA salience -> coverage -> severity pipeline** — docs_ai_system_design_guide_bio_clinicalbert, docs_ai_system_design_guide_minilm_cross_encoder, docs_ai_system_design_guide_lightgbm_ranker, docs_ai_system_design_guide_ceoa [EXTRACTED 1.00]
 - **PathologySFT report data flow: chunk -> retrieve -> infer -> verify** — docs_ai_system_design_guide_chunker_py, docs_ai_system_design_guide_bm25_py, src_training_fit_sequences, src_training_inference, docs_ai_system_design_guide_verifier_py [EXTRACTED 1.00]
-- **v2 Stages 0-5 research pipeline** — docs_complete_deep_dive_stage0_firewall, docs_complete_deep_dive_rules_v2, docs_complete_deep_dive_stage2_context_problem, docs_complete_deep_dive_stage3_quality_filter, docs_complete_deep_dive_stage4_negative_transfer, docs_complete_deep_dive_stage5_frozen_eval [EXTRACTED 1.00]
-- **cli pipeline: ingest -> overlap -> split -> generate -> preferences -> audit** — docs_codebase_ingest_reports, docs_codebase_compute_overlap, docs_codebase_split_reports, docs_codebase_generate_datasets, docs_codebase_generate_preferences, docs_codebase_audit_datasets [EXTRACTED 1.00]
-- **v3 inference-time tools** — docs_pathology_sft_complete_story_verifier, docs_pathology_sft_complete_story_verifier_weighted_voting, docs_pathology_sft_complete_story_rules_voter, docs_pathology_sft_complete_story_abstention_tool [EXTRACTED 1.00]
-- **v1 -> v2 -> v3 evolution of Gemma-3-1B LoRA pipeline evaluated on TCGA-242 final split** — docs_v3_interview_guide_v1, docs_v3_interview_guide_v2, docs_v3_interview_guide_v3, results_v3_eval_all_final_scorecard_e1_gemma3_ceoa, results_v3_eval_all_final_scorecard_v2_multitask, results_v3_eval_all_final_scorecard_v3_seed42_vote5 [EXTRACTED 1.00]
-- **v3 anti-hallucination / grounding stack** — docs_v3_interview_guide_cuetrim, docs_v3_interview_guide_compact_target, docs_v3_interview_guide_quote_masking, docs_v3_interview_guide_verifier, docs_v3_interview_guide_self_consistency [INFERRED 0.85]
-- **flagit_pathology E0/E1/E1b/E2/E9 extractor experiments on TCGA-242** — flagit_pathology_experiments_text_to_structured_reports_comparison_report_e0_regex, flagit_pathology_experiments_text_to_structured_reports_comparison_report_e1_tfidf_logreg, flagit_pathology_experiments_text_to_structured_reports_comparison_report_e1b_tfidf_svm, flagit_pathology_experiments_text_to_structured_reports_comparison_report_e2_histgb, flagit_pathology_experiments_text_to_structured_reports_comparison_report_e9_hybrid [EXTRACTED 1.00]
-- **CEOA salience -> coverage -> prioritizer pipeline** — clinical_evidence_omission_auditor_readme_model_a_salience, clinical_evidence_omission_auditor_readme_model_b_coverage, clinical_evidence_omission_auditor_readme_model_c_prioritizer, clinical_evidence_omission_auditor_readme_explainability_dashboard [EXTRACTED 1.00]
+- **Tiered cascade: rules -> 1B LoRA + verifier -> escalate** — docs_ai_system_design_guide_extract_report_v2, docs_ai_system_design_guide_task_adapter_router, docs_ai_system_design_guide_verifier_py, docs_ai_system_design_guide_medgemma_4b [EXTRACTED 1.00]
 - **flagit_pathology A->J linear extraction/verification/review pipeline** — flagit_pathology_readme_module_a_normalize, flagit_pathology_readme_module_b_section_detection, flagit_pathology_readme_extraction, flagit_pathology_readme_module_d_ontology, flagit_pathology_readme_validation, flagit_pathology_readme_module_i_uncertainty, flagit_pathology_readme_module_j_review_queue [EXTRACTED 1.00]
+- **flagit_pathology E0/E1/E1b/E2/E9 extractor experiments on TCGA-242** — flagit_pathology_experiments_text_to_structured_reports_comparison_report_e0_regex, flagit_pathology_experiments_text_to_structured_reports_comparison_report_e1_tfidf_logreg, flagit_pathology_experiments_text_to_structured_reports_comparison_report_e1b_tfidf_svm, flagit_pathology_experiments_text_to_structured_reports_comparison_report_e2_histgb, flagit_pathology_experiments_text_to_structured_reports_comparison_report_e9_hybrid [EXTRACTED 1.00]
+- **v1 -> v2 -> v3 evolution of Gemma-3-1B LoRA pipeline evaluated on TCGA-242 final split** — docs_v3_interview_guide_v1, docs_v3_interview_guide_v2, docs_v3_interview_guide_v3, results_v3_eval_all_final_scorecard_e1_gemma3_ceoa, results_v3_eval_all_final_scorecard_v2_multitask, results_v3_eval_all_final_scorecard_v3_seed42_vote5 [EXTRACTED 1.00]
+- **v3 inference-time tools** — docs_pathology_sft_complete_story_verifier, docs_pathology_sft_complete_story_verifier_weighted_voting, docs_pathology_sft_complete_story_rules_voter, docs_pathology_sft_complete_story_abstention_tool [EXTRACTED 1.00]
 - **Phase 3 TTS strategies S2-S8 compared on dev_pilot** — tts_experiments_s2_schema_retry, tts_experiments_s3_self_consistency, tts_experiments_s4_evidence_weighted_sc, tts_experiments_s5_best_of_n, tts_experiments_s6_iterative_refinement, tts_experiments_s7_chunked_hierarchical, tts_experiments_s8_adaptive_budget [EXTRACTED 1.00]
-- **CEOA three-model omission detection pipeline** — clinical_evidence_omission_auditor_docs_architecture_diagram_salience_classifier, clinical_evidence_omission_auditor_docs_architecture_diagram_coverage_cross_encoder, clinical_evidence_omission_auditor_docs_architecture_diagram_omission_prioritizer, clinical_evidence_omission_auditor_docs_architecture_diagram_explainer_streamlit_ui [EXTRACTED 1.00]
-- **Lexical/embedding baselines cluster near chance (~0.55-0.60)** — clinical_evidence_omission_auditor_docs_benchmark_comparison_keyword_baseline, clinical_evidence_omission_auditor_docs_benchmark_comparison_tfidf_baseline, clinical_evidence_omission_auditor_docs_benchmark_comparison_minilm_cosine_baseline, clinical_evidence_omission_auditor_docs_benchmark_comparison_pretrained_cross_encoder_baseline [INFERRED 0.85]
-- **Consistent ranking across figures: rules_v2_tool > v3 > e1 > v2/gemma_base** — results_v3_figures_embedding_reports_rules_v2_tool, results_v3_figures_embedding_reports_v3_seed42_greedy, results_v3_figures_embedding_reports_e1_gemma3_ceoa, results_v3_figures_embedding_summaries_v2_multitask_seed42, results_v3_figures_embedding_summaries_gemma_base [INFERRED 0.85]
 - **Recall evaluation views (per-report and per-field)** — results_v3_figures_embedding_reports, results_v3_figures_per_field_heatmap, results_v3_figures_embedding_reports_per_report_raw_recall, results_v3_figures_per_field_heatmap_strict_recall [INFERRED 0.75]
-- **v3 evaluation figures comparing v2 vs v3 vs baselines** — results_v3_figures_scorecard_bars_figure, results_v3_figures_seed_variance_figure, results_v3_figures_uncertainty_confusion_figure, results_v3_figures_risk_coverage_figure [INFERRED 0.85]
+- **Lexical/embedding baselines cluster near chance (~0.55-0.60)** — clinical_evidence_omission_auditor_docs_benchmark_comparison_keyword_baseline, clinical_evidence_omission_auditor_docs_benchmark_comparison_tfidf_baseline, clinical_evidence_omission_auditor_docs_benchmark_comparison_minilm_cosine_baseline, clinical_evidence_omission_auditor_docs_benchmark_comparison_pretrained_cross_encoder_baseline [INFERRED 0.85]
+- **v3 anti-hallucination / grounding stack** — docs_v3_interview_guide_cuetrim, docs_v3_interview_guide_compact_target, docs_v3_interview_guide_quote_masking, docs_v3_interview_guide_verifier, docs_v3_interview_guide_self_consistency [INFERRED 0.85]
 - **Abstention / over-abstention behavior** — results_v3_figures_risk_coverage_selective_abstention, results_v3_figures_scorecard_bars_qa_false_abstain, results_v3_figures_uncertainty_confusion_not_mentioned_collapse [INFERRED 0.85]
+- **Consistent ranking across figures: rules_v2_tool > v3 > e1 > v2/gemma_base** — results_v3_figures_embedding_reports_rules_v2_tool, results_v3_figures_embedding_reports_v3_seed42_greedy, results_v3_figures_embedding_reports_e1_gemma3_ceoa, results_v3_figures_embedding_summaries_v2_multitask_seed42, results_v3_figures_embedding_summaries_gemma_base [INFERRED 0.85]
+- **v3 evaluation figures comparing v2 vs v3 vs baselines** — results_v3_figures_scorecard_bars_figure, results_v3_figures_seed_variance_figure, results_v3_figures_uncertainty_confusion_figure, results_v3_figures_risk_coverage_figure [INFERRED 0.85]
 
-## Communities (280 total, 33 thin omitted)
+## Communities (288 total, 37 thin omitted)
 
-### Community 0 - "Dataset Build & Run Scaffolding"
-Cohesion: 0.04
-Nodes (53): e1_llama32 (Llama-3.2-1B-Instruct-4bit), MLX 0.32.5 / MLX-LM 0.32.2, build_dataset_v3(), sample_balanced(), _write(), _status_match(), _value_match(), paired_bootstrap_mean_diff() (+45 more)
+### Community 0 - "stage4_runner.py"
+Cohesion: 0.12
+Nodes (11): build_stage4_dev_prompts(), main(), score_uncertainty_prompts(), main(), prepare_filtered_mix_datasets(), score_stage4_adapter_comparison(), score_stage4_systems(), score_task_mix_comparison() (+3 more)
 
 ### Community 1 - "Task Generators & Preference Pairs"
-Cohesion: 0.04
-Nodes (63): EXTRACTION_INSTRUCTIONS, 'Not documented' template leakage, Four Tasks (extraction/qa/summarization/uncertainty), _allocate(), generate_datasets(), main(), _sample(), build_datasets_v2() (+55 more)
+Cohesion: 0.03
+Nodes (80): Four Tasks (extraction/qa/summarization/uncertainty), e1_llama32 (Llama-3.2-1B-Instruct-4bit), MLX 0.32.5 / MLX-LM 0.32.2, audit_file(), _report_text(), _allocate(), generate_datasets(), _sample() (+72 more)
 
-### Community 2 - "Pipeline Runners (v2 GPU / v3 Round)"
-Cohesion: 0.04
-Nodes (69): main(), main(), extract_report_from_prompt(), main(), build_split_prompts(), main(), _ratio(), _reply() (+61 more)
+### Community 2 - "resolve_path"
+Cohesion: 0.07
+Nodes (22): compact_audit(), extract_report_from_prompt(), _import_ceoa(), load_summary_outputs(), load_system_summaries(), main(), run_audit(), save_resolved_config() (+14 more)
 
-### Community 3 - "TTS Generation Cache"
-Cohesion: 0.04
-Nodes (26): GenerationCache, sha256_text(), LLM, LocalLLM, MLXLLM, _apply_override(), main(), build_llm_from_config() (+18 more)
+### Community 3 - "PathologyExample"
+Cohesion: 0.07
+Nodes (22): GenerationCache, LLM, build_strategy_from_config(), _deserialize_inference_result(), CandidateTrace, ComputeRecord, GenConfig, Generation (+14 more)
 
 ### Community 4 - "TTS Compute Tracking & Tests"
-Cohesion: 0.03
-Nodes (29): summarize_compute(), build_error_taxonomy(), build_manual_audit_sample(), classify_field_error(), _char_length_bin(), Evaluator, _compact_strata(), compute_calibration_metrics() (+21 more)
+Cohesion: 0.04
+Nodes (28): summarize_compute(), build_error_taxonomy(), build_manual_audit_sample(), classify_field_error(), _char_length_bin(), Evaluator, _compact_strata(), compute_calibration_metrics() (+20 more)
 
 ### Community 5 - "TTS Schemas & Verification Records"
-Cohesion: 0.05
-Nodes (22): ExtractionRecord, ExtractionStatus, FieldVerification, VerificationResult, VerificationStatus, _merge_critic_into_verification(), apply_deterministic_gate(), format_validation_feedback() (+14 more)
+Cohesion: 0.04
+Nodes (30): canonical_value(), grade_from_answer(), ExtractionRecord, ExtractionStatus, FieldVerification, VerificationResult, VerificationStatus, _merge_critic_into_verification() (+22 more)
 
-### Community 6 - "CEOA Ingestion & Synthetic Data"
-Cohesion: 0.05
-Nodes (28): main(), compute_cap_proxy_salience(), main(), run_phase1_ingestion_and_preprocessing(), load_config(), resolve_path(), save_config_snapshot(), _download_file() (+20 more)
+### Community 6 - "pandas"
+Cohesion: 0.07
+Nodes (20): main(), load_config(), resolve_path(), main(), _download_file(), ensure_raw_tcga_files(), load_raw_tcga_reports(), main() (+12 more)
 
 ### Community 7 - "LLM Tasks & TCGA-242 Benchmark IO"
-Cohesion: 0.04
-Nodes (46): _grades(), benchmark_body(), iter_benchmark_reports(), _gold_files(), main(), map_gold(), score_extractor_on_benchmark(), _sum_nodes() (+38 more)
+Cohesion: 0.03
+Nodes (64): build_choice_rows(), _counts(), main(), _grades(), iter_benchmark_reports(), _gold_files(), main(), map_gold() (+56 more)
 
-### Community 8 - "TTS Model Backends & Strategies"
+### Community 8 - "fake_llm.py"
 Cohesion: 0.06
-Nodes (17): CandidateTrace, ComputeRecord, ExtractedField, compute_candidate_field_weight(), vote_field_across_candidates(), canonicalize_for_match(), fields_compatible(), _normalize_present_value() (+9 more)
+Nodes (5): sha256_text(), test_cache_key_changes_when_any_identity_or_sampler_field_changes(), test_dev_subsplits_and_tcga242_split_have_zero_report_or_patient_leakage(), test_runner_persists_artifacts_and_resumes_without_duplicate_llm_calls(), _TinyMemoryTask
 
 ### Community 9 - "CEOA Experiments & Evaluation"
 Cohesion: 0.06
-Nodes (18): _evaluate_model_c_variant(), export_inspectable_eval_predictions(), main(), run_ablation_study(), run_efficiency_benchmark(), run_generalization_breakdown(), run_phase7_experiments(), compute_binary_omission_metrics() (+10 more)
+Nodes (18): _evaluate_model_c_variant(), export_inspectable_eval_predictions(), run_ablation_study(), run_efficiency_benchmark(), run_generalization_breakdown(), run_phase7_experiments(), compute_binary_omission_metrics(), compute_multiclass_metrics() (+10 more)
 
-### Community 10 - "Narrative Task & QA Scoring"
-Cohesion: 0.06
-Nodes (37): missing_tokens(), _proxy_match_in_passages(), grade_from_answer(), qa_correct_v3(), squash(), answers_from_output(), baseline(), build_prompts() (+29 more)
+### Community 10 - "re"
+Cohesion: 0.03
+Nodes (82): training/inference.py (greedy, temp 0), benchmark_body(), build_context(), extraction_prompt_v3(), qa_prompt_v3(), summary_prompt_v3(), uncertainty_prompt_v3(), missing_tokens() (+74 more)
 
 ### Community 11 - "Visualization & Architecture Plots"
-Cohesion: 0.05
-Nodes (29): _draw_arrow(), _draw_box(), generate_architecture_diagram(), generate_benchmark_charts(), render_summary_v2(), _plot_bars(), score_prediction_file(), _cancer_types() (+21 more)
+Cohesion: 0.09
+Nodes (18): _draw_arrow(), _draw_box(), generate_architecture_diagram(), generate_benchmark_charts(), _plot_bars(), score_prediction_file(), _embed(), main() (+10 more)
 
 ### Community 12 - "CLI, Parsing & DPO Trainer"
-Cohesion: 0.06
-Nodes (30): main(), _print(), audit_datasets(), audit_file(), main(), _report_text(), content_hash(), split_sections() (+22 more)
+Cohesion: 0.05
+Nodes (47): main(), _print(), audit_datasets(), main(), main(), main(), main(), content_hash() (+39 more)
 
 ### Community 13 - "TTS Baseline A-vs-B Runner"
 Cohesion: 0.04
-Nodes (18): compute_paired_comparison(), _load_predictions_map(), main(), verify_greedy_determinism(), benjamini_hochberg(), exact_mcnemar_test(), paired_patient_bootstrap_diff(), Task (+10 more)
+Nodes (16): compute_paired_comparison(), _load_predictions_map(), main(), verify_greedy_determinism(), benjamini_hochberg(), exact_mcnemar_test(), paired_patient_bootstrap_diff(), Task (+8 more)
 
-### Community 14 - "Metrics, DPO Loss & Inference"
-Cohesion: 0.06
-Nodes (31): training/dpo_loss.py (Bradley-Terry), training/inference.py (greedy, temp 0), field_status(), field_value(), main(), score_extraction_records(), preference_factuality(), score_uncertainty_records() (+23 more)
+### Community 14 - "utils/metrics.py"
+Cohesion: 0.13
+Nodes (10): documented_facts(), _mentions(), score_summary_records(), bertscore_optional(), label_counts(), lcs_length(), mean_or_none(), rouge_l() (+2 more)
 
 ### Community 15 - "CEOA Salience Model (BioClinicalBERT)"
 Cohesion: 0.06
 Nodes (16): safe_auroc(), extract_frozen_embeddings(), FocalLossWithLogits, PartialFineTuneSalienceModel, SalienceClassificationHead, SalienceMetadataEncoder, _build_loss(), evaluate_salience_predictions() (+8 more)
 
-### Community 16 - "CEOA Audit & Final Eval"
-Cohesion: 0.06
-Nodes (25): compact_audit(), _import_ceoa(), load_summary_outputs(), load_system_summaries(), run_audit(), save_resolved_config(), score_summary_prompts(), build_final_half_prompts() (+17 more)
+### Community 16 - "run_data_ablation.py"
+Cohesion: 0.14
+Nodes (10): write_scorecard_md(), core_score(), evaluate(), infer_variant(), main(), system_paths(), variant_sft_config(), _infer_cfg() (+2 more)
 
-### Community 17 - "CEOA-Filtered SFT (Gemma)"
-Cohesion: 0.05
-Nodes (21): e1_gemma3_ceoa (CEOA-filtered SFT, 57.3% silver fact cov), Gemma-3-1B-IT-QAT-4bit, critical_drop_reason(), filter_split(), _import_ceoa(), main(), run_filter(), save_snapshot() (+13 more)
+### Community 17 - "fit_prompt"
+Cohesion: 0.22
+Nodes (4): compact_report_body(), fit_prompt(), FakeTokenizer, test_late_diagnosis_window_keeps_the_diagnosis_tail()
 
 ### Community 18 - "Rule Extractor v1 & SFT Repair"
 Cohesion: 0.05
-Nodes (37): summary_matches_extractor(), extract_report(), _histology(), _laterality(), _node_pairs(), _normalize_grade(), normalize_report_text(), _parse_count() (+29 more)
+Nodes (43): e1_gemma3_ceoa (CEOA-filtered SFT, 57.3% silver fact cov), Gemma-3-1B-IT-QAT-4bit, critical_drop_reason(), filter_split(), _import_ceoa(), main(), run_filter(), summary_matches_extractor() (+35 more)
 
 ### Community 19 - "FlagIt Ontology & Preprocessing"
 Cohesion: 0.07
-Nodes (11): OntologySchema, PreprocessedReport, BaseExtractor, available_ml_backends(), _build_classifier(), TraditionalMLExtractor, HybridExtractor, build_extraction_prompt() (+3 more)
+Nodes (12): OntologySchema, PreprocessedReport, BaseExtractor, _attribution_sentence_citation(), _build_classifier(), _find_section_name(), TraditionalMLExtractor, HybridExtractor (+4 more)
 
 ### Community 20 - "CEOA Preprocessing & Finding Tagger"
 Cohesion: 0.07
-Nodes (15): assign_patient_splits(), classify_finding_type(), classify_polarity(), build_grounded_explanation(), find_most_relevant_summary_span(), clean_pathology_text(), ReportSection, split_into_sections() (+7 more)
+Nodes (18): assign_patient_splits(), classify_finding_type(), classify_polarity(), compute_cap_proxy_salience(), main(), run_phase1_ingestion_and_preprocessing(), save_config_snapshot(), build_grounded_explanation() (+10 more)
 
-### Community 21 - "Compact Targets & Self-Consistency Voting"
-Cohesion: 0.07
-Nodes (22): _coerce_value(), compact_to_json(), _fmt_value(), looks_compact(), main(), parse_compact(), render_compact(), _short_quote() (+14 more)
+### Community 21 - "argparse"
+Cohesion: 0.03
+Nodes (48): _coerce_value(), compact_to_json(), _fmt_value(), looks_compact(), main(), parse_compact(), render_compact(), _short_quote() (+40 more)
 
 ### Community 22 - "HANCOCK External & Choice SFT"
-Cohesion: 0.09
-Nodes (24): build_choice_rows(), _cap_conflicts(), _counts(), span_value(), apply_grade(), baseline(), build_prompts(), _collapse() (+16 more)
+Cohesion: 0.08
+Nodes (28): qa_prompt(), build_final_half_prompts(), build_internal_test_slice(), main(), score_final_suite(), score_hancock_v2_rules(), score_internal_test_slice(), score_rules_on_final() (+20 more)
 
 ### Community 23 - "CEOA Baselines"
 Cohesion: 0.07
 Nodes (10): evaluate_optional_llm_baseline(), KeywordOverlapBaseline, main(), MiniLMBiEncoderBaseline, PretrainedMiniLMCrossEncoderBaseline, run_phase3_baselines(), TfidfCosineBaseline, _tokenize_keywords() (+2 more)
 
 ### Community 24 - "FlagIt Validation & Missingness Taxonomy"
-Cohesion: 0.15
-Nodes (17): CheckResult, CheckSeverity, MissingnessStatus, stable_id(), ValidationFlag, _check_cross_section_conflicts(), _check_ln_counts(), _check_margin_location_without_status() (+9 more)
+Cohesion: 0.11
+Nodes (29): CheckResult, CheckSeverity, CitationKind, EvidenceSpan, MissingnessStatus, ReviewReason, Route, stable_id() (+21 more)
 
 ### Community 25 - "FlagIt Evidence & Extraction Metrics"
-Cohesion: 0.10
-Nodes (12): Route, compute_evidence_metrics(), compute_extraction_metrics(), _macro_micro_f1(), _norm_val(), compute_costly_errors(), compute_slice_metrics(), _evaluate_predictions() (+4 more)
+Cohesion: 0.08
+Nodes (20): main(), main(), compute_evidence_metrics(), compute_extraction_metrics(), _macro_micro_f1(), _norm_val(), compute_costly_errors(), compute_slice_metrics() (+12 more)
 
-### Community 26 - "v3 Canonical Evaluator"
-Cohesion: 0.10
-Nodes (18): _normalize_candidate(), _parse_extraction_json(), bootstrap_ci(), canonical_value(), f1(), _fmt(), parse_extraction_any(), quote_grounded() (+10 more)
+### Community 26 - "run_phase2_synthetic_generation"
+Cohesion: 0.14
+Nodes (7): build_inspectable_eval_set(), _build_split_examples(), compute_proxy_severity(), main(), run_phase2_synthetic_generation(), _sample_eligible_reports(), _select_distinct_findings()
 
 ### Community 27 - "CEOA Coverage Cross-Encoder"
 Cohesion: 0.07
-Nodes (9): build_focused_summary_context(), predict_coverage_probabilities(), SemanticCoverageCrossEncoder, CoveragePairDataset, _evaluate_coverage_slice(), main(), run_phase5_coverage(), _collate() (+1 more)
+Nodes (8): build_focused_summary_context(), predict_coverage_probabilities(), SemanticCoverageCrossEncoder, CoveragePairDataset, _evaluate_coverage_slice(), main(), run_phase5_coverage(), _collate()
 
 ### Community 28 - "Config: v3 SFT seed137"
 Cohesion: 0.06
@@ -462,9 +471,9 @@ Nodes (32): context, field_coverage_k, max_chars, eval_config, out_dir, preds_di
 Cohesion: 0.06
 Nodes (32): allowed_units, data_type, description, max_value, min_value, missingness_allowed, normalization, priority_sections (+24 more)
 
-### Community 35 - "BM25 Retrieval & Chunker"
-Cohesion: 0.11
-Nodes (12): compute_proxy_retrieval_recall(), _compact_preserving_evidence(), RetrievedChunk, BM25Okapi, build_retrieved_context(), retrieve_field_chunks(), tokenize_pathology(), chunk_report() (+4 more)
+### Community 35 - "normalize_report_text"
+Cohesion: 0.04
+Nodes (46): normalize_report_text(), extract_report_v2(), paired_bootstrap_mean_diff(), paired_bootstrap_ratio_diff(), score_summary_prompts(), write_rules_predictions(), main(), score_stage3_ablation() (+38 more)
 
 ### Community 36 - "TTS Config: A adaptive"
 Cohesion: 0.06
@@ -479,8 +488,8 @@ Cohesion: 0.06
 Nodes (32): dataset, allow_final_split, name, prompt_version, schema_path, split, description, experiment_id (+24 more)
 
 ### Community 39 - "Rule Extractor v2 (section-aware)"
-Cohesion: 0.16
-Nodes (23): _extract_grade(), _extract_histology(), _extract_invasion_field(), _scan(), _extract_lymph_nodes(), _add_station(), _extract_margins(), _add_hit() (+15 more)
+Cohesion: 0.08
+Nodes (40): mask_result(), _canonical_section_name(), _classify_measurement(), _extract_grade(), _extract_histology(), _extract_invasion_field(), _scan(), _extract_lymph_nodes() (+32 more)
 
 ### Community 40 - "Config: v2 Quality Filter"
 Cohesion: 0.06
@@ -567,8 +576,8 @@ Cohesion: 0.07
 Nodes (29): description, allowed_values, data_type, description, missingness_allowed, normalization, priority_sections, validation_rules (+21 more)
 
 ### Community 61 - "normalization"
-Cohesion: 0.12
-Nodes (17): convert_length(), normalize_binary(), normalize_grade(), normalize_histology(), normalize_ln_status(), normalize_margin(), normalize_tnm(), normalize_value() (+9 more)
+Cohesion: 0.10
+Nodes (14): load_hancock(), _map_yes_no(), convert_length(), normalize_binary(), normalize_grade(), normalize_histology(), normalize_ln_status(), normalize_margin() (+6 more)
 
 ### Community 62 - "Config: a s4 ewsc3 v1"
 Cohesion: 0.07
@@ -598,21 +607,21 @@ Nodes (28): base_sft_config, eval_config, eval_split, full, epochs, max_iters, s
 Cohesion: 0.07
 Nodes (28): k, max_tokens, include_greedy, k, min_agreement, model, k, max_tokens (+20 more)
 
-### Community 69 - "build dataset v3"
-Cohesion: 0.10
-Nodes (14): build_report_rows(), focus_ctx(), pick_diverse(), _field_state(), mask_result(), noisy_not_mentioned(), _qa_answer(), _token_filter() (+6 more)
+### Community 69 - "build_report_rows"
+Cohesion: 0.13
+Nodes (10): build_report_rows(), focus_ctx(), pick_diverse(), _field_state(), mask_payload(), noisy_not_mentioned(), _qa_answer(), quote_in_context() (+2 more)
 
 ### Community 70 - "ontology"
-Cohesion: 0.12
-Nodes (12): load_ontology(), _read_yaml(), VariableSpec, content_hash(), prompt_hash(), run_report_pipeline(), test_cancer_specific_schema_inheritance(), test_lymph_node_fraction_and_counts() (+4 more)
+Cohesion: 0.15
+Nodes (5): load_ontology(), _read_yaml(), VariableSpec, content_hash(), prompt_hash()
 
 ### Community 71 - "regex extractor"
-Cohesion: 0.29
-Nodes (7): EvidenceSpan, SectionSpan, VariablePrediction, _make_pred(), _not_reported(), RegexExtractor, _span_from_match()
+Cohesion: 0.35
+Nodes (6): SectionSpan, VariablePrediction, _make_pred(), _not_reported(), RegexExtractor, _span_from_match()
 
 ### Community 72 - "review queue"
-Cohesion: 0.12
-Nodes (7): ExtractionRecord, ReviewItem, ReviewOutcome, ReviewReason, enqueue_record_issues(), ReviewQueueStore, test_review_queue_separates_predictions_and_verified_sft_export()
+Cohesion: 0.15
+Nodes (6): ExtractionRecord, ReviewItem, ReviewOutcome, enqueue_record_issues(), ReviewQueueStore, test_review_queue_separates_predictions_and_verified_sft_export()
 
 ### Community 73 - "Config: a s3 sc3 v1"
 Cohesion: 0.07
@@ -699,7 +708,7 @@ Cohesion: 0.07
 Nodes (26): audit_sample_size, benchmark_zip, cancer_type_csv, csv_member, exclude_benchmark_overlap, filename_column, held_out_cancer_types, ingest_log_path (+18 more)
 
 ### Community 94 - "utils"
-Cohesion: 0.09
+Cohesion: 0.08
 Nodes (9): directory_size_mb(), get_device(), get_memory_usage_mb(), load_json(), materialize_model_weights(), release_memory(), save_json(), set_seed() (+1 more)
 
 ### Community 95 - "Figure: per field heatmap"
@@ -707,8 +716,8 @@ Cohesion: 0.10
 Nodes (22): CueTrim sentence-space figure (t-SNE + log-odds kept vs dropped), CueTrim context trimming, Dropped-word signal: spec, frozen, rs, random, labeled, fresh, cassette, report, Kept-word signal: pn, measures, specified, nottingham, lobular, ductal, metastasis, Rule-evidence sentences kept: 83% (2119 kept / 4000 dropped), TCGA-242 report embedding colored by cancer type and per-report recall, e1_gemma3_ceoa model, Per-report raw recall (means: e1 0.23, rules_v2 0.46, v3_seed42 0.30) (+14 more)
 
 ### Community 96 - "polarity tasks"
-Cohesion: 0.15
-Nodes (15): baseline(), build_prompts(), _collapse(), main(), phrase_polarity(), polarity_candidates(), polarity_prompt(), _prediction_from_status() (+7 more)
+Cohesion: 0.13
+Nodes (12): baseline(), build_prompts(), _collapse(), phrase_polarity(), polarity_candidates(), polarity_prompt(), _prediction_from_status(), _ratio() (+4 more)
 
 ### Community 97 - "Config: a0 pilot sft native"
 Cohesion: 0.08
@@ -736,7 +745,7 @@ Nodes (24): dataset, allow_final_split, name, prompt_version, schema_path, split
 
 ### Community 103 - "normalize"
 Cohesion: 0.13
-Nodes (10): detect_duplicates(), detect_truncation(), normalize_with_offsets(), preprocess_report(), detect_report_sections(), get_prioritized_sections(), _match_section_name(), test_exact_substring_passes_and_records_offsets() (+2 more)
+Nodes (6): detect_duplicates(), detect_truncation(), normalize_with_offsets(), detect_report_sections(), get_prioritized_sections(), _match_section_name()
 
 ### Community 104 - "Figure: architecture diagram"
 Cohesion: 0.11
@@ -770,13 +779,13 @@ Nodes (19): Pathology report LLM v1->v2->v3 interview guide, Balanced documentat
 Cohesion: 0.10
 Nodes (19): Base model better on cautious metrics: false not-documented 0.00 and unsupported numbers 0.014 (fewer claims), ~43% of greedy v3 extraction claims dropped as quote_missing (paraphrased or invented quotes), Final-split results (119 reports): v3 vote5 ext F1 0.48, v3 greedy 0.39-0.42, QA 0.54-0.61, unc macro-F1 0.58-0.60; rules 0.62, Rules extractor v2 (section-aware, evidence spans): macro status 0.632 -> 0.722; standalone verified F1 0.62, Self-consistency (src/training/self_consistency.py): k=5 samples T=0.7, verifier-weighted per-field voting; extraction F1 0.39 -> 0.48, Deterministic verifier verify_field_extraction (false accept 0.9%, false reject 3.5%), Error pattern: v3 fabricated/paraphrased quotes (MARGINS: Negative, MARGINS ARE NEGOTIATED, GREY MARGIN POSITIVE), v3 scorecard, final split, TCGA-242 expert gold (all systems) (+11 more)
 
-### Community 112 - "contracts"
-Cohesion: 0.14
-Nodes (6): EvidenceRecord, ExtractionV2Result, MetricReport, PairedBootstrapResult, QualityScoreRecord, test_interface_contracts_and_no_model_confidence()
+### Community 112 - "order_test.yaml"
+Cohesion: 0.11
+Nodes (17): bootstrap, n, seed, eval_config, min_agreement, out_dir, pairs, samples (+9 more)
 
 ### Community 113 - "mac mlx ablation suite"
-Cohesion: 0.19
-Nodes (10): build_parser(), count_jsonl(), main(), prepare_eval_prompts(), prepare_fitted_sft_data(), prepare_omission_only_prefs(), _run(), run_dpo_stage() (+2 more)
+Cohesion: 0.12
+Nodes (15): Cross-Tokenizer Overflow NaN Loss, build_parser(), count_jsonl(), find_latest_mlx_adapter(), main(), prepare_eval_prompts(), prepare_fitted_sft_data(), prepare_omission_only_prefs() (+7 more)
 
 ### Community 114 - "Config: default config"
 Cohesion: 0.10
@@ -790,21 +799,21 @@ Nodes (17): results/mac_ablation_suite/ablation_report.json, Clinical Fact Cover
 Cohesion: 0.14
 Nodes (19): flagit_pathology vs LLM Approaches benchmark & architecture report, E0_regex (TCGA-242 n=242): EM 0.4636, status acc 0.5270, macro F1 0.3190, evidence precision 1.0 (849/849), 4.48 ms/report, E1_tfidf_logreg: EM 0.5017, macro F1 0.3288, ECE 0.0843, Brier 0.2527, evidence precision 0.0, 3.22 ms/report, E1b_tfidf_svm: EM 0.4843 (TCGA-242); THCA held-out EM 0.7411, ECE 0.0667, E2_tfidf_histgb_fallback: EM 0.3967, macro F1 0.2085, E9_hybrid_validated_abstain: EM 0.4636, ECE 0.3546, review rate 35.5% (156 auto-accept, 85 review, 1 abstain), Evidence verification: +6 to +14 pts claim precision, halves hallucination on unknown fields, lowers recall, flagit_pathology pipeline: offset preprocessing -> 9-section detector -> extractor -> evidence substring check -> clinical rules -> calibration/abstention -> human review queue (+11 more)
 
-### Community 117 - "verifier"
-Cohesion: 0.17
-Nodes (9): _classify_measurement(), VerifiedFieldResult, evaluate_synthetic_verifier(), _check_number_and_unit(), _check_polarity(), _find_quote_span(), _nums_in_quote(), verify_extraction_bundle() (+1 more)
+### Community 117 - "run_v2_gpu_pipeline.py"
+Cohesion: 0.27
+Nodes (13): _infer_cmd(), main(), _needs_adapter(), _needs_preds(), _run(), run_stage3(), run_stage4(), run_stage5() (+5 more)
 
-### Community 118 - "test extract v2"
-Cohesion: 0.24
-Nodes (13): extract_report_v2(), FindingStatus, build_synthetic_verifier_cases(), _assert_all_spans_exact(), test_grade_conflict_sets_indeterminate_with_reason_code(), test_grade_explicit_with_terminology_and_ignores_dcis_or_section_code(), test_grade_never_maps_differentiation_words_to_numbers(), test_invasion_negation_conjoined_indeterminate_not_specified_and_addendum() (+5 more)
-
-### Community 119 - "manifest"
+### Community 118 - "run_report_pipeline"
 Cohesion: 0.18
-Nodes (6): collect_git_info(), collect_hardware_info(), inspect_adapter_hashes(), resolve_hf_cached_revision(), sha256_file(), write_manifest_and_config()
+Nodes (11): run_report_pipeline(), test_cancer_specific_schema_inheritance(), test_concatenated_and_ocr_tnm_parsing(), test_lymph_node_fraction_and_counts(), test_multi_station_lymph_node_aggregation_and_citations(), test_multiple_specimens_and_synoptic_priority(), test_per_margin_checklist_and_ocr_lvi(), test_prompt_example_extraction() (+3 more)
 
-### Community 120 - "Doc: ai-system-design-guide"
-Cohesion: 0.16
-Nodes (12): End-to-End Architecture Map, Clinical Evidence Omission Auditor (CEOA), extract_report_v2() deterministic rules, AI System Design Field Guide, Lab 3: Tiered Routing Simulator, LightGBM severity prioritizer, Negative transfer, PathologySFT (+4 more)
+### Community 119 - "tts/manifest.py"
+Cohesion: 0.05
+Nodes (11): collect_git_info(), collect_hardware_info(), inspect_adapter_hashes(), resolve_hf_cached_revision(), sha256_file(), write_manifest_and_config(), LocalLLM, _resolve_device() (+3 more)
+
+### Community 120 - "AI System Design Field Guide"
+Cohesion: 0.22
+Nodes (11): End-to-End Architecture Map, Clinical Evidence Omission Auditor (CEOA), AI System Design Field Guide, Negative transfer, PathologySFT, quality_scorer.py HARD_REJECT_CATEGORIES, RunManifest (src/interfaces/manifest.py), 6-Week Hands-On Study Plan (+3 more)
 
 ### Community 121 - "Doc: ai-system-design-guide (2)"
 Cohesion: 0.14
@@ -826,20 +835,20 @@ Nodes (8): google-colab-cli, _find_latest_checkpoint(), load_jsonl(), _load_mode
 Cohesion: 0.14
 Nodes (19): Risk-coverage plot: majority-vote agreement as confidence (v3_seed42_vote5), Majority-vote agreement as confidence, Selective prediction / abstention by coverage, v3_seed42_vote5 (v3 model, seed 42, 5-sample vote), gemma_base and e1_gemma3_cesa baselines, Extraction F1 (verified), Extraction hallucination rate, v3 scorecard bar grid (11 metrics x 10 systems) (+11 more)
 
-### Community 126 - "compare models"
-Cohesion: 0.17
-Nodes (9): compare_models(), load_sample(), main(), plot_comparison(), report_text(), sample_rows(), score_run(), _series() (+1 more)
+### Community 126 - "score_extraction_records"
+Cohesion: 0.15
+Nodes (7): field_status(), report_text(), score_run(), score_extraction_records(), exact_match_rate(), field_label(), test_extraction_json_validity_keeps_failures()
 
 ### Community 127 - "robustness"
-Cohesion: 0.12
-Nodes (8): abbreviate_invasion(), compare_perturbation(), drop_section(), expand_invasion(), reflow(), status_map(), swap_size_unit(), test_abbreviation_and_unit_swap_keep_the_same_labels()
+Cohesion: 0.18
+Nodes (5): abbreviate_invasion(), compare_perturbation(), status_map(), swap_size_unit(), test_abbreviation_and_unit_swap_keep_the_same_labels()
 
 ### Community 128 - "Doc: README"
 Cohesion: 0.16
 Nodes (15): 14 canonical CAP oncology finding categories, tcga_sentences.parquet (477,508 sentences, 9,522 reports, 32 cancer types), BioClinicalBERT (108.5M), Experiment A: Salience (frozen BioClinicalBERT+Sec/Pos/Pol AUROC 0.9858; beats top-2 fine-tune 0.9559), Experiment G: Ablation (w/o coverage AUROC 0.7876, FPR 98.16%; w/o prioritizer 0.9545), PubMedBERT (109.5M), CEOA research question: can a lightweight local multi-stage NLP system beat lexical/embedding/LLM-only auditing?, Clinical Evidence Omission Auditor (CEOA) (+7 more)
 
 ### Community 129 - "transformations"
-Cohesion: 0.16
+Cohesion: 0.13
 Nodes (8): _apply_synonym_paraphrase(), _contradict_diagnosis(), _contradict_grade_or_diff(), _contradict_invasion(), _contradict_numeric_size(), _convert_cm_to_mm_paraphrase(), transform_finding(), test_controlled_transformations_cover_all_four_classes()
 
 ### Community 130 - "Doc: results"
@@ -850,9 +859,9 @@ Nodes (18): Dörrich et al., Nature Communications 2025, e1_gemma3_choice (line-
 Cohesion: 0.19
 Nodes (6): main(), collect_summaries(), _fmt(), main(), render_markdown_table(), update_experiments_md()
 
-### Community 132 - "test fairness and models"
-Cohesion: 0.14
-Nodes (6): _diff_nested(), validate_ab_config_parity(), test_ab_config_parity_passes_on_paired_phase2_configs_and_catches_drift(), test_genconfig_requires_explicit_sampler_parameters(), test_mlx_adapter_isolation_behavioral_difference_and_greedy_determinism(), test_tcga242_final_split_is_locked_by_default()
+### Community 132 - "copy"
+Cohesion: 0.08
+Nodes (9): vote_field_across_candidates(), make_clean_json_payload(), schema_spec(), synthetic_example(), test_ab_config_parity_passes_on_paired_phase2_configs_and_catches_drift(), test_genconfig_requires_explicit_sampler_parameters(), test_mlx_adapter_isolation_behavioral_difference_and_greedy_determinism(), test_strategy_rejects_unstripped_gold_labels() (+1 more)
 
 ### Community 133 - "Config: sft gemma3"
 Cohesion: 0.12
@@ -876,7 +885,7 @@ Nodes (7): build_variants(), describe(), heuristic_score(), load_field_scores(),
 
 ### Community 138 - "score colab ablations"
 Cohesion: 0.19
-Nodes (7): discover_prediction_files(), _fmt(), load_prompt_cases(), main(), render_markdown_report(), score_ablation_suite(), _silver_gold()
+Nodes (6): discover_prediction_files(), _fmt(), load_prompt_cases(), render_markdown_report(), score_ablation_suite(), _silver_gold()
 
 ### Community 139 - "Config: default config (2)"
 Cohesion: 0.12
@@ -894,9 +903,9 @@ Nodes (15): data_version, manifest_path, max_examples_cap, max_questions_per_rep
 Cohesion: 0.18
 Nodes (10): all-MiniLM-L6-v2 cosine baseline, Bio_ClinicalBERT salience model, src/retrieval/bm25.py BM25Okapi, src/retrieval/chunker.py chunk_report(), src/interfaces/contracts.py RetrievedChunk, Lab 2: Chunking & BM25 Explorer, ms-marco-MiniLM cross-encoder (CEOA Model B), Pillar 2: RAG and Retrieval (+2 more)
 
-### Community 143 - "extract"
-Cohesion: 0.13
-Nodes (5): _first_match(), _negated_invasion_window(), _polarity(), TaskAdapterRouter, test_task_adapter_router_routes_by_task_and_never_merges()
+### Community 143 - "test_router_and_manifest.py"
+Cohesion: 0.10
+Nodes (7): TaskAdapterRouter, _parse_tokens_processed(), write_resolved_config(), _CharTokenizer, test_parse_tokens_processed_handles_progress_bar(), test_task_adapter_router_routes_by_task_and_never_merges(), test_truncation_safe_fitter_preserves_completion_numbers()
 
 ### Community 144 - "Doc: repo inspection"
 Cohesion: 0.17
@@ -911,8 +920,8 @@ Cohesion: 0.13
 Nodes (14): adapter_pattern, data_config, eval_config, eval_splits, infer_config, limit, seeds, sft_config_pattern (+6 more)
 
 ### Community 147 - "Doc: ai-system-design-guide (4)"
-Cohesion: 0.19
-Nodes (8): HIPAA Safe Harbor, Lab 5: Lethal Trifecta & PHI Sandbox, Pillar 6: Reliability and Security, quality_scorer.py HARD_REJECT_CATEGORIES, RunManifest (src/interfaces/manifest.py), Simon Willison, 6-Week Hands-On Study Plan, src/training/train_sft.py
+Cohesion: 0.20
+Nodes (6): HIPAA Safe Harbor, Lab 5: Lethal Trifecta & PHI Sandbox, LightGBM severity prioritizer, Pillar 6: Reliability and Security, Simon Willison, CEOA Streamlit dashboard
 
 ### Community 148 - "Doc: index"
 Cohesion: 0.13
@@ -935,8 +944,8 @@ Cohesion: 0.14
 Nodes (14): dpo, beta, bf16, eval_steps, gradient_accumulation_steps, learning_rate, logging_steps, lr_scheduler_type (+6 more)
 
 ### Community 153 - "Config: sft llama32 (2)"
-Cohesion: 0.14
-Nodes (12): adapter_path, data, epochs, experiment, model, tasks, adapters/e1_llama32 (11 MB), training/fit_sequences.py (+4 more)
+Cohesion: 0.25
+Nodes (7): adapter_path, data, epochs, experiment, model, tasks, adapters/e1_llama32 (11 MB)
 
 ### Community 154 - "Config: retrieval eval"
 Cohesion: 0.14
@@ -971,8 +980,8 @@ Cohesion: 0.15
 Nodes (12): max_tokens, metrics_dir, per_task, predictions_dir, runs, adapter_path, model, name (+4 more)
 
 ### Community 162 - "Doc: ai-system-design-guide (5)"
-Cohesion: 0.21
-Nodes (7): build_retrieved_context(), compact_report_body() head+tail compaction, Lab 1: Token Budget & Economics Simulator, Truncated-completion NaN loss, Pillar 4: Cost and Performance, qa_prompt(), train_dpo.py cache-reference phase
+Cohesion: 0.25
+Nodes (6): build_retrieved_context(), compact_report_body() head+tail compaction, Truncated-completion NaN loss, Pillar 4: Cost and Performance, qa_prompt(), train_dpo.py cache-reference phase
 
 ### Community 163 - "Doc: codebase"
 Cohesion: 0.17
@@ -990,9 +999,9 @@ Nodes (12): approach, dataset, heldout_cancer_types, manifest_path, max_eval, ma
 Cohesion: 0.15
 Nodes (12): approach, backend, experiment_id, generation, batch_size, max_tokens, temperature, model_name (+4 more)
 
-### Community 167 - "run v3 round"
-Cohesion: 0.21
-Nodes (7): main(), _run(), step_eval(), step_infer(), step_rules(), step_viz(), step_vote()
+### Community 167 - "run_v3_round.py"
+Cohesion: 0.11
+Nodes (14): _cosine_lr(), _done(), _latest_checkpoint(), main(), _resume_config(), _run(), step_data(), step_eval() (+6 more)
 
 ### Community 168 - "Config: default config (4)"
 Cohesion: 0.17
@@ -1003,24 +1012,32 @@ Cohesion: 0.17
 Nodes (11): adapter_path, benchmark_zip, metrics_dir, model, prompts_dir, qa_fields, qa_max_tokens, seed (+3 more)
 
 ### Community 170 - "Doc: ai-system-design-guide (6)"
-Cohesion: 0.24
-Nodes (6): chat_lengths(), CodedField.check_status_value, Pillar 1: LLM Basics, retrieve_field_chunks(), src/data/schema.py (PathologyExtraction), src/verification/verifier.py verify_field_extraction()
+Cohesion: 0.15
+Nodes (7): chat_lengths(), CodedField.check_status_value, EXTRACTION_INSTRUCTIONS, Lab 1: Token Budget & Economics Simulator, 'Not documented' template leakage, Pillar 1: LLM Basics, src/data/schema.py (PathologyExtraction)
 
 ### Community 171 - "Doc: v3-interview-guide (3)"
 Cohesion: 0.17
 Nodes (11): Stage 4 negative transfer: per-task extraction/QA adapters +0.07/+0.08, summarization -0.10, uncertainty abstention 0.77 -> 0.13, Stage 5 router bug: read key adapters but config stores routes, routed runs = base model (identical md5, 119/119), Seed variance collapse: summary fact F1 v2 0.42 +/- 0.19 vs v3 0.55 +/- 0.03, Task-mix ablation 40/25/20/15 vs 30/20/35/15: ~3% valid JSON, inconclusive, v2 multitask: BM25 context, verbose JSON (~460 tokens), 240 iters, LR 3e-5, CEOA filter, routed adapters, Caveat: TCGA-242 text seen earlier in project (not pristine); v2_routed omitted due to router bug, v2_multitask seeds 42/137/2026 (final): ext F1 0.000, parse 0.000-0.017, sum fact F1 0.680/0.284/0.282, v2 final scorecard (final split, TCGA-242 expert gold; base, e1, v2 seeds) (+3 more)
 
 ### Community 172 - "choice sft"
-Cohesion: 0.18
-Nodes (7): choice_example(), _drop_smaller_sentinel(), _keep_span(), _sentence_before(), _size_sentence(), test_choice_target_is_a_line_number_or_none(), test_curated_choice_drops_specimen_size_and_keeps_the_resection_count()
+Cohesion: 0.15
+Nodes (8): choice_example(), _drop_smaller_sentinel(), _keep_span(), _sentence_before(), _size_sentence(), span_value(), test_choice_target_is_a_line_number_or_none(), test_curated_choice_drops_specimen_size_and_keeps_the_resection_count()
 
 ### Community 173 - "schema"
 Cohesion: 0.20
 Nodes (3): CodedField, CountField, MeasuredField
 
 ### Community 174 - "ceoa fast cpu"
-Cohesion: 0.18
-Nodes (6): _assemble_phase(), _build_salience_head(), __init__(), _infer_phase(), main(), _materialize()
+Cohesion: 0.15
+Nodes (8): _assemble_phase(), _build_salience_head(), __init__(), _infer_phase(), main(), _materialize(), _preprocess_phase(), run_fast_ceoa_pipeline()
+
+### Community 175 - "run_experiment"
+Cohesion: 0.07
+Nodes (11): _model_identity_key(), run_sweep(), RunCheckpointStore, _apply_override(), main(), build_llm_from_config(), _diff_nested(), load_yaml_config() (+3 more)
+
+### Community 176 - "test_metrics_and_dpo.py"
+Cohesion: 0.21
+Nodes (7): training/dpo_loss.py (Bradley-Terry), _mean_sd(), dpo_loss(), test_dpo_dry_run_does_not_claim_execution(), test_dpo_loss_matches_the_bradley_terry_formula(), test_model_json_failure_is_unknown_on_every_field(), test_rouge_l_is_one_for_identical_text_and_lower_when_reordered()
 
 ### Community 177 - "streamlit app"
 Cohesion: 0.24
@@ -1038,13 +1055,13 @@ Nodes (10): abstention_threshold, approach, enable_clinical_validation, enable_e
 Cohesion: 0.18
 Nodes (11): allowed_units, data_type, description, max_value, min_value, missingness_allowed, normalization, priority_sections (+3 more)
 
-### Community 181 - "mlx capabilities"
-Cohesion: 0.27
-Nodes (3): main(), probe(), host_memory()
+### Community 181 - "src/verification/verifier.py verify_field_extraction"
+Cohesion: 0.29
+Nodes (5): extract_report_v2() deterministic rules, Lab 3: Tiered Routing Simulator, Pillar 3: AI System Architecture, retrieve_field_chunks(), src/verification/verifier.py verify_field_extraction()
 
-### Community 182 - "train sft"
-Cohesion: 0.20
-Nodes (6): build_mlx_config(), count_jsonl(), _parse_tokens_processed(), write_resolved_config(), test_sft_config_uses_only_installed_mlx_keys(), test_parse_tokens_processed_handles_progress_bar()
+### Community 182 - "run_comparison"
+Cohesion: 0.31
+Nodes (6): main(), _render_markdown(), run_comparison(), _score_internal_validation(), _score_tcga242_dev(), _verify_v2_spans()
 
 ### Community 184 - "Config: default config (5)"
 Cohesion: 0.20
@@ -1079,8 +1096,12 @@ Cohesion: 0.22
 Nodes (9): flagit_pathology (Flag-It-adapted text-to-structured extraction + verification + HITL review), PathologySFT (parent repository), PathologySFT small-LM SFT/DPO study (Gemma-3-1B, Llama-3.2-1B, Qwen2.5-1.5B on MLX), Evaluator (strategy/backend-agnostic, consumes only InferenceResult + gold), Four swappable seams (Strategy, Verifier, Task, Model backend), InferenceResult contract (candidates, final_prediction, verifier_decisions, compute), Pathology-TTS (test-time scaling framework for pathology extraction), tts-finance (JustinaChano04; architectural reference) (+1 more)
 
 ### Community 192 - "llm repair"
-Cohesion: 0.24
-Nodes (6): _grade_from_quote(), grounded_field(), merge_repair(), _number_in(), _size_from_quote(), test_repair_keeps_a_quoted_size_and_rejects_a_guess()
+Cohesion: 0.16
+Nodes (8): _grade_from_quote(), grounded_field(), llm_only(), merge_repair(), _number_in(), quote_in_report(), _size_from_quote(), test_repair_keeps_a_quoted_size_and_rejects_a_guess()
+
+### Community 193 - "hallucination.py"
+Cohesion: 0.22
+Nodes (5): preference_factuality(), score_uncertainty_records(), classification_report(), test_preference_proxy_prefers_the_closer_fact_count(), test_uncertainty_false_assertion()
 
 ### Community 194 - "Config: default config (6)"
 Cohesion: 0.22
@@ -1190,9 +1211,9 @@ Nodes (7): data_type, description, missingness_allowed, normalization, priority_
 Cohesion: 0.33
 Nodes (7): flagit E0/E9 per-variable EM: PNI 0.942, tumor_grade 0.669, tumor_size 0.533, LVI 0.504, lymph_nodes_examined 0.252, n_stage 0.248, Dec 12 rule repair (extract.py): TCGA-242 macro status 0.589->0.632, value 0.503->0.545, TCGA-242 Pathology Benchmark (Zenodo, external evaluation only), Conditional TCGA-242 metrics (gold-known): histology 0.962, LVI 0.693, laterality 0.857, grade 0.223, stage 0.308, TCGA-242 overlap removal: 242 reports, 237 patients reserved, 220 hash matches, 22 barcode-only, Rule extractor vs TCGA-242 (n=239): macro status 0.632, value 0.545; grade 0.255/0.243, histology 0.962/0.289, Recomputed tcga242_conditional.json: laterality 0.327->0.857, LVI 0.197->0.693, nodes positive 0.159->0.374, tumor size value 0.061->0.235
 
-### Community 221 - "mac mlx ablation suite (2)"
-Cohesion: 0.29
-Nodes (4): find_latest_mlx_adapter(), resolve_sft_resume_state(), test_find_latest_mlx_adapter_picks_highest_step(), test_resolve_sft_resume_state_recovers_before_first_new_checkpoint()
+### Community 221 - "time_report"
+Cohesion: 0.25
+Nodes (4): greedy_flagged(), sample_k(), time_report(), timed()
 
 ### Community 222 - "Config: pathology default (2)"
 Cohesion: 0.29
@@ -1214,6 +1235,10 @@ Nodes (6): Baseline 5: LLM-only API evaluator (skipped; est. $0.000188/report gp
 Cohesion: 0.33
 Nodes (6): DataComp-LM (arXiv 2406.11794), DCLM-Style Data-Selection Ablation, Dedup & Decontamination Check (13-gram), lq50 (top 50% by label quality), random70 / lq70 / heuristic70 Proxies, training.run_data_ablation
 
+### Community 227 - "_first_match"
+Cohesion: 0.29
+Nodes (3): _first_match(), _negated_invasion_window(), _polarity()
+
 ### Community 229 - "Config: pathology default (3)"
 Cohesion: 0.33
 Nodes (6): fields, histology, allow_absent, category, scored_in_tcga242, value_type
@@ -1230,6 +1255,10 @@ Nodes (6): laterality, allow_absent, allowed_values, category, scored_in_tcga242
 Cohesion: 0.33
 Nodes (6): margins, allow_absent, category, present_canonical_value, scored_in_tcga242, value_type
 
+### Community 233 - "qa.py"
+Cohesion: 0.33
+Nodes (3): score_qa_records(), safe_div(), test_qa_unsupported_answer_is_counted()
+
 ### Community 235 - "Config: data (4)"
 Cohesion: 0.40
 Nodes (5): downloaded, role, url, optional_sources, mimic_iv_note
@@ -1245,10 +1274,6 @@ Nodes (5): task_proportions, extraction, qa, summarization, uncertainty
 ### Community 238 - "Config: common (17)"
 Cohesion: 0.40
 Nodes (4): description, schema_id, variables, version
-
-### Community 239 - "build dataset v3 (2)"
-Cohesion: 0.40
-Nodes (3): mask_payload(), quote_in_context(), _squash()
 
 ### Community 240 - "Config: pathology default (7)"
 Cohesion: 0.40
@@ -1298,9 +1323,9 @@ Nodes (4): dropout, rank, scale, lora_parameters
 Cohesion: 0.50
 Nodes (4): Act I: v1 + 3-SLM Mac Benchmark (Dec 6-17), Act II: v2 Stages 0-5 (Dec 16-19), DPO-512 Collapse (1,339/1,700 pairs dropped), PathologySFT Project
 
-### Community 252 - "extract v2"
+### Community 252 - "training/train_sft.py"
 Cohesion: 0.50
-Nodes (3): _canonical_section_name(), locate_sections(), test_lossless_sectionizer_covers_all_text()
+Nodes (4): training/fit_sequences.py, mlx_lm lora, Qwen2.5 1.5B LoRA (stopped; earlier NaN run), training/train_sft.py
 
 ### Community 253 - "colab train sft dpo (3)"
 Cohesion: 0.50
@@ -1315,42 +1340,42 @@ Cohesion: 0.67
 Nodes (3): e3_dpo_gemma3_ceoa (next planned DPO), Qwen2.5-1.5B Comparison (dry run, memory blocked), src/training/train_dpo.py (two-phase DPO)
 
 ## Ambiguous Edges - Review These
-- `Canonical value matcher value_match_v3: v3 vote5 0.33 -> 0.48, rules 0.48 -> 0.62 verified F1` → `e1_gemma3_ceoa (v2_final_final): ext F1 0.187, recall 0.113 (other metrics identical to all_final)`  [AMBIGUOUS]
-  results/v3/eval/v2_final_final/scorecard.md · relation: conceptually_related_to
-- `e1_gemma3_ceoa (final): ext F1 0.222, halluc 0.363, parse 0.899, QA false abstain 0.934, unc over-abstain 1.000` → `e1_gemma3_ceoa (v2_final_final): ext F1 0.187, recall 0.113 (other metrics identical to all_final)`  [AMBIGUOUS]
-  results/v3/eval/v2_final_final/scorecard.md · relation: conceptually_related_to
+- `S3 self_consistency k=3 (A: 0.495, NS; unsupported rate 0.505)` → `E9_hybrid_validated_abstain (EM 0.4636, ECE 0.3546, 35.54% routed to review)`  [AMBIGUOUS]
+  tts/EXPERIMENTS.md · relation: semantically_similar_to
 - `v3_seed42_greedy (dev): ext F1 0.403, halluc 0.097, QA 0.575, sum F1 0.548, unc 0.644` → `v3_seed42_full_base (dev n=120): verified F1 0.4025, raw F1 0.5384, hallucination 0.0974 -> 0.0437 after verification`  [AMBIGUOUS]
   results/v3/eval/v3_dev/scorecard.md · relation: conceptually_related_to
-- `Clinical Evidence Omission Auditor (CEOA)` → `Qwen SFT+DPO checkpoint excluded (summary-preference DPO collapsed fact coverage 0.686 -> 0.101)`  [AMBIGUOUS]
-  tts/docs/repo_inspection.md · relation: references
-- `E9_hybrid_validated_abstain (EM 0.4636, ECE 0.3546, 35.54% routed to review)` → `S3 self_consistency k=3 (A: 0.495, NS; unsupported rate 0.505)`  [AMBIGUOUS]
-  tts/EXPERIMENTS.md · relation: semantically_similar_to
 - `v3 models (greedy and vote5)` → `Uncertainty-label confusion matrices per system`  [AMBIGUOUS]
   results/v3/figures/uncertainty_confusion.png · relation: references
+- `Clinical Evidence Omission Auditor (CEOA)` → `Qwen SFT+DPO checkpoint excluded (summary-preference DPO collapsed fact coverage 0.686 -> 0.101)`  [AMBIGUOUS]
+  tts/docs/repo_inspection.md · relation: references
+- `e1_gemma3_ceoa (final): ext F1 0.222, halluc 0.363, parse 0.899, QA false abstain 0.934, unc over-abstain 1.000` → `e1_gemma3_ceoa (v2_final_final): ext F1 0.187, recall 0.113 (other metrics identical to all_final)`  [AMBIGUOUS]
+  results/v3/eval/v2_final_final/scorecard.md · relation: conceptually_related_to
+- `e1_gemma3_ceoa (v2_final_final): ext F1 0.187, recall 0.113 (other metrics identical to all_final)` → `Canonical value matcher value_match_v3: v3 vote5 0.33 -> 0.48, rules 0.48 -> 0.62 verified F1`  [AMBIGUOUS]
+  results/v3/eval/v2_final_final/scorecard.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **173 isolated node(s):** `clinical-evidence-omission-auditor`, `flagit-pathology`, `pathologysft`, `pathology-tts`, `PYTHONPATH` (+168 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3644 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **173 isolated node(s):** `PYTHONPATH`, `PYTHONPATH`, `clinical-evidence-omission-auditor`, `flagit-pathology`, `pathology-tts` (+168 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3693 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `training/train_sft.py` connect `Config: sft llama32 (2)` to `Metrics, DPO Loss & Inference`, `Config: sft gemma3 (2)`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
-- **What connects `clinical-evidence-omission-auditor`, `flagit-pathology`, `pathologysft` to the rest of the system?**
+- **Why does `iter_jsonl()` connect `LLM Tasks & TCGA-242 Benchmark IO` to `stage4_runner.py`, `Task Generators & Preference Pairs`, `resolve_path`, `re`, `Visualization & Architecture Plots`, `CLI, Parsing & DPO Trainer`, `Rule Extractor v1 & SFT Repair`, `argparse`, `HANCOCK External & Choice SFT`, `normalize_report_text`, `polarity tasks`, `mac mlx ablation suite`, `make data variants`, `score colab ablations`, `run_comparison`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
+- **What connects `PYTHONPATH`, `PYTHONPATH`, `clinical-evidence-omission-auditor` to the rest of the system?**
   _173 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Dataset Build & Run Scaffolding` be split into smaller, more focused modules?**
-  _Cohesion score 0.04046920821114369 - nodes in this community are weakly interconnected._
-- **Why does `src/cli.py (pipeline entry point)` connect `Doc: codebase` to `Config: data`, `Doc: how-it-works (2)`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Should `stage4_runner.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.12169312169312169 - nodes in this community are weakly interconnected._
+- **Why does `dpo` connect `Config: colab gpu train` to `Config: colab gpu train (2)`?**
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Should `Task Generators & Preference Pairs` be split into smaller, more focused modules?**
-  _Cohesion score 0.03518518518518519 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.026134055517941773 - nodes in this community are weakly interconnected._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
 
-- **What is the exact relationship between `Canonical value matcher value_match_v3: v3 vote5 0.33 -> 0.48, rules 0.48 -> 0.62 verified F1` and `e1_gemma3_ceoa (v2_final_final): ext F1 0.187, recall 0.113 (other metrics identical to all_final)`?**
-  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **What is the exact relationship between `e1_gemma3_ceoa (final): ext F1 0.222, halluc 0.363, parse 0.899, QA false abstain 0.934, unc over-abstain 1.000` and `e1_gemma3_ceoa (v2_final_final): ext F1 0.187, recall 0.113 (other metrics identical to all_final)`?**
+- **What is the exact relationship between `S3 self_consistency k=3 (A: 0.495, NS; unsupported rate 0.505)` and `E9_hybrid_validated_abstain (EM 0.4636, ECE 0.3546, 35.54% routed to review)`?**
+  _Edge tagged AMBIGUOUS (relation: semantically_similar_to) - confidence is low._
+- **What is the exact relationship between `v3_seed42_greedy (dev): ext F1 0.403, halluc 0.097, QA 0.575, sum F1 0.548, unc 0.644` and `v3_seed42_full_base (dev n=120): verified F1 0.4025, raw F1 0.5384, hallucination 0.0974 -> 0.0437 after verification`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._

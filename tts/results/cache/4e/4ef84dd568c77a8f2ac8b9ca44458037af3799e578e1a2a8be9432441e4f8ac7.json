@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_6.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"Adenocarcinoma\",\n  \"primary_site\": \"Stomach\",\n  \"histology\": \"Mucocellular adenocarcinoma\",\n  \"histologic_subtype\": \"Poorly differentiated and partially mucocellular\",\n  \"laterality\": \"Male\",\n  \"tumor_size\": \"Unknown\",\n  \"histologic_grade\": \"G3\",\n  \"lymphovascular_invasion\": \"Infiltration carcinomatosa capsulae lymphonodorum\",\n  \"perineural_invasion\": \"Infiltration carcinomatosa capsulae lymphonodorum\",\n  \"margins\": \"Incision lines free of neoplastic lesions\",\n  \"lymph_nodes_positive\": \"Yes\",\n  \"lymph_nodes_examined\": \"Yes\",\n  \"pathologic_stage\": \"pT2b, pN2\"\n}\n```",
+  "input_tokens": 564,
+  "output_tokens": 190,
+  "latency": 4.5562612079666,
+  "truncated": false
+}

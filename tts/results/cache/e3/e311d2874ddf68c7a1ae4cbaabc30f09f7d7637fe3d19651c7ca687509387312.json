@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_29.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n    \"cancer_type\": {\n        \"status\": \"present\",\n        \"value\": \"squamous cell carcinoma\",\n        \"evidence\": \"synoptic data and comment\"\n    },\n    \"primary_site\": {\n        \"status\": \"present\",\n        \"value\": \"distal esophagus\",\n        \"evidence\": \"synoptic data and comment\"\n    },\n    \"histology\": {\n        \"status\": \"present\",\n        \"value\": \"squamous cell carcinoma\",\n        \"evidence\": \"synoptic data and comment\"\n    },\n    \"histologic_subtype\": {\n        \"status\": \"present\",\n        \"value\": \"well to moderately differentiated\",\n        \"evidence\": \"synoptic data and comment\"\n    },\n    \"laterality\": {\n        \"status\": \"present\",\n        \"value\": \"right\",\n        \"evidence\": \"synoptic data and comment\"\n    },\n    \"tumor_size\": {\n        \"status\": \"present\",\n        \"value\": null,\n        \"unit\": \"cm\",\n        \"evidence\": \"synoptic data and comment\"\n    },\n    \"histologic_grade\": {\n        \"status\": \"present\",\n        \"value\": \"G2\",\n        \"evidence\": \"synoptic data and comment\"\n    },\n    \"lymphovascular_invasion\": {\n        \"status\": \"unknown\",\n        \"value\": null,\n        \"evidence\": null\n    },\n    \"perineural_invasion\": {\n        \"status\": \"unknown\",\n        \"value\": null,\n        \"evidence\": null\n    },\n    \"margins\": {\n        \"status\": \"present\",\n        \"value\": null,\n        \"evidence\": \"synoptic data and comment\"\n    },\n    \"lymph_nodes_positive\": {\n        \"status\": \"unknown\",\n        \"value\": null,\n        \"evidence\": null\n    },\n    \"lymph_nodes_examined\": {\n        \"status\": \"present\",\n        \"value\": 18,\n        \"evidence\": \"synoptic data and comment\"\n    },\n    \"pathologic_stage\": {\n        \"status\": \"present\",\n        \"value\": \"pT3 pN1b\",\n        \"evidence\": \"synoptic data and comment\"\n    }\n}\n```",
+  "input_tokens": 2192,
+  "output_tokens": 474,
+  "latency": 17.864433291950263,
+  "truncated": false
+}

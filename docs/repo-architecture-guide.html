@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathologySFT — Complete Repository Architecture, Training & Design Guide</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #162033;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --purple: #a78bfa;
+      --code-bg: #0b1220;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0c4a6e 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 1.5rem 2rem;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2.15rem;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+    header p.subtitle {
+      margin: 0;
+      color: #cbd5e1;
+      max-width: 820px;
+      font-size: 1.05rem;
+    }
+    nav.toc {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 0;
+    }
+    nav.toc .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+    }
+    nav.toc a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    nav.toc a:hover { color: var(--accent); }
+    main { padding: 2rem 0 4rem; }
+    section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 4rem;
+    }
+    h2 {
+      font-size: 1.55rem;
+      color: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.45rem;
+      margin-top: 0;
+    }
+    h3 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-top: 1.5rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .kpi .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .kpi .value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0.25rem 0;
+    }
+    .kpi .note { font-size: 0.82rem; color: var(--muted); }
+    .kpi.good .value { color: var(--green); }
+    .kpi.warn .value { color: var(--amber); }
+    .kpi.accent .value { color: var(--accent); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+    }
+    .card h4 {
+      margin: 0 0 0.45rem;
+      font-size: 1.02rem;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .card p { margin: 0.35rem 0; font-size: 0.92rem; color: #cbd5e1; }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge.active { background: rgba(52, 211, 153, 0.16); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .badge.archived { background: rgba(248, 113, 113, 0.16); color: var(--red); border: 1px solid rgba(248, 113, 113, 0.35); }
+    .badge.companion { background: rgba(167, 139, 250, 0.16); color: var(--purple); border: 1px solid rgba(167, 139, 250, 0.35); }
+    .badge.warn { background: rgba(251, 191, 36, 0.16); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+
+    .diagram-box {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.2rem 0;
+      overflow-x: auto;
+    }
+    .diagram-caption {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.6rem;
+      text-align: center;
+    }
+    .mermaid {
+      display: flex;
+      justify-content: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.4rem;
+      font-size: 0.9rem;
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: var(--surface-2);
+      color: #f8fafc;
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight td { background: rgba(56, 189, 248, 0.09); font-weight: 600; }
+    tr.bad td { background: rgba(248, 113, 113, 0.08); }
+
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--surface);
+      padding: 1rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.2rem 0;
+      font-size: 0.94rem;
+    }
+    .callout.danger { border-left-color: var(--red); }
+    .callout.success { border-left-color: var(--green); }
+    .callout.warning { border-left-color: var(--amber); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--code-bg);
+      padding: 0.14rem 0.36rem;
+      border-radius: 4px;
+      color: #7dd3fc;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    pre code { background: none; padding: 0; color: #e2e8f0; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>PathologySFT: Complete Repository, Training &amp; Design Guide</h1>
+    <p class="subtitle">
+      An evidence-grounded Small Language Model (SLM) pipeline that converts unstructured surgical pathology reports
+      into structured, verified JSON on a local <strong>Apple Mac M1 (16 GB unified memory)</strong> using MLX/MLX-LM —
+      with strict patient-level leakage controls, canonical evaluation, automated error analysis, and cross-dataset external validation on <strong>TCGA-242</strong> and <strong>HANCOCK</strong>.
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi good">
+        <div class="label">v3 Parse Validity</div>
+        <div class="value">100.0%</div>
+        <div class="note">Across all 3 seeds (up from 0–2% in v2)</div>
+      </div>
+      <div class="kpi accent">
+        <div class="label">TCGA-242 Final Ext F1</div>
+        <div class="value">0.487 / 0.643</div>
+        <div class="note">v3 SLM (vote5) vs Rules v2 (in-domain)</div>
+      </div>
+      <div class="kpi good">
+        <div class="label">HANCOCK External Grade</div>
+        <div class="value">1.000 vs 0.013</div>
+        <div class="note">gemma_choice SLM vs v1 TCGA regex (n=79)</div>
+      </div>
+      <div class="kpi good">
+        <div class="label">Patient-Level Leakage</div>
+        <div class="value">0 / 9,504</div>
+        <div class="note">Verified across all splits &amp; TCGA-242</div>
+      </div>
+      <div class="kpi warn">
+        <div class="label">DPO Status</div>
+        <div class="value">Archived</div>
+        <div class="note">Collapsed Gemma &amp; Qwen despite 98.5% train acc</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="container">
+    <a href="#pipeline">1. End-to-End Pipeline</a>
+    <a href="#repo-map">2. Repository Architecture</a>
+    <a href="#training">3. How Training Was Done</a>
+    <a href="#design">4. Design Considerations</a>
+    <a href="#hancock">5. Cross-Dataset (HANCOCK vs TCGA)</a>
+    <a href="#results">6. Complete Results</a>
+    <a href="#errors">7. Error Analysis</a>
+    <a href="#quickstart">8. Quickstart</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- SECTION 1 -->
+  <section id="pipeline">
+    <h2>1. End-to-End PathologySFT v3 Pipeline</h2>
+    <p>
+      Every task in the active <strong>v3</strong> workflow — structured extraction, evidence-grounded QA, clinical summarization,
+      and documentation-state uncertainty — shares one deterministic, train/eval-aligned pipeline. The same
+      <code>CueTrim</code> context builder runs at both training and evaluation time, eliminating the distribution mismatch that hurt v2.
+    </p>
+    <div class="diagram-box">
+      <div class="mermaid">
+flowchart TD
+    A["Raw Corpora&lt;br/&gt;TCGA-Reports (9,523) | TCGA-242 Gold (242) | HANCOCK (742)"] --> B["parse_reports.py&lt;br/&gt;NFKC + dedup -&gt; manifest.jsonl (9,504 unique patients)"]
+    B --> C["overlap.py &amp; split_reports.py&lt;br/&gt;Exclude 237 TCGA-242 patients + hold out THCA (486)&lt;br/&gt;Train (6,132) | Val (1,303) | Internal Test (1,346)"]
+    C --> D["extract_v2.py (Section-Aware Rules)&lt;br/&gt;Authority hierarchy + exact char-offset EvidenceRecords"]
+    D --> E["CueTrim (src/retrieval/cue_trim.py)&lt;br/&gt;Keep verbatim evidence sentences (&lt;=2,200 chars), fold boilerplate"]
+    E --> F["build_dataset_v3.py&lt;br/&gt;Compact line targets (~144 tok + END)&lt;br/&gt;100% quote masking + balanced states (3,947 train / 399 valid)"]
+    F --> G["train_sft.py (MLX-LM 4-bit LoRA)&lt;br/&gt;Gemma-3-1B, rank 8, 8 layers, bs=1, ga=4, cosine 2e-5, 1 epoch"]
+    G --> H["v3 Adapters&lt;br/&gt;adapters/v3/multitask_seed{42, 137, 2026}"]
+    H --> I["Inference &amp; Verifier-Weighted Voting&lt;br/&gt;Greedy (7.5s/rpt) or Vote5 + Rules (25.7s/rpt)"]
+    I --> J["Deterministic Verifier (src/verification/verifier.py)&lt;br/&gt;Exact substring + polarity + unit + anatomy check"]
+    J --> K["Comprehensive Eval &amp; Error Analysis&lt;br/&gt;Canonical match, cm/mm norm, Macro-F1, Bal Acc, Bootstrap 95% CIs"]
+    A --> L["Locked External Benchmarks&lt;br/&gt;TCGA-242 dev (120) / final (119) + HANCOCK (742)"]
+    L --> K
+      </div>
+      <div class="diagram-caption">Figure 1 — End-to-end data flow from raw clinical corpora to verified JSON output and statistical evaluation.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="repo-map">
+    <h2>2. Restructured Repository Architecture</h2>
+    <p>
+      After auditing all 3 generations (v1, v2, v3) and four companion subprojects, the repository was consolidated into one clear
+      primary workflow while preserving all historical checkpoints (<code>adapters/</code>, 2.7 GB) and datasets (<code>data/</code>, 5.9 GB)
+      in place without duplication or broken imports.
+    </p>
+
+    <div class="diagram-box">
+      <div class="mermaid">
+flowchart LR
+    ROOT["PathologySFT/"] --> CFG["configs/&lt;br/&gt;pipeline.yaml&lt;br/&gt;models/ | training/ | evaluation/ | data/ | v3/"]
+    ROOT --> SCR["scripts/&lt;br/&gt;run_pipeline.py&lt;br/&gt;prepare_data.py | train.py | evaluate.py"]
+    ROOT --> SRC["src/ (Core Package)&lt;br/&gt;data/ | preprocessing/ | models/ | training/&lt;br/&gt;inference/ | extraction/ | validation/ | evaluation/"]
+    ROOT --> EVL["evaluation/ &amp; results/&lt;br/&gt;internal_validation/ | held_out_testing/&lt;br/&gt;error_analysis/ | reports/ | comparisons/"]
+    ROOT --> CMP["Companion Subprojects (Root)&lt;br/&gt;tts/ (Active TTS)&lt;br/&gt;flagit_pathology/ (TF-IDF Baseline)&lt;br/&gt;clinical-evidence-omission-auditor/ (Eval Only)"]
+    ROOT --> ARC["experiments/archived/&lt;br/&gt;dpo/ (WHY_NOT_USED.md)&lt;br/&gt;unsuccessful_training/ (v2 regressions)&lt;br/&gt;deprecated_methods/ (harness2, BM25)"]
+      </div>
+      <div class="diagram-caption">Figure 2 — High-level module organization separating the active v3 pipeline, evaluation outputs, companion baselines, and archived methods.</div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4><code>scripts/</code> &amp; <code>configs/</code> <span class="badge active">Active</span></h4>
+        <p>Single entry point <code>scripts/run_pipeline.py --config configs/pipeline.yaml</code> plus standalone stage runners (<code>prepare_data.py</code>, <code>train.py</code>, <code>evaluate.py</code>) and role-grouped YAML configs.</p>
+      </div>
+      <div class="card">
+        <h4><code>src/</code> Core Package <span class="badge active">Active</span></h4>
+        <p>Contains v2/v3 rule extractors, <code>CueTrim</code>, compact target parser, deterministic verifier, Apple M1 MLX LoRA SFT wrapper, comprehensive per-category evaluator, automated error analyzer, and clean facades (<code>preprocessing/</code>, <code>models/</code>, <code>validation/</code>, <code>extraction/</code>, <code>inference/</code>).</p>
+      </div>
+      <div class="card">
+        <h4><code>evaluation/</code> &amp; <code>results/comparisons/</code> <span class="badge active">Active</span></h4>
+        <p>Stores separated <code>internal_validation/</code> (TCGA-242 dev), <code>held_out_testing/</code> (TCGA-242 final), <code>error_analysis/</code> (categorized error logs), <code>reports/</code> (leakage &amp; data audit), and <code>unified_model_comparison.md</code> (including HANCOCK).</p>
+      </div>
+      <div class="card">
+        <h4><code>tts/</code> (Test-Time Scaling) <span class="badge companion">Active Companion</span></h4>
+        <p>Proved evidence-weighted self-consistency (<code>S4</code>/<code>S8</code>) lifts pretrained <code>Qwen2.5-1.5B</code> canonical accuracy from <code>0.475 → 0.600</code> (<code>p &lt; 0.0001</code>) on <code>TCGA-242 dev_pilot</code> while cutting unsupported extractions <code>0.447 → 0.034</code>.</p>
+      </div>
+      <div class="card">
+        <h4><code>flagit_pathology/</code> <span class="badge companion">Baseline Ref</span></h4>
+        <p>Fast CPU non-LLM baselines (<code>TF-IDF + LogReg</code>: <code>0.588</code> EM, best calibration <code>ECE 0.127</code>) and hybrid human-review queue benchmark.</p>
+      </div>
+      <div class="card">
+        <h4><code>experiments/archived/</code> <span class="badge archived">Archived</span></h4>
+        <p>Quarantines <strong>DPO</strong> (<code>dpo/</code>), v2 undertrained/verbose-JSON/CEOA-filter runs (<code>unsuccessful_training/</code>), and <code>harness2_pathology/</code> + BM25 (<code>deprecated_methods/</code>) with full <code>WHY_NOT_USED.md</code> post-mortems.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="training">
+    <h2>3. How Training Was Done (and Why DPO Was Archived)</h2>
+    <p>
+      Training was engineered specifically to fit inside an <strong>Apple M1 with 16 GB unified memory</strong> using
+      <code>mlx==0.32.5</code> and <code>mlx-lm==0.32.2</code>. Every hyperparameter choice was driven by controlled ablations
+      across three generations (v1 → v2 → v3).
+    </p>
+
+    <div class="diagram-box">
+      <div class="mermaid">
+flowchart TD
+    subgraph SFT["Active v3 LoRA SFT (Apple M1 16 GB — ~5-7 GB Peak)"]
+      S1["4-bit Frozen Base&lt;br/&gt;gemma-3-1b-it-qat-4bit (~0.9 GB)"] --> S2["LoRA Adapters (Last 8 Layers)&lt;br/&gt;rank=8, scale=20, dropout=0.05 (~0.1% params)"]
+      S2 --> S3["Prompt + Completion JSONL&lt;br/&gt;CueTrim (&lt;=2,200 chars) + Compact Target (~144 tok)&lt;br/&gt;mask_prompt=true (loss on answer tokens only)"]
+      S3 --> S4["AdamW + Cosine Decay&lt;br/&gt;bs=1, grad_accum=4 (eff bs=4), seq=1024&lt;br/&gt;LR 2e-5 -&gt; 2e-6, 3,947 iters (1 full epoch)"]
+      S4 --> S5["Auto-Resume Checkpoints&lt;br/&gt;save_every=250, clear_cache=1GB, 3 seeds (42/137/2026)"]
+    end
+    subgraph DPO["Archived DPO Path (Removed — Regressed Downstream)"]
+      D1["SFT Adapter + Synthetic Negatives&lt;br/&gt;1,700 pairs -&gt; max_seq=512 drops 80% (~336-361 kept)"] --> D2["Cached-Reference Bradley-Terry Loss&lt;br/&gt;beta=0.1, LR=1e-5, peak 8.5-9.1 GB"]
+      D2 --> D3["Train Pref Acc: 98.3%-98.5% (loss 0.002)&lt;br/&gt;Eval Collapse: Gemma 0.630-&gt;0.477, Qwen 0.686-&gt;0.101"]
+    end
+      </div>
+      <div class="diagram-caption">Figure 3 — Comparison of the active v3 MLX LoRA SFT training loop vs. the archived DPO pipeline.</div>
+    </div>
+
+    <h3>Step-by-Step Training Recipe (v3)</h3>
+    <ol>
+      <li><strong>Silver Target Generation (<code>extract_v2.py</code>):</strong> Runs lossless section-aware extraction on the <code>6,132</code> patient-safe training reports, attaching exact character-offset <code>EvidenceRecord</code> spans. Never infers numeric grades from descriptive words or stage groups from separate T/N codes.</li>
+      <li><strong>Verbatim Context Compression (<code>CueTrim</code>):</strong> Scores whole sentences by field cues, negation cues, measurements, and clinical section authority (<code>addendum &gt; final_diagnosis &gt; microscopic &gt; gross &gt; history</code>). Retains <strong>83%</strong> of evidence sentences while folding <strong>65%</strong> of boilerplate as <code>[...]</code> — never paraphrasing.</li>
+      <li><strong>Quote Masking (Zero Ungrounded Targets):</strong> If <code>CueTrim</code> drops the sentence containing a silver field's evidence span, that field is masked to <code>unknown</code> in the training target. Audited result: <strong>6,165 / 6,165 (100.0%)</strong> training quotes are exact substrings of their input prompt.</li>
+      <li><strong>Compact Line Targets (<code>compact_targets.py</code>):</strong> Replaces v2's ~460-token nested JSON (which caused endless key-repetition loops in 1B models) with ~144-token flat lines (<code>field: status=value | "verbatim quote"</code> ending in <code>END</code>), parsed deterministically into schema-valid JSON.</li>
+      <li><strong>Balanced Documentation States:</strong> Explicitly balances QA and uncertainty training rows (<code>40%</code> explicit, <code>25%</code> absent, <code>30%</code> not_mentioned, <code>5%</code> conflicting) and drops noisy <code>not_mentioned</code> rows where field cues appear in context — curing v1's <code>100%</code> over-abstention mode collapse.</li>
+      <li><strong>Matched 1-Epoch Multi-Seed LoRA SFT:</strong> Trains <code>3,947</code> iterations (<code>987</code> optimizer updates at effective batch 4) across 3 independent seeds (<code>42</code>, <code>137</code>, <code>2026</code>) with <code>mask_prompt: true</code>, <code>grad_checkpoint: true</code>, and cosine LR decay.</li>
+    </ol>
+
+    <div class="callout danger">
+      <strong>Why Training Loss Is Not Enough (The DPO Lesson):</strong> In <code>results/mac_ablation_suite/</code>, both Gemma-3-1B and Qwen2.5-1.5B DPO runs achieved <strong>98.3%–98.5%</strong> training preference accuracy and near-zero loss (<code>0.002–0.012</code>). Yet on held-out internal test evaluation (<code>n=250</code>), Gemma silver fact coverage plunged <code>0.630 → 0.477</code>, Qwen collapsed <code>0.686 → 0.101</code>, and <em>unsupported numbers got worse</em> on both models. Cause: 512-token memory truncation discarded ~80% of pairs and synthetic negative edits created trivial surface shortcuts.
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="design">
+    <h2>4. Critical Engineering &amp; Clinical Design Considerations</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h4>1. Missing ≠ Negative (Clinical Safety)</h4>
+        <p>Every field strictly separates <code>present</code>, <code>absent</code> (explicitly negative/uninvolved), <code>unknown</code> (not reported), <code>indeterminate</code> (conflicting), and <code>not_applicable</code>. Silence in a pathology report is <strong>never</strong> coded as a negative clinical finding.</p>
+      </div>
+      <div class="card">
+        <h4>2. Zero Patient-Level &amp; Hash Leakage</h4>
+        <p>All <code>237</code> patients overlapping <code>TCGA-242</code> (<code>220</code> exact hash + <code>22</code> patient-ID-only OCR variants) are quarantined in <code>external_reserved</code> before splitting. <code>THCA</code> (<code>486</code> reports) is held out for cross-cancer testing. Verified by automated leakage audit: <code>0</code> overlapping patients across all splits.</p>
+      </div>
+      <div class="card">
+        <h4>3. Apple M1 (16 GB) Memory Engineering</h4>
+        <p>Enforced in <code>train_sft.py</code>: 4-bit quantized bases only, LoRA only (full fine-tuning refused), <code>batch_size=1</code> with <code>grad_accum=4</code>, <code>grad_checkpoint=true</code>, <code>clear_cache_threshold=1GB</code>, one MLX subprocess per job, and CPU-safe seeding (<code>utils/seed.py</code> never eagerly imports Metal).</p>
+      </div>
+      <div class="card">
+        <h4>4. Train / Eval Distribution Symmetry</h4>
+        <p>v2's BM25 retriever fed <code>...</code>-joined chunks in 63% of training prompts but 0% of eval prompts. v3 enforces a single shared <code>prompts_v3.build_context()</code> function across training, validation, and testing.</p>
+      </div>
+      <div class="card">
+        <h4>5. Non-Gameable Canonical Evaluation</h4>
+        <p>Evaluators report <strong>Balanced Accuracy</strong>, <strong>Macro-F1</strong>, and <strong>Verified Extraction F1</strong> (an always-abstain model can no longer win), normalize clinical equivalents (<code>2.4 cm == 24 mm</code>, <code>invasive ductal == invasive NST</code>, <code>moderately differentiated == grade 2</code>), and compute 95% CIs via <strong>patient-cluster bootstrap</strong>.</p>
+      </div>
+      <div class="card">
+        <h4>6. Cross-Dataset Generalization</h4>
+        <p>In-domain regex (<code>rules_v2</code>) is strong on TCGA templates (<code>0.643</code> F1) but brittle across hospital formats (v1 regex fell to <code>0.013</code> on HANCOCK). Production systems require verified SLMs or hybrid SLM + rules routing rather than regex alone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="hancock">
+    <h2>5. Cross-Dataset Generalization: Why Rules Alone Fail (HANCOCK vs. TCGA-242)</h2>
+    <p>
+      A central question in clinical NLP is: <em>"If <code>rules_v2_tool</code> scores 0.643 verified F1 on TCGA-242, why use an SLM at all?"</em>
+      The external <strong>HANCOCK</strong> surgical-note test set (Dörrich et al., <em>Nature Communications</em> 2025; <code>n = 742</code> German hospital head-and-neck notes translated to English; <code>79</code> notes explicitly stating histologic grade, <code>525</code> omitting grade) answers this decisively.
+    </p>
+
+    <div class="diagram-box">
+      <div class="mermaid">
+flowchart TD
+    IN["Unseen Pathology / Surgical Note"] --> CHK{"Matches Known&lt;br/&gt;Hospital Template?"}
+    CHK -- "Yes (e.g. TCGA-242 in-domain)" --> R["Rules v2 + Deterministic Verifier&lt;br/&gt;0.643 Verified F1 (&lt;10 ms/rpt)&lt;br/&gt;Strong on numeric counts &amp; staging"]
+    CHK -- "No (e.g. HANCOCK unseen hospital syntax:&lt;br/&gt;cT3 cN2c G3, G2-differentiated)" --> FAIL["v1 TCGA Regex Collapses&lt;br/&gt;0.013 accuracy (1 / 79)"]
+    CHK -- "Semantic / Novel Phrasing / QA / Uncertainty" --> SLM["SLM + Verifier-Weighted Voting / Candidate Grounding&lt;br/&gt;HANCOCK gemma_choice: 1.000 (79/79), 0.952 abstain&lt;br/&gt;HANCOCK gemma_base: 0.759 zero-shot&lt;br/&gt;TCGA-242 v3 SLM: 0.487 Ext F1, 0.612 QA, 0.604 Unc"]
+    R --> MERGE["Verified Structured JSON Output&lt;br/&gt;(Exact Quotes + Explicit Missingness)"]
+    SLM --> MERGE
+      </div>
+      <div class="diagram-caption">Figure 4 — Why regex degrades across unseen institutions and how verified SLMs + rules form a complementary hybrid pipeline.</div>
+    </div>
+
+    <h3>External Test Set Results: HANCOCK Surgical Notes (<code>n = 742</code>)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>System</th>
+          <th class="num">Acc When Note States Grade (n=79)</th>
+          <th class="num">Abstain When Note Omits Grade (n=525)</th>
+          <th class="num">Table-Known Recovery (n=604)</th>
+          <th>Cross-Dataset Diagnosis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="bad">
+          <td><code>rules</code> (TCGA v1 regex)</td>
+          <td class="num"><strong>0.013</strong> (1/79)</td>
+          <td class="num">1.000</td>
+          <td class="num">0.002</td>
+          <td>Collapsed on unseen hospital syntax (<code>G2</code>, <code>cT3 cN2c G3</code>, <code>G3-differentiated</code>)</td>
+        </tr>
+        <tr>
+          <td><code>rules_v2</code> (upgraded regex)</td>
+          <td class="num">0.823</td>
+          <td class="num">0.918</td>
+          <td class="num">0.108</td>
+          <td>Recovered after manual rule rewrites, still misses 17.7% &amp; over-fires on 8.2% silent notes</td>
+        </tr>
+        <tr>
+          <td><code>gemma_base</code> (Gemma-3-1B zero-shot)</td>
+          <td class="num">0.759</td>
+          <td class="num">0.960</td>
+          <td class="num">0.099</td>
+          <td>Generalizes out-of-the-box without hospital-specific regex engineering</td>
+        </tr>
+        <tr class="bad">
+          <td><code>gemma_sft</code> (v1 multitask SFT)</td>
+          <td class="num">0.101</td>
+          <td class="num">0.996</td>
+          <td class="num">0.013</td>
+          <td>Warning: narrow multitask SFT overfit to TCGA prompt templates and over-abstained</td>
+        </tr>
+        <tr class="highlight">
+          <td><code>gemma_choice</code> (Line-choice SFT)</td>
+          <td class="num"><strong>1.000</strong> (79/79)</td>
+          <td class="num"><strong>0.952</strong></td>
+          <td class="num"><strong>0.131</strong></td>
+          <td>Perfect recovery on all grade-bearing notes + strong abstention on silent notes</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout success">
+      <strong>Key Insight:</strong> Neither regex alone nor narrow template-overfit SFT alone is sufficient across hospitals.
+      <code>rules</code> v1 collapsed to <code>0.013</code> on HANCOCK, and v1 multitask <code>gemma_sft</code> collapsed to <code>0.101</code> due to prompt-template overfitting.
+      By contrast, candidate-grounded <code>gemma_choice</code> achieved <strong>1.000</strong> (with <code>0.952</code> abstention) and even zero-shot <code>gemma_base</code> reached <strong>0.759</strong> (<code>0.960</code> abstention).
+    </div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section id="results">
+    <h2>6. Complete Benchmark Results Across All Suites</h2>
+
+    <h3>6.1 Locked External Benchmark — <code>TCGA-242 final</code> (Expert Gold, <code>n = 119</code>)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>System</th>
+          <th class="num">Status Macro-F1</th>
+          <th class="num">Balanced Acc</th>
+          <th class="num">Verified Ext F1 (95% CI)</th>
+          <th class="num">Ev. Grounding</th>
+          <th class="num">Parse Valid</th>
+          <th class="num">QA Bal. Acc</th>
+          <th class="num">Unc Macro-F1</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>gemma_base</code> (Gemma-3-1B 4-bit)</td>
+          <td class="num">0.195</td>
+          <td class="num">0.333</td>
+          <td class="num">0.000 [0.000, 0.000]</td>
+          <td class="num">0.000</td>
+          <td class="num">0.496</td>
+          <td class="num">0.275</td>
+          <td class="num">0.186</td>
+        </tr>
+        <tr>
+          <td><code>e1_gemma3_ceoa</code> (v1 LoRA SFT)</td>
+          <td class="num">0.474</td>
+          <td class="num">0.476</td>
+          <td class="num">0.227 [0.182, 0.270]</td>
+          <td class="num">0.475</td>
+          <td class="num">0.899</td>
+          <td class="num">0.508</td>
+          <td class="num">0.224</td>
+        </tr>
+        <tr class="bad">
+          <td><code>v2_multitask_seed42</code> (v2, 240 iters)</td>
+          <td class="num">0.197</td>
+          <td class="num">0.334</td>
+          <td class="num">0.000 [0.000, 0.000]</td>
+          <td class="num">0.000</td>
+          <td class="num">0.017</td>
+          <td class="num">0.507</td>
+          <td class="num">0.351</td>
+        </tr>
+        <tr>
+          <td><code>v3_seed42_greedy</code> (v3 LoRA SFT)</td>
+          <td class="num">0.633</td>
+          <td class="num">0.610</td>
+          <td class="num">0.389 [0.346, 0.430]</td>
+          <td class="num">0.643</td>
+          <td class="num">1.000</td>
+          <td class="num">0.539</td>
+          <td class="num">0.598</td>
+        </tr>
+        <tr>
+          <td><code>v3_seed137_greedy</code> (v3 LoRA SFT)</td>
+          <td class="num">0.672</td>
+          <td class="num">0.646</td>
+          <td class="num">0.426 [0.382, 0.473]</td>
+          <td class="num">0.598</td>
+          <td class="num">1.000</td>
+          <td class="num">0.600</td>
+          <td class="num">0.576</td>
+        </tr>
+        <tr>
+          <td><code>v3_seed2026_greedy</code> (v3 LoRA SFT)</td>
+          <td class="num">0.655</td>
+          <td class="num">0.631</td>
+          <td class="num">0.419 [0.377, 0.462]</td>
+          <td class="num">0.660</td>
+          <td class="num">1.000</td>
+          <td class="num"><strong>0.612</strong></td>
+          <td class="num">0.601</td>
+        </tr>
+        <tr class="highlight">
+          <td><code>v3_seed42_vote5</code> (+ Verifier Vote5 + Rules)</td>
+          <td class="num">0.574</td>
+          <td class="num">0.561</td>
+          <td class="num"><strong>0.487</strong> [0.442, 0.531]</td>
+          <td class="num"><strong>0.935</strong></td>
+          <td class="num"><strong>1.000</strong></td>
+          <td class="num">0.567</td>
+          <td class="num"><strong>0.604</strong></td>
+        </tr>
+        <tr class="highlight">
+          <td><code>rules_v2_tool</code> (In-domain CPU Rules)</td>
+          <td class="num"><strong>0.724</strong></td>
+          <td class="num"><strong>0.698</strong></td>
+          <td class="num"><strong>0.643</strong> [0.604, 0.684]</td>
+          <td class="num"><strong>0.964</strong></td>
+          <td class="num"><strong>1.000</strong></td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>6.2 3-SLM Mac M1 Suite: Base vs. LoRA SFT vs. Archived DPO (Internal Test, <code>n = 250</code>, Silver Labels)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Model &amp; Regime</th>
+          <th class="num">Silver Fact Cov</th>
+          <th class="num">ROUGE-L</th>
+          <th class="num">Clinical Fact Cov</th>
+          <th class="num">Omission Rate ↓</th>
+          <th class="num">Unsupported # Rate ↓</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>gemma3_1b_base</code></td><td class="num">0.485</td><td class="num">0.098</td><td class="num">0.661</td><td class="num">0.339</td><td class="num">0.004</td><td>Baseline</td></tr>
+        <tr><td><code>gemma3_1b_sft</code></td><td class="num">0.630</td><td class="num">0.651</td><td class="num">0.683</td><td class="num">0.317</td><td class="num">0.078</td><td>Improved</td></tr>
+        <tr class="bad"><td><code>gemma3_1b_sft_dpo</code></td><td class="num">0.477</td><td class="num">0.437</td><td class="num">0.443</td><td class="num">0.557</td><td class="num">0.093</td><td>Archived (Regressed)</td></tr>
+        <tr><td><code>llama32_1b_base</code></td><td class="num">0.492</td><td class="num">0.114</td><td class="num">0.670</td><td class="num">0.330</td><td class="num">0.033</td><td>Baseline</td></tr>
+        <tr class="highlight"><td><code>llama32_1b_sft</code></td><td class="num"><strong>0.705</strong></td><td class="num">0.637</td><td class="num">0.759</td><td class="num">0.241</td><td class="num">0.066</td><td>Best Silver Cov</td></tr>
+        <tr><td><code>qwen25_15b_base</code></td><td class="num">0.503</td><td class="num">0.111</td><td class="num">0.644</td><td class="num">0.356</td><td class="num">0.001</td><td>Baseline</td></tr>
+        <tr class="highlight"><td><code>qwen25_15b_sft</code></td><td class="num">0.686</td><td class="num"><strong>0.666</strong></td><td class="num"><strong>0.771</strong></td><td class="num"><strong>0.229</strong></td><td class="num">0.065</td><td>Best ROUGE-L / Clin Cov</td></tr>
+        <tr class="bad"><td><code>qwen25_15b_sft_dpo</code></td><td class="num">0.101</td><td class="num">0.167</td><td class="num">0.156</td><td class="num">0.844</td><td class="num">0.093</td><td>Archived (Collapsed)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>6.3 Test-Time Scaling (<code>tts/</code>) on <code>Qwen2.5-1.5B</code> (<code>TCGA-242 dev_pilot</code>, <code>n = 20</code>)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Model &amp; Strategy</th>
+          <th class="num">Canonical Acc</th>
+          <th class="num">Exact Quote</th>
+          <th class="num">Unsupported Rate ↓</th>
+          <th class="num">Schema Valid</th>
+          <th class="num">Calls/Report</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Pretrained Qwen2.5-1.5B (Greedy, <code>v1</code>)</td><td class="num">0.475</td><td class="num">0.711</td><td class="num">0.447</td><td class="num">0.550</td><td class="num">1.0</td></tr>
+        <tr><td>Pretrained Qwen2.5-1.5B (Evidence-Weighted SC, <code>S4</code>)</td><td class="num">0.595</td><td class="num">0.911</td><td class="num">0.053</td><td class="num">1.000</td><td class="num">3.0</td></tr>
+        <tr class="highlight"><td>Pretrained Qwen2.5-1.5B (Adaptive Budget, <code>S8</code>)</td><td class="num"><strong>0.600</strong></td><td class="num"><strong>0.932</strong></td><td class="num"><strong>0.034</strong></td><td class="num"><strong>1.000</strong></td><td class="num">4.0</td></tr>
+        <tr><td>PathologySFT Qwen2.5-1.5B (Greedy, <code>v1_sft_native</code>)</td><td class="num">0.485</td><td class="num">0.576</td><td class="num">0.438</td><td class="num">0.450</td><td class="num">1.0</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECTION 7 -->
+  <section id="errors">
+    <h2>7. Automated Error Analysis (<code>v3_seed42_vote5</code>, <code>TCGA-242 final</code>)</h2>
+    <p>
+      Generated automatically by <code>src/evaluation/error_analysis.py</code> into <code>evaluation/error_analysis/</code>.
+      Across <code>119</code> reports × <code>10</code> gold-mapped categories, <code>v3_seed42_vote5</code> made <code>495</code> field-level discrepancies:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Error Type</th>
+          <th class="num">Count</th>
+          <th class="num">Share</th>
+          <th>Primary Affected Categories &amp; Actionable Fix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td><code>missing_value_error</code> (false abstention)</td>
+          <td class="num">417</td>
+          <td class="num">84.2%</td>
+          <td><code>lymph_nodes_examined</code> (92), <code>lymph_nodes_positive</code> (90), <code>margins</code> (73). Fix: per-field calibrated routing (prevent 6:1 SLM outvoting of rules on node counts) + span-copy SFT.</td>
+        </tr>
+        <tr>
+          <td><code>hallucinated_information</code></td>
+          <td class="num">28</td>
+          <td class="num">5.7%</td>
+          <td><code>laterality</code> (10), <code>tumor_size</code> (9). Fix: verifier + negative/unknown supervision.</td>
+        </tr>
+        <tr>
+          <td><code>histological_confusion</code></td>
+          <td class="num">25</td>
+          <td class="num">5.1%</td>
+          <td><code>histology</code> (25). Fix: WHO synonym standardization &amp; rare-subtype examples.</td>
+        </tr>
+        <tr>
+          <td><code>evidence_attribution_error</code></td>
+          <td class="num">18</td>
+          <td class="num">3.6%</td>
+          <td><code>histologic_grade</code> (18) — right value, paraphrased quote. Fix: verbatim span-copy training.</td>
+        </tr>
+        <tr>
+          <td><code>incorrect_categorical</code> / <code>numerical</code> / <code>negation</code></td>
+          <td class="num">7</td>
+          <td class="num">1.4%</td>
+          <td>Very low rate (only 1 negation error and 2 numerical errors across 1,190 cells).</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECTION 8 -->
+  <section id="quickstart">
+    <h2>8. Quickstart &amp; Verification Commands</h2>
+    <pre><code># 1. Activate environment &amp; run all 87 CPU-safe unit tests
+source .venv/bin/activate
+.venv/bin/python -m pytest -q
+
+# 2. Run the single unified pipeline entry point (data/leakage audit + train dry-run + dev eval)
+.venv/bin/python scripts/run_pipeline.py --config configs/pipeline.yaml
+
+# 3. Run individual stages
+.venv/bin/python scripts/prepare_data.py --audit-only
+.venv/bin/python scripts/train.py --config configs/v3/sft_v3_multitask_seed42.yaml --execute
+.venv/bin/python scripts/evaluate.py --split dev
+.venv/bin/python scripts/evaluate.py --split final --error-system v3_seed42_vote5</code></pre>
+  </section>
+
+</main>
+
+<footer>
+  PathologySFT · Apple Mac M1 (16 GB Unified Memory) · MLX 0.32.5 / MLX-LM 0.32.2 · Updated 2026-12-22
+</footer>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "dark",
+    securityLevel: "loose",
+    flowchart: { useMaxWidth: true, htmlLabels: true, curve: "basis" }
+  });
+</script>
+</body>
+</html>

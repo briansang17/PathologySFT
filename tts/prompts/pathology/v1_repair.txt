@@ -1,0 +1,20 @@
+You are repairing a structured pathology extraction JSON object using ONLY facts explicitly documented in the pathology report below.
+
+Validation issues detected in the previous extraction attempt:
+{validation_feedback}
+
+Repair rules:
+1. Return ONLY a single valid JSON object with all 13 keys (`cancer_type`, `primary_site`, `histology`, `histologic_subtype`, `laterality`, `tumor_size`, `histologic_grade`, `lymphovascular_invasion`, `perineural_invasion`, `margins`, `lymph_nodes_positive`, `lymph_nodes_examined`, `pathologic_stage`) and NO duplicate keys or markdown prose.
+2. Keep already-valid verified fields unchanged.
+3. For any flagged field:
+   - Fix the status/value/unit/evidence if an exact verbatim quote in the report explicitly supports it.
+   - Otherwise set `"status": "unknown"`, `"value": null`, `"evidence": null`.
+   - Never confuse `"unknown"` (not documented) with `"absent"` (explicitly negative, e.g., margins free of tumor, LVI not identified, or 0 positive lymph nodes).
+   - `laterality` (`left`, `right`, `bilateral`) applies ONLY to paired organs (e.g., breast, lung, kidney, ovary); use `"unknown"` for unpaired GI/hepatobiliary organs (colon, stomach, esophagus, liver).
+   - `pathologic_stage` is ONLY an explicit AJCC stage group (e.g., `Stage IIA`, `IIB`, `IIIC`), NOT a bare `pT`/`pN` descriptor.
+
+Previous candidate JSON:
+{previous_json}
+
+Report:
+{report_text}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_11.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma tubulare\",\n    \"evidence\": \"Incised along the greater curvature, sized 19.6 x 12.7 cm with the omentum sized 29 x 10. cm.\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"stomach\",\n    \"evidence\": \"Incised along the greater curvature\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma tubulare\",\n    \"evidence\": \"Incised along the greater curvature, sized 19.6 x 12.7 cm with the omentum sized 29 x 10. cm.\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"papillary adenocarcinoma\",\n    \"evidence\": \"Incised along the greater curvature, sized 19.6 x 12.7 cm with the omentum sized 29 x 10. cm.\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"left\",\n    \"evidence\": \"Incised along the greater curvature, sized 19.6 x 12.7 cm with the omentum sized 29 x 10. cm.\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 5.2,\n    \"unit\": \"cm\",\n    \"evidence\": \"Tumour sized 5.2 x 4.1 x 0.4 cm\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"G2\",\n    \"evidence\": \"Incised along the greater curvature, sized 19.6 x 12.7 cm with the omentum sized 29 x 10. cm.\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"present\",\n    \"value\": \"present\",\n    \"evidence\": \"Infiltratio carcinomatosa profunda tunicae muscularis propriae ventriculi et partietis oesophagi.\"\n  },\n  \"perineural_invasion\": {\n    \"status\": \"present\",\n    \"value\": \"present\",\n    \"evidence\": \"Infiltratio carcinomatosa profunda tunicae muscularis propriae ventriculi et partietis oesophagi.\"\n  },\n  \"margins\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": \"\"\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"present\",\n    \"value\": 0,\n    \"evidence\": \"Infiltratio carcinomatosa profunda tunicae muscularis propriae ventriculi et partietis oesophagi.\"\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": \"Infiltratio carcinomatosa profunda tunicae muscularis propriae ventriculi et partietis oesophagi.\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"pT2\",\n    \"evidence\": \"Infiltratio carcinomatosa profunda tunicae muscularis propriae ventriculi et partietis oesophagi.\"\n  }\n}\n```",
+  "input_tokens": 1176,
+  "output_tokens": 770,
+  "latency": 19.495942041045055,
+  "truncated": false
+}

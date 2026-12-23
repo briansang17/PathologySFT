@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga3_21.txt",
+    "stage": "greedy"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"ADENOCARCINOMA\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"evidence\": {\"cancer_type\": \"ADENOCARCINOMA\", \"histologic_grade\": \"G2\", \"histology\": \"ADENOCARCINOMA\", \"laterality\": \"ESOPHAGUS\", \"lymph_nodes_examined\": 22, \"lymph_nodes_positive\": 0, \"lymphovascular_invasion\": \"ANGIOLYMPHATIC INVASION: ABSENT\", \"margins\": \"PROXIMAL ESOPHAGUS, DISTAL STOMACH AND ADVENTITIAL MARGIN\", \"primary_site\": \"ESOPHAGUS\", \"tumor_size\": \"Greatest dimension: 5 cm\"}, \"histologic_grade\": {\"evidence\": \"G2\", \"status\": \"present\", \"value\": null}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histology\": {\"evidence\": \"ADENOCARCINOMA\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"laterality\": {\"evidence\": \"ESOPHAGUS\", \"status\": \"present\", \"value\": \"ESOPHAGUS\"}, \"lymph_nodes_examined\": {\"evidence\": 22, \"status\": \"present\", \"value\": 22}, \"lymph_nodes_positive\": {\"evidence\": 0, \"status\": \"absent\", \"value\": 0}, \"lymphovascular_invasion\": {\"evidence\": \"ANGIOLYMPHATIC INVASION: ABSENT\", \"status\": \"absent\", \"value\": null}, \"margins\": {\"evidence\": \"PROXIMAL ESOPHAGUS, DISTAL STOMACH AND ADVENTITIAL MARGIN\", \"status\": \"present\", \"value\": \"margins\"}, \"missing_fields\": [\"histologic_subtype\", \"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"primary_site\": {\"evidence\": \"ESOPHAGUS\", \"status\": \"present\", \"value\": \"ESOPHAGUS\"}, \"tumor_size\": {\"evidence\": \"Greatest dimension: 5 cm\", \"raw\": \"Greatest dimension: 5 cm\", \"status\": \"present\", \"unit\": \"cm\", \"value\": 5.0}}",
+  "input_tokens": 1607,
+  "output_tokens": 576,
+  "latency": 30.839148707978893,
+  "truncated": false
+}

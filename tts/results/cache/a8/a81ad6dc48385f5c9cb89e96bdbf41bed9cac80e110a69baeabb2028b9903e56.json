@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_6.txt::r0",
+    "stage": "critic"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Adenocarcinoma male differentiatum partim mucocellulare\",\n    \"reason\": \"The evidence 'Adenocarcinoma male differentiatum partim mucocellulare ventriculi' matches the report's description.\"\n  },\n  \"primary_site\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"gastric body\",\n    \"reason\": \"The evidence 'gastric body' matches the report's description.\"\n  },\n  \"histology\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Adenocarcinoma\",\n    \"reason\": \"The evidence 'Adenocarcinoma male differentiatum partim mucocellulare' matches the report's description.\"\n  },\n  \"histologic_subtype\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"mucocellulare\",\n    \"reason\": \"The evidence 'Adenocarcinoma male differentiatum partim mucocellulare' matches the report's description.\"\n  },\n  \"laterality\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"greater curvature\",\n    \"reason\": \"The evidence 'Tumour sized 6 x 2 x 2.5 cm in the greater curvature' matches the report's description.\"\n  },\n  \"tumor_size\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": 2.5,\n    \"reason\": \"The evidence '6 x 2 x 2.5 cm' matches the report's description.\"\n  },\n  \"histologic_grade\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"3\",\n    \"reason\": \"The evidence '3' matches the report's description.\"\n  },\n  \"pathologic_stage\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"PT2B\",\n    \"reason\": \"The evidence 'pT2b' matches the report's description.\"\n  }\n}\n```",
+  "input_tokens": 1205,
+  "output_tokens": 530,
+  "latency": 11.827288500033319,
+  "truncated": false
+}

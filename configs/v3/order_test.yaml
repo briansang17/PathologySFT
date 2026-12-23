@@ -1,0 +1,34 @@
+# Order test: evidence check -> vote  vs  vote -> evidence check  (src/evaluation/order_test.py)
+#
+# Run (CPU only, no inference; needs the saved samples from training.self_consistency):
+#   PYTHONPATH=src .venv/bin/python -m evaluation.order_test --config configs/v3/order_test.yaml
+#
+# Sample generation (GPU, once per seed and split; seed42 final already existed). Example for seed 137, dev:
+#   PYTHONPATH=src .venv/bin/python -m training.self_consistency --config configs/v3/self_consistency.yaml \
+#       --task extraction --data results/v3/prompts/dev_ext_prompts.jsonl \
+#       --output results/v3/preds/dev_ext_v3_seed137_vote5.jsonl --adapter-path adapters/v3/multitask_seed137 --execute
+#
+# Protocol: every threshold is chosen on `dev`; `final` is scored once with the dev-chosen values.
+eval_config: configs/v3/eval_v3.yaml     # cases, split file, size tolerance
+seeds: [42, 137, 2026]                   # one trained adapter per seed
+samples:                                 # each row has `samples` = [greedy, s1..s5] and the CueTrim `prompt`
+  dev: results/v3/preds/dev_ext_v3_seed{seed}_vote5.jsonl
+  final: results/v3/preds/final_ext_v3_seed{seed}_vote5.jsonl
+out_dir: results/v3/order_test
+
+# Evidence-weighted ballots (same as configs/v3/self_consistency.yaml)
+weights: {verified: 1.0, unverifiable: 0.5, rejected: 0.0, abstain: 1.0}
+min_agreement: 0.5        # a claim needs >= 50% of the vote weight, else the field becomes unknown
+
+# "Vote first, check only when the vote splits": accept the plain-vote winner unchecked when its share >= tau.
+tau_grid: [0.5, 0.67, 0.83, 1.0]         # tau is picked on dev by verified F1
+
+bootstrap: {n: 1000, seed: 42}           # patient-cluster bootstrap for CIs and paired differences
+pairs:                                   # paired comparisons (A minus B) written to the report
+  - [check_then_vote, vote_then_check]
+  - [check_then_vote, plain_vote]
+  - [check_then_vote, greedy]
+  - [vote_then_check, plain_vote]
+  - [vote_gate_check, check_then_vote]
+  - [escalate_field, check_then_vote]
+  - [escalate_report, check_then_vote]

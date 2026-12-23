@@ -1,0 +1,28 @@
+experiment_id: a_s3_sc3_pilot_v1
+description: Model A + S3 (Unweighted Self-Consistency, N=3) on dev_pilot (v1)
+seed: 42
+model:
+  backend: mlx
+  label: Model_A_Pretrained
+  name: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+  adapter_path: null
+dataset:
+  name: tcga242
+  split: dev_pilot
+  prompt_version: v1
+  schema_path: configs/schemas/pathology_default.yaml
+  allow_final_split: false
+strategy:
+  name: self_consistency
+  num_samples: 3
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 50
+  repetition_penalty: 1.05
+  max_new_tokens: 960
+output:
+  results_dir: results/pilot-tts-20r
+  cache_dir: results/cache
+  use_cache: true
+  resume: true
+  audit_sample_size: 30

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_20.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Colonic adenocarcinoma\",\n    \"evidence\": \"Tumor type : Colonic adenocarcinoma\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"sigmoid colon\",\n    \"evidence\": \"A. Sigmoid colon; Block summary: 1, 2 margins of resection\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"adenocarcinoma\",\n    \"evidence\": \"Tumor type : Colonic adenocarcinoma\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"colonic\",\n    \"evidence\": \"Tumor type : Colonic adenocarcinoma\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"distal\",\n    \"evidence\": \"The specimen consists of a segment of large bowel; Block summary: 1, 2 margins of resection\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 6,\n    \"unit\": \"cm\",\n    \"evidence\": \"Distance to nearest margin: 6 cm.\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"grade 2\",\n    \"evidence\": \"Tumor grade 2 out of 3\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"absent\",\n    \"evidence\": \"Vascular invasion: Absent\"\n  },\n  \"perineural_invasion\": {\n    \"status\": \"absent\",\n    \"evidence\": \"Perineural invasion: Absent\"\n  },\n  \"margins\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"Margins of resection: Negative for malignancy\"\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"Non-lymph node pericolonic tumor: Absent\"\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 30,\n    \"evidence\": \"30 lymph nodes\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"T3\",\n    \"evidence\": \"pTNM Stage: T3 NO\"\n  }\n}\n```",
+  "input_tokens": 1418,
+  "output_tokens": 549,
+  "latency": 22.662701749999542,
+  "truncated": false
+}

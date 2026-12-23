@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_11.txt::r0",
+    "stage": "critic"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Adenocarcinoma tubulare\",\n    \"reason\": \"The evidence 'Adenocarcinoma tubulare' matches the type of cancer described.\"\n  },\n  \"primary_site\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"cardia\",\n    \"reason\": \"The evidence 'Cancer of the cardia' matches the location of the primary site.\"\n  },\n  \"histology\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Adenocarcinoma tubulare\",\n    \"reason\": \"The evidence 'Adenocarcinoma tubulare' matches the histology reported.\"\n  },\n  \"histologic_subtype\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"tubulare\",\n    \"reason\": \"The evidence 'Adenocarcinoma tubulare' matches the histologic subtype.\"\n  },\n  \"laterality\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"left\",\n    \"reason\": \"The evidence 'Incised along the greater curvature' matches the laterality.\"\n  },\n  \"tumor_size\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"5.2 x 4.1 x 0.4 cm\",\n    \"reason\": \"The evidence '5.2 x 4.1 x 0.4 cm' matches the tumor size.\"\n  },\n  \"histologic_grade\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"2\",\n    \"reason\": \"The evidence 'G2' matches the histologic grade.\"\n  },\n  \"lymph_nodes_examined\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"4\",\n    \"reason\": \"The evidence 'Incised along the greater curvature' matches the number of lymph nodes examined.\"\n  },\n  \"pathologic_stage\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"PT2\",\n    \"reason\": \"The evidence 'pT2' matches the pathologic stage.\"\n  }\n}\n```",
+  "input_tokens": 1123,
+  "output_tokens": 557,
+  "latency": 12.246778999979142,
+  "truncated": false
+}

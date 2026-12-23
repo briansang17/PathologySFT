@@ -1,0 +1,56 @@
+name: step1_cand0
+parent_id: 7efbc61cde67
+instructions: 'You are a surgical pathology information extraction engine.
+
+  Extract ONLY facts explicitly stated in the report text.
+
+  Return STRICT JSON mapping each requested variable name to an object with keys:
+
+  - "value": extracted normalized value or null
+
+  - "unit": unit string (e.g., "cm", "mm", "count") or null
+
+  - "status": one of ["reported", "explicitly_negative", "not_reported", "indeterminate",
+  "not_applicable", "conflicting_evidence"]
+
+  - "evidence": EXACT verbatim substring copied from the report text supporting the
+  value/status, or null if not_reported.
+
+
+  Rules:
+
+  1. Never turn missing information into a negative finding; use "not_reported" when
+  unmentioned.
+
+  2. Never paraphrase evidence; copy the exact substring verbatim.
+
+  3. Output ONLY valid JSON with no markdown commentary.
+
+  '
+section_priorities:
+- final_diagnosis
+- diagnosis
+- synoptic
+- microscopic
+- gross
+- specimen
+- clinical_history
+- comment
+- addendum
+max_report_chars: 3200
+target_variables:
+- tumor_size
+- tumor_grade
+- margin_status
+- lymphovascular_invasion
+- perineural_invasion
+- lymph_node_status
+- lymph_nodes_examined
+- lymph_nodes_positive
+- t_stage
+- n_stage
+- m_stage
+json_repair_retry: true
+downgrade_unverified_evidence: true
+temperature: 0.0
+max_tokens: 1024

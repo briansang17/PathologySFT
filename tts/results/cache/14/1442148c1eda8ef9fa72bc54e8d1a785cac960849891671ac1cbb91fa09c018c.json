@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_23.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"schwannoma\",\n  \"primary_site\": \"esophagus\",\n  \"histology\": \"adenocarcinoma\",\n  \"histologic_subtype\": \"G2\",\n  \"laterality\": \"midpoint centered on esophagogastric junction\",\n  \"tumor_size\": \"2.5 cm\",\n  \"histologic_grade\": \"G2\",\n  \"lymphovascular_invasion\": \"Absent\",\n  \"perineural_invasion\": \"Absent\",\n  \"margins\": {\n    \"proximal\": \"uninvolved by invasive carcinoma\",\n    \"distal\": \"uninvolved by invasive carcinoma\",\n    \"circumferential\": \"uninvolved by invasive carcinoma\"\n  },\n  \"lymph_nodes_positive\": \"0\",\n  \"lymph_nodes_examined\": \"27\",\n  \"pathologic_stage\": \"pT1b\"\n}\n```",
+  "input_tokens": 538,
+  "output_tokens": 197,
+  "latency": 4.781299624999519,
+  "truncated": false
+}

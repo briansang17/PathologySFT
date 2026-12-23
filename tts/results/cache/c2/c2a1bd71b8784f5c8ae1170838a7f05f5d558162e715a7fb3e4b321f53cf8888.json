@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_8.txt",
+    "stage": "refinement"
+  },
+  "text": "{\"cancer_type\": {\"status\": \"present\", \"value\": \"squamous cell carcinoma\", \"evidence\": \"squamous cell carcinoma\"}, \"primary_site\": {\"status\": \"indeterminate\", \"value\": null, \"evidence\": null}, \"histology\": {\"status\": \"present\", \"value\": \"squamous cell carcinoma\", \"evidence\": null}, \"histologic_subtype\": {\"status\": \"unknown\", \"value\": null, \"evidence\": null}, \"laterality\": {\"status\": \"indeterminate\", \"value\": null, \"evidence\": null}, \"tumor_size\": {\"raw\": \"6.0 cm in greatest dimension\", \"implied\": \"6.0 cm in greatest dimension\"}, \"histologic_grade\": {\"raw\": \"Grade II\", \"implied\": \"2\"}, \"lymphovascular_invasion\": {\"raw\": \"Not identified\", \"implied\": \"The absence of lymphatic invasion\"}, \"perineural_invasion\": {\"raw\": \"Not identified\", \"implied\": \"The absence of perineural invasion\"}, \"margins\": {\"raw\": \"Not involved\", \"implied\": \"The absence of margin involvement\"}, \"lymph_nodes_positive\": {\"raw\": \"0 positive out of 1 examined\", \"implied\": \"0 positive out of 1 examined\"}, \"lymph_nodes_examined\": {\"raw\": \"Out of 1 examined\", \"implied\": \"The absence of examined lymph nodes\"}, \"pathologic_stage\": {\"raw\": \"Stage IIIA\", \"implied\": \"3\"}}",
+  "input_tokens": 1084,
+  "output_tokens": 328,
+  "latency": 8.930221166054253,
+  "truncated": false
+}

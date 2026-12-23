@@ -1,0 +1,194 @@
+{
+  "corpus": {
+    "total_reports_in_splits": 9504,
+    "unique_patients": 9504,
+    "patients_with_multiple_reports": 0,
+    "exact_duplicate_text_hashes_in_manifest": 0,
+    "split_report_counts": {
+      "train": 6132,
+      "external_reserved": 237,
+      "test": 1346,
+      "validation": 1303,
+      "cancer_heldout": 486
+    },
+    "median_report_chars": 2862,
+    "p90_report_chars": 7901
+  },
+  "leakage_checks": {
+    "pairwise_patient_overlap": {
+      "cancer_heldout__vs__external_reserved": 0,
+      "cancer_heldout__vs__test": 0,
+      "cancer_heldout__vs__train": 0,
+      "cancer_heldout__vs__validation": 0,
+      "external_reserved__vs__test": 0,
+      "external_reserved__vs__train": 0,
+      "external_reserved__vs__validation": 0,
+      "test__vs__train": 0,
+      "test__vs__validation": 0,
+      "train__vs__validation": 0
+    },
+    "pairwise_text_hash_overlap": {
+      "cancer_heldout__vs__external_reserved": 0,
+      "cancer_heldout__vs__test": 0,
+      "cancer_heldout__vs__train": 0,
+      "cancer_heldout__vs__validation": 0,
+      "external_reserved__vs__test": 0,
+      "external_reserved__vs__train": 0,
+      "external_reserved__vs__validation": 0,
+      "test__vs__train": 0,
+      "test__vs__validation": 0,
+      "train__vs__validation": 0
+    },
+    "tcga242_leakage": {
+      "train_vs_tcga242_dev": 0,
+      "train_vs_tcga242_final": 0,
+      "validation_vs_tcga242_dev": 0,
+      "validation_vs_tcga242_final": 0,
+      "tcga242_dev_vs_final": 0
+    },
+    "zero_patient_leakage": true,
+    "ceoa_external_tool_overlap_note": {
+      "train_pairs.parquet": 12,
+      "val_pairs.parquet": 4
+    }
+  },
+  "v3_train_audit": {
+    "available": true,
+    "n_train_rows": 3947,
+    "task_counts": {
+      "qa": 1000,
+      "summarization": 1000,
+      "extraction": 1147,
+      "uncertainty": 800
+    },
+    "extraction_rows": 1147,
+    "extraction_parse_rate": 1.0,
+    "quote_total": 6165,
+    "quote_grounded_in_prompt": 6165,
+    "quote_grounding_rate": 1.0,
+    "prompt_chars_median": 2067,
+    "completion_chars_median": 246,
+    "field_status_distribution": {
+      "cancer_type": {
+        "unknown": 349,
+        "present": 798
+      },
+      "histologic_grade": {
+        "unknown": 345,
+        "present": 742,
+        "indeterminate": 60
+      },
+      "histologic_subtype": {
+        "unknown": 1091,
+        "present": 56
+      },
+      "histology": {
+        "unknown": 349,
+        "present": 798
+      },
+      "laterality": {
+        "unknown": 648,
+        "present": 448,
+        "indeterminate": 51
+      },
+      "lymph_nodes_examined": {
+        "indeterminate": 212,
+        "unknown": 692,
+        "present": 243
+      },
+      "lymph_nodes_positive": {
+        "indeterminate": 212,
+        "unknown": 722,
+        "absent": 144,
+        "present": 69
+      },
+      "lymphovascular_invasion": {
+        "unknown": 801,
+        "absent": 184,
+        "present": 142,
+        "indeterminate": 20
+      },
+      "margins": {
+        "unknown": 745,
+        "absent": 339,
+        "present": 52,
+        "indeterminate": 11
+      },
+      "pathologic_stage": {
+        "unknown": 1084,
+        "present": 54,
+        "indeterminate": 9
+      },
+      "perineural_invasion": {
+        "unknown": 1024,
+        "present": 77,
+        "absent": 45,
+        "indeterminate": 1
+      },
+      "primary_site": {
+        "indeterminate": 224,
+        "unknown": 286,
+        "present": 637
+      },
+      "tumor_size": {
+        "unknown": 610,
+        "present": 422,
+        "indeterminate": 115
+      }
+    },
+    "dataset_summary": {
+      "project_version": "0.1.0",
+      "data_version": "v3_cuetrim_compact",
+      "seed": 42,
+      "reports_processed": 7435,
+      "written": {
+        "train": 3947,
+        "valid": 399
+      },
+      "task_counts": {
+        "train": {
+          "qa": 1000,
+          "summarization": 1000,
+          "extraction": 1147,
+          "uncertainty": 800
+        },
+        "valid": {
+          "uncertainty": 80,
+          "qa": 100,
+          "summarization": 100,
+          "extraction": 119
+        }
+      },
+      "qa_state_counts_train": {
+        "explicit": 400,
+        "not_mentioned": 300,
+        "absent": 250,
+        "conflicting": 50
+      },
+      "uncertainty_state_counts_train": {
+        "conflicting": 40,
+        "not_mentioned": 240,
+        "explicit": 320,
+        "absent": 200
+      },
+      "available_pool_train": {
+        "extraction": 6132,
+        "summarization": 6132,
+        "qa": 22168,
+        "uncertainty": 21169
+      },
+      "context_compression_ratio": 0.393,
+      "fields_masked_by_trim_rate": 0.0938,
+      "stats": {
+        "ctx_chars_total": 10804349,
+        "report_chars_total": 27507391,
+        "fields_masked_by_trim": 4213,
+        "fields_known_before_mask": 44932,
+        "dropped_noisy_not_mentioned_qa": 2887,
+        "dropped_noisy_not_mentioned_unc": 4110,
+        "dropped_too_long_extraction": 54
+      },
+      "annotation_status": "machine_generated_unverified"
+    }
+  }
+}

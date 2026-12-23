@@ -1,0 +1,794 @@
+{
+  "split": "dev",
+  "system": "v3_seed42_greedy",
+  "total_errors": 535,
+  "by_error_type": {
+    "missing_value_error": 313,
+    "evidence_attribution_error": 106,
+    "hallucinated_information": 47,
+    "histological_confusion": 33,
+    "incorrect_categorical_value": 11,
+    "incorrect_numerical_extraction": 10,
+    "negation_error": 10,
+    "multi_specimen_or_nodal_summation": 5
+  },
+  "by_category": {
+    "histologic_grade": {
+      "evidence_attribution_error": 28,
+      "missing_value_error": 20,
+      "incorrect_categorical_value": 9,
+      "hallucinated_information": 4
+    },
+    "histology": {
+      "histological_confusion": 33,
+      "missing_value_error": 13,
+      "evidence_attribution_error": 1
+    },
+    "laterality": {
+      "hallucinated_information": 17,
+      "missing_value_error": 7,
+      "evidence_attribution_error": 1,
+      "incorrect_categorical_value": 1
+    },
+    "lymph_nodes_examined": {
+      "missing_value_error": 73,
+      "evidence_attribution_error": 7,
+      "incorrect_numerical_extraction": 7,
+      "multi_specimen_or_nodal_summation": 5,
+      "hallucinated_information": 1
+    },
+    "lymph_nodes_positive": {
+      "missing_value_error": 75,
+      "negation_error": 7,
+      "evidence_attribution_error": 5,
+      "hallucinated_information": 1
+    },
+    "lymphovascular_invasion": {
+      "missing_value_error": 28,
+      "evidence_attribution_error": 22,
+      "hallucinated_information": 6,
+      "incorrect_categorical_value": 1
+    },
+    "margins": {
+      "missing_value_error": 60,
+      "evidence_attribution_error": 31,
+      "negation_error": 3,
+      "hallucinated_information": 1
+    },
+    "pathologic_stage": {
+      "missing_value_error": 8
+    },
+    "perineural_invasion": {
+      "missing_value_error": 7,
+      "hallucinated_information": 1
+    },
+    "tumor_size": {
+      "missing_value_error": 22,
+      "hallucinated_information": 16,
+      "evidence_attribution_error": 11,
+      "incorrect_numerical_extraction": 3
+    }
+  },
+  "sample_errors": [
+    {
+      "report_id": "tcga1_1.txt",
+      "patient_id": "TCGA-A2-A04N",
+      "category": "histologic_grade",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "2"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='2'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: (Age: )F Race: WHITE. FAMENDED. SPECIMEN: A: WIDE LOCAL EXCISION RIGHT BREAST B: SENT LN #1. C: SENT LN #2 D: SENT LN #1 (. E: SENT LN #2 (. F: NONSENT LN #3. FINAL DIAGNOSIS: A. BREAST, RIGHT, WIDE LOCAL EXCISION: - INVASIVE DUCTAL CARCINOMA, MODERATELY DIFFERENTIATED. (BLOOM-RICHARDSON: TUBULAR FORMATION-2, NUCLEI- - MITOSES-2 = 6) ,."
+    },
+    {
+      "report_id": "tcga1_1.txt",
+      "patient_id": "TCGA-A2-A04N",
+      "category": "tumor_size",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1.7
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.7.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: (Age: )F Race: WHITE. FAMENDED. SPECIMEN: A: WIDE LOCAL EXCISION RIGHT BREAST B: SENT LN #1. C: SENT LN #2 D: SENT LN #1 (. E: SENT LN #2 (. F: NONSENT LN #3. FINAL DIAGNOSIS: A. BREAST, RIGHT, WIDE LOCAL EXCISION: - INVASIVE DUCTAL CARCINOMA, MODERATELY DIFFERENTIATED. (BLOOM-RICHARDSON: TUBULAR FORMATION-2, NUCLEI- - MITOSES-2 = 6) ,."
+    },
+    {
+      "report_id": "tcga1_1.txt",
+      "patient_id": "TCGA-A2-A04N",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": 0
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "LYMPH NODE, NON-SENTINEL #1, BIOPSY: TWO LYMPH NODES NEGATIVE FOR MALIGNANCY (0/2)"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=0.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: (Age: )F Race: WHITE. FAMENDED. SPECIMEN: A: WIDE LOCAL EXCISION RIGHT BREAST B: SENT LN #1. C: SENT LN #2 D: SENT LN #1 (. E: SENT LN #2 (. F: NONSENT LN #3. FINAL DIAGNOSIS: A. BREAST, RIGHT, WIDE LOCAL EXCISION: - INVASIVE DUCTAL CARCINOMA, MODERATELY DIFFERENTIATED. (BLOOM-RICHARDSON: TUBULAR FORMATION-2, NUCLEI- - MITOSES-2 = 6) ,."
+    },
+    {
+      "report_id": "tcga1_1.txt",
+      "patient_id": "TCGA-A2-A04N",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 6
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "LYMPH NODE, NON-SENTINEL #2"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=6.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: (Age: )F Race: WHITE. FAMENDED. SPECIMEN: A: WIDE LOCAL EXCISION RIGHT BREAST B: SENT LN #1. C: SENT LN #2 D: SENT LN #1 (. E: SENT LN #2 (. F: NONSENT LN #3. FINAL DIAGNOSIS: A. BREAST, RIGHT, WIDE LOCAL EXCISION: - INVASIVE DUCTAL CARCINOMA, MODERATELY DIFFERENTIATED. (BLOOM-RICHARDSON: TUBULAR FORMATION-2, NUCLEI- - MITOSES-2 = 6) ,."
+    },
+    {
+      "report_id": "tcga1_1.txt",
+      "patient_id": "TCGA-A2-A04N",
+      "category": "pathologic_stage",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "IA"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='IA'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: (Age: )F Race: WHITE. FAMENDED. SPECIMEN: A: WIDE LOCAL EXCISION RIGHT BREAST B: SENT LN #1. C: SENT LN #2 D: SENT LN #1 (. E: SENT LN #2 (. F: NONSENT LN #3. FINAL DIAGNOSIS: A. BREAST, RIGHT, WIDE LOCAL EXCISION: - INVASIVE DUCTAL CARCINOMA, MODERATELY DIFFERENTIATED. (BLOOM-RICHARDSON: TUBULAR FORMATION-2, NUCLEI- - MITOSES-2 = 6) ,."
+    },
+    {
+      "report_id": "tcga1_100.txt",
+      "patient_id": "TCGA-A2-A4S2",
+      "category": "tumor_size",
+      "error_type": "evidence_attribution_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 5.8
+      },
+      "prediction": {
+        "status": "present",
+        "value": 5.8,
+        "evidence": "GREATEST DIMENSION: 5.8 CM"
+      },
+      "explanation": "Value (present=5.8) matches gold, but cited quote 'GREATEST DIMENSION: 5.8 CM' is not a verbatim substring of the report.",
+      "corrective_action": "Enforce exact-span copy supervision in SFT targets so the model copies verbatim substrings instead of paraphrasing.",
+      "report_excerpt": "/F. Acct# : M.D. Specimen: Sp type: SURGICAL P. A.D. PREOPERATIVE DIAGNOSIS. CANCER OF THE RIGHT BREAST AND AXILLARY NODES. A. OPERATION PERFORMED. DOCTOR (S) : PROCEDURE: MASTECTOMY MODIFIED RADICAL. TISSUE REMOVED. A. RIGHT BREAST. B. RIGHT AXILLARY CONTENTS. GROSS DESCRIPTION. RECEIVED IN 2 PARTS. PART A RECEIVED LABELED. RIGHT BREAST DOUBLE BLA"
+    },
+    {
+      "report_id": "tcga1_100.txt",
+      "patient_id": "TCGA-A2-A4S2",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 4
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=4.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "/F. Acct# : M.D. Specimen: Sp type: SURGICAL P. A.D. PREOPERATIVE DIAGNOSIS. CANCER OF THE RIGHT BREAST AND AXILLARY NODES. A. OPERATION PERFORMED. DOCTOR (S) : PROCEDURE: MASTECTOMY MODIFIED RADICAL. TISSUE REMOVED. A. RIGHT BREAST. B. RIGHT AXILLARY CONTENTS. GROSS DESCRIPTION. RECEIVED IN 2 PARTS. PART A RECEIVED LABELED. RIGHT BREAST DOUBLE BLA"
+    },
+    {
+      "report_id": "tcga1_100.txt",
+      "patient_id": "TCGA-A2-A4S2",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 6
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=6.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "/F. Acct# : M.D. Specimen: Sp type: SURGICAL P. A.D. PREOPERATIVE DIAGNOSIS. CANCER OF THE RIGHT BREAST AND AXILLARY NODES. A. OPERATION PERFORMED. DOCTOR (S) : PROCEDURE: MASTECTOMY MODIFIED RADICAL. TISSUE REMOVED. A. RIGHT BREAST. B. RIGHT AXILLARY CONTENTS. GROSS DESCRIPTION. RECEIVED IN 2 PARTS. PART A RECEIVED LABELED. RIGHT BREAST DOUBLE BLA"
+    },
+    {
+      "report_id": "tcga1_100.txt",
+      "patient_id": "TCGA-A2-A4S2",
+      "category": "margins",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": null
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=None.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "/F. Acct# : M.D. Specimen: Sp type: SURGICAL P. A.D. PREOPERATIVE DIAGNOSIS. CANCER OF THE RIGHT BREAST AND AXILLARY NODES. A. OPERATION PERFORMED. DOCTOR (S) : PROCEDURE: MASTECTOMY MODIFIED RADICAL. TISSUE REMOVED. A. RIGHT BREAST. B. RIGHT AXILLARY CONTENTS. GROSS DESCRIPTION. RECEIVED IN 2 PARTS. PART A RECEIVED LABELED. RIGHT BREAST DOUBLE BLA"
+    },
+    {
+      "report_id": "tcga1_100.txt",
+      "patient_id": "TCGA-A2-A4S2",
+      "category": "lymphovascular_invasion",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "present"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='present'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "/F. Acct# : M.D. Specimen: Sp type: SURGICAL P. A.D. PREOPERATIVE DIAGNOSIS. CANCER OF THE RIGHT BREAST AND AXILLARY NODES. A. OPERATION PERFORMED. DOCTOR (S) : PROCEDURE: MASTECTOMY MODIFIED RADICAL. TISSUE REMOVED. A. RIGHT BREAST. B. RIGHT AXILLARY CONTENTS. GROSS DESCRIPTION. RECEIVED IN 2 PARTS. PART A RECEIVED LABELED. RIGHT BREAST DOUBLE BLA"
+    },
+    {
+      "report_id": "tcga1_100.txt",
+      "patient_id": "TCGA-A2-A4S2",
+      "category": "histology",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "invasive_lobular_carcinoma"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='invasive_lobular_carcinoma'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "/F. Acct# : M.D. Specimen: Sp type: SURGICAL P. A.D. PREOPERATIVE DIAGNOSIS. CANCER OF THE RIGHT BREAST AND AXILLARY NODES. A. OPERATION PERFORMED. DOCTOR (S) : PROCEDURE: MASTECTOMY MODIFIED RADICAL. TISSUE REMOVED. A. RIGHT BREAST. B. RIGHT AXILLARY CONTENTS. GROSS DESCRIPTION. RECEIVED IN 2 PARTS. PART A RECEIVED LABELED. RIGHT BREAST DOUBLE BLA"
+    },
+    {
+      "report_id": "tcga1_21.txt",
+      "patient_id": "TCGA-A2-A0CV",
+      "category": "tumor_size",
+      "error_type": "incorrect_numerical_extraction",
+      "ground_truth": {
+        "status": "present",
+        "value": 4.1
+      },
+      "prediction": {
+        "status": "present",
+        "value": 2.5,
+        "evidence": "GREATEST 2.5 MM"
+      },
+      "explanation": "Numeric value mismatch: predicted 2.5 vs gold 4.1.",
+      "corrective_action": "Normalize cm/mm units, distinguish tumor size from margin/specimen dimensions, or route numeric field to deterministic rules_v2.",
+      "report_excerpt": "Specimen #: F. Race: ASIAN - PACIFIC ISLANDERTaken: Physician (s) : SPECIMEN: A: SENTINEL LYMPH NODE #1 LEFT. B: NON SENTINEL LYMPH NODE LEFT. C: LEFT BREAST AND AXILLARY CONTENT. FINAL DIAGNOSIS: A-C. TUMOR BREAST, TYPE: LEFT, MASTECTOMY WITH AXILLARY AND SENTINEL LYMPH NODES. INVASIVE (70-80% intraductal DUCTAL CARCINOMA WITH AN EXTENSIVE INTRADU"
+    },
+    {
+      "report_id": "tcga1_21.txt",
+      "patient_id": "TCGA-A2-A0CV",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 3
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "LYMPH ONE - NODES: (1) SENTINEL METASTASIS LYMPH IN NODE TWO (SPECIMEN OF EIGHTEEN A) : (2/18) POSITIVE EXAMINED LYMPH NODES"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=3.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: F. Race: ASIAN - PACIFIC ISLANDERTaken: Physician (s) : SPECIMEN: A: SENTINEL LYMPH NODE #1 LEFT. B: NON SENTINEL LYMPH NODE LEFT. C: LEFT BREAST AND AXILLARY CONTENT. FINAL DIAGNOSIS: A-C. TUMOR BREAST, TYPE: LEFT, MASTECTOMY WITH AXILLARY AND SENTINEL LYMPH NODES. INVASIVE (70-80% intraductal DUCTAL CARCINOMA WITH AN EXTENSIVE INTRADU"
+    },
+    {
+      "report_id": "tcga1_21.txt",
+      "patient_id": "TCGA-A2-A0CV",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 19
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "LYMPH ONE - NODES: (1) SENTINEL METASTASIS LYMPH IN NODE TWO (SPECIMEN OF EIGHTEEN A) : (2/18) POSITIVE EXAMINED LYMPH NODES"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=19.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: F. Race: ASIAN - PACIFIC ISLANDERTaken: Physician (s) : SPECIMEN: A: SENTINEL LYMPH NODE #1 LEFT. B: NON SENTINEL LYMPH NODE LEFT. C: LEFT BREAST AND AXILLARY CONTENT. FINAL DIAGNOSIS: A-C. TUMOR BREAST, TYPE: LEFT, MASTECTOMY WITH AXILLARY AND SENTINEL LYMPH NODES. INVASIVE (70-80% intraductal DUCTAL CARCINOMA WITH AN EXTENSIVE INTRADU"
+    },
+    {
+      "report_id": "tcga1_21.txt",
+      "patient_id": "TCGA-A2-A0CV",
+      "category": "perineural_invasion",
+      "error_type": "hallucinated_information",
+      "ground_truth": {
+        "status": "unknown",
+        "value": null
+      },
+      "prediction": {
+        "status": "present",
+        "value": "present",
+        "evidence": "PERINEURAL INVASION: PRESENT"
+      },
+      "explanation": "Predicted present='present' on a field marked unknown (not reported) by expert gold.",
+      "corrective_action": "Apply deterministic substring verifier + verifier-weighted voting; increase negative/unknown supervision for this field.",
+      "report_excerpt": "Specimen #: F. Race: ASIAN - PACIFIC ISLANDERTaken: Physician (s) : SPECIMEN: A: SENTINEL LYMPH NODE #1 LEFT. B: NON SENTINEL LYMPH NODE LEFT. C: LEFT BREAST AND AXILLARY CONTENT. FINAL DIAGNOSIS: A-C. TUMOR BREAST, TYPE: LEFT, MASTECTOMY WITH AXILLARY AND SENTINEL LYMPH NODES. INVASIVE (70-80% intraductal DUCTAL CARCINOMA WITH AN EXTENSIVE INTRADU"
+    },
+    {
+      "report_id": "tcga1_21.txt",
+      "patient_id": "TCGA-A2-A0CV",
+      "category": "histology",
+      "error_type": "histological_confusion",
+      "ground_truth": {
+        "status": "present",
+        "value": "invasive_carcinoma_no_special_type"
+      },
+      "prediction": {
+        "status": "present",
+        "value": "invasive",
+        "evidence": "INVASIVE"
+      },
+      "explanation": "Histology mismatch: predicted 'invasive' vs gold 'invasive_carcinoma_no_special_type'.",
+      "corrective_action": "Standardize WHO histology terminology and expand rare subtype examples in training data.",
+      "report_excerpt": "Specimen #: F. Race: ASIAN - PACIFIC ISLANDERTaken: Physician (s) : SPECIMEN: A: SENTINEL LYMPH NODE #1 LEFT. B: NON SENTINEL LYMPH NODE LEFT. C: LEFT BREAST AND AXILLARY CONTENT. FINAL DIAGNOSIS: A-C. TUMOR BREAST, TYPE: LEFT, MASTECTOMY WITH AXILLARY AND SENTINEL LYMPH NODES. INVASIVE (70-80% intraductal DUCTAL CARCINOMA WITH AN EXTENSIVE INTRADU"
+    },
+    {
+      "report_id": "tcga1_24.txt",
+      "patient_id": "TCGA-A2-A0CY",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "LYMPH NODES 1 OF 22 POSITIVE FOR TUMOR (PARTS C-E)"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : SPECIMEN: A: RIGHT BREAST B: LEFT BREAST C: SENTINEL LYMPH NODE #1. D: LEFT AXILLARY CONTENTS E: NON SENTINAL , ,LT AXILLARY L.N. FINAL DIAGNOSIS: A. BREAST, RIGHT, MASTECTOMY: - BENIGN BREAST TISSUE WITH FIBROCYSTIC CHANGES INCLUDING SCLEROSIS,. MICROCYST FORMATION, USUAL DUCTAL HYPERPLASIA, DUCT ECTASIA, A"
+    },
+    {
+      "report_id": "tcga1_24.txt",
+      "patient_id": "TCGA-A2-A0CY",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 22
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "LYMPH NODES 1 OF 22 POSITIVE FOR TUMOR (PARTS C-E)"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=22.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : SPECIMEN: A: RIGHT BREAST B: LEFT BREAST C: SENTINEL LYMPH NODE #1. D: LEFT AXILLARY CONTENTS E: NON SENTINAL , ,LT AXILLARY L.N. FINAL DIAGNOSIS: A. BREAST, RIGHT, MASTECTOMY: - BENIGN BREAST TISSUE WITH FIBROCYSTIC CHANGES INCLUDING SCLEROSIS,. MICROCYST FORMATION, USUAL DUCTAL HYPERPLASIA, DUCT ECTASIA, A"
+    },
+    {
+      "report_id": "tcga1_24.txt",
+      "patient_id": "TCGA-A2-A0CY",
+      "category": "margins",
+      "error_type": "evidence_attribution_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": null
+      },
+      "prediction": {
+        "status": "absent",
+        "value": null,
+        "evidence": "MARGINS ARE - DISTANCE OF TUMOR FROM NEAREST MARGIN IS 0.4 CM"
+      },
+      "explanation": "Value (absent=None) matches gold, but cited quote 'MARGINS ARE - DISTANCE OF TUMOR FROM NEAREST MARGIN IS 0.4 CM' is not a verbatim substring of the report.",
+      "corrective_action": "Enforce exact-span copy supervision in SFT targets so the model copies verbatim substrings instead of paraphrasing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : SPECIMEN: A: RIGHT BREAST B: LEFT BREAST C: SENTINEL LYMPH NODE #1. D: LEFT AXILLARY CONTENTS E: NON SENTINAL , ,LT AXILLARY L.N. FINAL DIAGNOSIS: A. BREAST, RIGHT, MASTECTOMY: - BENIGN BREAST TISSUE WITH FIBROCYSTIC CHANGES INCLUDING SCLEROSIS,. MICROCYST FORMATION, USUAL DUCTAL HYPERPLASIA, DUCT ECTASIA, A"
+    },
+    {
+      "report_id": "tcga1_24.txt",
+      "patient_id": "TCGA-A2-A0CY",
+      "category": "lymphovascular_invasion",
+      "error_type": "evidence_attribution_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "present"
+      },
+      "prediction": {
+        "status": "present",
+        "value": "present",
+        "evidence": "VASCULAR ANATOMY IS PRESENT"
+      },
+      "explanation": "Value (present='present') matches gold, but cited quote 'VASCULAR ANATOMY IS PRESENT' is not a verbatim substring of the report.",
+      "corrective_action": "Enforce exact-span copy supervision in SFT targets so the model copies verbatim substrings instead of paraphrasing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : SPECIMEN: A: RIGHT BREAST B: LEFT BREAST C: SENTINEL LYMPH NODE #1. D: LEFT AXILLARY CONTENTS E: NON SENTINAL , ,LT AXILLARY L.N. FINAL DIAGNOSIS: A. BREAST, RIGHT, MASTECTOMY: - BENIGN BREAST TISSUE WITH FIBROCYSTIC CHANGES INCLUDING SCLEROSIS,. MICROCYST FORMATION, USUAL DUCTAL HYPERPLASIA, DUCT ECTASIA, A"
+    },
+    {
+      "report_id": "tcga1_26.txt",
+      "patient_id": "TCGA-A2-A0D0",
+      "category": "tumor_size",
+      "error_type": "evidence_attribution_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 3.5
+      },
+      "prediction": {
+        "status": "present",
+        "value": 3.5,
+        "evidence": "GREATEST DIMENSION: 3.5 CM"
+      },
+      "explanation": "Value (present=3.5) matches gold, but cited quote 'GREATEST DIMENSION: 3.5 CM' is not a verbatim substring of the report.",
+      "corrective_action": "Enforce exact-span copy supervision in SFT targets so the model copies verbatim substrings instead of paraphrasing.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician( (s) : SPECIMEN: A: LEFT BREAST B: SKIN FLAP. FINAL DIAGNOSIS: A. BREAST, LEFT, MASTECTOMY WITH AXILLARY TAIL: TUMOR TYPE: INFILTRATING DUCTAL CARCINOMA, NO SPECIAL TYPE. NOTTINGHAM GRADE: POORLY DIFFERENTIATED (G3). NOTTINGHAM SCORE: 9 (Tubules= 3, Nuclei= 3, Mitoses= 3 mitotic count. > 12 per 10 HPF at 40x power"
+    },
+    {
+      "report_id": "tcga1_26.txt",
+      "patient_id": "TCGA-A2-A0D0",
+      "category": "margins",
+      "error_type": "evidence_attribution_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": null
+      },
+      "prediction": {
+        "status": "absent",
+        "value": null,
+        "evidence": "MARGINS: NEGATIVE"
+      },
+      "explanation": "Value (absent=None) matches gold, but cited quote 'MARGINS: NEGATIVE' is not a verbatim substring of the report.",
+      "corrective_action": "Enforce exact-span copy supervision in SFT targets so the model copies verbatim substrings instead of paraphrasing.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician( (s) : SPECIMEN: A: LEFT BREAST B: SKIN FLAP. FINAL DIAGNOSIS: A. BREAST, LEFT, MASTECTOMY WITH AXILLARY TAIL: TUMOR TYPE: INFILTRATING DUCTAL CARCINOMA, NO SPECIAL TYPE. NOTTINGHAM GRADE: POORLY DIFFERENTIATED (G3). NOTTINGHAM SCORE: 9 (Tubules= 3, Nuclei= 3, Mitoses= 3 mitotic count. > 12 per 10 HPF at 40x power"
+    },
+    {
+      "report_id": "tcga1_26.txt",
+      "patient_id": "TCGA-A2-A0D0",
+      "category": "lymphovascular_invasion",
+      "error_type": "evidence_attribution_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": null
+      },
+      "prediction": {
+        "status": "absent",
+        "value": null,
+        "evidence": "NO LYMPHATIC INVASION"
+      },
+      "explanation": "Value (absent=None) matches gold, but cited quote 'NO LYMPHATIC INVASION' is not a verbatim substring of the report.",
+      "corrective_action": "Enforce exact-span copy supervision in SFT targets so the model copies verbatim substrings instead of paraphrasing.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician( (s) : SPECIMEN: A: LEFT BREAST B: SKIN FLAP. FINAL DIAGNOSIS: A. BREAST, LEFT, MASTECTOMY WITH AXILLARY TAIL: TUMOR TYPE: INFILTRATING DUCTAL CARCINOMA, NO SPECIAL TYPE. NOTTINGHAM GRADE: POORLY DIFFERENTIATED (G3). NOTTINGHAM SCORE: 9 (Tubules= 3, Nuclei= 3, Mitoses= 3 mitotic count. > 12 per 10 HPF at 40x power"
+    },
+    {
+      "report_id": "tcga1_26.txt",
+      "patient_id": "TCGA-A2-A0D0",
+      "category": "perineural_invasion",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": null
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=None.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician( (s) : SPECIMEN: A: LEFT BREAST B: SKIN FLAP. FINAL DIAGNOSIS: A. BREAST, LEFT, MASTECTOMY WITH AXILLARY TAIL: TUMOR TYPE: INFILTRATING DUCTAL CARCINOMA, NO SPECIAL TYPE. NOTTINGHAM GRADE: POORLY DIFFERENTIATED (G3). NOTTINGHAM SCORE: 9 (Tubules= 3, Nuclei= 3, Mitoses= 3 mitotic count. > 12 per 10 HPF at 40x power"
+    },
+    {
+      "report_id": "tcga1_30.txt",
+      "patient_id": "TCGA-A2-A0D4",
+      "category": "lymph_nodes_positive",
+      "error_type": "negation_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1
+      },
+      "prediction": {
+        "status": "absent",
+        "value": 0,
+        "evidence": "LYMPH NODES, ZERO OF TWENTY-THREE - LYMPH NODES POSITIVE FOR METASTATIC CARCINOMA"
+      },
+      "explanation": "Polarity inversion: predicted absent=0 when expert gold is present=1.",
+      "corrective_action": "Add explicit negation/polarity contrast examples (e.g., 'negative for LVI', '0/12 nodes') and check negation cue preservation in CueTrim.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : SPECIMEN: A: LEFT BREAST QUADRANTECTOMY. B: LEVEL #1 & #2 AXILLARY LYMPH NODES. FINAL DIAGNOSIS: A. BREAST, LEFT, QUADRANTECTOMY: - MODERATELY DIFFERENTIATED (GRADE II) INFILTRATING DUCTAL CARCINOMA. NOTTINGHAM SCORE: 7 OUT OF 9 (TUBULES=3, NUCLEI=2, MITOSES=2) . MAXIMUM TUMOR SIZE: 3.0 CM (MEASURED GROSSLY)"
+    },
+    {
+      "report_id": "tcga1_30.txt",
+      "patient_id": "TCGA-A2-A0D4",
+      "category": "lymph_nodes_examined",
+      "error_type": "multi_specimen_or_nodal_summation",
+      "ground_truth": {
+        "status": "present",
+        "value": 23
+      },
+      "prediction": {
+        "status": "present",
+        "value": 1,
+        "evidence": "LYMPH NODES, LEFT AXILLA LEVELS 1 AND 2, AXILLARY DISSECTION: - ONE OF TWENTY-THREE - LYMPH NODES POSITIVE FOR METASTATIC CARCINOMA"
+      },
+      "explanation": "Predicted 1 vs gold 23 in a multi-station/multi-specimen report.",
+      "corrective_action": "Add multi-station lymph-node summation logic in rules_v2 and train with multi-part specimen examples.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : SPECIMEN: A: LEFT BREAST QUADRANTECTOMY. B: LEVEL #1 & #2 AXILLARY LYMPH NODES. FINAL DIAGNOSIS: A. BREAST, LEFT, QUADRANTECTOMY: - MODERATELY DIFFERENTIATED (GRADE II) INFILTRATING DUCTAL CARCINOMA. NOTTINGHAM SCORE: 7 OUT OF 9 (TUBULES=3, NUCLEI=2, MITOSES=2) . MAXIMUM TUMOR SIZE: 3.0 CM (MEASURED GROSSLY)"
+    },
+    {
+      "report_id": "tcga1_30.txt",
+      "patient_id": "TCGA-A2-A0D4",
+      "category": "lymphovascular_invasion",
+      "error_type": "evidence_attribution_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "present"
+      },
+      "prediction": {
+        "status": "present",
+        "value": "present",
+        "evidence": "ANGIOCYCLIC INVASION"
+      },
+      "explanation": "Value (present='present') matches gold, but cited quote 'ANGIOCYCLIC INVASION' is not a verbatim substring of the report.",
+      "corrective_action": "Enforce exact-span copy supervision in SFT targets so the model copies verbatim substrings instead of paraphrasing.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : SPECIMEN: A: LEFT BREAST QUADRANTECTOMY. B: LEVEL #1 & #2 AXILLARY LYMPH NODES. FINAL DIAGNOSIS: A. BREAST, LEFT, QUADRANTECTOMY: - MODERATELY DIFFERENTIATED (GRADE II) INFILTRATING DUCTAL CARCINOMA. NOTTINGHAM SCORE: 7 OUT OF 9 (TUBULES=3, NUCLEI=2, MITOSES=2) . MAXIMUM TUMOR SIZE: 3.0 CM (MEASURED GROSSLY)"
+    },
+    {
+      "report_id": "tcga1_30.txt",
+      "patient_id": "TCGA-A2-A0D4",
+      "category": "histology",
+      "error_type": "histological_confusion",
+      "ground_truth": {
+        "status": "present",
+        "value": "invasive_carcinoma_no_special_type"
+      },
+      "prediction": {
+        "status": "present",
+        "value": "adenocarcinoma",
+        "evidence": "ADENOCARCINOMA"
+      },
+      "explanation": "Histology mismatch: predicted 'adenocarcinoma' vs gold 'invasive_carcinoma_no_special_type'.",
+      "corrective_action": "Standardize WHO histology terminology and expand rare subtype examples in training data.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : SPECIMEN: A: LEFT BREAST QUADRANTECTOMY. B: LEVEL #1 & #2 AXILLARY LYMPH NODES. FINAL DIAGNOSIS: A. BREAST, LEFT, QUADRANTECTOMY: - MODERATELY DIFFERENTIATED (GRADE II) INFILTRATING DUCTAL CARCINOMA. NOTTINGHAM SCORE: 7 OUT OF 9 (TUBULES=3, NUCLEI=2, MITOSES=2) . MAXIMUM TUMOR SIZE: 3.0 CM (MEASURED GROSSLY)"
+    },
+    {
+      "report_id": "tcga1_38.txt",
+      "patient_id": "TCGA-A2-A0ET",
+      "category": "tumor_size",
+      "error_type": "evidence_attribution_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1.9
+      },
+      "prediction": {
+        "status": "present",
+        "value": 1.9,
+        "evidence": "GREATEST DIMENSION: 1.9 CM"
+      },
+      "explanation": "Value (present=1.9) matches gold, but cited quote 'GREATEST DIMENSION: 1.9 CM' is not a verbatim substring of the report.",
+      "corrective_action": "Enforce exact-span copy supervision in SFT targets so the model copies verbatim substrings instead of paraphrasing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : SPECIMEN: A: RIGHT BREAST LUMPECTOMY. B: RIGHT AXILLARY NODE DISSECTION. FINAL DIAGNOSIS: A. BREAST, RIGHT, LUMPECTOMY: TUMOR TYPE: INVASIVE DUCTAL CARCINOMA. NOTTINGHAM GRADE: MODERATELY DIFFERENTIATED (G2). NOTTINGHAM SCORE: 6/9. (Tubules= 2, Nuclei=2, Mitoses= 2; mitotic count 10 per 10 HPF at. 20x power-"
+    },
+    {
+      "report_id": "tcga1_38.txt",
+      "patient_id": "TCGA-A2-A0ET",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 5
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=5.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : SPECIMEN: A: RIGHT BREAST LUMPECTOMY. B: RIGHT AXILLARY NODE DISSECTION. FINAL DIAGNOSIS: A. BREAST, RIGHT, LUMPECTOMY: TUMOR TYPE: INVASIVE DUCTAL CARCINOMA. NOTTINGHAM GRADE: MODERATELY DIFFERENTIATED (G2). NOTTINGHAM SCORE: 6/9. (Tubules= 2, Nuclei=2, Mitoses= 2; mitotic count 10 per 10 HPF at. 20x power-"
+    },
+    {
+      "report_id": "tcga1_38.txt",
+      "patient_id": "TCGA-A2-A0ET",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 16
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=16.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : SPECIMEN: A: RIGHT BREAST LUMPECTOMY. B: RIGHT AXILLARY NODE DISSECTION. FINAL DIAGNOSIS: A. BREAST, RIGHT, LUMPECTOMY: TUMOR TYPE: INVASIVE DUCTAL CARCINOMA. NOTTINGHAM GRADE: MODERATELY DIFFERENTIATED (G2). NOTTINGHAM SCORE: 6/9. (Tubules= 2, Nuclei=2, Mitoses= 2; mitotic count 10 per 10 HPF at. 20x power-"
+    },
+    {
+      "report_id": "tcga1_38.txt",
+      "patient_id": "TCGA-A2-A0ET",
+      "category": "margins",
+      "error_type": "negation_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": null
+      },
+      "prediction": {
+        "status": "present",
+        "value": "involved",
+        "evidence": "MARGINS: - INVASIVE CARCINOMA PRESENT 1.2 CM FROM ANTERIOR MARGIN"
+      },
+      "explanation": "Polarity inversion: predicted present='involved' when expert gold is absent=None.",
+      "corrective_action": "Add explicit negation/polarity contrast examples (e.g., 'negative for LVI', '0/12 nodes') and check negation cue preservation in CueTrim.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : SPECIMEN: A: RIGHT BREAST LUMPECTOMY. B: RIGHT AXILLARY NODE DISSECTION. FINAL DIAGNOSIS: A. BREAST, RIGHT, LUMPECTOMY: TUMOR TYPE: INVASIVE DUCTAL CARCINOMA. NOTTINGHAM GRADE: MODERATELY DIFFERENTIATED (G2). NOTTINGHAM SCORE: 6/9. (Tubules= 2, Nuclei=2, Mitoses= 2; mitotic count 10 per 10 HPF at. 20x power-"
+    },
+    {
+      "report_id": "tcga1_38.txt",
+      "patient_id": "TCGA-A2-A0ET",
+      "category": "lymphovascular_invasion",
+      "error_type": "evidence_attribution_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": null
+      },
+      "prediction": {
+        "status": "absent",
+        "value": null,
+        "evidence": "NO LYMPHATIC INVASION"
+      },
+      "explanation": "Value (absent=None) matches gold, but cited quote 'NO LYMPHATIC INVASION' is not a verbatim substring of the report.",
+      "corrective_action": "Enforce exact-span copy supervision in SFT targets so the model copies verbatim substrings instead of paraphrasing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : SPECIMEN: A: RIGHT BREAST LUMPECTOMY. B: RIGHT AXILLARY NODE DISSECTION. FINAL DIAGNOSIS: A. BREAST, RIGHT, LUMPECTOMY: TUMOR TYPE: INVASIVE DUCTAL CARCINOMA. NOTTINGHAM GRADE: MODERATELY DIFFERENTIATED (G2). NOTTINGHAM SCORE: 6/9. (Tubules= 2, Nuclei=2, Mitoses= 2; mitotic count 10 per 10 HPF at. 20x power-"
+    },
+    {
+      "report_id": "tcga1_44.txt",
+      "patient_id": "TCGA-A2-A0ST",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 2
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "SENTINEL LYMPH NODE#1, SENTINEL LYMPH NODE#2"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=2.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Patient: : Specimen # : Race: WHITE. AMENDED. SPECIMEN: A: RIGHT BREAST BIOPSY B: SENTINEL LYMPH NODE#1. C: SENTINEL LYMPH NODE#2. FINAL DIAGNOSIS: A. BREAST, RIGHT; EXCISION: - INFILTRATING DUCTAL CARCINOMA, POORLY DIFFERENTIATED (MODIFIED. BLOOM-RICHARDSON GRADE 9: MITOSES=3, NUCLEAR PLEOMORPHISM=3, TUBULE. FORMATION=3). -TUMOR SIZE 2.0 CM. - -TU"
+    },
+    {
+      "report_id": "tcga1_44.txt",
+      "patient_id": "TCGA-A2-A0ST",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 2
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": "SENTINEL LYMPH NODE#1, SENTINEL LYMPH NODE#2"
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=2.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Patient: : Specimen # : Race: WHITE. AMENDED. SPECIMEN: A: RIGHT BREAST BIOPSY B: SENTINEL LYMPH NODE#1. C: SENTINEL LYMPH NODE#2. FINAL DIAGNOSIS: A. BREAST, RIGHT; EXCISION: - INFILTRATING DUCTAL CARCINOMA, POORLY DIFFERENTIATED (MODIFIED. BLOOM-RICHARDSON GRADE 9: MITOSES=3, NUCLEAR PLEOMORPHISM=3, TUBULE. FORMATION=3). -TUMOR SIZE 2.0 CM. - -TU"
+    },
+    {
+      "report_id": "tcga1_44.txt",
+      "patient_id": "TCGA-A2-A0ST",
+      "category": "margins",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": null
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=None.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Patient: : Specimen # : Race: WHITE. AMENDED. SPECIMEN: A: RIGHT BREAST BIOPSY B: SENTINEL LYMPH NODE#1. C: SENTINEL LYMPH NODE#2. FINAL DIAGNOSIS: A. BREAST, RIGHT; EXCISION: - INFILTRATING DUCTAL CARCINOMA, POORLY DIFFERENTIATED (MODIFIED. BLOOM-RICHARDSON GRADE 9: MITOSES=3, NUCLEAR PLEOMORPHISM=3, TUBULE. FORMATION=3). -TUMOR SIZE 2.0 CM. - -TU"
+    },
+    {
+      "report_id": "tcga1_44.txt",
+      "patient_id": "TCGA-A2-A0ST",
+      "category": "laterality",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "right"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='right'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Patient: : Specimen # : Race: WHITE. AMENDED. SPECIMEN: A: RIGHT BREAST BIOPSY B: SENTINEL LYMPH NODE#1. C: SENTINEL LYMPH NODE#2. FINAL DIAGNOSIS: A. BREAST, RIGHT; EXCISION: - INFILTRATING DUCTAL CARCINOMA, POORLY DIFFERENTIATED (MODIFIED. BLOOM-RICHARDSON GRADE 9: MITOSES=3, NUCLEAR PLEOMORPHISM=3, TUBULE. FORMATION=3). -TUMOR SIZE 2.0 CM. - -TU"
+    },
+    {
+      "report_id": "tcga1_44.txt",
+      "patient_id": "TCGA-A2-A0ST",
+      "category": "histology",
+      "error_type": "histological_confusion",
+      "ground_truth": {
+        "status": "present",
+        "value": "invasive_carcinoma_no_special_type"
+      },
+      "prediction": {
+        "status": "present",
+        "value": "adenocarcinoma",
+        "evidence": "ADENOCARCINOMA"
+      },
+      "explanation": "Histology mismatch: predicted 'adenocarcinoma' vs gold 'invasive_carcinoma_no_special_type'.",
+      "corrective_action": "Standardize WHO histology terminology and expand rare subtype examples in training data.",
+      "report_excerpt": "Patient: : Specimen # : Race: WHITE. AMENDED. SPECIMEN: A: RIGHT BREAST BIOPSY B: SENTINEL LYMPH NODE#1. C: SENTINEL LYMPH NODE#2. FINAL DIAGNOSIS: A. BREAST, RIGHT; EXCISION: - INFILTRATING DUCTAL CARCINOMA, POORLY DIFFERENTIATED (MODIFIED. BLOOM-RICHARDSON GRADE 9: MITOSES=3, NUCLEAR PLEOMORPHISM=3, TUBULE. FORMATION=3). -TUMOR SIZE 2.0 CM. - -TU"
+    },
+    {
+      "report_id": "tcga1_46.txt",
+      "patient_id": "TCGA-A2-A0SV",
+      "category": "tumor_size",
+      "error_type": "evidence_attribution_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 4.5
+      },
+      "prediction": {
+        "status": "present",
+        "value": 4.5,
+        "evidence": "GREATEST DIMENSION: 4.5 CM"
+      },
+      "explanation": "Value (present=4.5) matches gold, but cited quote 'GREATEST DIMENSION: 4.5 CM' is not a verbatim substring of the report.",
+      "corrective_action": "Enforce exact-span copy supervision in SFT targets so the model copies verbatim substrings instead of paraphrasing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : SPECIMEN: WUID:161E2817-7082-46F8-BFEB-256DBBEFE633. A: RIGHT BREAST B: RIGHT AXILLARY CONTENTS. FINAL DIAGNOSIS: A. RIGHT BREAST, MASTECTOMY: TUMOR TYPE: INFILTRATING DUCTAL CARCINOMA, NO SPECIAL TYPE. NOTTINGHAM GRADE: POORLY DIFFERENTIATED (G3). NOTTINGHAM SCORE: 9/9. (Tubules= 3, Nuclei= 3, Mitoses= 3 mi"
+    },
+    {
+      "report_id": "tcga1_46.txt",
+      "patient_id": "TCGA-A2-A0SV",
+      "category": "lymph_nodes_positive",
+      "error_type": "hallucinated_information",
+      "ground_truth": {
+        "status": "unknown",
+        "value": null
+      },
+      "prediction": {
+        "status": "present",
+        "value": null,
+        "evidence": "LYMPH NODES, RIGHT AXILLA, DISSECTION: EIGHT LYMPH NODES POSITIVE"
+      },
+      "explanation": "Predicted present=None on a field marked unknown (not reported) by expert gold.",
+      "corrective_action": "Apply deterministic substring verifier + verifier-weighted voting; increase negative/unknown supervision for this field.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : SPECIMEN: WUID:161E2817-7082-46F8-BFEB-256DBBEFE633. A: RIGHT BREAST B: RIGHT AXILLARY CONTENTS. FINAL DIAGNOSIS: A. RIGHT BREAST, MASTECTOMY: TUMOR TYPE: INFILTRATING DUCTAL CARCINOMA, NO SPECIAL TYPE. NOTTINGHAM GRADE: POORLY DIFFERENTIATED (G3). NOTTINGHAM SCORE: 9/9. (Tubules= 3, Nuclei= 3, Mitoses= 3 mi"
+    }
+  ]
+}

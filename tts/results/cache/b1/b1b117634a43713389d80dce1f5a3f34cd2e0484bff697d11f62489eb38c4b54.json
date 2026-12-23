@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_8.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"squamous cell carcinoma\",\n  \"primary_site\": \"esophagus\",\n  \"histology\": \"squamous cell carcinoma\",\n  \"histologic_subtype\": \"moderately differentiated\",\n  \"laterality\": \"abdominal\",\n  \"tumor_size\": \"6 x 3 x 0.7 cm\",\n  \"histologic_grade\": \"Grade II\",\n  \"lymphovascular_invasion\": \"not specified\",\n  \"perineural_invasion\": \"not specified\",\n  \"margins\": \"not specified\",\n  \"lymph_nodes_positive\": \"1/1 positive for metastasis\",\n  \"lymph_nodes_examined\": \"1/1 examined\",\n  \"pathologic_stage\": \"infiltrating adventitia\"\n}\n```",
+  "input_tokens": 485,
+  "output_tokens": 167,
+  "latency": 4.066566249995958,
+  "truncated": false
+}

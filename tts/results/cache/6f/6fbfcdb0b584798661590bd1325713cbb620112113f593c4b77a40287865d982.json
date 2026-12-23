@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga3_21.txt::chunk1",
+    "stage": "chunk"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"Adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"evidence\": {\"cancer_type\": \"Adenocarcinoma\", \"histology\": \"Adenocarcinoma\", \"laterality\": \"Esophagogastric junction\", \"lymph_nodes_examined\": \"Number of lymph nodes examined: 22\", \"lymph_nodes_positive\": \"Number of lymph nodes Involved: 0\", \"primary_site\": \"Esophagogastric junction\", \"tumor_size\": \"Greatest dimension: 5 cm\"}, \"histologic_grade\": {\"evidence\": null, \"status\": \"absent\", \"value\": null}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"absent\", \"value\": null}, \"histology\": {\"evidence\": \"Adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"laterality\": {\"evidence\": null, \"status\": \"indeterminate\", \"value\": null}, \"lymph_nodes_examined\": {\"evidence\": \"Number of lymph nodes examined: 22\", \"status\": \"present\", \"value\": 22}, \"lymph_nodes_positive\": {\"evidence\": \"Number of lymph nodes Involved: 0\", \"status\": \"absent\", \"value\": null}, \"lymphovascular_invasion\": {\"evidence\": null, \"status\": \"absent\", \"value\": null}, \"margins\": {\"evidence\": null, \"status\": \"indeterminate\", \"value\": null}, \"missing_fields\": [\"histologic_subtype\", \"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"indeterminate\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"absent\", \"value\": null}, \"primary_site\": {\"evidence\": \"Esophagogastric junction\", \"status\": \"present\", \"value\": \"Esophagogastric junction\"}, \"tumor_size\": {\"evidence\": \"Greatest dimension: 5 cm\", \"raw\": \"Greatest dimension: 5 cm\", \"status\": \"present\", \"unit\": \"cm\", \"value\": 5.0}}",
+  "input_tokens": 532,
+  "output_tokens": 508,
+  "latency": 10.234823416976724,
+  "truncated": false
+}

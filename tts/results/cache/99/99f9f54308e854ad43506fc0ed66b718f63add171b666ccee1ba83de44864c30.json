@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga1_24.txt::r1",
+    "stage": "critic"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Invasive Ductal Carcinoma\",\n    \"reason\": \"The report clearly states 'TUMOR TYPE: INVASIVE DUCTAL CARCINOMA' which matches the evidence.\"\n  },\n  \"primary_site\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Right Breast\",\n    \"reason\": \"The report specifies 'A. BREAST, RIGHT, MASTECTOMY' which matches the evidence.\"\n  },\n  \"histology\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Invasive Ductal Carcinoma\",\n    \"reason\": \"The report states 'NOTTINGHAM GRADE: III/III' which matches the evidence.\"\n  },\n  \"histologic_subtype\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Invasive Ductal Carcinoma\",\n    \"reason\": \"The report states 'NOTTINGHAM GRADE: III/III' which matches the evidence.\"\n  },\n  \"laterality\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"right\",\n    \"reason\": \"The report specifies 'A. BREAST, RIGHT, MASTECTOMY' which matches the evidence.\"\n  },\n  \"tumor_size\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"3.5 cm\",\n    \"reason\": \"The report states 'TUMOR SIZE (GREATEST DIMENSION OF INVASIVE COMPONENT) : 3.5 CM' which matches the evidence.\"\n  },\n  \"histologic_grade\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"3\",\n    \"reason\": \"The report states 'NOTTINGHAM GRADE: III/III' which matches the evidence.\"\n  },\n  \"lymphovascular_invasion\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"present\",\n    \"reason\": \"The report states 'VENOUS / LYMPHATIC INVASION: IDENTIFIED' which matches the evidence.\"\n  },\n  \"margins\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"0.4 cm\",\n    \"reason\": \"The report states 'DISTANCE OF TUMOR FROM NEAREST MARGIN IS 0.4 CM' which matches the evidence.\"\n  },\n  \"lymph_nodes_positive\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"1\",\n    \"reason\": \"",
+  "input_tokens": 2670,
+  "output_tokens": 640,
+  "latency": 20.645729707961436,
+  "truncated": true
+}

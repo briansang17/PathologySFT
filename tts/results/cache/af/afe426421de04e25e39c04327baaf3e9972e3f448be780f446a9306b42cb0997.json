@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga5_23.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"hepatocellular carcinoma\",\n  \"primary_site\": \"right lobe of liver\",\n  \"histology\": \"Moderately differentiated\",\n  \"histologic_subtype\": null,\n  \"laterality\": \"right lobe\",\n  \"tumor_size\": null,\n  \"histologic_grade\": null,\n  \"lymphovascular_invasion\": \"present\",\n  \"perineural_invasion\": null,\n  \"margins\": \"free of tumor\",\n  \"lymph_nodes_positive\": null,\n  \"lymph_nodes_examined\": null,\n  \"pathologic_stage\": null\n}\n```",
+  "input_tokens": 332,
+  "output_tokens": 135,
+  "latency": 3.0986997919972055,
+  "truncated": false
+}

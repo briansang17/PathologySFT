@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -63,11 +64,14 @@ def test_mean_sd_and_gpu_pipeline_dry_run():
     assert _mean_sd([0.4, 0.6])["mean"] == 0.5
     assert _stage3_winner()[0] in {"filter_weighted", "filter_none"}
 
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
     proc = subprocess.run(
         [sys.executable, "-m", "evaluation.run_v2_gpu_pipeline", "--stage", "all", "--dry-run"],
         capture_output=True,
         text=True,
         check=True,
+        env=env,
     )
     assert "STAGE 3" in proc.stdout
     assert "STAGE 4" in proc.stdout

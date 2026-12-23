@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_4.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma mucocellulare ventriculi (Mucocellular adenocarcinoma of the stomach)\",\n    \"evidence\": \"Adenocarcinoma mucocellulare ventriculi (Mucocellular adenocarcinoma of the stomach)\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"stomach\",\n    \"evidence\": \"Incised along the greater curvature\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"Incision lines free of neoplastic lesions\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"Mucocellular adenocarcinoma\",\n    \"evidence\": \"Infiltratio parietis totae ventriculi\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"left\",\n    \"evidence\": \"Incised along the greater curvature\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 19.2,\n    \"unit\": \"cm\",\n    \"evidence\": \"sized 19.2 x 13.2 cm\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"2\",\n    \"evidence\": \"G3\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"present\",\n    \"value\": \"present\",\n    \"evidence\": \"Invasio vasorum\"\n  },\n  \"perineural_invasion\": {\n    \"status\": \"present\",\n    \"value\": \"present\",\n    \"evidence\": \"Invasio vasorum\"\n  },\n  \"margins\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"\"\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"absent\",\n    \"value\": 0,\n    \"evidence\": \"\"\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 14,\n    \"evidence\": \"Invasio vasorum. lymph nodes with metastases (II/XVI)\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"pT2\",\n    \"evidence\": \"pT2\"\n  }\n}\n```",
+  "input_tokens": 1039,
+  "output_tokens": 557,
+  "latency": 24.180100625031628,
+  "truncated": false
+}

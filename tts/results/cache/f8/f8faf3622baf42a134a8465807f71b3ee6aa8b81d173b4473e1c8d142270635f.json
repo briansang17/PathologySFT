@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga4_7.txt",
+    "stage": "sample"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"evidence\": {\"cancer_type\": \"adenocarcinoma\", \"histologic_grade\": \"grade 3\", \"histology\": \"adenocarcinoma\", \"laterality\": \"stomach\", \"lymph_nodes_examined\": \"Lymph nodes: (pNo)\", \"lymph_nodes_positive\": \"Lymph node: (pNo)\", \"lymphovascular_invasion\": \"Lymph vessels: (pN+)\", \"margins\": \"Lymphovascular_invasion: (pN-)\", \"primary_site\": \"stomach\", \"tumor_size\": \"Tumor in the parapyloric region sized 3.3 x 4.6 x 0.7 cm\"}, \"histologic_grade\": {\"evidence\": \"grade 3\", \"status\": \"present\", \"value\": null}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histology\": {\"evidence\": \"adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"laterality\": {\"evidence\": \"stomach\", \"status\": \"present\", \"value\": \"stomach\"}, \"lymph_nodes_examined\": {\"evidence\": \"Lymph nodes: (pNo)\", \"status\": \"indeterminate\", \"value\": null}, \"lymph_nodes_positive\": {\"evidence\": \"Lymph node: (pNo)\", \"status\": \"indeterminate\", \"value\": null}, \"lymphovascular_invasion\": {\"evidence\": \"Lymphovascular_invasion: (pN-)\", \"status\": \"absent\", \"value\": null}, \"margins\": {\"evidence\": \"Lymphovascular_invasion: (pN-)\", \"status\": \"absent\", \"value\": null}, \"missing_fields\": [\"histologic_subtype\", \"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"primary_site\": {\"evidence\": \"stomach\", \"status\": \"indeterminate\", \"value\": null}, \"tumor_size\": {\"evidence\": \"Tumor in the parapyloric region sized 3.3 x 4.6 x 0.7 cm\", \"raw\": \"Tumor in the parapyloric region sized 3.3 x 4.6 x 0.7 cm\", \"status\": \"present\", \"unit\": \"cm\", \"value\": 3.3}}",
+  "input_tokens": 418,
+  "output_tokens": 602,
+  "latency": 13.66733608400682,
+  "truncated": false
+}

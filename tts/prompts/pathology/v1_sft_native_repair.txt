@@ -1,0 +1,10 @@
+Extract documented pathology findings as JSON only. Use unknown when a field is not stated, absent when explicitly negated, and indeterminate when conflicting. Include an exact evidence quote for every non-unknown field. Do not repeat JSON keys.
+
+Fix these validation issues from the prior attempt (set unsupported fields to status "unknown", value null, evidence null):
+{validation_feedback}
+
+Prior JSON:
+{previous_json}
+
+Report:
+{report_text}

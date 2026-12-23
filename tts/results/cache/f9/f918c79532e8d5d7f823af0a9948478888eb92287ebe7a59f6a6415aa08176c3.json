@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_21.txt::r0",
+    "stage": "critic"
+  },
+  "text": "{\"evidence\": \"Adenocarcinoma\", \"status\": \"present\", \"unit\": null, \"value\": \"adenocarcinoma\", \"graderank\": null, \"laterality\": null, \"axial\": null, \"lymph_nodes_examined\": null, \"lymph_nodes_positive\": null, \"lymphovascular_invasion\": null, \"perineural_invasion\": null, \"margins\": null, \"pathologic_stage\": null, \"pathologic_stage_name\": null, \"primary_site\": null, \"tumor_size\": null, \"tumor_size_unit\": null, \"histologic_grade\": null, \"histologic_subtype\": null, \"pathologic_stage\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null, \"pathologic_plan\": null",
+  "input_tokens": 1935,
+  "output_tokens": 640,
+  "latency": 20.625366499996744,
+  "truncated": true
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga5_79.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"Diagnosis: Right lobe liver, resection: Grade 2 hepatocellular carcinoma is identified forming.\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"right lobe of the liver\",\n    \"evidence\": \"Diagnosis: Right lobe liver\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"HMB-45 immunostain, however, is also positive in neoplastic cells\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"Diagnosis: Right lobe liver, resection: Grade 2 hepatocellular carcinoma is identified forming.\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"Diagnosis: Right lobe of the liver\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 8,\n    \"unit\": \"cm\",\n    \"evidence\": \"Diagnosis: Right lobe liver, resection: Grade 2 hepatocellular carcinoma is identified forming.\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"grade 2\",\n    \"evidence\": \"Diagnosis: Right lobe liver, resection: Grade 2 hepatocellular carcinoma is identified forming.\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"pathologic_stage\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  }\n}\n```",
+  "input_tokens": 1073,
+  "output_tokens": 540,
+  "latency": 15.784553958976176,
+  "truncated": false
+}

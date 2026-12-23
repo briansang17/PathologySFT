@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga4_6.txt",
+    "stage": "greedy"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"Adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"evidence\": {\"cancer_type\": \"Adenocarcinoma\", \"histologic_grade\": \"grade\", \"histology\": \"Adenocarcinoma\", \"lymph_nodes_examined\": \"lymph nodes: 1,2 - (periorificial): metastases carcinomatosae in lymphonodis No 11/11. Infiltratio carcinomatosa capsulae lymphonodorum\", \"lymph_nodes_positive\": \"lymph nodes: 1,2 - (periorificial): metastases carcinomatosae in lymphonodis No 11/11. Infiltratio carcinomatosa capsulae lymphonodorum\", \"lymphovascular_invasion\": \"lymph nodes: 1,2 - (periorificial): metastases carcinomatosae in lymphonodis No 11/11. Infiltratio carcinomatosa capsulae lymphonodorum\", \"margins\": \"margins: negative\", \"primary_site\": \"stomach\", \"tumor_size\": \"tumor sized 6 x 2 x 2.5 cm\"}, \"histologic_grade\": {\"evidence\": \"grade\", \"status\": \"present\", \"value\": null}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histology\": {\"evidence\": \"Adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"laterality\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"lymph_nodes_examined\": {\"evidence\": \"lymph nodes: 1,2 - (periorificial): metastases carcinomatosae in lymphonodis No 11/11. Infiltratio carcinomatosa capsulae lymphonodorum\", \"status\": \"present\", \"value\": 2}, \"lymph_nodes_positive\": {\"evidence\": \"lymph nodes: 1,2 - (periorificial): metastases carcinomatosae in lymphonodis No 11/11. Infiltratio carcinomatosa capsulae lymphonodorum\", \"status\": \"present\", \"value\": 2}, \"lymphovascular_invasion\": {\"evidence\": \"lymph nodes: 1,2 - (periorificial): metastases carcinomatosae in lymphonodis No 11/11. Infiltratio carcinomatosa capsulae lymphonodorum\", \"status\": \"present\", \"value\": 2}, \"margins\": {\"evidence\": \"margins: negative\", \"status\": \"absent\", \"value\": null}, \"missing_fields\": [\"histologic_subtype\", \"laterality\", \"histologic_grade\", \"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"primary_site\": {\"evidence\": \"stomach\", \"status\": \"present\", \"value\": \"stomach\"}, \"tumor_size\": {\"evidence\": \"tumor sized 6 x 2 x 2.5 cm\", \"raw\": \"tumor sized 6 x 2 x 2.5 cm\", \"status\": \"indeterminate\", \"unit\": null, \"value\": null}}",
+  "input_tokens": 609,
+  "output_tokens": 777,
+  "latency": 31.40833362500416,
+  "truncated": false
+}

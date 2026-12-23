@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga5_23.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"hepatocellular carcinoma\", \"histologic_grade\": \"LIVER, RIGHT LOBE: 1. hepatocellular carcinoma\", \"primary_site\": \"LIVER\"}, \"evidence\": {\"cancer_type\": \"hepatocellular carcinoma\", \"histology\": \"LIVER, RIGHT LOBE: 1. hepatocellular carcinoma\", \"laterality\": \"LIVER, RIGHT LOBE\", \"tumor_size\": \"LIVER, RIGHT LOBE: 1. hepatocellular carcinoma\", \"lymph_nodes_examined\": \"LYMPH NODES: 0. lymph nodes are negative for metastatic carcinoma\", \"lymph_nodes_positive\": \"LYMPH NODES: 0. lymph nodes are negative for metastatic carcinoma\", \"lymphovascular_invasion\": \"LIVER, RIGHT LOBE: 1. vascular invasion is present\", \"margins\": \"MARGINS: 0. Resection margin is free of tumor\", \"perineural_invasion\": \"PERINEURAL INVASION: 0. No perineural invasion\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"primary_site\": \"LIVER\", \"tumor_size\": \"TUMOR SIZE: 0.0 cm in diameter\"}, \"histologic_grade\": {\"evidence\": null, \"histologic_subtype\": \"LIVER, RIGHT LOBE: 1. hepatocellular carcinoma\", \"laterality\": \"LIVER, RIGHT LOBE\", \"lymph_nodes_examined\": \"LYMPH NODES: 0. lymph nodes are negative for metastatic carcinoma\", \"lymph_nodes_positive\": \"LYMPH NODES: 0. lymph nodes are negative for metastatic carcinoma\", \"lymphovascular_invasion\": \"LIVER, RIGHT LOBE: 1. vascular invasion is present\", \"margins\": \"MARGINS: 0. Resection margin is free of tumor\", \"perineural_invasion\": \"PERINEURAL INVASION: 0. No perineural invasion\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB: 0. Indeterminate\", \"pathologic_stage\": \"STAGE IIB",
+  "input_tokens": 192,
+  "output_tokens": 960,
+  "latency": 17.728443416999653,
+  "truncated": true
+}

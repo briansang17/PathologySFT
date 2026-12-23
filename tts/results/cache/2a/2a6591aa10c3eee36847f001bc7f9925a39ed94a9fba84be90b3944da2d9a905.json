@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga5_31.txt::r0",
+    "stage": "critic"
+  },
+  "text": "```json\n{\n  \"verdict\": \"supported\",\n  \"suggested_status\": \"present\",\n  \"suggested_value\": \"present\",\n  \"reason\": \"The evidence clearly states 'Hepatocellular carcinoma' as the primary invasive tumor, which matches the report's description.\"\n}\n```",
+  "input_tokens": 1283,
+  "output_tokens": 63,
+  "latency": 3.787925417011138,
+  "truncated": false
+}

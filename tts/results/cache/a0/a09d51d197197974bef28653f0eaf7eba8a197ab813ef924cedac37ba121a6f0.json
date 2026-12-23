@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_6.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"Adenocarcinoma male differensiatum partim mucocellulare\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"gastric body\",\n    \"evidence\": \"Cancer of the gastric body\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"Adenocarcinoma male differensiatum partim mucocellulare\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"mucocelluar\",\n    \"evidence\": \"partim mucocellulare\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"Adenocarcinoma male differensiatum partim mucocellulare\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 6,\n    \"unit\": \"cm\",\n    \"evidence\": \"6 x 2 x 2.5 cm\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"3\",\n    \"evidence\": \"Poorly differentiated and partially mucocellular adenocarcinoma\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"present\",\n    \"value\": \"present\",\n    \"evidence\": \"Infiltratio carcinomatosa capsulae lymphonodorum\"\n  },\n  \"perineural_invasion\": {\n    \"status\": \"present\",\n    \"value\": \"present\",\n    \"evidence\": \"Infiltratio carcinomatosa capsulae lymphonodorum\"\n  },\n  \"margins\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 5,\n    \"evidence\": \"3 - (lesser curvature): metastases carcinomatosae in lymphonodis (No VIII/VIII)\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"pT2b\",\n    \"evidence\": \"G3, pT2b, pN2 typus\"\n  }\n}\n```",
+  "input_tokens": 1215,
+  "output_tokens": 578,
+  "latency": 14.591539290966466,
+  "truncated": false
+}

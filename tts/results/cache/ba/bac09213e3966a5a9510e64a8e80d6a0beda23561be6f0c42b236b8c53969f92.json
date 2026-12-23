@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga5_31.txt",
+    "stage": "refinement"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"hepatocellular carcinoma\"}, \"primary_site\": {\"value\": \"Liver\"}, \"histology\": {\"evidence\": null}, \"histologic_subtype\": {\"value\": null, \"status\": \"unknown\", \"explanation\": \"The state is ambiguous or contains conflicting information.\", \"json\": null}, \"laterality\": {\"evidence\": null}, \"tumor_size\": {\"value\": null, \"explanation\": \"The state is ambiguous or contains conflicting information.\", \"json\": null}, \"histologic_grade\": {\"evidence\": null}, \"lymphovascular_invasion\": {\"value\": null, \"explanation\": \"The state is ambiguous or contains conflicting information.\", \"json\": null}, \"perineural_invasion\": {\"evidence\": null}, \"margins\": {\"value\": null, \"explanation\": \"The state is ambiguous or contains conflicting information.\", \"json\": null}, \"lymph_nodes_positive\": {\"evidence\": null}, \"lymph_nodes_examined\": {\"value\": null, \"explanation\": \"The state is ambiguous or contains conflicting information.\", \"json\": null}, \"pathologic_stage\": {\"evidence\": null}}",
+  "input_tokens": 1054,
+  "output_tokens": 249,
+  "latency": 8.057676958967932,
+  "truncated": false
+}

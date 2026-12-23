@@ -1,0 +1,46 @@
+# v4 format-robust SFT dataset:
+#   - CueTrim context + compact extraction targets + 100% quote masking (from v3)
+#   - Balanced documentation states + noisy not_mentioned dropped (from v3)
+#   - Prompt paraphrasing (40% canonical v3 / 60% paraphrased v4)
+#   - Curated line-choice replay (grade / nodes / size) to prevent HANCOCK template collapse
+# Build: PYTHONPATH=src .venv/bin/python -m data.build_dataset_v4 --config configs/training/data_v4_robust.yaml
+seed: 42
+project_version: "0.2.0"
+data_version: "v4_robust_multitask"
+
+manifest_path: data/processed/manifest.jsonl
+splits_path: data/processed/splits.jsonl
+tcga242_split_path: data/splits/tcga242_split_v1.json
+output_dir: data/processed/v4/robust_multitask
+
+canonical_prompt_prob: 0.40
+curate_choice: true
+
+target_train_examples: 4400
+target_valid_examples: 440
+task_proportions:
+  extraction: 0.27
+  qa: 0.22
+  summarization: 0.22
+  uncertainty: 0.18
+  choice: 0.11
+
+state_ratios:
+  explicit: 0.40
+  absent: 0.25
+  not_mentioned: 0.30
+  conflicting: 0.05
+
+max_questions_per_report: 4
+drop_noisy_not_mentioned: true
+max_quote_chars: 110
+
+context:
+  max_chars: 2200
+  field_coverage_k: 1
+
+token_check:
+  enabled: true
+  tokenizer: mlx-community/gemma-3-1b-it-qat-4bit
+  max_seq_length: 1024
+  template_overhead: 24

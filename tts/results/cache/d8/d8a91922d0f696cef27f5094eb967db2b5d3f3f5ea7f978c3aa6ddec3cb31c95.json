@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_20.txt::r1",
+    "stage": "critic"
+  },
+  "text": "{\"evidence\": \"adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\", \"unit\": null, \"clin_status\": \"adenocarcinoma\", \"primary_site\": \"colon\", \"laterality\": \"left\", \"tumor_size\": \"6.0 cm in diameter\", \"lymphovascular_invasion\": \"Lymphatic vessels are uninvolved\", \"perineural_invasion\": \"Perineural invasion is explicitly absent\", \"margins\": \"Margins are explicitly uninvolved\", \"pathologic_stage\": \"pT3N0\", \"histologic_grade\": \"2\", \"pathologic_stage\": \"pT3N0\"}",
+  "input_tokens": 1139,
+  "output_tokens": 149,
+  "latency": 6.337711208034307,
+  "truncated": false
+}

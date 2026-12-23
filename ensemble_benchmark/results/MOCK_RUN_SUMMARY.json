@@ -1,0 +1,100 @@
+{
+  "WARNING": "MOCK_ONLY \u2014 synthetic predictions for pipeline verification. NEVER report as findings.",
+  "n_dev_reports": 120,
+  "n_dev_patients": 119,
+  "mock_single_macro_f1": 0.745339,
+  "mock_ensemble_macro_f1": 0.825294,
+  "mock_single_json_validity": 0.991667,
+  "mock_single_hallucination_rate": 0.234592,
+  "mock_ensemble_hallucination_rate": 0.149105,
+  "mock_abstention_curve": [
+    {
+      "threshold": 0.0,
+      "coverage": 1.0,
+      "accuracy": 0.840833,
+      "n_covered": 1200,
+      "n_total": 1200
+    },
+    {
+      "threshold": 0.4,
+      "coverage": 1.0,
+      "accuracy": 0.840833,
+      "n_covered": 1200,
+      "n_total": 1200
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.985833,
+      "accuracy": 0.845309,
+      "n_covered": 1183,
+      "n_total": 1200
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.563333,
+      "accuracy": 0.942308,
+      "n_covered": 676,
+      "n_total": 1200
+    },
+    {
+      "threshold": 1.0,
+      "coverage": 0.150833,
+      "accuracy": 0.994475,
+      "n_covered": 181,
+      "n_total": 1200
+    }
+  ],
+  "mock_pairwise_disagreement_mean": 0.435,
+  "mock_patient_stat": {
+    "comparison": "MOCK_ENS vs MOCK_M1",
+    "metric_name": "field_accuracy",
+    "point_a": 0.742437,
+    "point_b": 0.839916,
+    "delta_b_minus_a": 0.097479,
+    "ci_low": 0.073088,
+    "ci_high": 0.122689,
+    "p_value": 0.000999,
+    "n_patients": 119,
+    "n_realizations_b": 1,
+    "n_permutations": 1000,
+    "n_bootstrap": 1000,
+    "seed": 42,
+    "significant_uncorrected": true,
+    "finding_label": "significant"
+  },
+  "mock_mcnemar_preselected": {
+    "n_patients": 119,
+    "a_wrong_b_right": 22,
+    "a_right_b_wrong": 1,
+    "p_value": 6e-06,
+    "finding_label": "significant"
+  },
+  "mock_cochran_q_margins_preselected": {
+    "q_stat": 4.831373,
+    "df": 4,
+    "p_value": 0.305041,
+    "n_patients": 119,
+    "k_systems": 5,
+    "finding_label": "not shown"
+  },
+  "mock_holm_example": [
+    {
+      "p_raw": 0.000999,
+      "p_holm": 0.001998,
+      "significant_holm": true,
+      "finding_label": "significant"
+    },
+    {
+      "p_raw": 6e-06,
+      "p_holm": 1.8e-05,
+      "significant_holm": true,
+      "finding_label": "significant"
+    },
+    {
+      "p_raw": 0.305041,
+      "p_holm": 0.305041,
+      "significant_holm": false,
+      "finding_label": "not shown"
+    }
+  ]
+}

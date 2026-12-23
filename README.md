@@ -1,160 +1,125 @@
 # PathologySFT
 
-Reproducible, text-only study of whether supervised fine-tuning and direct preference optimization improve small language models on surgical pathology reports. Training and inference are intended for an Apple M1 with 16 GB unified memory. The stack is MLX and MLX-LM. No NVIDIA GPU, whole-slide image, or image encoder is required.
+Reproducible, text-only Small Language Model (SLM) pipeline that converts unstructured surgical pathology reports into **structured, evidence-grounded, clinically meaningful JSON** for downstream research and statistical analysis. Designed and verified for an **Apple Mac M1 (16 GB unified memory)** using **MLX / MLX-LM** (with full CPU fallback for preprocessing, deterministic extraction, verification, evaluation, and testing).
 
-This repository does not contain raw pathology reports. Those files are downloaded locally and ignored by git.
+Raw pathology reports are stored locally under `data/raw/` and ignored by git.
 
-## What has been run
+---
 
-The data pipeline (both initial `configs/data.yaml` and repaired `configs/data_repaired.yaml`), unit tests, overlap audit, and deterministic extractor comparison against TCGA-242 have been executed on this machine. After the December 12 rule repair (`src/data/extract.py`), macro status accuracy on TCGA-242 rose from `0.589` to `0.632` and macro value accuracy rose from `0.503` to `0.545` (`results/metrics/tcga242_extractor.json` and `results/metrics/tcga242_conditional.json`).
+## Primary Workflow (v3 Active Pipeline)
 
-LoRA SFT has been executed for Gemma-3-1B-IT-QAT-4bit (`e1_gemma3`, `e1_gemma3_choice`, `e1_gemma3_choice_curated`, and the CEOA-filtered repaired run `e1_gemma3_ceoa`) and Llama-3.2-1B-Instruct-4bit (`e1_llama32`). External evaluations have been run on TCGA-242 (`results/metrics/tcga242_models.json`, `ceoa_audit.json`, `ceoa_audit_gemma_sft_ceoa.json`) and HANCOCK (`hancock_external.json`), alongside internal-test evaluations (`internal_test_choice.json`, `internal_test_summaries.json`). On internal-test summaries (`n = 1,346`, repaired rule silver labels), `gemma_sft_ceoa` improved silver fact coverage from `0.450` (`gemma_base`) and `0.451` (`gemma_sft`) to `0.573`, while increasing `unsupported_number_rate` from `0.007` (`gemma_base`) and `0.048` (`gemma_sft`) to `0.107`.
+Single documented entry point:
 
-The Qwen2.5-1.5B `e1_multitask` run remains a dry run (`executed: false`), DPO (`e3_dpo` and `e3_dpo_gemma3_ceoa`) has not been executed yet, and `data/processed/audit/sample.jsonl` awaits clinician review. See `reports/technical_report.md` and `UPDATE_SUMMARY.md`.
+```bash
+# Run data-quality/leakage audit + SFT dry-run + dev evaluation & error analysis
+.venv/bin/python scripts/run_pipeline.py --config configs/pipeline.yaml
 
-## Environment
+# Run individual stages
+.venv/bin/python scripts/prepare_data.py --audit-only
+.venv/bin/python scripts/train.py --config configs/v3/sft_v3_multitask_seed42.yaml            # dry-run
+.venv/bin/python scripts/train.py --config configs/v3/sft_v3_multitask_seed42.yaml --execute  # Apple M1 MLX LoRA
+.venv/bin/python scripts/evaluate.py --split dev                                              # internal validation
+.venv/bin/python scripts/evaluate.py --split final --error-system v3_seed42_vote5             # locked final evaluation
+```
+
+Full end-to-end v3 round orchestrator (resumable across Metal checkpoints):
+
+```bash
+PYTHONPATH=src .venv/bin/python -m training.run_v3_round --execute
+```
+
+---
+
+## Key Measured Results (`TCGA-242` Expert Gold, `final` split, `n = 119`)
+
+| System | Verified Ext F1 | Parse Valid | QA Bal. Acc | Summary Fact F1 | Uncertainty Macro-F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `gemma_base` (Gemma-3-1B 4-bit) | 0.000 | 0.496 | 0.275 | 0.423 | 0.186 |
+| `e1_gemma3_ceoa` (v1 LoRA SFT) | 0.222 | 0.899 | 0.508 | 0.464 | 0.224 |
+| `v2_multitask_seed42` (v2, 240 iters) | 0.000 | 0.017 | 0.507 | 0.680 | 0.351 |
+| **`v3_seed42_greedy`** (v3 LoRA SFT) | **0.388** | **1.000** | 0.539 | 0.566 | 0.598 |
+| **`v3_seed2026_greedy`** (v3 LoRA SFT) | **0.417** | **1.000** | **0.612** | **0.586** | 0.601 |
+| **`v3_seed42_vote5`** (v3 + Verifier Vote5 + Rules) | **0.480** | **1.000** | 0.567 | 0.490 | **0.604** |
+| **`rules_v2_tool`** (Deterministic Rules v2, CPU) | **0.616** | **1.000** | — | — | — |
+
+- **Cross-Dataset Generalization (`HANCOCK` External Test Set, `n = 742`):** While `rules_v2_tool` leads in-distribution on `TCGA-242`, original TCGA regex collapsed to **`0.013` (`1/79`)** on unseen German hospital surgical notes (`HANCOCK`), whereas zero-shot `gemma_base` reached **`0.759`**, `rules_v2` reached `0.823`, and line-choice fine-tuned **`gemma_choice`** reached **`1.000` (`79/79`)** with **`0.952`** abstention on silent notes (`results/metrics/hancock_external.json`).
+- **Interactive Architecture & Training Guide:** Open [docs/repo-architecture-guide.html](docs/repo-architecture-guide.html) for a complete visual walkthrough of the repository, Mermaid diagrams, training details, design considerations, and all benchmark results.
+- **Why DPO is NOT used:** Controlled Apple M1 ablations (`results/mac_ablation_suite/ablation_report.md`) showed that DPO achieved >98% training preference accuracy while **collapsing downstream task performance** on both Gemma-3-1B (`0.630 → 0.477` silver fact coverage) and Qwen2.5-1.5B (`0.686 → 0.101`). DPO is archived in [experiments/archived/dpo/WHY_NOT_USED.md](experiments/archived/dpo/WHY_NOT_USED.md).
+- **Comprehensive per-category metrics & automated error analysis:** See [evaluation/internal_validation/comprehensive_eval_dev.md](evaluation/internal_validation/comprehensive_eval_dev.md), [evaluation/held_out_testing/comprehensive_eval_final.md](evaluation/held_out_testing/comprehensive_eval_final.md), [evaluation/error_analysis/error_analysis_final_v3_seed42_vote5.md](evaluation/error_analysis/error_analysis_final_v3_seed42_vote5.md), and [results/comparisons/unified_model_comparison.md](results/comparisons/unified_model_comparison.md).
+
+---
+
+## Repository Structure
+
+```text
+PathologySFT/
+├── README.md
+├── PROJECT_OBJECTIVE.md          # Mission, output contract, scientific rules
+├── PROJECT_AUDIT.md              # Full repository audit & data-flow map
+├── ROADMAP.md                    # Completed & next evidence-driven milestones
+├── configs/
+│   ├── pipeline.yaml             # Single primary pipeline config
+│   ├── models/                   # SLM & rules registry
+│   ├── training/                 # Active v3 LoRA SFT config (Mac M1)
+│   ├── evaluation/               # Dev & locked final evaluation config
+│   ├── data/                     # Active v3 CueTrim+compact data config
+│   ├── v3/                       # Full v3 experiment configs
+│   └── v2/                       # Preserved historical v2 configs
+├── data/
+│   ├── raw/                      # Gitignored source corpora (TCGA, TCGA-242, HANCOCK)
+│   ├── processed/                # Manifests, splits, v1/v2/v3 datasets
+│   ├── schemas/                  # pathology_extraction.schema.json
+│   └── splits/                   # tcga242_split_v1.json (dev/final patient split)
+├── src/
+│   ├── data/                     # Ingestion, overlap, splits, extract v1/v2, audit
+│   ├── preprocessing/            # CueTrim, sectioning, normalization facade
+│   ├── models/                   # Model registry & Apple Silicon hardware profile
+│   ├── training/                 # MLX LoRA SFT, v3 orchestrator, self-consistency
+│   ├── inference/                # Structured inference & voting facade
+│   ├── extraction/               # Compact targets & extraction facade
+│   ├── validation/               # Schema validation, cm/mm normalization, verifier
+│   ├── evaluation/               # eval_v3, comprehensive_eval, error_analysis, bootstrap
+│   ├── retrieval/                # CueTrim (active) & BM25 (legacy)
+│   ├── verification/             # Deterministic substring & value verifier
+│   └── utils/                    # Config, IO, logging, CPU-safe seeding, metrics
+├── scripts/
+│   ├── run_pipeline.py           # Unified pipeline entry point
+│   ├── prepare_data.py           # Data prep & leakage audit
+│   ├── train.py                  # LoRA SFT training wrapper
+│   └── evaluate.py               # Comprehensive evaluation & error analysis
+├── experiments/
+│   └── archived/
+│       ├── dpo/                  # Archived DPO configs & WHY_NOT_USED.md
+│       ├── unsuccessful_training/# Archived v2 failures & WHY_NOT_USED.md
+│       └── deprecated_methods/   # Archived harness2_pathology, BM25, exact matcher
+├── evaluation/
+│   ├── internal_validation/      # TCGA-242 dev comprehensive metrics
+│   ├── held_out_testing/         # TCGA-242 final comprehensive metrics
+│   ├── error_analysis/           # Automated categorized error reports
+│   └── reports/                  # Data quality & leakage audit report
+├── results/
+│   ├── comparisons/              # Unified cross-model comparison table
+│   ├── metrics/                  # Historical & external metric JSONs
+│   ├── mac_ablation_suite/       # 3-SLM SFT vs DPO comparison
+│   └── v3/                       # Active v3 scorecards, order/latency tests, figures
+├── adapters/                     # Preserved LoRA checkpoints (v1, v2, v3)
+├── docs/                         # methodology, data_dictionary, experiment_history,
+│                                 # model_selection, hardware_requirements, HTML stories
+├── tests/                        # Unit tests (CPU-safe, 100% passing)
+├── tts/                          # Companion active subproject: Test-Time Scaling
+├── flagit_pathology/             # Companion baseline: TF-IDF/LogReg + hybrid queue
+└── clinical-evidence-omission-auditor/ # Companion eval-only auditor (excluded from SFT)
+```
+
+---
+
+## Setup & Testing
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-export PYTHONPATH=src
+.venv/bin/python -m pytest -q
 ```
 
-The development environment used Python 3.11.6, MLX 0.32.5, and MLX-LM 0.32.2.
-
-Record the installed training interface before any experiment:
-
-```bash
-python -m cli inspect-env
-```
-
-MLX-LM 0.32.2 trains LoRA with `python -m mlx_lm lora`. Its CLI has no DPO mode. Preference optimization is implemented separately in `training/train_dpo.py` and is not replaced by SFT.
-
-## Licenses checked before download
-
-| Resource | Terms used here | Local path | In git |
-| --- | --- | --- | --- |
-| TCGA-Reports, Mendeley `10.17632/hyg5xkznpx.1`, also distributed as `TCGA_Reports.csv.zip` in [jkefeli/tcga-path-reports](https://github.com/jkefeli/tcga-path-reports) | Corpus described and redistributed as CC BY 4.0. Processing code in that repository is MIT. Cite Kefeli and Tatonetti, Patterns 2024. | `data/raw/TCGA_Reports.csv.zip` | No |
-| Cancer-type table from the same processing repository | Metadata used only to stratify splits | `data/raw/tcga_patient_to_cancer_type.csv` | No |
-| TCGA-242 Pathology Benchmark, Zenodo `10.5281/zenodo.20263861` | CC BY 4.0. External evaluation only. | `data/raw/tcga242.zip` | No |
-| PubMedQA, MedQA, MIMIC-IV-Note | Not downloaded. MIMIC-IV-Note requires credentialed PhysioNet access and is not required. | — | No |
-
-SHA-256 of the files fetched on 6 December 2026:
-
-- `TCGA_Reports.csv.zip`: `bbbc0ee0c75d8feb0bb246b4fa40e8e29bba9775d4a9e4f41e0b73a7955e1c12`
-- Zenodo `tcga.zip`: `70faade7424e59af38a2973dc98ce5c9046fba8dbf24f09a057a181a4b0a5eb7`
-
-## Data pipeline
-
-```bash
-python -m cli pipeline --config configs/data.yaml
-python -m evaluation.benchmark --config configs/eval.yaml
-python -m pytest
-```
-
-The pipeline writes a manifest, a patient-level split, four task JSONL datasets in the MLX-LM prompt/completion format, an audit sample, and preference pairs. TCGA-242 patients are removed before the split. Thyroid carcinoma (`THCA`) is held out of train, validation, and internal test. Generated labels are machine rules. They are not expert ground truth.
-
-Task mix for the 4,000 training examples: 40% extraction, 25% question answering, 20% summarization, 15% uncertainty.
-
-The repaired SFT rebuild raises the summarization share and rewrites invasion, node, and laterality labels from the source report. It writes a new directory and does not replace the original multitask files. TCGA-242 stays out of training.
-
-```bash
-python -m data.build_dataset --config configs/data_repaired.yaml
-python -m training.fit_sequences \
-  --src data/processed/mlx/multitask_repaired \
-  --dst data/processed/mlx/multitask_gemma_repaired_1024 \
-  --limit 1024 \
-  --model mlx-community/gemma-3-1b-it-qat-4bit
-
-HF_HUB_OFFLINE=1 PYTHONPATH=src \
-  clinical-evidence-omission-auditor/.venv/bin/python -m data.ceoa_summary_filter \
-  --config configs/ceoa_sft_filter.yaml
-
-python -m data.generate_summary_preferences --config configs/data_repaired.yaml
-python -m training.train_sft --config configs/sft_gemma3_ceoa.yaml
-```
-
-The CEOA filter uses automatic silver labels. It scores train and validation summaries only. A summary is dropped when it lists an extractor-documented field as missing, or when CEOA marks a critical finding contradicted and the summary also disagrees with the repaired extractor. A CEOA contradiction alone does not remove a summary that still states the source label. The SFT command above is a dry run until `--execute` is added. After a new adapter exists, regenerate TCGA-242 summaries and rerun `evaluation.ceoa_audit`.
-
-Internal-test summaries use the repaired rule references. Build the prompt file, generate each system with `--execute`, then score. These labels are machine silver, not clinician gold.
-
-```bash
-python -m evaluation.internal_test_summaries --config configs/internal_test_summaries.yaml --build
-python -m evaluation.internal_test_summaries --config configs/internal_test_summaries.yaml --generate --execute --name gemma_base
-python -m evaluation.internal_test_summaries --config configs/internal_test_summaries.yaml --generate --execute --name gemma_sft
-python -m evaluation.internal_test_summaries --config configs/internal_test_summaries.yaml --generate --execute --name gemma_sft_ceoa
-python -m evaluation.internal_test_summaries --config configs/internal_test_summaries.yaml --score
-```
-
-## Training commands
-
-These commands do not train unless `--execute` is present. SFT uses only arguments that exist on the installed MLX-LM build. Full fine-tuning is refused. Batch size is fixed at 1.
-
-```bash
-python -m training.train_sft --config configs/sft_multitask.yaml
-python -m training.train_sft --config configs/sft_multitask.yaml --execute
-
-python -m training.train_sft --config configs/sft_extraction.yaml --execute
-python -m training.train_sft --config configs/sft_qa.yaml --execute
-python -m training.train_sft --config configs/sft_summarization.yaml --execute
-python -m training.train_sft --config configs/sft_gemma3_ceoa.yaml --execute
-```
-
-DPO has two phases so that only one 4-bit model is resident. The reference is the E1 adapter, not the untouched base model.
-
-```bash
-python -m training.train_dpo --config configs/dpo.yaml --phase cache-reference --execute
-python -m training.train_dpo --config configs/dpo.yaml --phase train --execute
-```
-
-A short debug configuration for Qwen2.5-0.5B is in `configs/sft_debug_0.5b.yaml`. It is not an E1 result.
-
-## Inference and scoring
-
-```bash
-python -m training.inference \
-  --config configs/eval.yaml \
-  --data data/processed/mlx/multitask/test.jsonl \
-  --output results/predictions/e0_test.jsonl \
-  --limit 20 \
-  --execute
-
-python -m evaluation.extraction --predictions results/predictions/e0_test.jsonl
-```
-
-Saved TCGA-242 narrative summaries can be audited with the local Clinical Evidence Omission Auditor. This is evaluation-only. CEOA is trained on synthetic omissions, and the scores are automatic silver labels rather than clinician review. Run it with the CEOA virtual environment so BioClinicalBERT, MiniLM, and LightGBM stay off the PathologySFT interpreter. Load Gemma and CEOA encoders in separate processes on a 16 GB machine.
-
-```bash
-HF_HUB_OFFLINE=1 PYTHONPATH=src \
-  clinical-evidence-omission-auditor/.venv/bin/python -m evaluation.ceoa_audit \
-  --config configs/ceoa_audit.yaml
-```
-
-A short smoke test uses `--limit 3`. The resolved parameters are snapshotted to `results/ceoa_audit_resolved_config.yaml`. Per-report audits go to `results/predictions/ceoa_audit/`, and the comparison metrics go to `results/metrics/ceoa_audit.json`.
-
-## Google Colab GPU & `google-colab-cli`
-
-For GPU training beyond the 16 GB Apple M1 (4,096-token context, `all-linear` LoRA rank 16, larger 3B–7B / MedGemma models, and native TRL `DPOTrainer`), use `src/training/colab_train_sft_dpo.py` with `configs/colab_gpu_train.yaml` or open the Colab notebook directly:
-
-- **Open single-run notebook in Colab:** https://colab.research.google.com/github/briansang17/PathologySFT/blob/main/notebooks/colab_train_sft_dpo.ipynb
-- **Open 3-SLM + ablation suite in Colab:** https://colab.research.google.com/github/briansang17/PathologySFT/blob/main/notebooks/colab_ablation_suite.ipynb
-- **Official CLI (`google-colab-cli`):**
-  ```bash
-  pip install google-colab-cli
-  colab run --gpu A100 python src/training/colab_train_sft_dpo.py \
-    --config configs/colab_gpu_train.yaml \
-    --stage all \
-    --sft-train data/processed/mlx/multitask_repaired/train.jsonl \
-    --sft-valid data/processed/mlx/multitask_repaired/valid.jsonl \
-    --dpo-train data/preferences_ceoa_summary/train.jsonl \
-    --dpo-valid data/preferences_ceoa_summary/valid.jsonl \
-    --predict-prompts results/predictions/internal_test_summaries.jsonl \
-    --output-dir outputs/gemma3_4b_sft_dpo
-  ```
-
-Keep private TCGA JSONL splits in Google Drive or remote Colab storage rather than committing them to git. Summary preference generation (`src/data/generate_summary_preferences.py`) now builds both `false_not_documented` omissions and `unsupported_number` numeric-hallucination hard negatives.
-
-## Layout
-
-`configs/` stores the parameters. `src/data/` ingests reports and builds tasks. `src/training/` wraps MLX-LM LoRA and the separate DPO trainer. `src/evaluation/` scores extraction, QA, summaries, uncertainty, and the external benchmark without using another LLM as a judge. `tests/` holds the unit tests. `reports/technical_report.md` is the research write-up.
+See [docs/hardware_requirements.md](docs/hardware_requirements.md) for Apple M1 16 GB settings and optional cloud GPU configs.

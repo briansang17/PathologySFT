@@ -1,0 +1,184 @@
+{
+  "experiment_a": "a0_greedy_smoke_v1",
+  "experiment_b": "b0_greedy_smoke_v1",
+  "split": "dev_smoke",
+  "prompt_a": "v1",
+  "prompt_b": "v1",
+  "overall_canonical_accuracy_paired_bootstrap": {
+    "metric_a": 0.3333,
+    "metric_b": 0.3,
+    "diff_b_minus_a": -0.0333,
+    "ci95_low": -0.2,
+    "ci95_high": 0.1,
+    "p_two_sided": 0.8044,
+    "n_clusters": 3
+  },
+  "overall_cell_mcnemar": {
+    "n_items": 30,
+    "a_only_correct": 5,
+    "b_only_correct": 4,
+    "discordant": 9,
+    "p_mcnemar_exact": 1.0
+  },
+  "macro_f1_a": 0.4125,
+  "macro_f1_b": 0.0833,
+  "macro_f1_diff_b_minus_a": -0.3292,
+  "per_field_mcnemar_with_bh_fdr": {
+    "histology": {
+      "acc_a": 0.6667,
+      "acc_b": 0.6667,
+      "diff_b_minus_a": 0.0,
+      "n_items": 3,
+      "a_only_correct": 0,
+      "b_only_correct": 0,
+      "discordant": 0,
+      "p_mcnemar_exact": 1.0,
+      "q_bh_fdr": 1.0
+    },
+    "laterality": {
+      "acc_a": 0.0,
+      "acc_b": 0.0,
+      "diff_b_minus_a": 0.0,
+      "n_items": 3,
+      "a_only_correct": 0,
+      "b_only_correct": 0,
+      "discordant": 0,
+      "p_mcnemar_exact": 1.0,
+      "q_bh_fdr": 1.0
+    },
+    "tumor_size": {
+      "acc_a": 0.3333,
+      "acc_b": 0.0,
+      "diff_b_minus_a": -0.3333,
+      "n_items": 3,
+      "a_only_correct": 1,
+      "b_only_correct": 0,
+      "discordant": 1,
+      "p_mcnemar_exact": 1.0,
+      "q_bh_fdr": 1.0
+    },
+    "histologic_grade": {
+      "acc_a": 0.0,
+      "acc_b": 0.0,
+      "diff_b_minus_a": 0.0,
+      "n_items": 3,
+      "a_only_correct": 0,
+      "b_only_correct": 0,
+      "discordant": 0,
+      "p_mcnemar_exact": 1.0,
+      "q_bh_fdr": 1.0
+    },
+    "lymphovascular_invasion": {
+      "acc_a": 0.3333,
+      "acc_b": 0.3333,
+      "diff_b_minus_a": 0.0,
+      "n_items": 3,
+      "a_only_correct": 1,
+      "b_only_correct": 1,
+      "discordant": 2,
+      "p_mcnemar_exact": 1.0,
+      "q_bh_fdr": 1.0
+    },
+    "perineural_invasion": {
+      "acc_a": 0.3333,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.6667,
+      "n_items": 3,
+      "a_only_correct": 0,
+      "b_only_correct": 2,
+      "discordant": 2,
+      "p_mcnemar_exact": 0.5,
+      "q_bh_fdr": 1.0
+    },
+    "margins": {
+      "acc_a": 0.3333,
+      "acc_b": 0.0,
+      "diff_b_minus_a": -0.3333,
+      "n_items": 3,
+      "a_only_correct": 1,
+      "b_only_correct": 0,
+      "discordant": 1,
+      "p_mcnemar_exact": 1.0,
+      "q_bh_fdr": 1.0
+    },
+    "lymph_nodes_positive": {
+      "acc_a": 0.3333,
+      "acc_b": 0.0,
+      "diff_b_minus_a": -0.3333,
+      "n_items": 3,
+      "a_only_correct": 1,
+      "b_only_correct": 0,
+      "discordant": 1,
+      "p_mcnemar_exact": 1.0,
+      "q_bh_fdr": 1.0
+    },
+    "lymph_nodes_examined": {
+      "acc_a": 0.3333,
+      "acc_b": 0.0,
+      "diff_b_minus_a": -0.3333,
+      "n_items": 3,
+      "a_only_correct": 1,
+      "b_only_correct": 0,
+      "discordant": 1,
+      "p_mcnemar_exact": 1.0,
+      "q_bh_fdr": 1.0
+    },
+    "pathologic_stage": {
+      "acc_a": 0.6667,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.3333,
+      "n_items": 3,
+      "a_only_correct": 0,
+      "b_only_correct": 1,
+      "discordant": 1,
+      "p_mcnemar_exact": 1.0,
+      "q_bh_fdr": 1.0
+    }
+  },
+  "greedy_determinism": {
+    "model_a": {
+      "deterministic": true,
+      "n_checked": 2,
+      "checks": [
+        {
+          "example_id": "tcga1_8.txt",
+          "identical": true,
+          "input_tokens": 2193,
+          "output_tokens": 768,
+          "run1_tok_s": 20.467,
+          "run2_tok_s": 22.045
+        },
+        {
+          "example_id": "tcga2_14.txt",
+          "identical": true,
+          "input_tokens": 1546,
+          "output_tokens": 515,
+          "run1_tok_s": 22.494,
+          "run2_tok_s": 22.181
+        }
+      ]
+    },
+    "model_b": {
+      "deterministic": true,
+      "n_checked": 2,
+      "checks": [
+        {
+          "example_id": "tcga1_8.txt",
+          "identical": true,
+          "input_tokens": 2193,
+          "output_tokens": 313,
+          "run1_tok_s": 15.249,
+          "run2_tok_s": 15.113
+        },
+        {
+          "example_id": "tcga2_14.txt",
+          "identical": true,
+          "input_tokens": 1546,
+          "output_tokens": 343,
+          "run1_tok_s": 18.716,
+          "run2_tok_s": 18.228
+        }
+      ]
+    }
+  }
+}

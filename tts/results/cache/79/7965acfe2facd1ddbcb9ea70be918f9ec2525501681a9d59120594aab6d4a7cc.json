@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_14.txt::chunk1",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"Adenocarcinoma\",\n  \"primary_site\": \"cecum\",\n  \"histology\": \"Adenocarcinoma\",\n  \"histologic_subtype\": null,\n  \"laterality\": \"Apical node\",\n  \"tumor_size\": null,\n  \"histologic_grade\": null,\n  \"lymphovascular_invasion\": null,\n  \"perineural_invasion\": null,\n  \"margins\": null,\n  \"lymph_nodes_positive\": null,\n  \"lymph_nodes_examined\": null,\n  \"pathologic_stage\": null\n}\n```",
+  "input_tokens": 257,
+  "output_tokens": 132,
+  "latency": 2.885998874960933,
+  "truncated": false
+}

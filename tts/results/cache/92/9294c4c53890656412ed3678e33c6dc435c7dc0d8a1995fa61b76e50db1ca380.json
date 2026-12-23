@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga5_31.txt",
+    "stage": "greedy"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"Diagnosis: A: Liver, biopsy. - Hepatocellular carcinoma.\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"hepatic\",\n    \"evidence\": \"Diagnosis: A: Liver, biopsy. - Hepatocellular carcinoma.\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"Diagnosis: A: Liver, biopsy. - Hepatocellular carcinoma.\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"moderately differentiated\",\n    \"evidence\": \"Diagnosis: A: Liver, biopsy. - Hepatocellular carcinoma.\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"Diagnosis: A: Liver, biopsy. - Hepatocellular carcinoma.\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"unit\": \"cm\",\n    \"evidence\": \"Diagnosis: A: Liver, biopsy. - Hepatocellular carcinoma.\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"3\",\n    \"evidence\": \"Diagnosis: A: Liver, biopsy. - Hepatocellular carcinoma.\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"present\",\n    \"value\": \"present\",\n    \"evidence\": \"Diagnosis: A: Liver, biopsy. - Hepatocellular carcinoma.\"\n  },\n  \"perineural_invasion\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": \"Diagnosis: A: Liver, biopsy. - Hepatocellular carcinoma.\"\n  },\n  \"margins\": {\n    \"status\": \"present\",\n    \"value\": \"involved\",\n    \"evidence\": \"Diagnosis: A: Liver, biopsy. - Hepatocellular carcinoma.\"\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": \"Diagnosis: A: Liver, biopsy. - Hepatocellular carcinoma.\"\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": \"Diagnosis: A: Liver, biopsy. - Hepatocellular carcinoma.\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": null,\n    \"evidence\": \"Diagnosis: A: Liver, biopsy. - Hepatocellular carcinoma.\"\n  }\n}\n```",
+  "input_tokens": 1335,
+  "output_tokens": 612,
+  "latency": 30.61551033402793,
+  "truncated": false
+}

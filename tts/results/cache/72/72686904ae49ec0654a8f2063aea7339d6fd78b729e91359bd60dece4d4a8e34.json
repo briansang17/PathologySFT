@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga1_30.txt",
+    "stage": "refinement"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Infiltrating ductal carcinoma\",\n    \"evidence\": \"MODERATELY DIFFERENTIATED (GRADE II) INFILTRATING DUCTAL CARCINOMA\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"Left breast\",\n    \"evidence\": \"LEFT BREAST QUADRANTECTOMY\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Moderately differentiated (Grade II)\",\n    \"evidence\": \"MODERATELY DIFFERENTIATED (GRADE II) INFILTRATING DUCTAL CARCINOMA\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"Infiltrating ductal carcinoma\",\n    \"evidence\": \"MODERATELY DIFFERENTIATED (GRADE II) INFILTRATING DUCTAL CARCINOMA\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"left\",\n    \"evidence\": \"LEFT BREAST QUADRANTECTOMY\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 3.0,\n    \"evidence\": \"MAXIMUM TUMOR SIZE: 3.0 CM (MEASURED GROSSLY)\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"2\",\n    \"evidence\": \"MODERATELY DIFFERENTIATED (GRADE II) INFILTRATING DUCTAL CARCINOMA\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"present\",\n    \"value\": \"present\",\n    \"evidence\": \"LYMPHATIC INVASION: PRESENT (E.G., SLIDES A3 AND A4)\"\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"present\",\n    \"value\": 1,\n    \"evidence\": \"ONE OF TWENTY-THREE - LYMPH NODES POSITIVE FOR METASTATIC CARCINOMA\"\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 23,\n    \"evidence\": \"ONE OF TWENTY-THREE - LYMPH NODES POSITIVE FOR METASTATIC CARCINOMA\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"PT2N1MX\",\n    \"evidence\": \"PATHOLOGIC STAGE: pT2N1MX\"\n  }\n}\n```",
+  "input_tokens": 2324,
+  "output_tokens": 644,
+  "latency": 28.898126583953854,
+  "truncated": false
+}

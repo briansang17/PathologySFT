@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga2_18.txt",
+    "stage": "sample"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"evidence\": {\"cancer_type\": \"adenocarcinoma\", \"histologic_grade\": \"grade\", \"histologic_subtype\": \"adenocarcinoma\", \"laterality\": \"right colon\", \"lymph_nodes_examined\": \"lymph nodes\", \"lymph_nodes_positive\": \"lymph nodes\", \"lymphovascular_invasion\": \"vascular invasion\", \"margins\": \"margins\", \"primary_site\": \"colon\"}, \"histologic_grade\": {\"evidence\": \"grade\", \"status\": \"present\", \"value\": \"grade\"}, \"histologic_subtype\": {\"evidence\": \"adenocarcinoma\", \"status\": \"present\", \"value\": \"adenocarcinoma\"}, \"laterality\": {\"evidence\": \"right colon\", \"status\": \"present\", \"value\": \"right colon\"}, \"lymph_nodes_examined\": {\"evidence\": \"lymph nodes\", \"status\": \"indeterminate\", \"value\": null}, \"lymph_nodes_positive\": {\"evidence\": \"lymph nodes\", \"status\": \"indeterminate\", \"value\": null}, \"lymphovascular_invasion\": {\"evidence\": \"vascular invasion\", \"status\": \"absent\", \"value\": null}, \"margins\": {\"evidence\": \"margins\", \"status\": \"indeterminate\", \"value\": null}, \"missing_fields\": [\"perineural_invasion\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}]",
+  "input_tokens": 794,
+  "output_tokens": 353,
+  "latency": 8.70974625000963,
+  "truncated": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga1_30.txt::chunk1",
+    "stage": "chunk"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"breast\"}, \"primary_site\": {\"evidence\": \"breast\"}, \"histology\": {\"evidence\": \"breast\"}, \"histologic_subtype\": {\"evidence\": \"invasive lobular carcinoma\"}, \"laterality\": {\"evidence\": \"left\"}, \"tumor_size\": {\"evidence\": null, \"status\": \"unknown\", \"unit\": null}, \"histologic_grade\": {\"evidence\": null, \"status\": \"unknown\", \"unit\": null}, \"lymphovascular_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"unit\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"unit\": null}, \"margins\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"lymph_nodes_positive\": {\"evidence\": 1, \"status\": \"indeterminate\", \"unit\": null}, \"lymph_nodes_examined\": {\"evidence\": 23, \"status\": \"indeterminate\", \"unit\": null}, \"pathologic_stage\": {\"evidence\": null, \"status\": \"indeterminate\", \"value\": null}}",
+  "input_tokens": 441,
+  "output_tokens": 254,
+  "latency": 6.4791622089687735,
+  "truncated": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_23.txt::r0",
+    "stage": "critic"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Adenocarcinoma\",\n    \"reason\": \"The evidence provided matches the description of adenocarcinoma.\"\n  },\n  \"primary_site\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Gastroesophageal Junction\",\n    \"reason\": \"The evidence clearly states the tumor is located at the gastroesophageal junction.\"\n  },\n  \"histology\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Adenocarcinoma\",\n    \"reason\": \"The histology report confirms adenocarcinoma.\"\n  },\n  \"histologic_subtype\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"Well to Moderately Differentiated\",\n    \"reason\": \"The subtype is described as 'Well to Moderately Differentiated'.\"\n  },\n  \"laterality\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"left\",\n    \"reason\": \"The evidence specifies 'LEFT' for the location.\"\n  },\n  \"tumor_size\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"2.5 cm\",\n    \"reason\": \"The evidence provides the size as '2.5 cm'.\"\n  },\n  \"histologic_grade\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"2\",\n    \"reason\": \"The evidence states '2' for the histologic grade.\"\n  },\n  \"lymphovascular_invasion\": {\n    \"verdict\": \"unsupported\",\n    \"suggested_status\": \"absent\",\n    \"suggested_value\": null,\n    \"reason\": \"Absent invasion is noted.\"\n  },\n  \"perineural_invasion\": {\n    \"verdict\": \"unsupported\",\n    \"suggested_status\": \"absent\",\n    \"suggested_value\": null,\n    \"reason\": \"Absent invasion is noted.\"\n  },\n  \"margins\": {\n    \"verdict\": \"unsupported\",\n    \"suggested_status\": \"absent\",\n    \"suggested_value\": null,\n    \"reason\": \"Absent invasion is noted.\"\n  },\n  \"lymph_nodes_positive\": {\n    \"verdict\": \"unsupported\",\n    \"suggested_status\": \"absent\",\n    \"suggested_value\": null,\n    \"reason\": \"Absent lymph nodes are noted.\"\n  },\n  \"lymph_nodes_examined\": {\n    \"verdict\": \"supported\",\n    \"suggested_status\": \"present\",\n    \"suggested_value\": \"27\",\n    \"reason\": \"The evidence shows '27' lymph nodes examined.\"\n  },\n  \"pathologic_stage\": {\n",
+  "input_tokens": 2172,
+  "output_tokens": 640,
+  "latency": 17.45831937500043,
+  "truncated": true
+}

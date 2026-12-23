@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga2_16.txt",
+    "stage": "greedy"
+  },
+  "text": "```json\n{\n  \"status\": \"unknown\",\n  \"tumor_size\": \"6 x 4.5 x 1.2 cm\",\n  \"tumor_location\": \"ileocecal/cecal region\",\n  \"tumor_type\": \"adenocarcinoma\",\n  \"tumor_grade\": \"poorly differentiated\",\n  \"tumor_invasion\": \"through the full thickness of the bowel wall and into surrounding adipose tissue\",\n  \"tumor_margin\": \"circumferential (radial) margin\",\n  \"tumor_distance\": \"See gross description\",\n  \"vascular_invasion\": \"not definitively identified\",\n  \"lymph_nodes\": \"Thirty-three lymph nodes negative for malignancy\",\n  \"other_findings\": \"Appendix without specific diagnostic abnormalities\"\n}\n```",
+  "input_tokens": 802,
+  "output_tokens": 167,
+  "latency": 10.375021207961254,
+  "truncated": false
+}

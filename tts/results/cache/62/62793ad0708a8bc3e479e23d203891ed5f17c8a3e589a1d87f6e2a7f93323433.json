@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga5_73.txt",
+    "stage": "greedy"
+  },
+  "text": "```json\n{\n  \"left_liver\": {\n    \"tumor_size\": \"10.5 x 10.1 x 8.1 cm\",\n    \"tumor_location\": \"1.8 cm from the closest surgical margin\",\n    \"status\": \"unknown\"\n  },\n  \"right_pelvis\": {\n    \"tumor_size\": \"7 mm\",\n    \"tumor_status\": \"leiomyoma\"\n  }\n}\n```",
+  "input_tokens": 299,
+  "output_tokens": 94,
+  "latency": 6.558358207985293,
+  "truncated": false
+}

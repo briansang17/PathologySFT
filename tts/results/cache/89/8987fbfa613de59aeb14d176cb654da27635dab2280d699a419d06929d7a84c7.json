@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga1_24.txt",
+    "stage": "sample"
+  },
+  "text": "{\"cancer_type\": \"invasive ductal carcinoma\", \"primary_site\": \"breast, right\", \"histology\": \"invasive ductal carcinoma\", \"histologic_subtype\": \"invasive ductal carcinoma\", \"laterality\": \"right\", \"tumor_size\": 3.5, \"histologic_grade\": \"3\", \"lymphovascular_invasion\": \"present\", \"perineural_invasion\": \"absent\", \"margins\": \"involved\", \"lymph_nodes_positive\": 1, \"lymph_nodes_examined\": 22, \"pathologic_stage\": \"pT2N1\"}",
+  "input_tokens": 2539,
+  "output_tokens": 133,
+  "latency": 9.319973750039935,
+  "truncated": false
+}

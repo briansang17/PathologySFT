@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_16.txt",
+    "stage": "refinement"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Poorly differentiated adenocarcinoma\",\n    \"evidence\": \"Histologic type: Adenocarcinoma\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"Right colon\",\n    \"evidence\": \"GROSS DESCRIPTION: Received fresh in a container labeled 'right colon' is a. previously opened portion of bowel, with a tan-pink smooth. glistening serosal surface, and with adherent yellow adipose. tissue.\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"Histologic type: Adenocarcinoma\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"Poorly differentiated\",\n    \"evidence\": \"Histologic grade: Poorly differentiated\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"GROSS DESCRIPTION: Received fresh in a container labeled 'right colon' is a. previously opened portion of bowel, with a tan-pink smooth. glistening serosal surface, and with adherent yellow adipose. tissue.\"\n  },\n  \"tumor_size\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"3\",\n    \"evidence\": \"Histologic grade: Poorly differentiated\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"No evidence of lymphovascular invasion\"\n  },\n  \"perineural_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"No evidence of perineural invasion\"\n  },\n  \"margins\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"No evidence of tumor margins\"\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"absent\",\n    \"value\": 0,\n    \"evidence\": \"No evidence of positive lymph nodes\"\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 33,\n    \"evidence\": \"Thirty-three lymph nodes are. identified, and they are negative for malignancy.\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  }\n}\n```",
+  "input_tokens": 1648,
+  "output_tokens": 580,
+  "latency": 57.248745709017385,
+  "truncated": false
+}

@@ -1,0 +1,1184 @@
+{
+  "experiment_id": "b0_greedy_pilot_v1",
+  "description": "Model B (PathologySFT Qwen2.5-1.5B-Instruct-4bit LoRA SFT) primary equal-prompt (v1) greedy pilot on dev_pilot (n=20)",
+  "model_label": "Model_B_PathologySFT",
+  "model": {
+    "backend": "mlx",
+    "model_name": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "quantization": "4bit_g64",
+    "tokenizer_class": "TokenizerWrapper",
+    "adapter_state": {
+      "adapter_expected": true,
+      "lora_module_count": 56,
+      "lora_module_samples": [
+        "model.layers.27.mlp.up_proj",
+        "model.layers.27.mlp.down_proj",
+        "model.layers.27.mlp.gate_proj",
+        "model.layers.27.self_attn.o_proj",
+        "model.layers.27.self_attn.v_proj",
+        "model.layers.27.self_attn.k_proj",
+        "model.layers.27.self_attn.q_proj",
+        "model.layers.26.mlp.up_proj"
+      ],
+      "adapter_attached": true,
+      "adapter_path": "/Users/briansang/Desktop/pathology_text/results/mac_ablation_suite/_adapters/qwen25_15b/sft",
+      "weights_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+      "config_sha256": "a04541ce2b283f1d1d27389e037cd871739bf60272cf63c6f0ce39f41aa1fc00"
+    }
+  },
+  "dataset": {
+    "name": "tcga242",
+    "split": "dev_pilot",
+    "prompt_version": "v1",
+    "n_examples": 20,
+    "n_unique_patients": 20
+  },
+  "strategy": {
+    "name": "greedy",
+    "max_new_tokens": 1280,
+    "repetition_penalty": 1.0
+  },
+  "seed": 42,
+  "artifacts": {
+    "resolved_config": "/Users/briansang/Desktop/pathology_text/tts/results/pilot-dev-20r/b0_greedy_pilot_v1.resolved_config.yaml",
+    "manifest": "/Users/briansang/Desktop/pathology_text/tts/results/pilot-dev-20r/b0_greedy_pilot_v1.manifest.json",
+    "predictions_jsonl": "/Users/briansang/Desktop/pathology_text/tts/results/pilot-dev-20r/b0_greedy_pilot_v1.predictions.jsonl",
+    "audit_sample_jsonl": "/Users/briansang/Desktop/pathology_text/tts/results/pilot-dev-20r/b0_greedy_pilot_v1.audit_sample.jsonl"
+  },
+  "label_kinds": [
+    "expert_human"
+  ],
+  "is_secondary_silver_benchmark": false,
+  "overall": {
+    "n_reports": 20,
+    "n_scored_cells": 200,
+    "headline": {
+      "canonical_field_accuracy": 0.38,
+      "macro_field_accuracy": 0.38,
+      "strict_raw_field_accuracy": 0.34,
+      "status_accuracy": 0.42,
+      "claim_precision": 0.2881,
+      "claim_recall": 0.1405,
+      "micro_claim_f1": 0.1889,
+      "macro_claim_f1": 0.1281
+    },
+    "status_separation": {
+      "gold_not_reported_n": 79,
+      "not_reported_accuracy": 0.7468,
+      "hallucination_rate_on_not_reported": 0.2532,
+      "not_reported_predicted_as_absent_rate": 0.0,
+      "gold_absent_n": 37,
+      "absent_accuracy": 0.027,
+      "absent_predicted_as_not_reported_rate": 0.973,
+      "absent_predicted_as_present_polarity_error_rate": 0.0,
+      "status_confusion_counts": {
+        "gold=ABSENT->pred=ABSENT": 1,
+        "gold=ABSENT->pred=NOT_REPORTED": 36,
+        "gold=NOT_REPORTED->pred=INDETERMINATE": 20,
+        "gold=NOT_REPORTED->pred=NOT_REPORTED": 59,
+        "gold=PRESENT->pred=ABSENT": 1,
+        "gold=PRESENT->pred=INDETERMINATE": 13,
+        "gold=PRESENT->pred=NOT_REPORTED": 46,
+        "gold=PRESENT->pred=PRESENT": 24
+      }
+    },
+    "numeric": {
+      "tumor_size_gold_present_n": 8,
+      "tumor_size_within_tol_accuracy": 0.0,
+      "tumor_size_mae_cm": null,
+      "tumor_size_paired_numeric_n": 0,
+      "lymph_node_count_mae": 1.0,
+      "lymph_node_paired_numeric_n": 1
+    },
+    "evidence_grounding": {
+      "gold_evidence_spans_available": false,
+      "note": "TCGA-242 has no gold character spans; span precision/recall vs gold are intentionally omitted per Amendment 3.",
+      "total_non_not_reported_claims": 103,
+      "exact_substring_rate": 0.1262,
+      "normalized_substring_rate": 0.1942,
+      "evidence_support_rate": 0.1942,
+      "unsupported_extraction_rate": 0.8058
+    },
+    "format_reliability": {
+      "json_parse_rate": 1.0,
+      "all_keys_present_rate": 1.0,
+      "schema_validity_rate": 0.45,
+      "parse_recovery_rate": 0.25,
+      "truncation_rate": 0.0
+    },
+    "calibration": {
+      "brier_score": 0.2825,
+      "ece_10bin": 0.145,
+      "selective_risk_coverage": [
+        {
+          "coverage": 0.2,
+          "accuracy": 0.25,
+          "risk": 0.75,
+          "min_confidence": 0.5
+        },
+        {
+          "coverage": 0.4,
+          "accuracy": 0.35,
+          "risk": 0.65,
+          "min_confidence": 0.5
+        },
+        {
+          "coverage": 0.6,
+          "accuracy": 0.375,
+          "risk": 0.625,
+          "min_confidence": 0.5
+        },
+        {
+          "coverage": 0.8,
+          "accuracy": 0.375,
+          "risk": 0.625,
+          "min_confidence": 0.5
+        },
+        {
+          "coverage": 1.0,
+          "accuracy": 0.38,
+          "risk": 0.62,
+          "min_confidence": 0.5
+        }
+      ]
+    },
+    "per_field": {
+      "histology": {
+        "n": 20,
+        "gold_known": 20,
+        "claimed": 17,
+        "canonical_accuracy": 0.6,
+        "strict_raw_accuracy": 0.2,
+        "status_accuracy": 0.85,
+        "claim_precision": 0.7059,
+        "claim_recall": 0.6,
+        "claim_f1": 0.6487
+      },
+      "laterality": {
+        "n": 20,
+        "gold_known": 4,
+        "claimed": 16,
+        "canonical_accuracy": 0.15,
+        "strict_raw_accuracy": 0.15,
+        "status_accuracy": 0.15,
+        "claim_precision": 0.0,
+        "claim_recall": 0.0,
+        "claim_f1": 0.0
+      },
+      "tumor_size": {
+        "n": 20,
+        "gold_known": 8,
+        "claimed": 10,
+        "canonical_accuracy": 0.35,
+        "strict_raw_accuracy": 0.35,
+        "status_accuracy": 0.35,
+        "claim_precision": 0.0,
+        "claim_recall": 0.0,
+        "claim_f1": 0.0
+      },
+      "histologic_grade": {
+        "n": 20,
+        "gold_known": 20,
+        "claimed": 9,
+        "canonical_accuracy": 0.1,
+        "strict_raw_accuracy": 0.1,
+        "status_accuracy": 0.25,
+        "claim_precision": 0.2222,
+        "claim_recall": 0.1,
+        "claim_f1": 0.1379
+      },
+      "lymphovascular_invasion": {
+        "n": 20,
+        "gold_known": 13,
+        "claimed": 2,
+        "canonical_accuracy": 0.45,
+        "strict_raw_accuracy": 0.45,
+        "status_accuracy": 0.45,
+        "claim_precision": 1.0,
+        "claim_recall": 0.1538,
+        "claim_f1": 0.2666
+      },
+      "perineural_invasion": {
+        "n": 20,
+        "gold_known": 3,
+        "claimed": 1,
+        "canonical_accuracy": 0.8,
+        "strict_raw_accuracy": 0.8,
+        "status_accuracy": 0.8,
+        "claim_precision": 0.0,
+        "claim_recall": 0.0,
+        "claim_f1": 0.0
+      },
+      "margins": {
+        "n": 20,
+        "gold_known": 19,
+        "claimed": 1,
+        "canonical_accuracy": 0.1,
+        "strict_raw_accuracy": 0.1,
+        "status_accuracy": 0.1,
+        "claim_precision": 1.0,
+        "claim_recall": 0.0526,
+        "claim_f1": 0.0999
+      },
+      "lymph_nodes_positive": {
+        "n": 20,
+        "gold_known": 17,
+        "claimed": 1,
+        "canonical_accuracy": 0.15,
+        "strict_raw_accuracy": 0.15,
+        "status_accuracy": 0.15,
+        "claim_precision": 0.0,
+        "claim_recall": 0.0,
+        "claim_f1": 0.0
+      },
+      "lymph_nodes_examined": {
+        "n": 20,
+        "gold_known": 17,
+        "claimed": 1,
+        "canonical_accuracy": 0.15,
+        "strict_raw_accuracy": 0.15,
+        "status_accuracy": 0.15,
+        "claim_precision": 0.0,
+        "claim_recall": 0.0,
+        "claim_f1": 0.0
+      },
+      "pathologic_stage": {
+        "n": 20,
+        "gold_known": 0,
+        "claimed": 1,
+        "canonical_accuracy": 0.95,
+        "strict_raw_accuracy": 0.95,
+        "status_accuracy": 0.95,
+        "claim_precision": 0.0,
+        "claim_recall": null,
+        "claim_f1": null
+      }
+    },
+    "per_category": {
+      "invasion": {
+        "n": 40,
+        "canonical_accuracy": 0.625,
+        "claim_precision": 0.6667,
+        "claim_recall": 0.125,
+        "claim_f1": 0.2105
+      },
+      "lymph_nodes": {
+        "n": 40,
+        "canonical_accuracy": 0.15,
+        "claim_precision": 0.0,
+        "claim_recall": 0.0,
+        "claim_f1": 0.0
+      },
+      "margins": {
+        "n": 20,
+        "canonical_accuracy": 0.1,
+        "claim_precision": 1.0,
+        "claim_recall": 0.0526,
+        "claim_f1": 0.0999
+      },
+      "staging": {
+        "n": 20,
+        "canonical_accuracy": 0.95,
+        "claim_precision": 0.0,
+        "claim_recall": null,
+        "claim_f1": null
+      },
+      "tumor_characteristics": {
+        "n": 80,
+        "canonical_accuracy": 0.3,
+        "claim_precision": 0.2692,
+        "claim_recall": 0.2692,
+        "claim_f1": 0.2692
+      }
+    },
+    "patient_cluster_cis": {
+      "canonical_field_accuracy": {
+        "estimate": 0.38,
+        "ci95_low": 0.315,
+        "ci95_high": 0.445,
+        "n_clusters": 20
+      },
+      "claim_precision": {
+        "estimate": 0.2881,
+        "ci95_low": 0.1897,
+        "ci95_high": 0.3889,
+        "n_clusters": 17
+      },
+      "claim_recall": {
+        "estimate": 0.1405,
+        "ci95_low": 0.0763,
+        "ci95_high": 0.2101,
+        "n_clusters": 20
+      },
+      "hallucination_rate_on_not_reported": {
+        "estimate": 0.2532,
+        "ci95_low": 0.1688,
+        "ci95_high": 0.3485,
+        "n_clusters": 20
+      },
+      "unsupported_extraction_rate": {
+        "estimate": 0.8058,
+        "ci95_low": 0.7416,
+        "ci95_high": 0.8559,
+        "n_clusters": 18
+      }
+    }
+  },
+  "compute": {
+    "n_reports": 20,
+    "mean_generation_calls": 1.0,
+    "mean_verifier_calls": 0.0,
+    "mean_refinement_calls": 0.0,
+    "mean_total_calls": 1.0,
+    "total_input_tokens": 30551,
+    "total_output_tokens": 6263,
+    "total_tokens": 36814,
+    "mean_input_tokens": 1527.5,
+    "mean_output_tokens": 313.1,
+    "mean_total_tokens": 1840.7,
+    "total_compute_latency_sec": 475.145,
+    "total_wall_clock_sec": 475.145,
+    "mean_latency_sec": 23.757,
+    "p50_latency_sec": 22.631,
+    "p95_latency_sec": 30.883,
+    "output_tokens_per_sec": 13.18,
+    "total_tokens_per_sec": 77.48,
+    "peak_memory_gb": 1.8006,
+    "cache_hits": 0,
+    "cache_hit_rate": 0.0
+  },
+  "stratified": {
+    "by_sft_1024_token_window": {
+      "prompt_gt_1024_tokens": {
+        "n_reports": 18,
+        "canonical_field_accuracy": 0.3722,
+        "macro_field_accuracy": 0.3722,
+        "strict_raw_field_accuracy": 0.3333,
+        "status_accuracy": 0.4111,
+        "claim_precision": 0.3077,
+        "claim_recall": 0.1429,
+        "micro_claim_f1": 0.1952,
+        "macro_claim_f1": 0.1331,
+        "not_reported_accuracy": 0.75,
+        "absent_accuracy": 0.0294,
+        "exact_substring_rate": 0.1319,
+        "unsupported_extraction_rate": 0.8022,
+        "truncation_rate": 0.0
+      },
+      "prompt_le_1024_tokens": {
+        "n_reports": 2,
+        "canonical_field_accuracy": 0.45,
+        "macro_field_accuracy": 0.45,
+        "strict_raw_field_accuracy": 0.4,
+        "status_accuracy": 0.5,
+        "claim_precision": 0.1429,
+        "claim_recall": 0.1111,
+        "micro_claim_f1": 0.125,
+        "macro_claim_f1": 0.0833,
+        "not_reported_accuracy": 0.7273,
+        "absent_accuracy": 0.0,
+        "exact_substring_rate": 0.0833,
+        "unsupported_extraction_rate": 0.8333,
+        "truncation_rate": 0.0
+      }
+    },
+    "by_report_char_length": {
+      "medium_4k_8k_chars": {
+        "n_reports": 5,
+        "canonical_field_accuracy": 0.34,
+        "macro_field_accuracy": 0.34,
+        "strict_raw_field_accuracy": 0.28,
+        "status_accuracy": 0.36,
+        "claim_precision": 0.381,
+        "claim_recall": 0.2162,
+        "micro_claim_f1": 0.2759,
+        "macro_claim_f1": 0.2212,
+        "not_reported_accuracy": 0.6923,
+        "absent_accuracy": 0.125,
+        "exact_substring_rate": 0.0882,
+        "unsupported_extraction_rate": 0.8824,
+        "truncation_rate": 0.0
+      },
+      "short_lt_4k_chars": {
+        "n_reports": 15,
+        "canonical_field_accuracy": 0.3933,
+        "macro_field_accuracy": 0.3933,
+        "strict_raw_field_accuracy": 0.36,
+        "status_accuracy": 0.44,
+        "claim_precision": 0.2368,
+        "claim_recall": 0.1071,
+        "micro_claim_f1": 0.1475,
+        "macro_claim_f1": 0.0759,
+        "not_reported_accuracy": 0.7576,
+        "absent_accuracy": 0.0,
+        "exact_substring_rate": 0.1449,
+        "unsupported_extraction_rate": 0.7681,
+        "truncation_rate": 0.0
+      }
+    },
+    "by_cancer_category": {
+      "breast": {
+        "n_reports": 4,
+        "canonical_field_accuracy": 0.275,
+        "macro_field_accuracy": 0.275,
+        "strict_raw_field_accuracy": 0.225,
+        "status_accuracy": 0.3,
+        "claim_precision": 0.3529,
+        "claim_recall": 0.1818,
+        "micro_claim_f1": 0.24,
+        "macro_claim_f1": 0.219,
+        "not_reported_accuracy": 0.7143,
+        "absent_accuracy": 0.1429,
+        "exact_substring_rate": 0.04,
+        "unsupported_extraction_rate": 0.92,
+        "truncation_rate": 0.0
+      },
+      "colorectal": {
+        "n_reports": 4,
+        "canonical_field_accuracy": 0.4,
+        "macro_field_accuracy": 0.4,
+        "strict_raw_field_accuracy": 0.4,
+        "status_accuracy": 0.475,
+        "claim_precision": 0.3,
+        "claim_recall": 0.1304,
+        "micro_claim_f1": 0.1818,
+        "macro_claim_f1": 0.125,
+        "not_reported_accuracy": 0.7647,
+        "absent_accuracy": 0.0,
+        "exact_substring_rate": 0.2,
+        "unsupported_extraction_rate": 0.7,
+        "truncation_rate": 0.0
+      },
+      "esophagus": {
+        "n_reports": 4,
+        "canonical_field_accuracy": 0.375,
+        "macro_field_accuracy": 0.375,
+        "strict_raw_field_accuracy": 0.325,
+        "status_accuracy": 0.375,
+        "claim_precision": 0.5,
+        "claim_recall": 0.16,
+        "micro_claim_f1": 0.2424,
+        "macro_claim_f1": 0.1796,
+        "not_reported_accuracy": 0.7333,
+        "absent_accuracy": 0.0,
+        "exact_substring_rate": 0.1333,
+        "unsupported_extraction_rate": 0.8,
+        "truncation_rate": 0.0
+      },
+      "liver": {
+        "n_reports": 4,
+        "canonical_field_accuracy": 0.55,
+        "macro_field_accuracy": 0.55,
+        "strict_raw_field_accuracy": 0.45,
+        "status_accuracy": 0.55,
+        "claim_precision": 0.3333,
+        "claim_recall": 0.2222,
+        "micro_claim_f1": 0.2666,
+        "macro_claim_f1": 0.1667,
+        "not_reported_accuracy": 0.8182,
+        "absent_accuracy": 0.0,
+        "exact_substring_rate": 0.25,
+        "unsupported_extraction_rate": 0.75,
+        "truncation_rate": 0.0
+      },
+      "stomach": {
+        "n_reports": 4,
+        "canonical_field_accuracy": 0.3,
+        "macro_field_accuracy": 0.3,
+        "strict_raw_field_accuracy": 0.3,
+        "status_accuracy": 0.4,
+        "claim_precision": 0.0,
+        "claim_recall": 0.0,
+        "micro_claim_f1": 0.0,
+        "macro_claim_f1": 0.0,
+        "not_reported_accuracy": 0.6667,
+        "absent_accuracy": 0.0,
+        "exact_substring_rate": 0.0435,
+        "unsupported_extraction_rate": 0.8261,
+        "truncation_rate": 0.0
+      }
+    },
+    "by_report_format": {
+      "narrative": {
+        "n_reports": 14,
+        "canonical_field_accuracy": 0.3857,
+        "macro_field_accuracy": 0.3857,
+        "strict_raw_field_accuracy": 0.3357,
+        "status_accuracy": 0.4214,
+        "claim_precision": 0.2766,
+        "claim_recall": 0.1548,
+        "micro_claim_f1": 0.1985,
+        "macro_claim_f1": 0.1499,
+        "not_reported_accuracy": 0.7321,
+        "absent_accuracy": 0.05,
+        "exact_substring_rate": 0.1013,
+        "unsupported_extraction_rate": 0.8354,
+        "truncation_rate": 0.0
+      },
+      "synoptic": {
+        "n_reports": 6,
+        "canonical_field_accuracy": 0.3667,
+        "macro_field_accuracy": 0.3667,
+        "strict_raw_field_accuracy": 0.35,
+        "status_accuracy": 0.4167,
+        "claim_precision": 0.3333,
+        "claim_recall": 0.1081,
+        "micro_claim_f1": 0.1633,
+        "macro_claim_f1": 0.1039,
+        "not_reported_accuracy": 0.7826,
+        "absent_accuracy": 0.0,
+        "exact_substring_rate": 0.2083,
+        "unsupported_extraction_rate": 0.7083,
+        "truncation_rate": 0.0
+      }
+    },
+    "by_institution_tss_ge3": {
+      "A2": {
+        "n_reports": 4,
+        "canonical_field_accuracy": 0.275,
+        "macro_field_accuracy": 0.275,
+        "strict_raw_field_accuracy": 0.225,
+        "status_accuracy": 0.3,
+        "claim_precision": 0.3529,
+        "claim_recall": 0.1818,
+        "micro_claim_f1": 0.24,
+        "macro_claim_f1": 0.219,
+        "not_reported_accuracy": 0.7143,
+        "absent_accuracy": 0.1429,
+        "exact_substring_rate": 0.04,
+        "unsupported_extraction_rate": 0.92,
+        "truncation_rate": 0.0
+      },
+      "A6": {
+        "n_reports": 4,
+        "canonical_field_accuracy": 0.4,
+        "macro_field_accuracy": 0.4,
+        "strict_raw_field_accuracy": 0.4,
+        "status_accuracy": 0.475,
+        "claim_precision": 0.3,
+        "claim_recall": 0.1304,
+        "micro_claim_f1": 0.1818,
+        "macro_claim_f1": 0.125,
+        "not_reported_accuracy": 0.7647,
+        "absent_accuracy": 0.0,
+        "exact_substring_rate": 0.2,
+        "unsupported_extraction_rate": 0.7,
+        "truncation_rate": 0.0
+      },
+      "D7": {
+        "n_reports": 4,
+        "canonical_field_accuracy": 0.3,
+        "macro_field_accuracy": 0.3,
+        "strict_raw_field_accuracy": 0.3,
+        "status_accuracy": 0.4,
+        "claim_precision": 0.0,
+        "claim_recall": 0.0,
+        "micro_claim_f1": 0.0,
+        "macro_claim_f1": 0.0,
+        "not_reported_accuracy": 0.6667,
+        "absent_accuracy": 0.0,
+        "exact_substring_rate": 0.0435,
+        "unsupported_extraction_rate": 0.8261,
+        "truncation_rate": 0.0
+      }
+    }
+  },
+  "error_taxonomy": {
+    "total_field_errors": 124,
+    "by_category": {
+      "omission_missed_present_finding": 46,
+      "absent_missed_as_not_reported": 36,
+      "hallucinated_claim_on_not_reported": 20,
+      "over_hedged_indeterminate_or_conflicting": 13,
+      "wrong_categorical_value_or_granularity": 8,
+      "polarity_inversion_present_vs_absent": 1
+    },
+    "by_error_source": {
+      "model": 124
+    },
+    "by_field": {
+      "histology": {
+        "wrong_categorical_value_or_granularity": 5,
+        "omission_missed_present_finding": 3
+      },
+      "laterality": {
+        "hallucinated_claim_on_not_reported": 13,
+        "over_hedged_indeterminate_or_conflicting": 3,
+        "omission_missed_present_finding": 1
+      },
+      "tumor_size": {
+        "hallucinated_claim_on_not_reported": 5,
+        "over_hedged_indeterminate_or_conflicting": 5,
+        "omission_missed_present_finding": 3
+      },
+      "histologic_grade": {
+        "omission_missed_present_finding": 11,
+        "over_hedged_indeterminate_or_conflicting": 4,
+        "wrong_categorical_value_or_granularity": 3
+      },
+      "lymphovascular_invasion": {
+        "absent_missed_as_not_reported": 7,
+        "omission_missed_present_finding": 4
+      },
+      "perineural_invasion": {
+        "absent_missed_as_not_reported": 3,
+        "hallucinated_claim_on_not_reported": 1
+      },
+      "margins": {
+        "absent_missed_as_not_reported": 17,
+        "omission_missed_present_finding": 1
+      },
+      "lymph_nodes_positive": {
+        "absent_missed_as_not_reported": 9,
+        "omission_missed_present_finding": 7,
+        "polarity_inversion_present_vs_absent": 1
+      },
+      "lymph_nodes_examined": {
+        "omission_missed_present_finding": 16,
+        "over_hedged_indeterminate_or_conflicting": 1
+      },
+      "pathologic_stage": {
+        "hallucinated_claim_on_not_reported": 1
+      }
+    },
+    "sample_failures": [
+      {
+        "example_id": "tcga1_8.txt",
+        "cancer_category": "breast",
+        "field": "histology",
+        "error_category": "wrong_categorical_value_or_granularity",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": "other_special_types",
+        "pred_status": "PRESENT",
+        "pred_raw_status": "present",
+        "pred_value": "adenocarcinoma",
+        "pred_raw_value": "adenocarcinoma",
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "REJECTED",
+        "verification_reasons": [
+          "quote_missing"
+        ]
+      },
+      {
+        "example_id": "tcga1_8.txt",
+        "cancer_category": "breast",
+        "field": "laterality",
+        "error_category": "over_hedged_indeterminate_or_conflicting",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": "right",
+        "pred_status": "INDETERMINATE",
+        "pred_raw_status": "indeterminate",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "REJECTED",
+        "verification_reasons": [
+          "quote_missing"
+        ]
+      },
+      {
+        "example_id": "tcga1_8.txt",
+        "cancer_category": "breast",
+        "field": "tumor_size",
+        "error_category": "omission_missed_present_finding",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": 4.5,
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "unknown",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga1_8.txt",
+        "cancer_category": "breast",
+        "field": "histologic_grade",
+        "error_category": "omission_missed_present_finding",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": "2",
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "unknown",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga1_8.txt",
+        "cancer_category": "breast",
+        "field": "lymphovascular_invasion",
+        "error_category": "omission_missed_present_finding",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": "present",
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "unknown",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga1_8.txt",
+        "cancer_category": "breast",
+        "field": "margins",
+        "error_category": "absent_missed_as_not_reported",
+        "error_source": "model",
+        "gold_status": "ABSENT",
+        "gold_value": null,
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "unknown",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga1_8.txt",
+        "cancer_category": "breast",
+        "field": "lymph_nodes_positive",
+        "error_category": "omission_missed_present_finding",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": 1,
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "unknown",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga1_8.txt",
+        "cancer_category": "breast",
+        "field": "lymph_nodes_examined",
+        "error_category": "omission_missed_present_finding",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": 18,
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "unknown",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga2_14.txt",
+        "cancer_category": "colorectal",
+        "field": "laterality",
+        "error_category": "hallucinated_claim_on_not_reported",
+        "error_source": "model",
+        "gold_status": "NOT_REPORTED",
+        "gold_value": null,
+        "pred_status": "INDETERMINATE",
+        "pred_raw_status": "indeterminate",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "REJECTED",
+        "verification_reasons": [
+          "quote_missing"
+        ]
+      },
+      {
+        "example_id": "tcga2_14.txt",
+        "cancer_category": "colorectal",
+        "field": "tumor_size",
+        "error_category": "hallucinated_claim_on_not_reported",
+        "error_source": "model",
+        "gold_status": "NOT_REPORTED",
+        "gold_value": null,
+        "pred_status": "INDETERMINATE",
+        "pred_raw_status": "indeterminate",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "REJECTED",
+        "verification_reasons": [
+          "quote_missing"
+        ]
+      },
+      {
+        "example_id": "tcga2_14.txt",
+        "cancer_category": "colorectal",
+        "field": "histologic_grade",
+        "error_category": "wrong_categorical_value_or_granularity",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": "2",
+        "pred_status": "PRESENT",
+        "pred_raw_status": "present",
+        "pred_value": "3",
+        "pred_raw_value": "3",
+        "evidence_text": "grade 3",
+        "exact_substring": false,
+        "verification_status": "REJECTED",
+        "verification_reasons": [
+          "quote_missing"
+        ]
+      },
+      {
+        "example_id": "tcga2_14.txt",
+        "cancer_category": "colorectal",
+        "field": "lymphovascular_invasion",
+        "error_category": "absent_missed_as_not_reported",
+        "error_source": "model",
+        "gold_status": "ABSENT",
+        "gold_value": null,
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "unknown",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga2_14.txt",
+        "cancer_category": "colorectal",
+        "field": "margins",
+        "error_category": "absent_missed_as_not_reported",
+        "error_source": "model",
+        "gold_status": "ABSENT",
+        "gold_value": null,
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "unknown",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga2_14.txt",
+        "cancer_category": "colorectal",
+        "field": "lymph_nodes_positive",
+        "error_category": "absent_missed_as_not_reported",
+        "error_source": "model",
+        "gold_status": "ABSENT",
+        "gold_value": 0,
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "unknown",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga2_14.txt",
+        "cancer_category": "colorectal",
+        "field": "lymph_nodes_examined",
+        "error_category": "omission_missed_present_finding",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": 32,
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "unknown",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga5_23.txt",
+        "cancer_category": "liver",
+        "field": "laterality",
+        "error_category": "hallucinated_claim_on_not_reported",
+        "error_source": "model",
+        "gold_status": "NOT_REPORTED",
+        "gold_value": null,
+        "pred_status": "INDETERMINATE",
+        "pred_raw_status": "indeterminate",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "REJECTED",
+        "verification_reasons": [
+          "quote_missing"
+        ]
+      },
+      {
+        "example_id": "tcga5_23.txt",
+        "cancer_category": "liver",
+        "field": "tumor_size",
+        "error_category": "over_hedged_indeterminate_or_conflicting",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": 15.0,
+        "pred_status": "INDETERMINATE",
+        "pred_raw_status": "indeterminate",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "REJECTED",
+        "verification_reasons": [
+          "quote_missing"
+        ]
+      },
+      {
+        "example_id": "tcga5_23.txt",
+        "cancer_category": "liver",
+        "field": "histologic_grade",
+        "error_category": "omission_missed_present_finding",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": "2",
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "present",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga5_23.txt",
+        "cancer_category": "liver",
+        "field": "margins",
+        "error_category": "absent_missed_as_not_reported",
+        "error_source": "model",
+        "gold_status": "ABSENT",
+        "gold_value": null,
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "unknown",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga5_23.txt",
+        "cancer_category": "liver",
+        "field": "lymph_nodes_positive",
+        "error_category": "absent_missed_as_not_reported",
+        "error_source": "model",
+        "gold_status": "ABSENT",
+        "gold_value": 0,
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "unknown",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga5_23.txt",
+        "cancer_category": "liver",
+        "field": "lymph_nodes_examined",
+        "error_category": "omission_missed_present_finding",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": 1,
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "unknown",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga3_8.txt",
+        "cancer_category": "esophagus",
+        "field": "laterality",
+        "error_category": "hallucinated_claim_on_not_reported",
+        "error_source": "model",
+        "gold_status": "NOT_REPORTED",
+        "gold_value": null,
+        "pred_status": "INDETERMINATE",
+        "pred_raw_status": "indeterminate",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "REJECTED",
+        "verification_reasons": [
+          "quote_missing"
+        ]
+      },
+      {
+        "example_id": "tcga3_8.txt",
+        "cancer_category": "esophagus",
+        "field": "tumor_size",
+        "error_category": "hallucinated_claim_on_not_reported",
+        "error_source": "model",
+        "gold_status": "NOT_REPORTED",
+        "gold_value": null,
+        "pred_status": "INDETERMINATE",
+        "pred_raw_status": "indeterminate",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "REJECTED",
+        "verification_reasons": [
+          "quote_missing"
+        ]
+      },
+      {
+        "example_id": "tcga3_8.txt",
+        "cancer_category": "esophagus",
+        "field": "lymphovascular_invasion",
+        "error_category": "absent_missed_as_not_reported",
+        "error_source": "model",
+        "gold_status": "ABSENT",
+        "gold_value": null,
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": "unknown",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga3_8.txt",
+        "cancer_category": "esophagus",
+        "field": "lymph_nodes_positive",
+        "error_category": "omission_missed_present_finding",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": 1,
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": null,
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga3_8.txt",
+        "cancer_category": "esophagus",
+        "field": "lymph_nodes_examined",
+        "error_category": "omission_missed_present_finding",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": 1,
+        "pred_status": "NOT_REPORTED",
+        "pred_raw_status": null,
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "ABSTAINED",
+        "verification_reasons": []
+      },
+      {
+        "example_id": "tcga4_4.txt",
+        "cancer_category": "stomach",
+        "field": "histology",
+        "error_category": "wrong_categorical_value_or_granularity",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": "mucinous_adenocarcinoma",
+        "pred_status": "PRESENT",
+        "pred_raw_status": "present",
+        "pred_value": "adenocarcinoma",
+        "pred_raw_value": "adenocarcinoma",
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "REJECTED",
+        "verification_reasons": [
+          "quote_missing"
+        ]
+      },
+      {
+        "example_id": "tcga4_4.txt",
+        "cancer_category": "stomach",
+        "field": "laterality",
+        "error_category": "hallucinated_claim_on_not_reported",
+        "error_source": "model",
+        "gold_status": "NOT_REPORTED",
+        "gold_value": null,
+        "pred_status": "INDETERMINATE",
+        "pred_raw_status": "indeterminate",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "REJECTED",
+        "verification_reasons": [
+          "quote_missing"
+        ]
+      },
+      {
+        "example_id": "tcga4_4.txt",
+        "cancer_category": "stomach",
+        "field": "tumor_size",
+        "error_category": "hallucinated_claim_on_not_reported",
+        "error_source": "model",
+        "gold_status": "NOT_REPORTED",
+        "gold_value": null,
+        "pred_status": "INDETERMINATE",
+        "pred_raw_status": "indeterminate",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "REJECTED",
+        "verification_reasons": [
+          "quote_missing"
+        ]
+      },
+      {
+        "example_id": "tcga4_4.txt",
+        "cancer_category": "stomach",
+        "field": "histologic_grade",
+        "error_category": "over_hedged_indeterminate_or_conflicting",
+        "error_source": "model",
+        "gold_status": "PRESENT",
+        "gold_value": "3",
+        "pred_status": "INDETERMINATE",
+        "pred_raw_status": "indeterminate",
+        "pred_value": null,
+        "pred_raw_value": null,
+        "evidence_text": null,
+        "exact_substring": false,
+        "verification_status": "REJECTED",
+        "verification_reasons": [
+          "quote_missing"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_4.txt",
+    "stage": "refinement"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma mucocellulare ventriculi\",\n    \"evidence\": \"Incision lines free of neoplastic lesions. Invasio vasorum. Metastases in lymphonodls (II /XVI).\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"stomach\",\n    \"evidence\": \"Incision lines free of neoplastic lesions. Invasio vasorum. Metastases in lymphonodls (II /XVI).\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"Incision lines free of neoplastic lesions. Invasio vasorum. Metastases in lymphonodls (II /XVI).\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"Mucocellular adenocarcinoma\",\n    \"evidence\": \"Incision lines free of neoplastic lesions. Invasio vasorum. Metastases in lymphonodls (II /XVI).\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"Incision lines free of neoplastic lesions. Invasio vasorum. Metastases in lymphonodls (II /XVI).\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 19.2,\n    \"evidence\": \"Incision lines free of neoplastic lesions. Invasio vasorum. Metastases in lymphonodls (II /XVI).\",\n    \"unit\": \"cm\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"3\",\n    \"evidence\": \"Incision lines free of neoplastic lesions. Invasio vasorum. Metastases in lymphonodls (II /XVI).\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"present\",\n    \"value\": \"present\",\n    \"evidence\": \"Invasio vasorum. Metastases in lymphonodls (II /XVI).\"\n  },\n  \"perineural_invasion\": {\n    \"status\": \"present\",\n    \"value\": \"present\",\n    \"evidence\": \"Invasio vasorum. Metastases in lymphonodls (II /XVI).\"\n  },\n  \"margins\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"absent\",\n    \"value\": 0,\n    \"evidence\": \"Invasio vasorum. Metastases in lymphonodls (II /XVI).\"\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 16,\n    \"evidence\": \"Invasio vasorum. Metastases in lymphonodls (II /XVI).\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"PT2\",\n    \"evidence\": \"Invasio vasorum. Metastases in lymphonodls (II /XVI).\"\n  }\n}\n```",
+  "input_tokens": 1454,
+  "output_tokens": 751,
+  "latency": 20.009864291991107,
+  "truncated": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga5_73.txt",
+    "stage": "refinement"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"Grade 2 (of 4) hepatocellular carcinoma forming a 10.5 x 10.1 x 8.1. cm mass.\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"left lobe liver\",\n    \"evidence\": \"Left lobe liver\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"Grade 2 (of 4) hepatocellular carcinoma forming a 10.5 x 10.1 x 8.1. cm mass.\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"hepatocellular carcinoma\",\n    \"evidence\": \"Grade 2 (of 4) hepatocellular carcinoma forming a 10.5 x 10.1 x 8.1. cm mass.\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"left\",\n    \"evidence\": \"Left lobe liver\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": \"10.5\",\n    \"evidence\": \"10.5 x 10.1 x 8.1. cm mass.\",\n    \"unit\": \"cm\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"4\",\n    \"evidence\": \"Grade 2 (of 4) hepatocellular carcinoma forming a 10.5 x 10.1 x 8.1. cm mass.\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 0,\n    \"evidence\": \"The remaining liver parenchyma is without diagnostic abnormality.\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  }\n}\n```",
+  "input_tokens": 1145,
+  "output_tokens": 591,
+  "latency": 13.608344792039134,
+  "truncated": false
+}

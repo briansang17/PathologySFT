@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pathology-tts"
+version = "0.1.0"
+description = "Test-Time Scaling (TTS) framework for structured clinical extraction on PathologySFT."
+requires-python = ">=3.11"
+dependencies = [
+    "mlx>=0.32",
+    "mlx-lm>=0.32",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "scikit-learn>=1.4",
+    "pandas>=2.2",
+    "matplotlib>=3.8",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "../src"]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "mlx_hw: requires local MLX Apple Silicon model cache (skipped in pure offline CI if unavailable)",
+    "network: requires internet access (disabled by default)",
+]

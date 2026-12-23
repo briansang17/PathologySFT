@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_4.txt::chunk1",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"unknown\",\n  \"primary_site\": \"stomach\",\n  \"histology\": \"unknown\",\n  \"histologic_subtype\": \"unknown\",\n  \"laterality\": \"unknown\",\n  \"tumor_size\": {\n    \"length\": \"19.2 cm\",\n    \"width\": \"13.2 cm\",\n    \"thickness\": \"4.8 cm\"\n  },\n  \"histologic_grade\": \"unknown\",\n  \"lymphovascular_invasion\": \"unknown\",\n  \"perineural_invasion\": \"unknown\",\n  \"margins\": \"unknown\",\n  \"lymph_nodes_positive\": \"unknown\",\n  \"lymph_nodes_examined\": \"unknown\",\n  \"pathologic_stage\": \"unknown\"\n}\n```",
+  "input_tokens": 345,
+  "output_tokens": 162,
+  "latency": 3.620049958000891,
+  "truncated": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga3_21.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"Adenocarcinoma originating in the esophagus, histologically classified as moderately differentiated type\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"Esophagogastric junction\",\n    \"evidence\": \"The tumor involves the esophagogastric junction and is within 5 cm of the EGJ\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"The tumor originates from adenocarcinoma cells\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"Moderately differentiated\",\n    \"evidence\": \"Adenocarcinoma is moderately differentiated\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"left\",\n    \"evidence\": \"The tumor is on the left side\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 5.0,\n    \"unit\": \"cm\",\n    \"evidence\": \"5.0 cm tumor size\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"G2\",\n    \"evidence\": \"Grade G2\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 22,\n    \"evidence\": \"Total number of lymph nodes examined\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"pT1b\",\n    \"evidence\": \"AJCC Staging: pT1b\"\n  }\n}\n```",
+  "input_tokens": 2213,
+  "output_tokens": 524,
+  "latency": 16.462591207993682,
+  "truncated": false
+}

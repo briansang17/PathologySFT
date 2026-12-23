@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga1_8.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"breast\",\n  \"primary_site\": \"right breast\",\n  \"histology\": \"apoerithelial carcinoma\",\n  \"histologic_subtype\": \"apocrine carcinoma\",\n  \"laterality\": \"right\",\n  \"tumor_size\": \"4.5 cm\",\n  \"histologic_grade\": \"moderately differentiated\",\n  \"lymphovascular_invasion\": \"present (A10,A14)\",\n  \"perineural_invasion\": null,\n  \"margins\": \"negative\",\n  \"lymph_nodes_positive\": \"one of 18 positive for tumor by IHC only\",\n  \"lymph_nodes_examined\": \"18\",\n  \"pathologic_stage\": \"not specified\"\n}\n```",
+  "input_tokens": 635,
+  "output_tokens": 162,
+  "latency": 4.115899041004013,
+  "truncated": false
+}

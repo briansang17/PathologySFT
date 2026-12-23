@@ -1,0 +1,25 @@
+Extract only findings that are explicitly documented in the surgical pathology report.
+Use status "unknown" when a finding is not documented. Do not treat an undocumented finding as absent.
+Do not infer tumor stage, grade, or other clinical attributes from unrelated statements.
+Preserve numerical values. Record tumor size in centimeters when a cm or mm measurement is explicit.
+Include a supporting quotation copied from the report for every field that is not unknown.
+Return only a single valid JSON object with exactly these 13 top-level field keys:
+- "cancer_type": {{"status": "present"|"unknown"|"indeterminate", "value": string|null, "evidence": string|null}}
+- "primary_site": {{"status": "present"|"unknown"|"indeterminate", "value": string|null, "evidence": string|null}}
+- "histology": {{"status": "present"|"unknown"|"indeterminate", "value": string|null, "evidence": string|null}}
+- "histologic_subtype": {{"status": "present"|"unknown"|"indeterminate", "value": string|null, "evidence": string|null}}
+- "laterality": {{"status": "present"|"unknown"|"indeterminate", "value": "left"|"right"|"bilateral"|null, "evidence": string|null}}
+- "tumor_size": {{"status": "present"|"unknown"|"indeterminate", "value": number|null, "unit": "cm"|null, "evidence": string|null}}
+- "histologic_grade": {{"status": "present"|"unknown"|"indeterminate", "value": "1"|"2"|"3"|"4"|string|null, "evidence": string|null}}
+- "lymphovascular_invasion": {{"status": "present"|"absent"|"unknown"|"indeterminate", "value": "present"|null, "evidence": string|null}}
+- "perineural_invasion": {{"status": "present"|"absent"|"unknown"|"indeterminate", "value": "present"|null, "evidence": string|null}}
+- "margins": {{"status": "present"|"absent"|"unknown"|"indeterminate", "value": "involved"|null, "evidence": string|null}}
+- "lymph_nodes_positive": {{"status": "present"|"absent"|"unknown"|"indeterminate", "value": integer|null, "evidence": string|null}}
+- "lymph_nodes_examined": {{"status": "present"|"unknown"|"indeterminate", "value": integer|null, "evidence": string|null}}
+- "pathologic_stage": {{"status": "present"|"unknown"|"indeterminate", "value": string|null, "evidence": string|null}}
+Rules: For "margins", use status "present" with value "involved" if positive/involved, status "absent" with value null if negative/uninvolved/free, and status "unknown" if not mentioned. For "lymph_nodes_positive", use status "absent" with value 0 when 0 nodes are positive, and status "present" with integer count > 0 when positive nodes are identified. When status is "unknown", set value and evidence to null. When status is not "unknown", "evidence" must be an exact verbatim substring copied from the report.
+
+Report:
+{report_text}
+
+Return the JSON object now.

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga1_24.txt::chunk0",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"Invasive Ductal Carcinoma\",\n  \"primary_site\": \"Right Breast\",\n  \"histology\": \"Invasive Ductal Carcinoma\",\n  \"histologic_subtype\": \"Nottingham Grade III/III\",\n  \"laterality\": \"Right Breast\",\n  \"tumor_size\": \"3.5 cm\",\n  \"histologic_grade\": \"III/III\",\n  \"lymphovascular_invasion\": \"IDENTIFIED\",\n  \"perineural_invasion\": null,\n  \"margins\": {\n    \"distance_from_nearest_margin\": \"0.4 cm\",\n    \"from_superficial_lower_outer_quadrant\": \"BLUE INK\"\n  },\n  \"lymph_nodes_positive\": \"1 of 22 positive\",\n  \"lymph_nodes_examined\": \"22\",\n  \"pathologic_stage\": \"UNKNOWN\"\n}\n```",
+  "input_tokens": 611,
+  "output_tokens": 192,
+  "latency": 4.858625666995067,
+  "truncated": false
+}

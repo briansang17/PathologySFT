@@ -1,0 +1,11 @@
+Extract only findings that are explicitly documented in the surgical pathology report.
+Use status "unknown" when a finding is not documented. Do not treat an undocumented finding as absent.
+Do not infer tumor stage, grade, or other clinical attributes from unrelated statements.
+Preserve numerical values. Record tumor size in centimeters when a cm or mm measurement is explicit.
+Include a supporting quotation copied from the report for every field that is not unknown.
+Return only JSON matching the pathology extraction schema.
+
+Report:
+{report_text}
+
+Return the JSON object now.

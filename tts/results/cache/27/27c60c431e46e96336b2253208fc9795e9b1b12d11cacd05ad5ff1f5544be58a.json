@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga5_23.txt",
+    "stage": "greedy"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"hepatocellular carcinoma\", \"status\": \"present\", \"value\": \"hepatocellular carcinoma\"}, \"evidence\": {\"cancer_type\": \"hepatocellular carcinoma\", \"histologic_grade\": \"grade 3\", \"histology\": \"hepatocellular carcinoma\", \"lymph_nodes_examined\": \"lymph nodes are negative for metastatic carcinoma\", \"lymph_nodes_positive\": \"lymph nodes are negative for metastatic carcinoma\", \"lymphovascular_invasion\": \"vascular invasion is present\", \"margins\": \"margin is free of tumor\", \"primary_site\": \"liver\", \"tumor_size\": \"tumor size is 15.0 cm in diameter\"}, \"histologic_grade\": {\"evidence\": \"grade 3\", \"status\": \"present\", \"value\": null}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histology\": {\"evidence\": \"hepatocellular carcinoma\", \"status\": \"present\", \"value\": \"hepatocellular carcinoma\"}, \"laterality\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"lymph_nodes_examined\": {\"evidence\": \"lymph nodes are negative for metastatic carcinoma\", \"status\": \"indeterminate\", \"value\": null}, \"lymph_nodes_positive\": {\"evidence\": \"lymph nodes are negative for metastatic carcinoma\", \"status\": \"indeterminate\", \"value\": null}, \"lymphovascular_invasion\": {\"evidence\": \"vascular invasion is present\", \"status\": \"present\", \"value\": \"present\"}, \"margins\": {\"evidence\": \"margin is free of tumor\", \"status\": \"absent\", \"value\": null}, \"missing_fields\": [\"histologic_subtype\", \"laterality\", \"histologic_grade\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"primary_site\": {\"evidence\": \"liver\", \"status\": \"indeterminate\", \"value\": null}, \"tumor_size\": {\"evidence\": \"tumor size is 15.0 cm in diameter\", \"raw\": \"tumor size is 15.0 cm in diameter\", \"status\": \"indeterminate\", \"unit\": null, \"value\": null}}",
+  "input_tokens": 551,
+  "output_tokens": 530,
+  "latency": 19.513866125023924,
+  "truncated": false
+}

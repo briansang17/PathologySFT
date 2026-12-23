@@ -1,0 +1,174 @@
+schema_id: common
+version: "1.0.0"
+description: "Core general-purpose surgical pathology extraction ontology."
+variables:
+  tumor_size:
+    description: "Greatest dimension of the primary tumor."
+    data_type: numeric
+    unit: cm
+    allowed_units: [cm, mm]
+    min_value: 0.01
+    max_value: 50.0
+    normalization: length_to_cm
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [unit_required, positive_range]
+    priority_sections: [synoptic_report, final_diagnosis, microscopic_description, gross_description]
+
+  histologic_type:
+    description: "Primary histologic diagnosis or carcinoma/tumor type."
+    data_type: categorical
+    allowed_values:
+      - adenocarcinoma
+      - squamous_cell_carcinoma
+      - invasive_ductal_carcinoma
+      - invasive_lobular_carcinoma
+      - clear_cell_renal_cell_carcinoma
+      - papillary_renal_cell_carcinoma
+      - chromophobe_renal_cell_carcinoma
+      - melanoma
+      - papillary_thyroid_carcinoma
+      - follicular_carcinoma
+      - glioblastoma
+      - astrocytoma
+      - oligodendroglioma
+      - serous_carcinoma
+      - endometrioid_carcinoma
+      - urothelial_carcinoma
+      - hepatocellular_carcinoma
+      - ductal_carcinoma_in_situ
+      - sarcoma
+      - lymphoma
+      - other
+    normalization: histology_alias
+    missingness_allowed: [reported, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check]
+    priority_sections: [synoptic_report, final_diagnosis, microscopic_description]
+
+  tumor_grade:
+    description: "Histologic or nuclear tumor grade."
+    data_type: ordinal
+    allowed_values: [G1, G2, G3, G4, GX]
+    normalization: grade_to_g_scale
+    missingness_allowed: [reported, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check]
+    priority_sections: [synoptic_report, final_diagnosis, microscopic_description]
+
+  tumor_location:
+    description: "Anatomic site and laterality of the primary tumor."
+    data_type: text
+    normalization: lowercase_strip
+    missingness_allowed: [reported, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: []
+    priority_sections: [synoptic_report, final_diagnosis, specimen, clinical_history]
+
+  margin_status:
+    description: "Surgical resection margin involvement status."
+    data_type: categorical
+    allowed_values: [negative, positive, close, indeterminate]
+    normalization: margin_alias
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check, negation_consistency]
+    priority_sections: [synoptic_report, final_diagnosis, microscopic_description, comment]
+
+  margin_location:
+    description: "Anatomic margin involved or closest to tumor."
+    data_type: categorical
+    allowed_values: [deep, superficial, lateral, medial, anterior, posterior, superior, inferior, radial, circumferential, bronchial, vascular, ureteral, parenchymal, proximal, distal, mucosal, serosal, other]
+    normalization: lowercase_strip
+    missingness_allowed: [reported, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check]
+    priority_sections: [synoptic_report, final_diagnosis, microscopic_description, gross_description]
+
+  lymphovascular_invasion:
+    description: "Presence or absence of lymphovascular space invasion (LVI)."
+    data_type: binary
+    allowed_values: [present, absent]
+    normalization: binary_presence
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check, negation_consistency]
+    priority_sections: [synoptic_report, final_diagnosis, microscopic_description, comment]
+
+  perineural_invasion:
+    description: "Presence or absence of perineural invasion (PNI)."
+    data_type: binary
+    allowed_values: [present, absent]
+    normalization: binary_presence
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check, negation_consistency]
+    priority_sections: [synoptic_report, final_diagnosis, microscopic_description, comment]
+
+  necrosis:
+    description: "Presence or absence of tumor necrosis."
+    data_type: binary
+    allowed_values: [present, absent]
+    normalization: binary_presence
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check, negation_consistency]
+    priority_sections: [synoptic_report, final_diagnosis, microscopic_description, gross_description]
+
+  lymph_node_status:
+    description: "Overall regional lymph node involvement status."
+    data_type: categorical
+    allowed_values: [positive, negative, not_identified, indeterminate]
+    normalization: ln_status_alias
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [allowed_value_check, ln_consistency]
+    priority_sections: [synoptic_report, final_diagnosis, microscopic_description]
+
+  lymph_nodes_examined:
+    description: "Total number of regional lymph nodes examined."
+    data_type: numeric
+    unit: count
+    min_value: 0
+    max_value: 200
+    normalization: integer_count
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [non_negative_integer, ln_consistency]
+    priority_sections: [synoptic_report, final_diagnosis, microscopic_description]
+
+  lymph_nodes_positive:
+    description: "Number of regional lymph nodes positive for metastatic tumor."
+    data_type: numeric
+    unit: count
+    min_value: 0
+    max_value: 200
+    normalization: integer_count
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [non_negative_integer, ln_consistency]
+    priority_sections: [synoptic_report, final_diagnosis, microscopic_description]
+
+  t_stage:
+    description: "Pathologic primary tumor stage (AJCC pT)."
+    data_type: categorical
+    allowed_values: [pTX, pT0, pTis, pT1, pT1a, pT1b, pT1c, pT2, pT2a, pT2b, pT3, pT3a, pT3b, pT3c, pT4, pT4a, pT4b, pT4c, pT4d]
+    normalization: tnm_stage_normalize
+    missingness_allowed: [reported, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [tnm_prefix_t]
+    priority_sections: [synoptic_report, final_diagnosis, comment]
+
+  n_stage:
+    description: "Pathologic regional lymph node stage (AJCC pN)."
+    data_type: categorical
+    allowed_values: [pNX, pN0, pN1, pN1a, pN1b, pN1c, pN1mi, pN2, pN2a, pN2b, pN2c, pN3, pN3a, pN3b, pN3c]
+    normalization: tnm_stage_normalize
+    missingness_allowed: [reported, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [tnm_prefix_n]
+    priority_sections: [synoptic_report, final_diagnosis, comment]
+
+  m_stage:
+    description: "Pathologic distant metastasis stage (AJCC pM)."
+    data_type: categorical
+    allowed_values: [pMX, pM0, pM1, pM1a, pM1b, pM1c]
+    normalization: tnm_stage_normalize
+    missingness_allowed: [reported, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: [tnm_prefix_m]
+    priority_sections: [synoptic_report, final_diagnosis, comment]
+
+  biomarker_status:
+    description: "Summary of clinically relevant biomarker / IHC status reported."
+    data_type: categorical
+    allowed_values: [positive, negative, equivocal, indeterminate, pending, panel_reported]
+    normalization: lowercase_strip
+    missingness_allowed: [reported, explicitly_negative, not_reported, indeterminate, not_applicable, conflicting_evidence, unsupported]
+    validation_rules: []
+    priority_sections: [immunohistochemistry, molecular_findings, synoptic_report, final_diagnosis, comment]

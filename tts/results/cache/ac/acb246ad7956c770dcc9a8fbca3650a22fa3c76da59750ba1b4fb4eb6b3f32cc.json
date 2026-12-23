@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_14.txt",
+    "stage": "refinement"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"Diagnosis: Adenocarcinoma\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"Apical node\",\n    \"evidence\": \"Diagnosis: Apical node\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma\",\n    \"evidence\": \"Diagnosis: Adenocarcinoma\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"Moderately differentiated\",\n    \"evidence\": \"Diagnosis: Adenocarcinoma, histologic grade: Moderately differentiated\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"Diagnosis: Apical node\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": \"5.3 cm.\",\n    \"evidence\": \"GROSS DESCRIPTION: A. received fresh labeled 'apical node' is an ovoid, 1.0 x 0.6 x 0.5 cm. soft tan pink tissue which is bisected and entirely submitted in one block.\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"3\",\n    \"evidence\": \"Diagnosis: Adenocarcinoma, histologic grade: Moderately differentiated\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"absent\",\n    \"value\": 0,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 32,\n    \"evidence\": \"Thirty-two additional lymph nodes (pNO)\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"PT2\",\n    \"evidence\": \"GROSS DESCRIPTION: pT2\"\n  }\n}\n```",
+  "input_tokens": 1745,
+  "output_tokens": 549,
+  "latency": 15.18643958400935,
+  "truncated": false
+}

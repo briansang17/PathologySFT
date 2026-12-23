@@ -1,0 +1,689 @@
+{
+  "split": "final",
+  "system": "v3_seed42_vote5",
+  "total_errors": 495,
+  "by_error_type": {
+    "missing_value_error": 417,
+    "hallucinated_information": 28,
+    "histological_confusion": 25,
+    "evidence_attribution_error": 18,
+    "incorrect_categorical_value": 4,
+    "incorrect_numerical_extraction": 2,
+    "negation_error": 1
+  },
+  "by_category": {
+    "histologic_grade": {
+      "missing_value_error": 32,
+      "evidence_attribution_error": 18,
+      "incorrect_categorical_value": 4,
+      "hallucinated_information": 3
+    },
+    "histology": {
+      "histological_confusion": 25,
+      "missing_value_error": 11
+    },
+    "laterality": {
+      "missing_value_error": 15,
+      "hallucinated_information": 10
+    },
+    "lymph_nodes_examined": {
+      "missing_value_error": 92,
+      "incorrect_numerical_extraction": 1
+    },
+    "lymph_nodes_positive": {
+      "missing_value_error": 90,
+      "negation_error": 1
+    },
+    "lymphovascular_invasion": {
+      "missing_value_error": 48,
+      "hallucinated_information": 5
+    },
+    "margins": {
+      "missing_value_error": 73
+    },
+    "pathologic_stage": {
+      "missing_value_error": 5,
+      "hallucinated_information": 1
+    },
+    "perineural_invasion": {
+      "missing_value_error": 11
+    },
+    "tumor_size": {
+      "missing_value_error": 40,
+      "hallucinated_information": 9,
+      "incorrect_numerical_extraction": 1
+    }
+  },
+  "sample_errors": [
+    {
+      "report_id": "tcga1_13.txt",
+      "patient_id": "TCGA-A2-A0CM",
+      "category": "laterality",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "left"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='left'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : AMENDED ICD-0-3. SPECIMEN: LEFT BREAST MASS. FINAL DIAGNOSIS: BREAST, LEFT, BIOPSY: POORLY DIFFERENTIATED INVASIVE DUCTAL CARCINOMA (GRADE III/III PER. MODIFIED BLOOM RICHARDSON GRADING) WITH EXTENSIVE NECROSIS. TUMOR SIZE = 3.0 CM (MEASURED GROSSLY). MINIMAL IN-SITU COMPONENT (HIGH GRADE). LYMPHVASCULAR SPA"
+    },
+    {
+      "report_id": "tcga1_14.txt",
+      "patient_id": "TCGA-A2-A0CO",
+      "category": "tumor_size",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 5.2
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=5.2.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: (Age. F. Race WHITE. Physician (s) : AMENDED. SPECIMEN: RIGHT BREAST AND AXILLARY CONTENTS Site: breast, NOS C50.9 1/24/11 to. FINAL DIAGNOSIS: BREAST AND AXILLARY CONTENTS, RIGHT, MASTECTOMY: - INFILTRATING LOBULAR CARCINOMA. FOCAL LOBULAR CARCINOMA IN SITU AND CANCERIZATION OF TERMINAL DUCTS. - FOCAL DUCTAL CARCINOMA IN SITU,SOLID AND"
+    },
+    {
+      "report_id": "tcga1_14.txt",
+      "patient_id": "TCGA-A2-A0CO",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": 0
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=0.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: (Age. F. Race WHITE. Physician (s) : AMENDED. SPECIMEN: RIGHT BREAST AND AXILLARY CONTENTS Site: breast, NOS C50.9 1/24/11 to. FINAL DIAGNOSIS: BREAST AND AXILLARY CONTENTS, RIGHT, MASTECTOMY: - INFILTRATING LOBULAR CARCINOMA. FOCAL LOBULAR CARCINOMA IN SITU AND CANCERIZATION OF TERMINAL DUCTS. - FOCAL DUCTAL CARCINOMA IN SITU,SOLID AND"
+    },
+    {
+      "report_id": "tcga1_14.txt",
+      "patient_id": "TCGA-A2-A0CO",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 11
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=11.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: (Age. F. Race WHITE. Physician (s) : AMENDED. SPECIMEN: RIGHT BREAST AND AXILLARY CONTENTS Site: breast, NOS C50.9 1/24/11 to. FINAL DIAGNOSIS: BREAST AND AXILLARY CONTENTS, RIGHT, MASTECTOMY: - INFILTRATING LOBULAR CARCINOMA. FOCAL LOBULAR CARCINOMA IN SITU AND CANCERIZATION OF TERMINAL DUCTS. - FOCAL DUCTAL CARCINOMA IN SITU,SOLID AND"
+    },
+    {
+      "report_id": "tcga1_14.txt",
+      "patient_id": "TCGA-A2-A0CO",
+      "category": "margins",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "involved"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='involved'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: (Age. F. Race WHITE. Physician (s) : AMENDED. SPECIMEN: RIGHT BREAST AND AXILLARY CONTENTS Site: breast, NOS C50.9 1/24/11 to. FINAL DIAGNOSIS: BREAST AND AXILLARY CONTENTS, RIGHT, MASTECTOMY: - INFILTRATING LOBULAR CARCINOMA. FOCAL LOBULAR CARCINOMA IN SITU AND CANCERIZATION OF TERMINAL DUCTS. - FOCAL DUCTAL CARCINOMA IN SITU,SOLID AND"
+    },
+    {
+      "report_id": "tcga1_14.txt",
+      "patient_id": "TCGA-A2-A0CO",
+      "category": "lymphovascular_invasion",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": null
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=None.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: (Age. F. Race WHITE. Physician (s) : AMENDED. SPECIMEN: RIGHT BREAST AND AXILLARY CONTENTS Site: breast, NOS C50.9 1/24/11 to. FINAL DIAGNOSIS: BREAST AND AXILLARY CONTENTS, RIGHT, MASTECTOMY: - INFILTRATING LOBULAR CARCINOMA. FOCAL LOBULAR CARCINOMA IN SITU AND CANCERIZATION OF TERMINAL DUCTS. - FOCAL DUCTAL CARCINOMA IN SITU,SOLID AND"
+    },
+    {
+      "report_id": "tcga1_14.txt",
+      "patient_id": "TCGA-A2-A0CO",
+      "category": "laterality",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "right"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='right'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: (Age. F. Race WHITE. Physician (s) : AMENDED. SPECIMEN: RIGHT BREAST AND AXILLARY CONTENTS Site: breast, NOS C50.9 1/24/11 to. FINAL DIAGNOSIS: BREAST AND AXILLARY CONTENTS, RIGHT, MASTECTOMY: - INFILTRATING LOBULAR CARCINOMA. FOCAL LOBULAR CARCINOMA IN SITU AND CANCERIZATION OF TERMINAL DUCTS. - FOCAL DUCTAL CARCINOMA IN SITU,SOLID AND"
+    },
+    {
+      "report_id": "tcga1_14.txt",
+      "patient_id": "TCGA-A2-A0CO",
+      "category": "histology",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "invasive_lobular_carcinoma"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='invasive_lobular_carcinoma'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: (Age. F. Race WHITE. Physician (s) : AMENDED. SPECIMEN: RIGHT BREAST AND AXILLARY CONTENTS Site: breast, NOS C50.9 1/24/11 to. FINAL DIAGNOSIS: BREAST AND AXILLARY CONTENTS, RIGHT, MASTECTOMY: - INFILTRATING LOBULAR CARCINOMA. FOCAL LOBULAR CARCINOMA IN SITU AND CANCERIZATION OF TERMINAL DUCTS. - FOCAL DUCTAL CARCINOMA IN SITU,SOLID AND"
+    },
+    {
+      "report_id": "tcga1_16.txt",
+      "patient_id": "TCGA-A2-A0CQ",
+      "category": "tumor_size",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1.8
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.8.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : AMENDED. SPECIMEN: A: RIGHT SENTINEL LYMPH NODE #1. B: LEFT SENTINEL LYMPH NODE #1 C: LEFT BREAST LUMPECTOMY. D: LEFT BREAST FINAL SUPERIOR MARGIN. E: RIGHT BREAST LUMPECTOMY. FINAL DIAGNOSIS: A. LYMPH NODE, RIGHT SENTINEL #1, EXCISION: - NEGATIVE FOR MALIGNANCY BY H&E AND CYTOKERATIN IMMUNOHISTOCHEMISTRY. B"
+    },
+    {
+      "report_id": "tcga1_16.txt",
+      "patient_id": "TCGA-A2-A0CQ",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": 0
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=0.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : AMENDED. SPECIMEN: A: RIGHT SENTINEL LYMPH NODE #1. B: LEFT SENTINEL LYMPH NODE #1 C: LEFT BREAST LUMPECTOMY. D: LEFT BREAST FINAL SUPERIOR MARGIN. E: RIGHT BREAST LUMPECTOMY. FINAL DIAGNOSIS: A. LYMPH NODE, RIGHT SENTINEL #1, EXCISION: - NEGATIVE FOR MALIGNANCY BY H&E AND CYTOKERATIN IMMUNOHISTOCHEMISTRY. B"
+    },
+    {
+      "report_id": "tcga1_16.txt",
+      "patient_id": "TCGA-A2-A0CQ",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 2
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=2.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : AMENDED. SPECIMEN: A: RIGHT SENTINEL LYMPH NODE #1. B: LEFT SENTINEL LYMPH NODE #1 C: LEFT BREAST LUMPECTOMY. D: LEFT BREAST FINAL SUPERIOR MARGIN. E: RIGHT BREAST LUMPECTOMY. FINAL DIAGNOSIS: A. LYMPH NODE, RIGHT SENTINEL #1, EXCISION: - NEGATIVE FOR MALIGNANCY BY H&E AND CYTOKERATIN IMMUNOHISTOCHEMISTRY. B"
+    },
+    {
+      "report_id": "tcga1_16.txt",
+      "patient_id": "TCGA-A2-A0CQ",
+      "category": "margins",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "involved"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='involved'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : AMENDED. SPECIMEN: A: RIGHT SENTINEL LYMPH NODE #1. B: LEFT SENTINEL LYMPH NODE #1 C: LEFT BREAST LUMPECTOMY. D: LEFT BREAST FINAL SUPERIOR MARGIN. E: RIGHT BREAST LUMPECTOMY. FINAL DIAGNOSIS: A. LYMPH NODE, RIGHT SENTINEL #1, EXCISION: - NEGATIVE FOR MALIGNANCY BY H&E AND CYTOKERATIN IMMUNOHISTOCHEMISTRY. B"
+    },
+    {
+      "report_id": "tcga1_16.txt",
+      "patient_id": "TCGA-A2-A0CQ",
+      "category": "laterality",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "right"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='right'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : AMENDED. SPECIMEN: A: RIGHT SENTINEL LYMPH NODE #1. B: LEFT SENTINEL LYMPH NODE #1 C: LEFT BREAST LUMPECTOMY. D: LEFT BREAST FINAL SUPERIOR MARGIN. E: RIGHT BREAST LUMPECTOMY. FINAL DIAGNOSIS: A. LYMPH NODE, RIGHT SENTINEL #1, EXCISION: - NEGATIVE FOR MALIGNANCY BY H&E AND CYTOKERATIN IMMUNOHISTOCHEMISTRY. B"
+    },
+    {
+      "report_id": "tcga1_16.txt",
+      "patient_id": "TCGA-A2-A0CQ",
+      "category": "histology",
+      "error_type": "histological_confusion",
+      "ground_truth": {
+        "status": "present",
+        "value": "invasive_carcinoma_no_special_type"
+      },
+      "prediction": {
+        "status": "present",
+        "value": "adenocarcinoma",
+        "evidence": "ADENOCARCINOMA"
+      },
+      "explanation": "Histology mismatch: predicted 'adenocarcinoma' vs gold 'invasive_carcinoma_no_special_type'.",
+      "corrective_action": "Standardize WHO histology terminology and expand rare subtype examples in training data.",
+      "report_excerpt": "Specimen #: Race: BLACK. Physician (s) : AMENDED. SPECIMEN: A: RIGHT SENTINEL LYMPH NODE #1. B: LEFT SENTINEL LYMPH NODE #1 C: LEFT BREAST LUMPECTOMY. D: LEFT BREAST FINAL SUPERIOR MARGIN. E: RIGHT BREAST LUMPECTOMY. FINAL DIAGNOSIS: A. LYMPH NODE, RIGHT SENTINEL #1, EXCISION: - NEGATIVE FOR MALIGNANCY BY H&E AND CYTOKERATIN IMMUNOHISTOCHEMISTRY. B"
+    },
+    {
+      "report_id": "tcga1_18.txt",
+      "patient_id": "TCGA-A2-A0CS",
+      "category": "histologic_grade",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "1"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='1'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: F. Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: INTERPECTORAL NODE B: LEFT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT INTERPECTORAL, EXCISION: - METASTATIC DUCTAL CARCINOMA WITH EXTRACAPSULAR EXTENSION. SIZE OF DEPOSIT: 0.6 CM. EXTENT OF EXTRANODAL TUMOR: 4 MM (See comment;. ONE LYMPH NODE EXAMINED. B. BREA"
+    },
+    {
+      "report_id": "tcga1_18.txt",
+      "patient_id": "TCGA-A2-A0CS",
+      "category": "tumor_size",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 7.0
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=7.0.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: F. Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: INTERPECTORAL NODE B: LEFT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT INTERPECTORAL, EXCISION: - METASTATIC DUCTAL CARCINOMA WITH EXTRACAPSULAR EXTENSION. SIZE OF DEPOSIT: 0.6 CM. EXTENT OF EXTRANODAL TUMOR: 4 MM (See comment;. ONE LYMPH NODE EXAMINED. B. BREA"
+    },
+    {
+      "report_id": "tcga1_18.txt",
+      "patient_id": "TCGA-A2-A0CS",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 8
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=8.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: F. Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: INTERPECTORAL NODE B: LEFT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT INTERPECTORAL, EXCISION: - METASTATIC DUCTAL CARCINOMA WITH EXTRACAPSULAR EXTENSION. SIZE OF DEPOSIT: 0.6 CM. EXTENT OF EXTRANODAL TUMOR: 4 MM (See comment;. ONE LYMPH NODE EXAMINED. B. BREA"
+    },
+    {
+      "report_id": "tcga1_18.txt",
+      "patient_id": "TCGA-A2-A0CS",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 12
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=12.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: F. Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: INTERPECTORAL NODE B: LEFT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT INTERPECTORAL, EXCISION: - METASTATIC DUCTAL CARCINOMA WITH EXTRACAPSULAR EXTENSION. SIZE OF DEPOSIT: 0.6 CM. EXTENT OF EXTRANODAL TUMOR: 4 MM (See comment;. ONE LYMPH NODE EXAMINED. B. BREA"
+    },
+    {
+      "report_id": "tcga1_18.txt",
+      "patient_id": "TCGA-A2-A0CS",
+      "category": "margins",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "involved"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='involved'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: F. Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: INTERPECTORAL NODE B: LEFT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT INTERPECTORAL, EXCISION: - METASTATIC DUCTAL CARCINOMA WITH EXTRACAPSULAR EXTENSION. SIZE OF DEPOSIT: 0.6 CM. EXTENT OF EXTRANODAL TUMOR: 4 MM (See comment;. ONE LYMPH NODE EXAMINED. B. BREA"
+    },
+    {
+      "report_id": "tcga1_18.txt",
+      "patient_id": "TCGA-A2-A0CS",
+      "category": "lymphovascular_invasion",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "present"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='present'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: F. Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: INTERPECTORAL NODE B: LEFT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT INTERPECTORAL, EXCISION: - METASTATIC DUCTAL CARCINOMA WITH EXTRACAPSULAR EXTENSION. SIZE OF DEPOSIT: 0.6 CM. EXTENT OF EXTRANODAL TUMOR: 4 MM (See comment;. ONE LYMPH NODE EXAMINED. B. BREA"
+    },
+    {
+      "report_id": "tcga1_18.txt",
+      "patient_id": "TCGA-A2-A0CS",
+      "category": "perineural_invasion",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "present"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='present'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: F. Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: INTERPECTORAL NODE B: LEFT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT INTERPECTORAL, EXCISION: - METASTATIC DUCTAL CARCINOMA WITH EXTRACAPSULAR EXTENSION. SIZE OF DEPOSIT: 0.6 CM. EXTENT OF EXTRANODAL TUMOR: 4 MM (See comment;. ONE LYMPH NODE EXAMINED. B. BREA"
+    },
+    {
+      "report_id": "tcga1_18.txt",
+      "patient_id": "TCGA-A2-A0CS",
+      "category": "laterality",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "left"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='left'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: F. Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: INTERPECTORAL NODE B: LEFT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT INTERPECTORAL, EXCISION: - METASTATIC DUCTAL CARCINOMA WITH EXTRACAPSULAR EXTENSION. SIZE OF DEPOSIT: 0.6 CM. EXTENT OF EXTRANODAL TUMOR: 4 MM (See comment;. ONE LYMPH NODE EXAMINED. B. BREA"
+    },
+    {
+      "report_id": "tcga1_18.txt",
+      "patient_id": "TCGA-A2-A0CS",
+      "category": "histology",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "invasive_carcinoma_no_special_type"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='invasive_carcinoma_no_special_type'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: F. Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: INTERPECTORAL NODE B: LEFT BREAST AND AXILLARY CONTENTS. FINAL DIAGNOSIS: A. LYMPH NODE, LEFT INTERPECTORAL, EXCISION: - METASTATIC DUCTAL CARCINOMA WITH EXTRACAPSULAR EXTENSION. SIZE OF DEPOSIT: 0.6 CM. EXTENT OF EXTRANODAL TUMOR: 4 MM (See comment;. ONE LYMPH NODE EXAMINED. B. BREA"
+    },
+    {
+      "report_id": "tcga1_33.txt",
+      "patient_id": "TCGA-A2-A0EO",
+      "category": "histologic_grade",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "2"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='2'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : I. SPECIMEN: A: SENTINAL LYMPH NODE #1. B: SENTINAL LYMPH NODE #2. C: LEFT BREAST TISSUE. FINAL DIAGNOSIS: A. LYMPH NODE, SENTINEL #1, EXCISIONAL BIOPSY: - TWO (2) LYMPH NODES NEGATIVE FOR MALIGNANCY BY ROUTINE AND. IMMUNOHISTOCHEMICAL STAINS. B. LYMPH NODE, SENTINEL #2, EXCISIONAL BIOPSY: - ONE (1) LYMPH NO"
+    },
+    {
+      "report_id": "tcga1_33.txt",
+      "patient_id": "TCGA-A2-A0EO",
+      "category": "tumor_size",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1.5
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.5.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : I. SPECIMEN: A: SENTINAL LYMPH NODE #1. B: SENTINAL LYMPH NODE #2. C: LEFT BREAST TISSUE. FINAL DIAGNOSIS: A. LYMPH NODE, SENTINEL #1, EXCISIONAL BIOPSY: - TWO (2) LYMPH NODES NEGATIVE FOR MALIGNANCY BY ROUTINE AND. IMMUNOHISTOCHEMICAL STAINS. B. LYMPH NODE, SENTINEL #2, EXCISIONAL BIOPSY: - ONE (1) LYMPH NO"
+    },
+    {
+      "report_id": "tcga1_33.txt",
+      "patient_id": "TCGA-A2-A0EO",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": 0
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=0.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : I. SPECIMEN: A: SENTINAL LYMPH NODE #1. B: SENTINAL LYMPH NODE #2. C: LEFT BREAST TISSUE. FINAL DIAGNOSIS: A. LYMPH NODE, SENTINEL #1, EXCISIONAL BIOPSY: - TWO (2) LYMPH NODES NEGATIVE FOR MALIGNANCY BY ROUTINE AND. IMMUNOHISTOCHEMICAL STAINS. B. LYMPH NODE, SENTINEL #2, EXCISIONAL BIOPSY: - ONE (1) LYMPH NO"
+    },
+    {
+      "report_id": "tcga1_33.txt",
+      "patient_id": "TCGA-A2-A0EO",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 3
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=3.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : I. SPECIMEN: A: SENTINAL LYMPH NODE #1. B: SENTINAL LYMPH NODE #2. C: LEFT BREAST TISSUE. FINAL DIAGNOSIS: A. LYMPH NODE, SENTINEL #1, EXCISIONAL BIOPSY: - TWO (2) LYMPH NODES NEGATIVE FOR MALIGNANCY BY ROUTINE AND. IMMUNOHISTOCHEMICAL STAINS. B. LYMPH NODE, SENTINEL #2, EXCISIONAL BIOPSY: - ONE (1) LYMPH NO"
+    },
+    {
+      "report_id": "tcga1_33.txt",
+      "patient_id": "TCGA-A2-A0EO",
+      "category": "margins",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": null
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=None.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : I. SPECIMEN: A: SENTINAL LYMPH NODE #1. B: SENTINAL LYMPH NODE #2. C: LEFT BREAST TISSUE. FINAL DIAGNOSIS: A. LYMPH NODE, SENTINEL #1, EXCISIONAL BIOPSY: - TWO (2) LYMPH NODES NEGATIVE FOR MALIGNANCY BY ROUTINE AND. IMMUNOHISTOCHEMICAL STAINS. B. LYMPH NODE, SENTINEL #2, EXCISIONAL BIOPSY: - ONE (1) LYMPH NO"
+    },
+    {
+      "report_id": "tcga1_33.txt",
+      "patient_id": "TCGA-A2-A0EO",
+      "category": "lymphovascular_invasion",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "absent",
+        "value": null
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is absent=None.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : I. SPECIMEN: A: SENTINAL LYMPH NODE #1. B: SENTINAL LYMPH NODE #2. C: LEFT BREAST TISSUE. FINAL DIAGNOSIS: A. LYMPH NODE, SENTINEL #1, EXCISIONAL BIOPSY: - TWO (2) LYMPH NODES NEGATIVE FOR MALIGNANCY BY ROUTINE AND. IMMUNOHISTOCHEMICAL STAINS. B. LYMPH NODE, SENTINEL #2, EXCISIONAL BIOPSY: - ONE (1) LYMPH NO"
+    },
+    {
+      "report_id": "tcga1_34.txt",
+      "patient_id": "TCGA-A2-A0EP",
+      "category": "tumor_size",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 2.0
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=2.0.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: ,Age: )F Race: WHITE. SPECIMEN: A: RIGHT AXILLIARY SENTINAL L.N. B: RIGHT BREAST MASTECTOMY C: RIGHT BREAST TISSUE. D: LEFT BREAST MASTECTOMY. FINAL DIAGNOSIS: A. RIGHT AXILLIARY SENTINEL LYMPH NODE, BIOPSY: - ONE LYMPH NODE WITH RARE INDIVIDUAL CYTOKERATIN-POSITIVE CELLS. BY IMMUNOHISTOCHEMISTRY, (LESS THAN 0.2 MM IN DIAMETER) . B. RIG"
+    },
+    {
+      "report_id": "tcga1_34.txt",
+      "patient_id": "TCGA-A2-A0EP",
+      "category": "lymph_nodes_positive",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: ,Age: )F Race: WHITE. SPECIMEN: A: RIGHT AXILLIARY SENTINAL L.N. B: RIGHT BREAST MASTECTOMY C: RIGHT BREAST TISSUE. D: LEFT BREAST MASTECTOMY. FINAL DIAGNOSIS: A. RIGHT AXILLIARY SENTINEL LYMPH NODE, BIOPSY: - ONE LYMPH NODE WITH RARE INDIVIDUAL CYTOKERATIN-POSITIVE CELLS. BY IMMUNOHISTOCHEMISTRY, (LESS THAN 0.2 MM IN DIAMETER) . B. RIG"
+    },
+    {
+      "report_id": "tcga1_34.txt",
+      "patient_id": "TCGA-A2-A0EP",
+      "category": "lymph_nodes_examined",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": 1
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present=1.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: ,Age: )F Race: WHITE. SPECIMEN: A: RIGHT AXILLIARY SENTINAL L.N. B: RIGHT BREAST MASTECTOMY C: RIGHT BREAST TISSUE. D: LEFT BREAST MASTECTOMY. FINAL DIAGNOSIS: A. RIGHT AXILLIARY SENTINEL LYMPH NODE, BIOPSY: - ONE LYMPH NODE WITH RARE INDIVIDUAL CYTOKERATIN-POSITIVE CELLS. BY IMMUNOHISTOCHEMISTRY, (LESS THAN 0.2 MM IN DIAMETER) . B. RIG"
+    },
+    {
+      "report_id": "tcga1_34.txt",
+      "patient_id": "TCGA-A2-A0EP",
+      "category": "margins",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "involved"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='involved'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: ,Age: )F Race: WHITE. SPECIMEN: A: RIGHT AXILLIARY SENTINAL L.N. B: RIGHT BREAST MASTECTOMY C: RIGHT BREAST TISSUE. D: LEFT BREAST MASTECTOMY. FINAL DIAGNOSIS: A. RIGHT AXILLIARY SENTINEL LYMPH NODE, BIOPSY: - ONE LYMPH NODE WITH RARE INDIVIDUAL CYTOKERATIN-POSITIVE CELLS. BY IMMUNOHISTOCHEMISTRY, (LESS THAN 0.2 MM IN DIAMETER) . B. RIG"
+    },
+    {
+      "report_id": "tcga1_34.txt",
+      "patient_id": "TCGA-A2-A0EP",
+      "category": "laterality",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "right"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='right'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: ,Age: )F Race: WHITE. SPECIMEN: A: RIGHT AXILLIARY SENTINAL L.N. B: RIGHT BREAST MASTECTOMY C: RIGHT BREAST TISSUE. D: LEFT BREAST MASTECTOMY. FINAL DIAGNOSIS: A. RIGHT AXILLIARY SENTINEL LYMPH NODE, BIOPSY: - ONE LYMPH NODE WITH RARE INDIVIDUAL CYTOKERATIN-POSITIVE CELLS. BY IMMUNOHISTOCHEMISTRY, (LESS THAN 0.2 MM IN DIAMETER) . B. RIG"
+    },
+    {
+      "report_id": "tcga1_36.txt",
+      "patient_id": "TCGA-A2-A0ER",
+      "category": "histologic_grade",
+      "error_type": "missing_value_error",
+      "ground_truth": {
+        "status": "present",
+        "value": "2"
+      },
+      "prediction": {
+        "status": "unknown",
+        "value": null,
+        "evidence": null
+      },
+      "explanation": "False abstention: predicted unknown when expert gold is present='2'.",
+      "corrective_action": "Check CueTrim sentence retention for field cues and reduce over-abstention via balanced state sampling or rules-v2 hybrid routing.",
+      "report_excerpt": "Specimen #: Race: WHITE. Physician (s) : AMENDED. SPECIMEN: A: SENTINEL LYMPH NODE #1 B: SENTINEL LYMPH NODE #2. C: RIGHT BREAST TISSUE D: FINAL DEEP MARGIN. FINAL DIAGNOSIS: A. LYMPH NODE, SENTINEL #1, BIOPSY: - POSTIVE FOR MICROME'TASTASIS (largest deposit 0.6 mm). IN ONE OF TWO LYMPH NODES (1 of 2). B. LYMPH NODE, SENTINEL #2, BIOPSY: - NEGATIVE"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_7.txt",
+    "stage": "chunk_full"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma mucocellulare ventriculi (invasive type s. Lauren; G3)\",\n    \"evidence\": \"Incision lines free of neoplastic lesions.\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"parapyloric region\",\n    \"evidence\": \"Tumour in the parapyloric region sized 3.3 x 4.6 x 0.7 cm.\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"mucocellulare\",\n    \"evidence\": \"Mucocellular adenocarcinoma of the stomach (invasive type s. clauren; G3)\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"invasive type s. Lauren\",\n    \"evidence\": \"Incision lines free of neoplastic lesions.\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"right\",\n    \"evidence\": \"Incision lines free of neoplastic lesions.\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 3.3,\n    \"unit\": \"cm\",\n    \"evidence\": \"Tumour in the parapyloric region sized 3.3 x 4.6 x 0.7 cm.\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"G3\",\n    \"evidence\": \"Incision lines free of neoplastic lesions.\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"perineural_invasion\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"margins\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"unknown\",\n    \"value\": null,\n    \"evidence\": null\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 0,\n    \"evidence\": \"Lymphonodulitis reactiva No. XI (pNo). Reactive inflammation of the lymph nodes No. XI (pNo).\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"pT2\",\n    \"evidence\": \"Incision lines free of neoplastic lesions.\"\n  }\n}\n```",
+  "input_tokens": 1024,
+  "output_tokens": 595,
+  "latency": 13.219655083026737,
+  "truncated": false
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga2_20.txt::chunk2",
+    "stage": "chunk"
+  },
+  "text": "```json\n{\n  \"cancer_type\": \"unknown\",\n  \"primary_site\": \"sigmoid colon\",\n  \"histology\": \"unknown\",\n  \"histologic_subtype\": \"unknown\",\n  \"laterality\": \"unknown\",\n  \"tumor_size\": \"6 cm\",\n  \"histologic_grade\": \"unknown\",\n  \"lymphovascular_invasion\": \"unknown\",\n  \"perineural_invasion\": \"unknown\",\n  \"margins\": \"1, 2 margins of resection\",\n  \"lymph_nodes_positive\": \"A. 10-22. pericolonic lymph nodes\",\n  \"lymph_nodes_examined\": \"unknown\",\n  \"pathologic_stage\": \"unknown\"\n}\n```",
+  "input_tokens": 586,
+  "output_tokens": 150,
+  "latency": 4.1402321250061505,
+  "truncated": false
+}

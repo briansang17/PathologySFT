@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "3b6e72387773abd459ce3c75cd3af0fece5d33e872eb6f4b213a9c4c8e0105fe",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1_sft_native"
+  },
+  "metadata": {
+    "report_id": "tcga5_73.txt",
+    "stage": "sample"
+  },
+  "text": "{\"cancer_type\": {\"evidence\": \"hepatocellular carcinoma\", \"status\": \"present\", \"value\": \"hepatocellular carcinoma\"}, \"evidence\": {\"cancer_type\": \"hepatocellular carcinoma\", \"histologic_grade\": \"Grade 2\", \"histology\": \"hepatocellular carcinoma\", \"laterality\": \"Left lobe Liver\", \"lymph_nodes_examined\": \"LYMPH NODES NEGATIVE FOR TUMOR\", \"lymphovascular_invasion\": \"Lymphovascular Invasion: INCIDENTAL\", \"primary_site\": \"LIVER\", \"tumor_size\": \"Tumour Size: 10.5 cm\"}, \"histologic_grade\": {\"evidence\": \"Grade 2\", \"status\": \"indeterminate\", \"value\": null}, \"histologic_subtype\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"histology\": {\"evidence\": \"hepatocellular carcinoma\", \"status\": \"present\", \"value\": \"hepatocellular carcinoma\"}, \"laterality\": {\"evidence\": \"Left lobe Liver\", \"status\": \"present\", \"value\": \"Left lobe\"}, \"lymph_nodes_examined\": {\"evidence\": \"LYMPH NODES NEGATIVE FOR TUMOR\", \"status\": \"absent\", \"value\": null}, \"lymphovascular_invasion\": {\"evidence\": \"Lymphovascular Invasion: INCIDENTAL\", \"status\": \"absent\", \"value\": null}, \"margins\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"missing_fields\": [\"histologic_subtype\", \"perineural_invasion\", \"margins\", \"pathologic_stage\"], \"pathologic_stage\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"perineural_invasion\": {\"evidence\": null, \"status\": \"unknown\", \"value\": null}, \"primary_site\": {\"evidence\": \"LIVER\", \"status\": \"present\", \"value\": \"Liver\"}, \"tumor_size\": {\"evidence\": \"Tumour Size: 10.5 cm\", \"raw\": \"Tumour Size: 10.5 cm\", \"status\": \"indeterminate\", \"unit\": null, \"value\": null}}",
+  "input_tokens": 299,
+  "output_tokens": 496,
+  "latency": 10.255089749989565,
+  "truncated": false
+}

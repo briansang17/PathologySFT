@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "backend": "mlx",
+    "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "adapter_sha256": "NONE",
+    "quantization": "4bit_g64",
+    "prompt_version": "v1"
+  },
+  "metadata": {
+    "report_id": "tcga4_11.txt",
+    "stage": "sample"
+  },
+  "text": "```json\n{\n  \"cancer_type\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma tubulare (G2)\",\n    \"evidence\": \"Histological evaluation indicates adenocarcinoma tubulare (G2) which meets the criteria for G2.\"\n  },\n  \"primary_site\": {\n    \"status\": \"present\",\n    \"value\": \"Stomach\",\n    \"evidence\": \"The gastric cardia is described as the site of the primary lesion.\"\n  },\n  \"histology\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma tubulare (G2)\",\n    \"evidence\": \"This histological type is noted as adenocarcinoma tubulare (G2) which is characteristic of the diagnosis.\"\n  },\n  \"histologic_subtype\": {\n    \"status\": \"present\",\n    \"value\": \"Adenocarcinoma tubulare (G2)\",\n    \"evidence\": \"This histologic subtype is defined by adenocarcinoma tubulare (G2).\"\n  },\n  \"laterality\": {\n    \"status\": \"present\",\n    \"value\": \"left\",\n    \"evidence\": \"The left side of the stomach is the primary site of the lesion.\"\n  },\n  \"tumor_size\": {\n    \"status\": \"present\",\n    \"value\": 5.2,\n    \"unit\": \"cm\",\n    \"evidence\": \"The tumor measures 5.2 cm x 4.1 cm x 0.4 cm.\"\n  },\n  \"histologic_grade\": {\n    \"status\": \"present\",\n    \"value\": \"G2\",\n    \"evidence\": \"The tumor grade is classified as G2.\"\n  },\n  \"lymphovascular_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"No information about lymphovascular invasion.\"\n  },\n  \"perineural_invasion\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"No information about perineural invasion.\"\n  },\n  \"margins\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"No information about margin involvement.\"\n  },\n  \"lymph_nodes_positive\": {\n    \"status\": \"absent\",\n    \"value\": null,\n    \"evidence\": \"No lymph nodes are specified as positive.\"\n  },\n  \"lymph_nodes_examined\": {\n    \"status\": \"present\",\n    \"value\": 4,\n    \"evidence\": \"Four lymph nodes are examined.\"\n  },\n  \"pathologic_stage\": {\n    \"status\": \"present\",\n    \"value\": \"pT2\",\n    \"evidence\": \"The pathologic stage is pT2.\"\n  }\n}\n```",
+  "input_tokens": 1176,
+  "output_tokens": 608,
+  "latency": 15.814077499962877,
+  "truncated": false
+}
