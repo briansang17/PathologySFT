@@ -348,6 +348,91 @@ vote output: unknown</code></pre>
   </ul>
 </div>
 
+<h2 id="v4-story">12. The Complete Update: v4 Cross-Dataset SFT, Key Decisions, Real I/O Examples &amp; Core Lessons</h2>
+<p class="lead">Testing only on TCGA hid a massive fragility: on unseen German hospital surgical notes (<strong>HANCOCK</strong>, <code>n = 742</code>), original TCGA regex collapsed to <strong><code>0.013</code></strong> (<code>1/79</code>) and v1 multitask <code>gemma_sft</code> collapsed to <strong><code>0.101</code></strong> because it forgot how to follow new prompt formats. <strong>v4</strong> fixes that without touching a single HANCOCK or TCGA-242 example.</p>
+
+<div class="callout">
+  <strong>Zero Test-Set Leakage Confirmed:</strong> <code>v4</code> trained strictly on internal <code>TCGA-Reports</code> <code>train</code> (<code>6,132</code> patients). All <code>237</code> patients overlapping <code>TCGA-242</code> and all <code>486</code> <code>THCA</code> patients were quarantined before splitting, and <strong>0 HANCOCK notes</strong> ever entered training, validation, or choice replay.
+</div>
+
+<h3>12.1 Main Decision-Making Timeline</h3>
+<table>
+  <thead>
+    <tr><th>Decision Point</th><th>Evidence Measured</th><th>Decision Made</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Keep or drop DPO?</td><td>Both Gemma &amp; Qwen DPO hit <code>98.3%–98.5%</code> train preference acc / <code>0.002</code> loss, yet collapsed downstream (Gemma <code>0.630 &rarr; 0.477</code>, Qwen <code>0.686 &rarr; 0.101</code>).</td><td><strong>Archive DPO</strong> (<code>experiments/archived/dpo/WHY_NOT_USED.md</code>); optimize LoRA SFT + verification instead.</td></tr>
+    <tr><td>Can regex replace SLMs?</td><td><code>rules_v2</code> leads in-domain TCGA-242 (<code>0.643</code> F1), but v1 TCGA regex collapsed to <strong><code>0.013</code></strong> on unseen <code>HANCOCK</code> notes (<code>rules_v2</code>: <code>0.823</code> after manual rewrites).</td><td><strong>Hybrid design:</strong> rules anchor structured in-domain numeric/stage fields; verified SLMs handle novel hospital phrasing.</td></tr>
+    <tr><td>Why did <code>v4</code> beat <code>v1</code> on HANCOCK?</td><td>Fixed <code>_cap_conflicts</code> bug (which silently dropped all <code>choice</code> rows to <code>0</code>), added <code>40/60</code> paraphrasing, lowered LoRA <code>scale 20 &rarr; 10</code>, <code>lr 2e-5 &rarr; 1.5e-5</code>, <code>dropout 0.05 &rarr; 0.08</code>, fixed <code>max_seq=1024</code> NaN truncation.</td><td>HANCOCK jumped <strong><code>0.101 &rarr; 0.987</code> (78/79)</strong>, boilerplate leak fell <strong><code>0.901 &rarr; 0.000</code></strong>, abstention <code>0.954</code>.</td></tr>
+    <tr><td>Can voting save a base model?</td><td>Paired 5-strategy ablation on <code>TCGA-242 dev</code> (<code>n=20</code>): <code>gemma_base</code> scored <strong><code>0.000</code></strong> Verified F1 across all 5 strategies; <code>v4_gemma3_1b</code> hit <strong><code>0.348</code> (+31%)</strong> with <code>multiprompt_ev_vote3</code>.</td><td><strong>Fine-tuning is required</strong> for full 13-field extraction; multi-prompt evidence voting beats plain majority voting.</td></tr>
+  </tbody>
+</table>
+
+<h3>12.2 Side-by-Side Results: In-Domain (TCGA-242) vs. Unseen Hospital (HANCOCK)</h3>
+<table>
+  <thead>
+    <tr><th>System</th><th>HANCOCK Stated (n=79)</th><th>HANCOCK Abstain (n=525)</th><th>Format Valid</th><th>Boilerplate Leak &darr;</th><th>TCGA-242 dev Macro-F1</th><th>TCGA-242 dev Verified F1</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>rules</code> (v1 TCGA regex)</td><td>0.013</td><td>1.000</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><code>rules_v2</code> (upgraded regex)</td><td>0.823</td><td>0.918</td><td>&mdash;</td><td>&mdash;</td><td><strong>0.734</strong></td><td><strong>0.648</strong></td></tr>
+    <tr><td><code>gemma_base</code> (zero-shot)</td><td>0.759</td><td>0.960</td><td>0.959</td><td>0.000</td><td>0.195*</td><td>0.000*</td></tr>
+    <tr><td><code>gemma_sft</code> (v1 multitask)</td><td><strong>0.101</strong></td><td>0.996</td><td>0.058</td><td><strong>0.901</strong></td><td>0.474*</td><td>0.227*</td></tr>
+    <tr><td><code>gemma_choice</code> (single-task choice)</td><td><strong>1.000</strong></td><td>0.952</td><td>1.000</td><td>0.000</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td><code>v3_seed2026_greedy</code></td><td>&mdash;</td><td>&mdash;</td><td>1.000</td><td>&mdash;</td><td><strong>0.681</strong></td><td><strong>0.436</strong></td></tr>
+    <tr><td><strong><code>v4_gemma3_1b_choice_ft</code></strong></td><td><strong>0.987 (78/79)</strong></td><td><strong>0.954</strong></td><td><strong>1.000</strong></td><td><strong>0.000</strong></td><td>0.636</td><td>0.342</td></tr>
+  </tbody>
+</table>
+<p class="small">*<code>gemma_base</code> and <code>gemma_sft</code> (v1) TCGA extraction scores are from the locked <code>final</code> split (<code>n=119</code>). On the paired <code>n=20</code> HANCOCK candidate-bearing slice, <strong>even <code>gemma_base</code> jumped <code>0.900 &rarr; 1.000</code> with multi-prompt voting</strong> (and doubled mismatch abstention <code>0.200 &rarr; 0.400</code> with sampled voting), while <code>v4_gemma3_1b</code> hit <code>1.000</code> across all 5 strategies.</p>
+
+<h3>12.3 Real Input &amp; Output Examples (Before vs. After)</h3>
+
+<p><strong>Example A — Unseen HANCOCK Surgical Note (<code>report_id = 009</code>, why v1 <code>gemma_sft</code> failed vs. <code>v4</code>):</strong></p>
+<pre><code>INPUT (HANCOCK numbered line-choice prompt):
+Which line is the histologic grade of the invasive tumor?
+Reply with one number, or NONE. Do not explain.
+1. hout complications. Conclusion: cT2 cN0 G2 resected glottic laryngeal carcinoma
+
+OUTPUT — v1 gemma_sft (overfit to TCGA template, FAILED gate):
+Not documented: cancer_type, histology, histologic_subtype
+
+OUTPUT — gemma_base (zero-shot, confused T-stage with grade):
+cT2
+
+OUTPUT — v4_gemma3_1b_choice_ft (PASSED gate, right answer):
+1</code></pre>
+
+<p><strong>Example B — Structured Extraction on <code>TCGA-242</code> (compact format vs. base schema collapse):</strong></p>
+<pre><code>INPUT (CueTrim context excerpt, tcga1_13.txt):
+[final_diagnosis] BREAST, LEFT, BIOPSY: POORLY DIFFERENTIATED INVASIVE DUCTAL CARCINOMA (GRADE III/III ...).
+TUMOR SIZE = 3.0 CM (MEASURED GROSSLY). ... LYMPHVASCULAR SPACE INVASION IS IDENTIFIED.
+
+OUTPUT — gemma_base (cannot follow schema -> 0.000 Verified Ext F1):
+Copies prose into invented JSON keys with no status/evidence fields.
+
+OUTPUT — v3 / v4 compact lines (100% parseable, deterministic verifier-ready):
+histology: present=invasive ductal carcinoma | "INVASIVE DUCTAL CARCINOMA"
+laterality: present=left | "LEFT BREAST MASS"
+tumor_size: present=3 cm | "TUMOR SIZE = 3.0 CM"
+histologic_grade: present=3 | "GRADE III/III"
+lymphovascular_invasion: present=present | "LYMPHVASCULAR SPACE INVASION IS IDENTIFIED"
+perineural_invasion: unknown
+END</code></pre>
+
+<h3>12.4 Main Fundamentals Learned in This Exercise</h3>
+<ul>
+  <li><strong>Break complex tasks into simple building blocks:</strong> Candidate line selection (<code>gemma_choice</code>: <code>1.000</code>, <code>v4</code>: <code>0.987</code>) and flat compact lines (<code>100%</code> parse) massively outperform monolithic free-form JSON on 1B SLMs.</li>
+  <li><strong>Monte Carlo sampling helps more as output variables multiply:</strong> Sampling/voting gave <strong>+0.09 F1</strong> on 13-field extraction, while single-label QA/uncertainty barely changed because errors were systematic, not random.</li>
+  <li><strong>Multi-prompting + evidence-weighted voting beats plain majority voting:</strong> On <code>v4</code> (<code>TCGA-242 dev</code>, <code>n=20</code>), <code>multiprompt_ev_vote3</code> lifted Verified Ext F1 <strong><code>0.266 &rarr; 0.348</code> (+31%)</strong> and doubled quote grounding (<code>0.427 &rarr; 0.804</code>), beating <code>sample_ev_vote3</code> (<code>0.307</code>) and plain majority (<code>0.207</code>).</li>
+  <li><strong>Test-Time Scaling (TTS) works when grounded by a verifier:</strong> On <code>Qwen2.5-1.5B</code> (<code>tts/</code>), evidence-weighted TTS rose <strong><code>0.475 &rarr; 0.600</code></strong> (<code>p &lt; 0.0001</code>) and cut unsupported claims <code>0.447 &rarr; 0.034</code>.</li>
+  <li><strong>Text reducers and aggressive truncation can hurt accuracy:</strong> BM25 chunking broke numbers and created train/eval mismatch; <code>max_seq=768</code> truncated completions to <code>NaN</code> loss; <code>CueTrim</code> masked <code>9.4%</code> of silver fields whose quote was trimmed.</li>
+  <li><strong>Always test on unseen, out-of-distribution datasets:</strong> HANCOCK immediately exposed regex brittleness (<code>0.013</code>) and v1 template overfitting (<code>0.101</code>) that TCGA-only evaluation completely hid.</li>
+  <li><strong>Training loss &ne; task performance:</strong> DPO hit <code>98.5%</code> train accuracy and collapsed downstream; select checkpoints strictly on validation task metrics.</li>
+  <li><strong>Audit silent bugs first:</strong> Router key mismatch (<code>adapters</code> vs <code>routes</code>), v4 <code>_cap_conflicts</code> silently dropping all <code>choice</code> rows to <code>0</code>, exact-string eval matcher hiding <code>+0.14</code> F1, and Metal <code>SIGABRT</code> on CPU import all looked like model errors until audited.</li>
+  <li><strong>Missing &ne; Negative, and post-processing cannot save format collapse:</strong> Never treat silent text as a negative clinical finding, and always pair abstention rate with accuracy-when-known. Even 5 voting strategies left <code>gemma_base</code> at <code>0.000</code> on 13-field extraction.</li>
+</ul>
+<p class="small" style="margin-top:24px">Updated Dec 23, 2026 &mdash; Full architecture &amp; Mermaid diagrams: <code>docs/repo-architecture-guide.html</code>.</p>
+
 </main>
 </body>
 </html>
