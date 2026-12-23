@@ -1,0 +1,37 @@
+# v4 regularized LoRA SFT — Gemma-3-1B, Seed 137 (Apple M1 16 GB, MLX-LM)
+# Run: .venv/bin/python scripts/train.py --config configs/training/sft_v4_gemma3_1b_seed137.yaml --execute
+experiment: v4_gemma3_1b_robust_seed137
+stage: v4
+data_version: v4_robust_multitask
+model: mlx-community/gemma-3-1b-it-qat-4bit
+data: data/processed/v4/robust_multitask
+adapter_path: adapters/v4/gemma3_1b_robust_seed137
+result_dir: results/v4/runs/gemma3_1b_robust_seed137
+epochs: 1
+max_iters: 4400
+mlx:
+  train: true
+  fine_tune_type: lora
+  optimizer: adamw
+  mask_prompt: true
+  num_layers: 8
+  batch_size: 1
+  learning_rate: 1.5e-5
+  lr_schedule:
+    name: cosine_decay
+    warmup: 30
+    warmup_init: 1.0e-7
+    arguments: [1.5e-5, 1100, 1.5e-6]
+  grad_accumulation_steps: 4
+  max_seq_length: 1024
+  grad_checkpoint: true
+  clear_cache_threshold: 536870912
+  steps_per_report: 25
+  steps_per_eval: 500
+  save_every: 250
+  val_batches: 25
+  seed: 137
+  lora_parameters:
+    rank: 8
+    dropout: 0.08
+    scale: 10.0
