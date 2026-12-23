@@ -114,6 +114,28 @@
 </table>
 <p class="small">*Resuming with <code>--max-seq-length 768</code> caused <code>NaN</code> loss by truncating completion tokens to 0 under <code>mask_prompt: true</code>. Strict <code>max_seq_length: 1024</code> fixed it completely (best val loss <code>0.073</code> at step 200).</p>
 
+<h3>2.1 How <code>CueTrim</code> Works (Verbatim, Query-Aware Context Builder)</h3>
+<p><code>src/retrieval/cue_trim.py</code> shrinks long reports to fit inside the 1,024-token Apple M1 budget <strong>without paraphrasing, slicing numbers, or creating train/eval mismatch</strong> (the exact same function builds both training and evaluation inputs):</p>
+<ol>
+  <li><strong>Normalize &amp; short-report passthrough:</strong> Runs NFKC whitespace cleanup. If the report already fits within <code>max_chars &times; 0.85</code> (<code>1,870</code> chars), it is passed through <strong>unchanged</strong>.</li>
+  <li><strong>Whole-sentence splitting:</strong> Splits on <code>.</code>/<code>;</code> followed by whitespace (so <code>3.0 CM</code> stays whole) or newlines, tagging each sentence with its clinical section (<code>final_diagnosis</code>, <code>synoptic</code>, <code>addendum</code>, <code>microscopic</code>, <code>gross_description</code>, <code>clinical_history</code>).</li>
+  <li><strong>Score every sentence:</strong><br/>
+    <code>score = max(0, (cue_hits + polarity_bonus + number_bonus) &times; section_weight &minus; boilerplate_penalty)</code><br/>
+    <span class="small"><code>cue_hits</code>: up to 3 regex matches per field (<strong>&times;3 weight</strong> for the asked <code>focus</code> field in QA/uncertainty). <code>polarity_bonus</code>: <code>+1.0</code> if negation/presence cues appear (<em>no, negative, absent, identified, positive</em>). <code>number_bonus</code>: <code>+0.8</code> for <code>cm/mm</code> or <code>x/y</code> counts. <code>section_weight</code>: <code>final_diagnosis/synoptic = 2.0</code>, <code>addendum = 1.6</code>, <code>microscopic = 1.2</code>, <code>gross = 0.8</code>, <code>clinical_history = 0.3</code>. <code>boilerplate_penalty</code>: <code>&minus;2.0</code> for signatures, CPT/ICD, cassettes, dictation lines.</span>
+  </li>
+  <li><strong>Per-field coverage pass:</strong> Picks the top <code>field_coverage_k = 1</code> sentence for <em>every</em> requested field first, so rare findings (like perineural invasion) are never crowded out by multi-field sentences.</li>
+  <li><strong>Greedy fill + headline safety net:</strong> Fills remaining <code>2,200</code>-char budget by score (<code>min_score = 0.5</code>), then guarantees the first <code>final_diagnosis</code>/<code>synoptic</code> sentence is kept.</li>
+  <li><strong>Restore order &amp; fold gaps:</strong> Renders kept sentences in original report order under <code>[section]</code> headers with <code>[...]</code> wherever boilerplate was skipped.</li>
+</ol>
+<pre><code>// Measured CueTrim behavior across TCGA training reports:
+// Keeps 83% of rule-evidence sentences while folding 65% of boilerplate sentences.
+// Example rendered input:
+[final_diagnosis]
+BREAST, LEFT, BIOPSY: POORLY DIFFERENTIATED INVASIVE DUCTAL CARCINOMA (GRADE III/III).
+[...] TUMOR SIZE = 3.0 CM (MEASURED GROSSLY). LYMPHVASCULAR SPACE INVASION IS IDENTIFIED.
+// Honest tradeoff: 9.4% of silver-labeled fields fell outside 2,200 chars -> masked to "unknown"
+// during training so the model is never taught to quote text it cannot see.</code></pre>
+
 <h2 id="examples">3. Real Input &amp; Output Examples (Why v3 &amp; v4 Look Better)</h2>
 
 <h3>3.1 Structured Extraction — Real Outputs Across v1, v2, v3, v4</h3>

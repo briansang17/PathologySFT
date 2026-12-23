@@ -228,6 +228,22 @@ flowchart LR
     <div class="callout danger">
       <strong>Archived DPO Schematic (Why It Was Removed):</strong> <code>train_dpo.py</code> cached reference log-probs and trained with Bradley-Terry loss (<code>beta=0.1, lr=1e-5, max_seq_length=512</code>). Dropping <strong>79–80%</strong> of pairs for length left ~336–361 short reports. Training preference accuracy hit <strong>98.3%–98.5%</strong> (loss <code>0.002–0.012</code>), yet downstream internal-test coverage collapsed on both Gemma (<code>0.630 &rarr; 0.477</code>) and Qwen (<code>0.686 &rarr; 0.101</code>). Archived at <code>experiments/archived/dpo/WHY_NOT_USED.md</code>.
     </div>
+
+    <h3>3.1 How <code>CueTrim</code> Works (Verbatim Context Builder Shared by Train &amp; Eval)</h3>
+    <div class="diagram-box">
+      <div class="mermaid">
+flowchart LR
+    R["Normalized Report"] --> P{"&lt;= 1,870 chars?&lt;br/&gt;(max_chars &times; 0.85)"}
+    P -- "Yes" --> FULL["Keep Full Report&lt;br/&gt;Unchanged (passthrough)"]
+    P -- "No" --> S["Split Whole Sentences&lt;br/&gt;(keeps 3.0 CM intact)&lt;br/&gt;+ Tag Clinical Section"]
+    S --> SC["Score Each Sentence&lt;br/&gt;(cues[&times;3 focus] + 1.0 neg + 0.8 num)&lt;br/&gt;&times; section_wt &minus; 2.0 boilerplate"]
+    SC --> COV["Coverage Pass&lt;br/&gt;Top 1 sentence per field first&lt;br/&gt;(protects rare PNI/stage)"]
+    COV --> FILL["Greedy Fill (&lt;=2,200 chars)&lt;br/&gt;+ Always keep 1st Final Dx sentence"]
+    FILL --> REN["Restore Report Order&lt;br/&gt;[section] headers + [...] folds"]
+      </div>
+      <div class="diagram-caption">Figure 3b — CueTrim retains 83% of rule-evidence sentences while folding 65% of boilerplate, with zero paraphrasing and zero train/eval mismatch.</div>
+    </div>
+    <p><strong>Key weights (<code>src/retrieval/cue_trim.py</code>):</strong> <code>final_diagnosis/synoptic = 2.0</code> · <code>addendum = 1.6</code> · <code>microscopic = 1.2</code> · <code>gross_description = 0.8</code> · <code>clinical_history = 0.3</code> · negation/polarity cue <code>+1.0</code> · numeric measurement/count <code>+0.8</code> · boilerplate (signatures, CPT/ICD, cassettes) <code>&minus;2.0</code>. <strong>Tradeoff:</strong> <code>9.4%</code> of silver-labeled fields fell outside <code>2,200</code> chars and were masked to <code>unknown</code> during training so the model never learns to quote invisible text.</p>
   </section>
 
   <!-- 4 -->
