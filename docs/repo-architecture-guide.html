@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PathologySFT — Complete Repository Architecture, Training & Design Guide</title>
+  <title>PathologySFT — Final Edition: Complete Architecture, Training (v1–v4) &amp; Design Guide</title>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <style>
     :root {
@@ -33,249 +33,92 @@
       border-bottom: 1px solid var(--border);
       padding: 2.5rem 1.5rem 2rem;
     }
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-    header h1 {
-      margin: 0 0 0.5rem;
-      font-size: 2.15rem;
-      letter-spacing: -0.02em;
-      color: #f8fafc;
-    }
-    header p.subtitle {
-      margin: 0;
-      color: #cbd5e1;
-      max-width: 820px;
-      font-size: 1.05rem;
-    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    header h1 { margin: 0 0 0.5rem; font-size: 2.15rem; letter-spacing: -0.02em; color: #f8fafc; }
+    header p.subtitle { margin: 0; color: #cbd5e1; max-width: 880px; font-size: 1.04rem; }
     nav.toc {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.94);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 23, 42, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 0.7rem 0;
     }
-    nav.toc .container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem 1.2rem;
-      font-size: 0.9rem;
-    }
-    nav.toc a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.15s;
-    }
+    nav.toc .container { display: flex; flex-wrap: wrap; gap: 0.55rem 1.15rem; font-size: 0.88rem; }
+    nav.toc a { color: var(--muted); text-decoration: none; font-weight: 500; }
     nav.toc a:hover { color: var(--accent); }
     main { padding: 2rem 0 4rem; }
-    section {
-      margin-bottom: 3rem;
-      scroll-margin-top: 4rem;
-    }
-    h2 {
-      font-size: 1.55rem;
-      color: #f8fafc;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.45rem;
-      margin-top: 0;
-    }
-    h3 {
-      font-size: 1.15rem;
-      color: var(--accent);
-      margin-top: 1.5rem;
-    }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-      margin: 1.5rem 0 0.5rem;
-    }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.15rem;
-    }
-    .kpi .label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-    .kpi .value {
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: #f8fafc;
-      margin: 0.25rem 0;
-    }
-    .kpi .note { font-size: 0.82rem; color: var(--muted); }
+    section { margin-bottom: 3rem; scroll-margin-top: 4rem; }
+    h2 { font-size: 1.5rem; color: #f8fafc; border-bottom: 1px solid var(--border); padding-bottom: 0.45rem; margin-top: 0; }
+    h3 { font-size: 1.12rem; color: var(--accent); margin-top: 1.4rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 1.4rem 0 0.4rem; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.15rem; }
+    .kpi .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi .value { font-size: 1.55rem; font-weight: 700; color: #f8fafc; margin: 0.2rem 0; }
+    .kpi .note { font-size: 0.8rem; color: var(--muted); }
     .kpi.good .value { color: var(--green); }
     .kpi.warn .value { color: var(--amber); }
     .kpi.accent .value { color: var(--accent); }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.1rem;
-      margin-top: 1rem;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.15rem 1.25rem;
-    }
-    .card h4 {
-      margin: 0 0 0.45rem;
-      font-size: 1.02rem;
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-    .card p { margin: 0.35rem 0; font-size: 0.92rem; color: #cbd5e1; }
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.15rem 0.5rem;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .badge.active { background: rgba(52, 211, 153, 0.16); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
-    .badge.archived { background: rgba(248, 113, 113, 0.16); color: var(--red); border: 1px solid rgba(248, 113, 113, 0.35); }
-    .badge.companion { background: rgba(167, 139, 250, 0.16); color: var(--purple); border: 1px solid rgba(167, 139, 250, 0.35); }
-    .badge.warn { background: rgba(251, 191, 36, 0.16); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
-
-    .diagram-box {
-      background: #0b1220;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin: 1.2rem 0;
-      overflow-x: auto;
-    }
-    .diagram-caption {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 0.6rem;
-      text-align: center;
-    }
-    .mermaid {
-      display: flex;
-      justify-content: center;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 1rem 0 1.4rem;
-      font-size: 0.9rem;
-      background: var(--surface);
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-    th, td {
-      padding: 0.65rem 0.8rem;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-    th {
-      background: var(--surface-2);
-      color: #f8fafc;
-      font-weight: 600;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.2rem; }
+    .card h4 { margin: 0 0 0.4rem; font-size: 1rem; color: #f8fafc; display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; }
+    .card p { margin: 0.3rem 0; font-size: 0.9rem; color: #cbd5e1; }
+    .badge { font-size: 0.7rem; font-weight: 600; padding: 0.14rem 0.5rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge.active { background: rgba(52,211,153,0.16); color: var(--green); border: 1px solid rgba(52,211,153,0.35); }
+    .badge.archived { background: rgba(248,113,113,0.16); color: var(--red); border: 1px solid rgba(248,113,113,0.35); }
+    .badge.companion { background: rgba(167,139,250,0.16); color: var(--purple); border: 1px solid rgba(167,139,250,0.35); }
+    .diagram-box { background: #0b1220; border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; margin: 1.1rem 0; overflow-x: auto; }
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.55rem; text-align: center; }
+    .mermaid { display: flex; justify-content: center; }
+    table { width: 100%; border-collapse: collapse; margin: 0.9rem 0 1.3rem; font-size: 0.88rem; background: var(--surface); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); color: #f8fafc; font-weight: 600; font-size: 0.79rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
-    tr.highlight td { background: rgba(56, 189, 248, 0.09); font-weight: 600; }
-    tr.bad td { background: rgba(248, 113, 113, 0.08); }
-
-    .callout {
-      border-left: 4px solid var(--accent);
-      background: var(--surface);
-      padding: 1rem 1.2rem;
-      border-radius: 0 8px 8px 0;
-      margin: 1.2rem 0;
-      font-size: 0.94rem;
-    }
+    tr.highlight td { background: rgba(56,189,248,0.10); font-weight: 600; }
+    tr.bad td { background: rgba(248,113,113,0.08); }
+    .callout { border-left: 4px solid var(--accent); background: var(--surface); padding: 0.95rem 1.15rem; border-radius: 0 8px 8px 0; margin: 1.1rem 0; font-size: 0.92rem; }
     .callout.danger { border-left-color: var(--red); }
     .callout.success { border-left-color: var(--green); }
-    .callout.warning { border-left-color: var(--amber); }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86em;
-      background: var(--code-bg);
-      padding: 0.14rem 0.36rem;
-      border-radius: 4px;
-      color: #7dd3fc;
-    }
-    pre {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem 1.15rem;
-      overflow-x: auto;
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.84em; background: var(--code-bg); padding: 0.12rem 0.34rem; border-radius: 4px; color: #7dd3fc; }
+    pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.95rem 1.1rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.48; margin: 0.6rem 0 1.1rem; }
     pre code { background: none; padding: 0; color: #e2e8f0; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 0;
-      color: var(--muted);
-      font-size: 0.85rem;
-      text-align: center;
-    }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1rem; }
+    footer { border-top: 1px solid var(--border); padding: 1.5rem 0; color: var(--muted); font-size: 0.84rem; text-align: center; }
   </style>
 </head>
 <body>
 
 <header>
   <div class="container">
-    <h1>PathologySFT: Complete Repository, Training &amp; Design Guide</h1>
+    <h1>PathologySFT — Final Edition: Architecture, Training (v1–v4) &amp; Design Guide</h1>
     <p class="subtitle">
-      An evidence-grounded Small Language Model (SLM) pipeline that converts unstructured surgical pathology reports
-      into structured, verified JSON on a local <strong>Apple Mac M1 (16 GB unified memory)</strong> using MLX/MLX-LM —
-      with strict patient-level leakage controls, canonical evaluation, automated error analysis, and cross-dataset external validation on <strong>TCGA-242</strong> and <strong>HANCOCK</strong>.
+      Unified end-to-end documentation of a local, evidence-grounded Small Language Model (SLM) pipeline converting unstructured surgical pathology reports into verified JSON on an <strong>Apple Mac M1 (16 GB unified memory)</strong> with MLX/MLX-LM. Covers all four generations (<strong>v1 &rarr; v2 &rarr; v3 &rarr; v4</strong>), archived DPO ablations, cross-dataset testing on <strong>TCGA-242</strong> and <strong>HANCOCK</strong>, real input/output examples, and core engineering lessons.
     </p>
     <div class="kpi-grid">
       <div class="kpi good">
-        <div class="label">v3 Parse Validity</div>
-        <div class="value">100.0%</div>
-        <div class="note">Across all 3 seeds (up from 0–2% in v2)</div>
+        <div class="label">v3 / v4 Parse Validity</div>
+        <div class="value">100% / 95%</div>
+        <div class="note">Up from 0–2% in v2 nested JSON</div>
       </div>
       <div class="kpi accent">
         <div class="label">TCGA-242 Final Ext F1</div>
         <div class="value">0.487 / 0.643</div>
-        <div class="note">v3 SLM (vote5) vs Rules v2 (in-domain)</div>
+        <div class="note">v3 vote5 SLM vs Rules v2 (in-domain)</div>
       </div>
       <div class="kpi good">
-        <div class="label">v4 HANCOCK Generalization</div>
+        <div class="label">HANCOCK Generalization</div>
         <div class="value">0.101 &rarr; 0.987</div>
-        <div class="note">Multitask SFT after v4 fixes (0.000 leak)</div>
+        <div class="note">v1 &rarr; v4 multitask SFT (0.000 leak)</div>
+      </div>
+      <div class="kpi accent">
+        <div class="label">Multi-Prompt Ev. Vote</div>
+        <div class="value">+31% Ext F1</div>
+        <div class="note">v4: 0.266 &rarr; 0.348 (base stays 0.000)</div>
       </div>
       <div class="kpi good">
         <div class="label">Patient-Level Leakage</div>
         <div class="value">0 / 9,504</div>
-        <div class="note">Verified across all splits &amp; TCGA-242</div>
-      </div>
-      <div class="kpi warn">
-        <div class="label">DPO Status</div>
-        <div class="value">Archived</div>
-        <div class="note">Collapsed Gemma &amp; Qwen despite 98.5% train acc</div>
+        <div class="note">0 TCGA-242, 0 HANCOCK in train</div>
       </div>
     </div>
   </div>
@@ -283,642 +126,300 @@
 
 <nav class="toc">
   <div class="container">
-    <a href="#pipeline">1. End-to-End Pipeline</a>
-    <a href="#repo-map">2. Repository Architecture</a>
-    <a href="#training">3. How Training Was Done</a>
-    <a href="#design">4. Design Considerations</a>
-    <a href="#hancock">5. Cross-Dataset (HANCOCK vs TCGA)</a>
-    <a href="#results">6. Results</a>
-    <a href="#v4-changes">10. v3 &rarr; v4 Changes</a>
-    <a href="#fundamentals">11. Core Fundamentals</a>
-    <a href="#results">6. Complete Results</a>
+    <a href="#pipeline">1. Pipeline</a>
+    <a href="#architecture">2. Repo Architecture</a>
+    <a href="#schematics">3. Training Schematics (v1–v4)</a>
+    <a href="#examples">4. Real I/O Examples (v1–v4)</a>
+    <a href="#results">5. Unified Results</a>
+    <a href="#postproc">6. Post-Processing &amp; HANCOCK</a>
     <a href="#errors">7. Error Analysis</a>
-    <a href="#quickstart">8. Quickstart</a>
+    <a href="#fundamentals">8. Core Fundamentals</a>
+    <a href="#quickstart">9. Quickstart</a>
   </div>
 </nav>
 
 <main class="container">
 
-  <!-- SECTION 1 -->
+  <!-- 1 -->
   <section id="pipeline">
-    <h2>1. End-to-End PathologySFT v3 Pipeline</h2>
+    <h2>1. End-to-End Pipeline (Active v3/v4 Architecture)</h2>
     <p>
-      Every task in the active <strong>v3</strong> workflow — structured extraction, evidence-grounded QA, clinical summarization,
-      and documentation-state uncertainty — shares one deterministic, train/eval-aligned pipeline. The same
-      <code>CueTrim</code> context builder runs at both training and evaluation time, eliminating the distribution mismatch that hurt v2.
+      Every task — structured extraction, QA, summarization, documentation-state uncertainty, and (in <strong>v4</strong>) numbered candidate-line selection — shares one deterministic, leakage-free pipeline using <code>CueTrim</code> verbatim context identically at training and evaluation time.
     </p>
     <div class="diagram-box">
       <div class="mermaid">
 flowchart TD
     A["Raw Corpora&lt;br/&gt;TCGA-Reports (9,523) | TCGA-242 Gold (242) | HANCOCK (742)"] --> B["parse_reports.py&lt;br/&gt;NFKC + dedup -&gt; manifest.jsonl (9,504 unique patients)"]
-    B --> C["overlap.py &amp; split_reports.py&lt;br/&gt;Exclude 237 TCGA-242 patients + hold out THCA (486)&lt;br/&gt;Train (6,132) | Val (1,303) | Internal Test (1,346)"]
-    C --> D["extract_v2.py (Section-Aware Rules)&lt;br/&gt;Authority hierarchy + exact char-offset EvidenceRecords"]
-    D --> E["CueTrim (src/retrieval/cue_trim.py)&lt;br/&gt;Keep verbatim evidence sentences (&lt;=2,200 chars), fold boilerplate"]
-    E --> F["build_dataset_v3.py&lt;br/&gt;Compact line targets (~144 tok + END)&lt;br/&gt;100% quote masking + balanced states (3,947 train / 399 valid)"]
-    F --> G["train_sft.py (MLX-LM 4-bit LoRA)&lt;br/&gt;Gemma-3-1B, rank 8, 8 layers, bs=1, ga=4, cosine 2e-5, 1 epoch"]
-    G --> H["v3 Adapters&lt;br/&gt;adapters/v3/multitask_seed{42, 137, 2026}"]
-    H --> I["Inference &amp; Verifier-Weighted Voting&lt;br/&gt;Greedy (7.5s/rpt) or Vote5 + Rules (25.7s/rpt)"]
-    I --> J["Deterministic Verifier (src/verification/verifier.py)&lt;br/&gt;Exact substring + polarity + unit + anatomy check"]
-    J --> K["Comprehensive Eval &amp; Error Analysis&lt;br/&gt;Canonical match, cm/mm norm, Macro-F1, Bal Acc, Bootstrap 95% CIs"]
-    A --> L["Locked External Benchmarks&lt;br/&gt;TCGA-242 dev (120) / final (119) + HANCOCK (742)"]
-    L --> K
+    B --> C["overlap.py &amp; split_reports.py&lt;br/&gt;Quarantine 237 TCGA-242 pts + THCA holdout (486)&lt;br/&gt;Train (6,132) | Val (1,303) | Internal Test (1,346)"]
+    C --> D["extract_v2.py (Section-Aware Rules)&lt;br/&gt;Authority hierarchy + exact EvidenceRecords"]
+    D --> E["CueTrim (build_context)&lt;br/&gt;Keep verbatim sentences (&lt;=2,200 chars), fold boilerplate"]
+    E --> F["Dataset Builders (v3 / v4)&lt;br/&gt;Compact lines (~144 tok + END) + 100% quote masking&lt;br/&gt;Balanced states (40/25/30/5) + v4 paraphrases &amp; choice replay"]
+    F --> G["train_sft.py (MLX-LM 4-bit LoRA)&lt;br/&gt;Gemma-3-1B, r=8, 8 layers, bs=1, ga=4, seq=1024&lt;br/&gt;v3: scale=20, lr=2e-5 | v4: scale=10, lr=1.5e-5, drop=0.08"]
+    G --> H["Adapters (adapters/v3/ &amp; adapters/v4/)"]
+    H --> I["Inference &amp; Verifier-Weighted Voting&lt;br/&gt;Greedy | Sample Vote | Multi-Prompt Ev. Vote"]
+    I --> J["Deterministic Verifier + Cross-Format Gate&lt;br/&gt;Substring + polarity + unit + boilerplate-leak check"]
+    J --> K["Comprehensive Eval &amp; Error Analysis&lt;br/&gt;TCGA-242 dev (120) / final (119) + HANCOCK (742)"]
       </div>
-      <div class="diagram-caption">Figure 1 — End-to-end data flow from raw clinical corpora to verified JSON output and statistical evaluation.</div>
+      <div class="diagram-caption">Figure 1 — Unified data, training, verification, and cross-dataset evaluation flow across v3 and v4.</div>
     </div>
   </section>
 
-  <!-- SECTION 2 -->
-  <section id="repo-map">
-    <h2>2. Restructured Repository Architecture</h2>
-    <p>
-      After auditing all 3 generations (v1, v2, v3) and four companion subprojects, the repository was consolidated into one clear
-      primary workflow while preserving all historical checkpoints (<code>adapters/</code>, 2.7 GB) and datasets (<code>data/</code>, 5.9 GB)
-      in place without duplication or broken imports.
-    </p>
+  <!-- 2 -->
+  <section id="architecture">
+    <h2>2. Repository Architecture</h2>
+    <div class="diagram-box">
+      <div class="mermaid">
+flowchart LR
+    ROOT["PathologySFT/"] --> CFG["configs/&lt;br/&gt;pipeline.yaml | models/ | training/&lt;br/&gt;evaluation/ | data/ | v2/ | v3/"]
+    ROOT --> SCR["scripts/&lt;br/&gt;run_pipeline.py | prepare_data.py&lt;br/&gt;train.py | evaluate.py"]
+    ROOT --> SRC["src/&lt;br/&gt;data/ (v1-v4, extract_v2, choice_sft)&lt;br/&gt;preprocessing/ | models/ | training/&lt;br/&gt;inference/ | extraction/ | validation/ | evaluation/"]
+    ROOT --> OUT["evaluation/ &amp; results/&lt;br/&gt;internal_validation/ | held_out_testing/&lt;br/&gt;error_analysis/ | comparisons/ | v3/ | v4/"]
+    ROOT --> CMP["Companion Subprojects&lt;br/&gt;tts/ (Test-Time Scaling)&lt;br/&gt;flagit_pathology/ (TF-IDF Baseline)&lt;br/&gt;clinical-evidence-omission-auditor/ (Eval Only)"]
+    ROOT --> ARC["experiments/archived/&lt;br/&gt;dpo/ | unsuccessful_training/&lt;br/&gt;deprecated_methods/ (harness2, BM25)"]
+      </div>
+      <div class="diagram-caption">Figure 2 — Consolidated repository structure separating active v3/v4 workflows, archived experiments, and companion baselines.</div>
+    </div>
+    <div class="card-grid">
+      <div class="card"><h4><code>src/data/</code> &amp; <code>scripts/</code> <span class="badge active">Active</span></h4><p>Single entry point <code>scripts/run_pipeline.py --config configs/pipeline.yaml</code> plus versioned builders (<code>build_dataset_v3.py</code>, <code>build_dataset_v4.py</code>, <code>prompts_v3.py</code>, <code>prompts_v4.py</code>).</p></div>
+      <div class="card"><h4><code>src/evaluation/</code> <span class="badge active">Active</span></h4><p><code>comprehensive_eval.py</code> (Macro-F1, Bal Acc, unit-normalized cm/mm), <code>error_analysis.py</code>, <code>cross_format_gate.py</code>, <code>slm_postproc_ablation.py</code>, and <code>hancock_postproc_ablation.py</code>.</p></div>
+      <div class="card"><h4><code>tts/</code> &amp; <code>flagit_pathology/</code> <span class="badge companion">Companions</span></h4><p><code>tts/</code> validated evidence-weighted TTS on Qwen2.5-1.5B (<code>0.475 &rarr; 0.600</code>); <code>flagit_pathology/</code> provides fast TF-IDF/LogReg baselines (<code>0.588</code> EM, <code>ECE 0.127</code>).</p></div>
+      <div class="card"><h4><code>experiments/archived/</code> <span class="badge archived">Archived</span></h4><p>Quarantines <strong>DPO</strong>, v2 short-budget/verbose-JSON/CEOA-filter runs, and <code>harness2_pathology/</code> with full <code>WHY_NOT_USED.md</code> post-mortems.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="schematics">
+    <h2>3. Training Schematics Compared: v1 &rarr; v2 &rarr; v3 &rarr; v4 (+ Archived DPO)</h2>
+    <p>Every generation modified specific components of the training recipe. Putting all four side by side shows exactly what changed, why it changed, and which failure mode it fixed.</p>
 
     <div class="diagram-box">
       <div class="mermaid">
 flowchart LR
-    ROOT["PathologySFT/"] --> CFG["configs/&lt;br/&gt;pipeline.yaml&lt;br/&gt;models/ | training/ | evaluation/ | data/ | v3/"]
-    ROOT --> SCR["scripts/&lt;br/&gt;run_pipeline.py&lt;br/&gt;prepare_data.py | train.py | evaluate.py"]
-    ROOT --> SRC["src/ (Core Package)&lt;br/&gt;data/ | preprocessing/ | models/ | training/&lt;br/&gt;inference/ | extraction/ | validation/ | evaluation/"]
-    ROOT --> EVL["evaluation/ &amp; results/&lt;br/&gt;internal_validation/ | held_out_testing/&lt;br/&gt;error_analysis/ | reports/ | comparisons/"]
-    ROOT --> CMP["Companion Subprojects (Root)&lt;br/&gt;tts/ (Active TTS)&lt;br/&gt;flagit_pathology/ (TF-IDF Baseline)&lt;br/&gt;clinical-evidence-omission-auditor/ (Eval Only)"]
-    ROOT --> ARC["experiments/archived/&lt;br/&gt;dpo/ (WHY_NOT_USED.md)&lt;br/&gt;unsuccessful_training/ (v2 regressions)&lt;br/&gt;deprecated_methods/ (harness2, BM25)"]
+    V1["v1 (e1_gemma3 / ceoa)&lt;br/&gt;Full truncated report&lt;br/&gt;Flat JSON + fixed prompts&lt;br/&gt;4,000 iters | scale=20 | lr=2e-5&lt;br/&gt;No state balance -&gt; over-abstains"] --> V2["v2 (stage3-5)&lt;br/&gt;BM25 chunks (63%/0% mismatch)&lt;br/&gt;Verbose nested JSON (~460 tok)&lt;br/&gt;240 iters (60 updates) -&gt; noise&lt;br/&gt;Router key bug -&gt; ran base"]
+    V2 --> V3["v3 (cuetrim_compact)&lt;br/&gt;CueTrim verbatim (train=eval)&lt;br/&gt;Compact lines (~144 tok + END)&lt;br/&gt;3,947 iters | 100% quote mask&lt;br/&gt;Balanced 40/25/30/5 states"]
+    V3 --> V4["v4 (robust_multitask)&lt;br/&gt;Same CueTrim + compact + mask&lt;br/&gt;+ 40/60 paraphrased prompts&lt;br/&gt;+ 484 TCGA choice replay rows&lt;br/&gt;scale=10 | lr=1.5e-5 | drop=0.08"]
       </div>
-      <div class="diagram-caption">Figure 2 — High-level module organization separating the active v3 pipeline, evaluation outputs, companion baselines, and archived methods.</div>
+      <div class="diagram-caption">Figure 3 — Evolution of the PathologySFT training schematic across all four generations.</div>
     </div>
 
-    <div class="card-grid">
-      <div class="card">
-        <h4><code>scripts/</code> &amp; <code>configs/</code> <span class="badge active">Active</span></h4>
-        <p>Single entry point <code>scripts/run_pipeline.py --config configs/pipeline.yaml</code> plus standalone stage runners (<code>prepare_data.py</code>, <code>train.py</code>, <code>evaluate.py</code>) and role-grouped YAML configs.</p>
-      </div>
-      <div class="card">
-        <h4><code>src/</code> Core Package <span class="badge active">Active</span></h4>
-        <p>Contains v2/v3 rule extractors, <code>CueTrim</code>, compact target parser, deterministic verifier, Apple M1 MLX LoRA SFT wrapper, comprehensive per-category evaluator, automated error analyzer, and clean facades (<code>preprocessing/</code>, <code>models/</code>, <code>validation/</code>, <code>extraction/</code>, <code>inference/</code>).</p>
-      </div>
-      <div class="card">
-        <h4><code>evaluation/</code> &amp; <code>results/comparisons/</code> <span class="badge active">Active</span></h4>
-        <p>Stores separated <code>internal_validation/</code> (TCGA-242 dev), <code>held_out_testing/</code> (TCGA-242 final), <code>error_analysis/</code> (categorized error logs), <code>reports/</code> (leakage &amp; data audit), and <code>unified_model_comparison.md</code> (including HANCOCK).</p>
-      </div>
-      <div class="card">
-        <h4><code>tts/</code> (Test-Time Scaling) <span class="badge companion">Active Companion</span></h4>
-        <p>Proved evidence-weighted self-consistency (<code>S4</code>/<code>S8</code>) lifts pretrained <code>Qwen2.5-1.5B</code> canonical accuracy from <code>0.475 → 0.600</code> (<code>p &lt; 0.0001</code>) on <code>TCGA-242 dev_pilot</code> while cutting unsupported extractions <code>0.447 → 0.034</code>.</p>
-      </div>
-      <div class="card">
-        <h4><code>flagit_pathology/</code> <span class="badge companion">Baseline Ref</span></h4>
-        <p>Fast CPU non-LLM baselines (<code>TF-IDF + LogReg</code>: <code>0.588</code> EM, best calibration <code>ECE 0.127</code>) and hybrid human-review queue benchmark.</p>
-      </div>
-      <div class="card">
-        <h4><code>experiments/archived/</code> <span class="badge archived">Archived</span></h4>
-        <p>Quarantines <strong>DPO</strong> (<code>dpo/</code>), v2 undertrained/verbose-JSON/CEOA-filter runs (<code>unsuccessful_training/</code>), and <code>harness2_pathology/</code> + BM25 (<code>deprecated_methods/</code>) with full <code>WHY_NOT_USED.md</code> post-mortems.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 3 -->
-  <section id="training">
-    <h2>3. How Training Was Done (and Why DPO Was Archived)</h2>
-    <p>
-      Training was engineered specifically to fit inside an <strong>Apple M1 with 16 GB unified memory</strong> using
-      <code>mlx==0.32.5</code> and <code>mlx-lm==0.32.2</code>. Every hyperparameter choice was driven by controlled ablations
-      across three generations (v1 → v2 → v3).
-    </p>
-
-    <div class="diagram-box">
-      <div class="mermaid">
-flowchart TD
-    subgraph SFT["Active v3 LoRA SFT (Apple M1 16 GB — ~5-7 GB Peak)"]
-      S1["4-bit Frozen Base&lt;br/&gt;gemma-3-1b-it-qat-4bit (~0.9 GB)"] --> S2["LoRA Adapters (Last 8 Layers)&lt;br/&gt;rank=8, scale=20, dropout=0.05 (~0.1% params)"]
-      S2 --> S3["Prompt + Completion JSONL&lt;br/&gt;CueTrim (&lt;=2,200 chars) + Compact Target (~144 tok)&lt;br/&gt;mask_prompt=true (loss on answer tokens only)"]
-      S3 --> S4["AdamW + Cosine Decay&lt;br/&gt;bs=1, grad_accum=4 (eff bs=4), seq=1024&lt;br/&gt;LR 2e-5 -&gt; 2e-6, 3,947 iters (1 full epoch)"]
-      S4 --> S5["Auto-Resume Checkpoints&lt;br/&gt;save_every=250, clear_cache=1GB, 3 seeds (42/137/2026)"]
-    end
-    subgraph DPO["Archived DPO Path (Removed — Regressed Downstream)"]
-      D1["SFT Adapter + Synthetic Negatives&lt;br/&gt;1,700 pairs -&gt; max_seq=512 drops 80% (~336-361 kept)"] --> D2["Cached-Reference Bradley-Terry Loss&lt;br/&gt;beta=0.1, LR=1e-5, peak 8.5-9.1 GB"]
-      D2 --> D3["Train Pref Acc: 98.3%-98.5% (loss 0.002)&lt;br/&gt;Eval Collapse: Gemma 0.630-&gt;0.477, Qwen 0.686-&gt;0.101"]
-    end
-      </div>
-      <div class="diagram-caption">Figure 3 — Comparison of the active v3 MLX LoRA SFT training loop vs. the archived DPO pipeline.</div>
-    </div>
-
-    <h3>Step-by-Step Training Recipe (v3)</h3>
-    <ol>
-      <li><strong>Silver Target Generation (<code>extract_v2.py</code>):</strong> Runs lossless section-aware extraction on the <code>6,132</code> patient-safe training reports, attaching exact character-offset <code>EvidenceRecord</code> spans. Never infers numeric grades from descriptive words or stage groups from separate T/N codes.</li>
-      <li><strong>Verbatim Context Compression (<code>CueTrim</code>):</strong> Scores whole sentences by field cues, negation cues, measurements, and clinical section authority (<code>addendum &gt; final_diagnosis &gt; microscopic &gt; gross &gt; history</code>). Retains <strong>83%</strong> of evidence sentences while folding <strong>65%</strong> of boilerplate as <code>[...]</code> — never paraphrasing.</li>
-      <li><strong>Quote Masking (Zero Ungrounded Targets):</strong> If <code>CueTrim</code> drops the sentence containing a silver field's evidence span, that field is masked to <code>unknown</code> in the training target. Audited result: <strong>6,165 / 6,165 (100.0%)</strong> training quotes are exact substrings of their input prompt.</li>
-      <li><strong>Compact Line Targets (<code>compact_targets.py</code>):</strong> Replaces v2's ~460-token nested JSON (which caused endless key-repetition loops in 1B models) with ~144-token flat lines (<code>field: status=value | "verbatim quote"</code> ending in <code>END</code>), parsed deterministically into schema-valid JSON.</li>
-      <li><strong>Balanced Documentation States:</strong> Explicitly balances QA and uncertainty training rows (<code>40%</code> explicit, <code>25%</code> absent, <code>30%</code> not_mentioned, <code>5%</code> conflicting) and drops noisy <code>not_mentioned</code> rows where field cues appear in context — curing v1's <code>100%</code> over-abstention mode collapse.</li>
-      <li><strong>Matched 1-Epoch Multi-Seed LoRA SFT:</strong> Trains <code>3,947</code> iterations (<code>987</code> optimizer updates at effective batch 4) across 3 independent seeds (<code>42</code>, <code>137</code>, <code>2026</code>) with <code>mask_prompt: true</code>, <code>grad_checkpoint: true</code>, and cosine LR decay.</li>
-    </ol>
-
-    <div class="callout danger">
-      <strong>Why Training Loss Is Not Enough (The DPO Lesson):</strong> In <code>results/mac_ablation_suite/</code>, both Gemma-3-1B and Qwen2.5-1.5B DPO runs achieved <strong>98.3%–98.5%</strong> training preference accuracy and near-zero loss (<code>0.002–0.012</code>). Yet on held-out internal test evaluation (<code>n=250</code>), Gemma silver fact coverage plunged <code>0.630 → 0.477</code>, Qwen collapsed <code>0.686 → 0.101</code>, and <em>unsupported numbers got worse</em> on both models. Cause: 512-token memory truncation discarded ~80% of pairs and synthetic negative edits created trivial surface shortcuts.
-    </div>
-  </section>
-
-  <!-- SECTION 4 -->
-  <section id="design">
-    <h2>4. Critical Engineering &amp; Clinical Design Considerations</h2>
-    <div class="card-grid">
-      <div class="card">
-        <h4>1. Missing ≠ Negative (Clinical Safety)</h4>
-        <p>Every field strictly separates <code>present</code>, <code>absent</code> (explicitly negative/uninvolved), <code>unknown</code> (not reported), <code>indeterminate</code> (conflicting), and <code>not_applicable</code>. Silence in a pathology report is <strong>never</strong> coded as a negative clinical finding.</p>
-      </div>
-      <div class="card">
-        <h4>2. Zero Patient-Level &amp; Hash Leakage</h4>
-        <p>All <code>237</code> patients overlapping <code>TCGA-242</code> (<code>220</code> exact hash + <code>22</code> patient-ID-only OCR variants) are quarantined in <code>external_reserved</code> before splitting. <code>THCA</code> (<code>486</code> reports) is held out for cross-cancer testing. Verified by automated leakage audit: <code>0</code> overlapping patients across all splits.</p>
-      </div>
-      <div class="card">
-        <h4>3. Apple M1 (16 GB) Memory Engineering</h4>
-        <p>Enforced in <code>train_sft.py</code>: 4-bit quantized bases only, LoRA only (full fine-tuning refused), <code>batch_size=1</code> with <code>grad_accum=4</code>, <code>grad_checkpoint=true</code>, <code>clear_cache_threshold=1GB</code>, one MLX subprocess per job, and CPU-safe seeding (<code>utils/seed.py</code> never eagerly imports Metal).</p>
-      </div>
-      <div class="card">
-        <h4>4. Train / Eval Distribution Symmetry</h4>
-        <p>v2's BM25 retriever fed <code>...</code>-joined chunks in 63% of training prompts but 0% of eval prompts. v3 enforces a single shared <code>prompts_v3.build_context()</code> function across training, validation, and testing.</p>
-      </div>
-      <div class="card">
-        <h4>5. Non-Gameable Canonical Evaluation</h4>
-        <p>Evaluators report <strong>Balanced Accuracy</strong>, <strong>Macro-F1</strong>, and <strong>Verified Extraction F1</strong> (an always-abstain model can no longer win), normalize clinical equivalents (<code>2.4 cm == 24 mm</code>, <code>invasive ductal == invasive NST</code>, <code>moderately differentiated == grade 2</code>), and compute 95% CIs via <strong>patient-cluster bootstrap</strong>.</p>
-      </div>
-      <div class="card">
-        <h4>6. Cross-Dataset Generalization</h4>
-        <p>In-domain regex (<code>rules_v2</code>) is strong on TCGA templates (<code>0.643</code> F1) but brittle across hospital formats (v1 regex fell to <code>0.013</code> on HANCOCK). Production systems require verified SLMs or hybrid SLM + rules routing rather than regex alone.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 5 -->
-  <section id="hancock">
-    <h2>5. Cross-Dataset Generalization: Why Rules Alone Fail (HANCOCK vs. TCGA-242)</h2>
-    <p>
-      A central question in clinical NLP is: <em>"If <code>rules_v2_tool</code> scores 0.643 verified F1 on TCGA-242, why use an SLM at all?"</em>
-      The external <strong>HANCOCK</strong> surgical-note test set (Dörrich et al., <em>Nature Communications</em> 2025; <code>n = 742</code> German hospital head-and-neck notes translated to English; <code>79</code> notes explicitly stating histologic grade, <code>525</code> omitting grade) answers this decisively.
-    </p>
-
-    <div class="diagram-box">
-      <div class="mermaid">
-flowchart TD
-    IN["Unseen Pathology / Surgical Note"] --> CHK{"Matches Known&lt;br/&gt;Hospital Template?"}
-    CHK -- "Yes (e.g. TCGA-242 in-domain)" --> R["Rules v2 + Deterministic Verifier&lt;br/&gt;0.643 Verified F1 (&lt;10 ms/rpt)&lt;br/&gt;Strong on numeric counts &amp; staging"]
-    CHK -- "No (e.g. HANCOCK unseen hospital syntax:&lt;br/&gt;cT3 cN2c G3, G2-differentiated)" --> FAIL["v1 TCGA Regex Collapses&lt;br/&gt;0.013 accuracy (1 / 79)"]
-    CHK -- "Semantic / Novel Phrasing / QA / Uncertainty" --> SLM["SLM + Verifier-Weighted Voting / Candidate Grounding&lt;br/&gt;HANCOCK gemma_choice: 1.000 (79/79), 0.952 abstain&lt;br/&gt;HANCOCK gemma_base: 0.759 zero-shot&lt;br/&gt;TCGA-242 v3 SLM: 0.487 Ext F1, 0.612 QA, 0.604 Unc"]
-    R --> MERGE["Verified Structured JSON Output&lt;br/&gt;(Exact Quotes + Explicit Missingness)"]
-    SLM --> MERGE
-      </div>
-      <div class="diagram-caption">Figure 4 — Why regex degrades across unseen institutions and how verified SLMs + rules form a complementary hybrid pipeline.</div>
-    </div>
-
-    <h3>External Test Set Results: HANCOCK Surgical Notes (<code>n = 742</code>)</h3>
     <table>
       <thead>
         <tr>
-          <th>System</th>
-          <th class="num">Acc When Note States Grade (n=79)</th>
-          <th class="num">Abstain When Note Omits Grade (n=525)</th>
-          <th class="num">Table-Known Recovery (n=604)</th>
-          <th>Cross-Dataset Diagnosis</th>
+          <th>Component</th>
+          <th><code>v1</code> (e1_gemma3*)</th>
+          <th><code>v2</code> (stage3–5)</th>
+          <th><code>v3</code> (cuetrim_compact)</th>
+          <th><code>v4</code> (robust_multitask)</th>
         </tr>
       </thead>
       <tbody>
-        <tr class="bad">
-          <td><code>rules</code> (TCGA v1 regex)</td>
-          <td class="num"><strong>0.013</strong> (1/79)</td>
-          <td class="num">1.000</td>
-          <td class="num">0.002</td>
-          <td>Collapsed on unseen hospital syntax (<code>G2</code>, <code>cT3 cN2c G3</code>, <code>G3-differentiated</code>)</td>
-        </tr>
-        <tr>
-          <td><code>rules_v2</code> (upgraded regex)</td>
-          <td class="num">0.823</td>
-          <td class="num">0.918</td>
-          <td class="num">0.108</td>
-          <td>Recovered after manual rule rewrites, still misses 17.7% &amp; over-fires on 8.2% silent notes</td>
-        </tr>
-        <tr>
-          <td><code>gemma_base</code> (Gemma-3-1B zero-shot)</td>
-          <td class="num">0.759</td>
-          <td class="num">0.960</td>
-          <td class="num">0.099</td>
-          <td>Generalizes out-of-the-box without hospital-specific regex engineering</td>
-        </tr>
-        <tr class="bad">
-          <td><code>gemma_sft</code> (v1 multitask SFT)</td>
-          <td class="num">0.101</td>
-          <td class="num">0.996</td>
-          <td class="num">0.013</td>
-          <td>Warning: narrow multitask SFT overfit to TCGA prompt templates and over-abstained</td>
-        </tr>
-        <tr class="highlight">
-          <td><code>gemma_choice</code> (Line-choice SFT)</td>
-          <td class="num"><strong>1.000</strong> (79/79)</td>
-          <td class="num"><strong>0.952</strong></td>
-          <td class="num"><strong>0.131</strong></td>
-          <td>Perfect recovery on all grade-bearing notes + strong abstention on silent notes</td>
-        </tr>
+        <tr><td><strong>Input context</strong></td><td>Full report (truncated at 1024 tok)</td><td>BM25 chunks in 63% train vs 0% eval</td><td><strong>CueTrim verbatim</strong> (&le;2,200 chars, train = eval)</td><td><strong>CueTrim verbatim</strong> (&le;2,200 chars, train = eval)</td></tr>
+        <tr><td><strong>Extraction target</strong></td><td>Schema JSON</td><td>Verbose nested JSON (~460 tok, quote &times;2)</td><td><strong>Compact lines</strong> (~144 tok + <code>END</code>)</td><td><strong>Compact lines</strong> (~144 tok + <code>END</code>)</td></tr>
+        <tr><td><strong>Prompt diversity</strong></td><td>1 fixed template/task</td><td>1 fixed template/task</td><td>1 fixed template/task</td><td><strong>40% canonical / 60% paraphrased</strong></td></tr>
+        <tr><td><strong>Candidate-choice replay</strong></td><td>None</td><td>None</td><td>None</td><td><strong>484 curated TCGA rows</strong> (grade/size/nodes)</td></tr>
+        <tr><td><strong>Quote grounding check</strong></td><td>No</td><td>No</td><td><strong>100% masked</strong> (6,165 / 6,165)</td><td><strong>100% masked</strong> (from v3 base rows)</td></tr>
+        <tr><td><strong>State balance (QA/Unc)</strong></td><td>Natural pool (mostly <code>unknown</code>)</td><td>Natural pool</td><td><strong>40 / 25 / 30 / 5</strong> + drop noisy <code>not_mentioned</code></td><td><strong>40 / 25 / 30 / 5</strong> + drop noisy <code>not_mentioned</code></td></tr>
+        <tr><td><strong>Training budget</strong></td><td>4,000 iters (1,000 updates)</td><td><strong>240 iters</strong> (60 updates — undertrained!)</td><td>3,947 iters (1 epoch, 3 seeds)</td><td>3,500 core + 400 clean choice-FT (1024 ctx)</td></tr>
+        <tr><td><strong>LoRA strength</strong></td><td>r=8, L=8, <code>scale=20</code>, <code>lr=2e-5</code>, drop=0</td><td>r=8, L=8, <code>scale=20</code>, <code>lr=3e-5</code></td><td>r=8, L=8, <code>scale=20</code>, <code>lr=2e-5</code>, drop=0.05</td><td><strong>r=8, L=8, <code>scale=10</code>, <code>lr=1.5e-5</code>, drop=0.08</strong></td></tr>
+        <tr><td><strong>Outcome</strong></td><td>Learned format, 93–100% over-abstain, <code>0.101</code> HANCOCK</td><td>0–2% parse, wild seed variance (0.28–0.68)</td><td><strong>Best in-domain TCGA</strong> (<code>1.000</code> parse, <code>0.487</code> F1)</td><td><strong>Best cross-dataset</strong> (<code>0.987</code> HANCOCK, <code>0.000</code> leak)</td></tr>
       </tbody>
     </table>
 
-    <div class="callout success">
-      <strong>Key Insight:</strong> Neither regex alone nor narrow template-overfit SFT alone is sufficient across hospitals.
-      <code>rules</code> v1 collapsed to <code>0.013</code> on HANCOCK, and v1 multitask <code>gemma_sft</code> collapsed to <code>0.101</code> due to prompt-template overfitting.
-      By contrast, candidate-grounded <code>gemma_choice</code> achieved <strong>1.000</strong> (with <code>0.952</code> abstention) and even zero-shot <code>gemma_base</code> reached <strong>0.759</strong> (<code>0.960</code> abstention).
+    <div class="callout danger">
+      <strong>Archived DPO Schematic (Why It Was Removed):</strong> <code>train_dpo.py</code> cached reference log-probs and trained with Bradley-Terry loss (<code>beta=0.1, lr=1e-5, max_seq_length=512</code>). Dropping <strong>79–80%</strong> of pairs for length left ~336–361 short reports. Training preference accuracy hit <strong>98.3%–98.5%</strong> (loss <code>0.002–0.012</code>), yet downstream internal-test coverage collapsed on both Gemma (<code>0.630 &rarr; 0.477</code>) and Qwen (<code>0.686 &rarr; 0.101</code>). Archived at <code>experiments/archived/dpo/WHY_NOT_USED.md</code>.
     </div>
   </section>
 
-  <!-- SECTION 6 -->
-  <section id="results">
-    <h2>6. Complete Benchmark Results Across All Suites</h2>
+  <!-- 4 -->
+  <section id="examples">
+    <h2>4. Real Input &amp; Output Examples (v1 vs. v2 vs. v3 vs. v4)</h2>
+    <p>Every snippet below is taken verbatim from saved project outputs and illustrates <em>why</em> specific training choices outperform others.</p>
 
-    <h3>6.1 Locked External Benchmark — <code>TCGA-242 final</code> (Expert Gold, <code>n = 119</code>)</h3>
+    <h3>4.1 Structured Extraction — Same TCGA-242 Report (<code>tcga1_1.txt</code>)</h3>
+    <p><strong>Gold:</strong> right breast · invasive ductal carcinoma · grade 2 · size 1.7 cm · margins absent (negative) · nodes positive 0 · nodes examined 6.</p>
+    <div class="two-col">
+      <div>
+        <pre><code>// v2 (budget_a, 72 updates, nested JSON) -> BROKEN JSON
+{"cancer_type": {"evidence": "cancer_type", "status": "present",
+ "value": "C"}, "evidence": {"cancer_type": "C", ...},
+ "histology": {...}, "histology": {...}, "histologic_subtype": ...
+// Repeats keys until max_tokens (parse rate: 0–2%).</code></pre>
+        <pre><code>// v1 (e1_gemma3, tcga1_13.txt) -> INVENTED QUOTE + OVER-ABSTAIN
+Valid JSON, but marks grade &amp; histology "unknown"
+and invents "MARGIN IS NEGATIVE" (not in report).</code></pre>
+      </div>
+      <div>
+        <pre><code>// v3 (seed42 greedy, tcga1_1.txt) -> CLEAN, VERIFIER-READY
+histology: present=invasive ductal carcinoma | "INVASIVE DUCTAL CARCINOMA"
+laterality: present=right | "BREAST"
+tumor_size: unknown
+histologic_grade: unknown
+lymphovascular_invasion: unknown
+margins: absent | "MARGINS NEGATIVE"
+lymph_nodes_positive: indeterminate | "LYMPH NODE, NON-SENTINEL #1..."</code></pre>
+        <pre><code>// v4 (choice_ft, tcga1_1.txt) -> ALSO CATCHES LVI NEGATION
+histology: present=invasive ductal carcinoma | "INVASIVE DUCTAL CARCINOMA"
+laterality: present=right | "BREAST"
+lymphovascular_invasion: absent | "LYMPHVASCULAR INVASION"  // &lt;- caught!
+margins: absent | "MARGINS NEGATIVE"
+lymph_nodes_positive: absent=1 | "LYMPH NODE, NON-SENTINEL #1..."</code></pre>
+      </div>
+    </div>
+    <p><strong>Why v3 &amp; v4 look so much better than v1/v2:</strong> Flat compact lines (~144 tokens) eliminate nested JSON loops so the 1B model never gets trapped repeating keys. Quote masking guarantees training targets never cite trimmed text. Balanced states stop the model from emitting <code>unknown</code> for every field — and <code>v4</code>'s lower LoRA scale kept stronger negation sensitivity (<code>0.523</code> vs <code>0.472–0.500</code>).</p>
+
+    <h3>4.2 Cross-Dataset Unseen Hospital Note — <code>HANCOCK 009</code> (German Head &amp; Neck)</h3>
+    <pre><code>INPUT (numbered line-choice prompt — zero HANCOCK notes in any training split):
+Which line is the histologic grade of the invasive tumor?
+Reply with one number, or NONE. Do not explain.
+1. hout complications. Conclusion: cT2 cN0 G2 resected glottic laryngeal carcinoma
+
+OUTPUT — gemma_base (zero-shot):           cT2                                              // confused T-stage with grade
+OUTPUT — v1 gemma_sft (scale=20, no choice): Not documented: cancer_type, histology, ...    // 90.1% boilerplate leak!
+OUTPUT — v4_step3500 (paraphrased, 0 choice): Not documented in the cancer_type.             // 55.0% leak (scale=10 helped!)
+OUTPUT — v4_gemma3_1b_choice_ft (FINAL):     1                                                // exact right answer (78/79, 0.0% leak!)</code></pre>
+    <p><strong>Why v4 beats v1 decisively here:</strong> Even with <code>0</code> choice rows, lowering LoRA scale (<code>20 &rarr; 10</code>) and paraphrasing instructions cut boilerplate leaks nearly in half (<code>90.1% &rarr; 55.0%</code>). Adding the <code>484</code> curated internal TCGA <code>choice</code> rows (after fixing the <code>_cap_conflicts</code> key bug) drove leakage to <strong><code>0.0%</code></strong> and accuracy from <strong><code>0.101 &rarr; 0.987</code></strong>.</p>
+  </section>
+
+  <!-- 5 -->
+  <section id="results">
+    <h2>5. Unified Benchmark Results (In-Domain TCGA-242 &amp; External HANCOCK)</h2>
+
+    <h3>5.1 Locked External Benchmark — <code>TCGA-242 final</code> (Expert Gold, <code>n = 119</code>) &amp; <code>dev</code> (<code>n = 120</code>)</h3>
     <table>
       <thead>
         <tr>
-          <th>System</th>
+          <th>System (Split)</th>
           <th class="num">Status Macro-F1</th>
           <th class="num">Balanced Acc</th>
           <th class="num">Verified Ext F1 (95% CI)</th>
-          <th class="num">Ev. Grounding</th>
+          <th class="num">Ev. Ground</th>
           <th class="num">Parse Valid</th>
           <th class="num">QA Bal. Acc</th>
           <th class="num">Unc Macro-F1</th>
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td><code>gemma_base</code> (Gemma-3-1B 4-bit)</td>
-          <td class="num">0.195</td>
-          <td class="num">0.333</td>
-          <td class="num">0.000 [0.000, 0.000]</td>
-          <td class="num">0.000</td>
-          <td class="num">0.496</td>
-          <td class="num">0.275</td>
-          <td class="num">0.186</td>
-        </tr>
-        <tr>
-          <td><code>e1_gemma3_ceoa</code> (v1 LoRA SFT)</td>
-          <td class="num">0.474</td>
-          <td class="num">0.476</td>
-          <td class="num">0.227 [0.182, 0.270]</td>
-          <td class="num">0.475</td>
-          <td class="num">0.899</td>
-          <td class="num">0.508</td>
-          <td class="num">0.224</td>
-        </tr>
-        <tr class="bad">
-          <td><code>v2_multitask_seed42</code> (v2, 240 iters)</td>
-          <td class="num">0.197</td>
-          <td class="num">0.334</td>
-          <td class="num">0.000 [0.000, 0.000]</td>
-          <td class="num">0.000</td>
-          <td class="num">0.017</td>
-          <td class="num">0.507</td>
-          <td class="num">0.351</td>
-        </tr>
-        <tr>
-          <td><code>v3_seed42_greedy</code> (v3 LoRA SFT)</td>
-          <td class="num">0.633</td>
-          <td class="num">0.610</td>
-          <td class="num">0.389 [0.346, 0.430]</td>
-          <td class="num">0.643</td>
-          <td class="num">1.000</td>
-          <td class="num">0.539</td>
-          <td class="num">0.598</td>
-        </tr>
-        <tr>
-          <td><code>v3_seed137_greedy</code> (v3 LoRA SFT)</td>
-          <td class="num">0.672</td>
-          <td class="num">0.646</td>
-          <td class="num">0.426 [0.382, 0.473]</td>
-          <td class="num">0.598</td>
-          <td class="num">1.000</td>
-          <td class="num">0.600</td>
-          <td class="num">0.576</td>
-        </tr>
-        <tr>
-          <td><code>v3_seed2026_greedy</code> (v3 LoRA SFT)</td>
-          <td class="num">0.655</td>
-          <td class="num">0.631</td>
-          <td class="num">0.419 [0.377, 0.462]</td>
-          <td class="num">0.660</td>
-          <td class="num">1.000</td>
-          <td class="num"><strong>0.612</strong></td>
-          <td class="num">0.601</td>
-        </tr>
-        <tr class="highlight">
-          <td><code>v3_seed42_vote5</code> (+ Verifier Vote5 + Rules)</td>
-          <td class="num">0.574</td>
-          <td class="num">0.561</td>
-          <td class="num"><strong>0.487</strong> [0.442, 0.531]</td>
-          <td class="num"><strong>0.935</strong></td>
-          <td class="num"><strong>1.000</strong></td>
-          <td class="num">0.567</td>
-          <td class="num"><strong>0.604</strong></td>
-        </tr>
-        <tr class="highlight">
-          <td><code>rules_v2_tool</code> (In-domain CPU Rules)</td>
-          <td class="num"><strong>0.724</strong></td>
-          <td class="num"><strong>0.698</strong></td>
-          <td class="num"><strong>0.643</strong> [0.604, 0.684]</td>
-          <td class="num"><strong>0.964</strong></td>
-          <td class="num"><strong>1.000</strong></td>
-          <td class="num">—</td>
-          <td class="num">—</td>
-        </tr>
+        <tr><td><code>gemma_base</code> (final)</td><td class="num">0.195</td><td class="num">0.333</td><td class="num">0.000 [0.000, 0.000]</td><td class="num">0.000</td><td class="num">0.496</td><td class="num">0.275</td><td class="num">0.186</td></tr>
+        <tr><td><code>e1_gemma3_ceoa</code> (v1, final)</td><td class="num">0.474</td><td class="num">0.476</td><td class="num">0.227 [0.182, 0.270]</td><td class="num">0.475</td><td class="num">0.899</td><td class="num">0.508</td><td class="num">0.224</td></tr>
+        <tr class="bad"><td><code>v2_multitask_seed42</code> (final)</td><td class="num">0.197</td><td class="num">0.334</td><td class="num">0.000 [0.000, 0.000]</td><td class="num">0.000</td><td class="num">0.017</td><td class="num">0.507</td><td class="num">0.351</td></tr>
+        <tr><td><code>v3_seed42_greedy</code> (final)</td><td class="num">0.633</td><td class="num">0.610</td><td class="num">0.389 [0.346, 0.430]</td><td class="num">0.643</td><td class="num">1.000</td><td class="num">0.539</td><td class="num">0.598</td></tr>
+        <tr><td><code>v3_seed2026_greedy</code> (final)</td><td class="num">0.655</td><td class="num">0.631</td><td class="num">0.419 [0.377, 0.462]</td><td class="num">0.660</td><td class="num">1.000</td><td class="num"><strong>0.612</strong></td><td class="num">0.601</td></tr>
+        <tr class="highlight"><td><code>v3_seed42_vote5</code> + Rules (final)</td><td class="num">0.574</td><td class="num">0.561</td><td class="num"><strong>0.487</strong> [0.442, 0.531]</td><td class="num"><strong>0.935</strong></td><td class="num"><strong>1.000</strong></td><td class="num">0.567</td><td class="num"><strong>0.604</strong></td></tr>
+        <tr><td><code>v4_gemma3_1b_choice_ft</code> (dev)</td><td class="num">0.636</td><td class="num">0.626</td><td class="num">0.342 [0.295, 0.387]</td><td class="num">0.505</td><td class="num">0.950</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+        <tr class="highlight"><td><code>rules_v2_tool</code> (in-domain CPU, final)</td><td class="num"><strong>0.724</strong></td><td class="num"><strong>0.698</strong></td><td class="num"><strong>0.643</strong> [0.604, 0.684]</td><td class="num"><strong>0.964</strong></td><td class="num"><strong>1.000</strong></td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
       </tbody>
     </table>
 
-    <h3>6.2 3-SLM Mac M1 Suite: Base vs. LoRA SFT vs. Archived DPO (Internal Test, <code>n = 250</code>, Silver Labels)</h3>
+    <h3>5.2 Unseen Hospital Test Set — <code>HANCOCK</code> Surgical Notes (<code>n = 742</code>)</h3>
     <table>
       <thead>
-        <tr>
-          <th>Model &amp; Regime</th>
-          <th class="num">Silver Fact Cov</th>
-          <th class="num">ROUGE-L</th>
-          <th class="num">Clinical Fact Cov</th>
-          <th class="num">Omission Rate ↓</th>
-          <th class="num">Unsupported # Rate ↓</th>
-          <th>Status</th>
-        </tr>
+        <tr><th>System</th><th class="num">Acc When Stated (n=79)</th><th class="num">Abstain When Omitted (n=525)</th><th class="num">Format Valid</th><th class="num">Boilerplate Leak &darr;</th><th>Gate</th></tr>
       </thead>
       <tbody>
-        <tr><td><code>gemma3_1b_base</code></td><td class="num">0.485</td><td class="num">0.098</td><td class="num">0.661</td><td class="num">0.339</td><td class="num">0.004</td><td>Baseline</td></tr>
-        <tr><td><code>gemma3_1b_sft</code></td><td class="num">0.630</td><td class="num">0.651</td><td class="num">0.683</td><td class="num">0.317</td><td class="num">0.078</td><td>Improved</td></tr>
-        <tr class="bad"><td><code>gemma3_1b_sft_dpo</code></td><td class="num">0.477</td><td class="num">0.437</td><td class="num">0.443</td><td class="num">0.557</td><td class="num">0.093</td><td>Archived (Regressed)</td></tr>
-        <tr><td><code>llama32_1b_base</code></td><td class="num">0.492</td><td class="num">0.114</td><td class="num">0.670</td><td class="num">0.330</td><td class="num">0.033</td><td>Baseline</td></tr>
-        <tr class="highlight"><td><code>llama32_1b_sft</code></td><td class="num"><strong>0.705</strong></td><td class="num">0.637</td><td class="num">0.759</td><td class="num">0.241</td><td class="num">0.066</td><td>Best Silver Cov</td></tr>
-        <tr><td><code>qwen25_15b_base</code></td><td class="num">0.503</td><td class="num">0.111</td><td class="num">0.644</td><td class="num">0.356</td><td class="num">0.001</td><td>Baseline</td></tr>
-        <tr class="highlight"><td><code>qwen25_15b_sft</code></td><td class="num">0.686</td><td class="num"><strong>0.666</strong></td><td class="num"><strong>0.771</strong></td><td class="num"><strong>0.229</strong></td><td class="num">0.065</td><td>Best ROUGE-L / Clin Cov</td></tr>
-        <tr class="bad"><td><code>qwen25_15b_sft_dpo</code></td><td class="num">0.101</td><td class="num">0.167</td><td class="num">0.156</td><td class="num">0.844</td><td class="num">0.093</td><td>Archived (Collapsed)</td></tr>
+        <tr class="bad"><td><code>rules</code> (v1 TCGA regex)</td><td class="num"><strong>0.013</strong> (1/79)</td><td class="num">1.000</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td>Fail (brittle)</td></tr>
+        <tr><td><code>rules_v2</code> (upgraded regex)</td><td class="num">0.823</td><td class="num">0.918</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td>Manual rewrite</td></tr>
+        <tr><td><code>gemma_base</code> (zero-shot)</td><td class="num">0.759</td><td class="num">0.960</td><td class="num">0.959</td><td class="num">0.000</td><td>PASS</td></tr>
+        <tr class="bad"><td><code>gemma_sft</code> (v1 multitask)</td><td class="num"><strong>0.101</strong></td><td class="num">0.996</td><td class="num">0.058</td><td class="num"><strong>0.901</strong></td><td>FAIL</td></tr>
+        <tr><td><code>v4_step3500</code> (no choice, n=20)</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">0.300</td><td class="num">0.550</td><td>FAIL</td></tr>
+        <tr class="highlight"><td><code>gemma_choice</code> (single-task choice)</td><td class="num"><strong>1.000</strong> (79/79)</td><td class="num">0.952</td><td class="num"><strong>1.000</strong></td><td class="num"><strong>0.000</strong></td><td>PASS</td></tr>
+        <tr class="highlight"><td><code>v4_gemma3_1b_choice_ft</code> (multitask)</td><td class="num"><strong>0.987</strong> (78/79)</td><td class="num"><strong>0.954</strong></td><td class="num"><strong>1.000</strong></td><td class="num"><strong>0.000</strong></td><td><strong>PASS</strong></td></tr>
       </tbody>
     </table>
 
-    <h3>6.3 Test-Time Scaling (<code>tts/</code>) on <code>Qwen2.5-1.5B</code> (<code>TCGA-242 dev_pilot</code>, <code>n = 20</code>)</h3>
+    <h3>5.3 3-SLM Mac M1 Suite (<code>n = 250</code> Silver) &amp; Qwen2.5-1.5B TTS (<code>dev_pilot</code>, <code>n = 20</code>)</h3>
     <table>
-      <thead>
-        <tr>
-          <th>Model &amp; Strategy</th>
-          <th class="num">Canonical Acc</th>
-          <th class="num">Exact Quote</th>
-          <th class="num">Unsupported Rate ↓</th>
-          <th class="num">Schema Valid</th>
-          <th class="num">Calls/Report</th>
-        </tr>
-      </thead>
+      <thead><tr><th>Suite / Model</th><th class="num">Primary Metric</th><th class="num">Secondary Metric</th><th class="num">Unsupported Rate &darr;</th><th>Verdict</th></tr></thead>
       <tbody>
-        <tr><td>Pretrained Qwen2.5-1.5B (Greedy, <code>v1</code>)</td><td class="num">0.475</td><td class="num">0.711</td><td class="num">0.447</td><td class="num">0.550</td><td class="num">1.0</td></tr>
-        <tr><td>Pretrained Qwen2.5-1.5B (Evidence-Weighted SC, <code>S4</code>)</td><td class="num">0.595</td><td class="num">0.911</td><td class="num">0.053</td><td class="num">1.000</td><td class="num">3.0</td></tr>
-        <tr class="highlight"><td>Pretrained Qwen2.5-1.5B (Adaptive Budget, <code>S8</code>)</td><td class="num"><strong>0.600</strong></td><td class="num"><strong>0.932</strong></td><td class="num"><strong>0.034</strong></td><td class="num"><strong>1.000</strong></td><td class="num">4.0</td></tr>
-        <tr><td>PathologySFT Qwen2.5-1.5B (Greedy, <code>v1_sft_native</code>)</td><td class="num">0.485</td><td class="num">0.576</td><td class="num">0.438</td><td class="num">0.450</td><td class="num">1.0</td></tr>
+        <tr><td><code>llama32_1b</code> base &rarr; SFT</td><td class="num">0.492 &rarr; <strong>0.705</strong> silver cov</td><td class="num">0.670 &rarr; 0.759 clin cov</td><td class="num">0.033 &rarr; 0.066</td><td>Best 3-SLM SFT cov</td></tr>
+        <tr><td><code>qwen25_15b</code> base &rarr; SFT</td><td class="num">0.503 &rarr; <strong>0.686</strong> silver cov</td><td class="num">0.111 &rarr; <strong>0.666</strong> ROUGE-L</td><td class="num">0.001 &rarr; 0.065</td><td>Strongest SFT summary</td></tr>
+        <tr class="bad"><td><code>gemma3_1b</code> / <code>qwen25_15b</code> + DPO</td><td class="num">0.477 / <strong>0.101</strong> silver cov</td><td class="num">0.437 / 0.167 ROUGE-L</td><td class="num"><strong>0.093 / 0.093</strong></td><td><strong>Archived (collapsed)</strong></td></tr>
+        <tr class="highlight"><td><code>tts/</code> Qwen2.5-1.5B Greedy &rarr; Adaptive EW-SC</td><td class="num">0.475 &rarr; <strong>0.600</strong> canon acc</td><td class="num">0.550 &rarr; <strong>1.000</strong> schema</td><td class="num">0.447 &rarr; <strong>0.034</strong></td><td>Best zero-shot TTS</td></tr>
       </tbody>
     </table>
   </section>
 
-  <!-- SECTION 7 -->
+  <!-- 6 -->
+  <section id="postproc">
+    <h2>6. Paired Base vs. Fine-Tuned Post-Processing (TCGA-242 &amp; HANCOCK)</h2>
+    <div class="two-col">
+      <div>
+        <h3>6.1 Full 13-Field Extraction — <code>TCGA-242 dev</code> (<code>n = 20</code>)</h3>
+        <table>
+          <thead><tr><th>Model &amp; Strategy</th><th class="num">Macro-F1</th><th class="num">Ext F1</th><th class="num">Ev. Grd</th></tr></thead>
+          <tbody>
+            <tr class="bad"><td><code>gemma_base</code> (all 5 strategies)</td><td class="num">0.202</td><td class="num"><strong>0.000</strong></td><td class="num">0.000</td></tr>
+            <tr><td><code>v4</code> <code>greedy_p0</code></td><td class="num">0.631</td><td class="num">0.266</td><td class="num">0.427</td></tr>
+            <tr><td><code>v4</code> <code>sample_maj_vote3</code></td><td class="num">0.610</td><td class="num">0.207</td><td class="num">0.403</td></tr>
+            <tr><td><code>v4</code> <code>sample_ev_vote3</code></td><td class="num">0.470</td><td class="num">0.307</td><td class="num"><strong>0.854</strong></td></tr>
+            <tr><td><code>v4</code> <code>multiprompt_maj_vote3</code></td><td class="num"><strong>0.657</strong></td><td class="num">0.238</td><td class="num">0.485</td></tr>
+            <tr class="highlight"><td><code>v4</code> <code>multiprompt_ev_vote3</code></td><td class="num">0.542</td><td class="num"><strong>0.348 (+31%)</strong></td><td class="num">0.804</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>6.2 Simple Candidate Choice — <code>HANCOCK</code> (<code>n = 20</code>)</h3>
+        <table>
+          <thead><tr><th>Model &amp; Strategy</th><th class="num">Stated (10)</th><th class="num">Abstain (10)</th><th class="num">Leak &darr;</th></tr></thead>
+          <tbody>
+            <tr><td><code>gemma_base</code> <code>greedy_p0</code></td><td class="num">0.900</td><td class="num">0.200</td><td class="num">0.000</td></tr>
+            <tr><td><code>gemma_base</code> <code>sample_maj/ev_vote3</code></td><td class="num">0.900</td><td class="num"><strong>0.400</strong></td><td class="num">0.000</td></tr>
+            <tr><td><code>gemma_base</code> <code>multiprompt_maj/ev</code></td><td class="num"><strong>1.000</strong></td><td class="num">0.000</td><td class="num">0.000</td></tr>
+            <tr class="highlight"><td><code>v4</code> (all 5 strategies)</td><td class="num"><strong>1.000</strong></td><td class="num">0.000</td><td class="num"><strong>0.000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout success">
+      <strong>Takeaway:</strong> When a task is <strong>decomposed into simple candidate selection</strong> (HANCOCK), multi-prompt voting lifts even <code>gemma_base</code> to <code>1.000</code>. When the task is <strong>complex 13-field extraction</strong> (TCGA-242), no post-processing saves <code>gemma_base</code> (<code>0.000</code>) — fine-tuning is required, and <strong>multi-prompt evidence-weighted voting</strong> adds another <strong>+31% Verified Ext F1</strong> on top.
+    </div>
+  </section>
+
+  <!-- 7 -->
   <section id="errors">
     <h2>7. Automated Error Analysis (<code>v3_seed42_vote5</code>, <code>TCGA-242 final</code>)</h2>
-    <p>
-      Generated automatically by <code>src/evaluation/error_analysis.py</code> into <code>evaluation/error_analysis/</code>.
-      Across <code>119</code> reports × <code>10</code> gold-mapped categories, <code>v3_seed42_vote5</code> made <code>495</code> field-level discrepancies:
-    </p>
     <table>
-      <thead>
-        <tr>
-          <th>Error Type</th>
-          <th class="num">Count</th>
-          <th class="num">Share</th>
-          <th>Primary Affected Categories &amp; Actionable Fix</th>
-        </tr>
-      </thead>
+      <thead><tr><th>Error Type</th><th class="num">Count</th><th class="num">Share</th><th>Main Affected Fields &amp; Corrective Action</th></tr></thead>
       <tbody>
-        <tr class="highlight">
-          <td><code>missing_value_error</code> (false abstention)</td>
-          <td class="num">417</td>
-          <td class="num">84.2%</td>
-          <td><code>lymph_nodes_examined</code> (92), <code>lymph_nodes_positive</code> (90), <code>margins</code> (73). Fix: per-field calibrated routing (prevent 6:1 SLM outvoting of rules on node counts) + span-copy SFT.</td>
-        </tr>
-        <tr>
-          <td><code>hallucinated_information</code></td>
-          <td class="num">28</td>
-          <td class="num">5.7%</td>
-          <td><code>laterality</code> (10), <code>tumor_size</code> (9). Fix: verifier + negative/unknown supervision.</td>
-        </tr>
-        <tr>
-          <td><code>histological_confusion</code></td>
-          <td class="num">25</td>
-          <td class="num">5.1%</td>
-          <td><code>histology</code> (25). Fix: WHO synonym standardization &amp; rare-subtype examples.</td>
-        </tr>
-        <tr>
-          <td><code>evidence_attribution_error</code></td>
-          <td class="num">18</td>
-          <td class="num">3.6%</td>
-          <td><code>histologic_grade</code> (18) — right value, paraphrased quote. Fix: verbatim span-copy training.</td>
-        </tr>
-        <tr>
-          <td><code>incorrect_categorical</code> / <code>numerical</code> / <code>negation</code></td>
-          <td class="num">7</td>
-          <td class="num">1.4%</td>
-          <td>Very low rate (only 1 negation error and 2 numerical errors across 1,190 cells).</td>
-        </tr>
+        <tr class="highlight"><td><code>missing_value_error</code></td><td class="num">417</td><td class="num">84.2%</td><td><code>lymph_nodes_examined</code> (92), <code>lymph_nodes_positive</code> (90), <code>margins</code> (73). Fix: per-field routing (avoid 6:1 SLM outvoting of rules).</td></tr>
+        <tr><td><code>hallucinated_information</code></td><td class="num">28</td><td class="num">5.7%</td><td><code>laterality</code> (10), <code>tumor_size</code> (9). Fix: verifier + negative/unknown supervision.</td></tr>
+        <tr><td><code>histological_confusion</code></td><td class="num">25</td><td class="num">5.1%</td><td><code>histology</code> (25). Fix: WHO synonym standardization &amp; rare subtypes.</td></tr>
+        <tr><td><code>evidence_attribution_error</code></td><td class="num">18</td><td class="num">3.6%</td><td><code>histologic_grade</code> (18) — right value, paraphrased quote. Fix: verbatim span-copy training.</td></tr>
+        <tr><td><code>categorical / numerical / negation</code></td><td class="num">7</td><td class="num">1.4%</td><td>Only 1 negation error and 2 numerical errors across 1,190 scored cells.</td></tr>
       </tbody>
     </table>
   </section>
 
-  <!-- SECTION 8 -->
-  <section id="quickstart">
-    <h2>8. Quickstart &amp; Verification Commands</h2>
-    <pre><code># 1. Activate environment &amp; run all 87 CPU-safe unit tests
-source .venv/bin/activate
-.venv/bin/python -m pytest -q
-
-# 2. Run the single unified pipeline entry point (data/leakage audit + train dry-run + dev eval)
-.venv/bin/python scripts/run_pipeline.py --config configs/pipeline.yaml
-
-# 3. Run individual stages
-.venv/bin/python scripts/prepare_data.py --audit-only
-.venv/bin/python scripts/train.py --config configs/v3/sft_v3_multitask_seed42.yaml --execute
-.venv/bin/python scripts/evaluate.py --split dev
-.venv/bin/python scripts/evaluate.py --split final --error-system v3_seed42_vote5</code></pre>
-  </section>
-
-  <!-- SECTION 9 -->
-  <section id="ensemble-benchmark">
-    <h2>9. Ensemble Benchmark Module (<code>ensemble_benchmark/</code>)</h2>
-    <p>Isolated, non-destructive benchmark testing whether ensembling improves structured extraction over the best single small model (<code>TCGA-242 dev</code> complete &amp; frozen; locked <code>final</code> test pending). All comparisons use a <strong>10,000-resample paired patient-level bootstrap 95% CI</strong> + <strong>10,000-iteration sign-flip permutation test</strong> + <strong>Holm&ndash;Bonferroni correction</strong> (16/16 unit tests passing).</p>
-    <ul>
-      <li><code>src/normalize.py</code> &mdash; deterministic units (<code>mm &rarr; cm</code>), WHO synonyms, strict JSON validation, 4 distinct statuses (<code>present</code> / <code>absent</code> / <code>unknown</code> / <code>indeterminate</code>), and multi-specimen merge rules.</li>
-      <li><code>src/voting.py</code> &mdash; majority/weighted voting, deterministic tie-breaking, abstention curve, pairwise disagreement &amp; error correlation.</li>
-      <li><code>src/stats.py</code> &mdash; patient-clustered permutation &amp; bootstrap (realizations averaged inside resamples so sample size is never inflated), Holm correction, exact McNemar &amp; Cochran's Q on one preselected report per patient.</li>
-      <li><code>src/run_mlx_inference.py</code> &amp; <code>src/run_evidence_agent.py</code> &mdash; resumable Apple M1 Metal runners logging every raw generation, seed, prompt SHA-256, latency, tokens, and git commit.</li>
-      <li><code>configs/FROZEN_CONFIG.json</code> &mdash; frozen validation winners: <code>E0 = qwen25_3b_base</code> (<code>0.5228</code> Macro-F1), <code>E3_hybrid_wgt</code> (<code>0.5839</code>, <code>p_holm = 0.0011</code> vs <code>E0</code>), and <code>B1_all_routed</code> (<code>0.5917</code>).</li>
-    </ul>
-  </section>
-
-  <!-- SECTION 10 -->
-  <section id="v4-changes">
-    <h2>10. What Changed from <code>v3 &rarr; v4</code> (Cross-Dataset Generalization)</h2>
-    <p>
-      <strong>Zero test-set contamination:</strong> <code>v4</code> was trained <strong>exclusively</strong> on internal <code>TCGA-Reports</code> <code>train</code> (<code>6,132</code> patients), with all <code>237</code> patients overlapping <code>TCGA-242</code> quarantined before splitting, all <code>486</code> <code>THCA</code> patients held out, and <strong>0</strong> <code>HANCOCK</code> notes ever used in training or validation.
-    </p>
-
-    <div class="diagram-box">
-      <div class="mermaid">
-flowchart LR
-    V3["v3 Multitask SFT&lt;br/&gt;Fixed prompts (1/task)&lt;br/&gt;No choice replay&lt;br/&gt;LoRA scale=20, lr=2e-5, drop=0.05&lt;br/&gt;Great in-domain TCGA"] --&gt; CHANGE["v4 Modeling Upgrades"]
-    CHANGE --&gt; C1["1. Prompt Paraphrasing&lt;br/&gt;40% canonical / 60% reworded&lt;br/&gt;(src/data/prompts_v4.py)"]
-    CHANGE --&gt; C2["2. Curated Line-Choice Replay&lt;br/&gt;484 TCGA train rows (grade/size/nodes)&lt;br/&gt;Teaches candidate selection"]
-    CHANGE --&gt; C3["3. Regularized LoRA&lt;br/&gt;scale=10, lr=1.5e-5, drop=0.08&lt;br/&gt;Preserves instruction-following"]
-    CHANGE --&gt; C4["4. NaN-Free Context &amp; Gate&lt;br/&gt;max_seq=1024 (no target truncation)&lt;br/&gt;cross_format_gate.py"]
-    C1 &amp; C2 &amp; C3 &amp; C4 --&gt; OUT["v4 Result&lt;br/&gt;HANCOCK: 0.101 -&gt; 0.987 (78/79)&lt;br/&gt;Boilerplate leak: 0.901 -&gt; 0.000&lt;br/&gt;TCGA dev: 0.636 Macro-F1&lt;br/&gt;+ Multi-Prompt Ev Vote: +31% Ext F1"]
-      </div>
-      <div class="diagram-caption">Figure 5 &mdash; Modeling changes from v3 to v4 designed to preserve general instruction-following across unseen hospital formats.</div>
-    </div>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Dimension</th>
-          <th><code>v1</code> / <code>v3</code></th>
-          <th><code>v4</code> Format-Robust</th>
-          <th>Why It Improves Cross-Dataset Generalization</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Prompt diversity</td>
-          <td>1 fixed prompt string per task</td>
-          <td><code>40%</code> canonical + <code>60%</code> paraphrased (<code>prompts_v4.py</code>)</td>
-          <td>Prevents memorizing one exact header; model learns the underlying <em>task</em></td>
-        </tr>
-        <tr>
-          <td>Candidate-selection replay</td>
-          <td>None in multitask mix</td>
-          <td><code>484</code> curated TCGA <code>choice</code> rows (<code>250</code> grade, <code>225</code> size, <code>9</code> nodes)</td>
-          <td>Retains ability to answer numbered-line selection prompts (eliminated <code>0.901 &rarr; 0.000</code> boilerplate leak)</td>
-        </tr>
-        <tr>
-          <td>LoRA update strength</td>
-          <td><code>scale=20</code>, <code>lr=2e-5</code>, <code>dropout=0.05</code></td>
-          <td><code>scale=10</code>, <code>lr=1.5e-5</code>, <code>dropout=0.08</code></td>
-          <td>Less aggressive overwrite of pretrained instruction-following (cut leak <code>0.90 &rarr; 0.55</code> even with 0 choice rows)</td>
-        </tr>
-        <tr>
-          <td>Sequence length safety</td>
-          <td><code>--max-seq-length 768</code> crashed to <code>nan</code></td>
-          <td>Strict <code>max_seq_length=1024</code> matching token check</td>
-          <td>Prevents truncating completion tokens to 0 (which produces <code>0/0 = NaN</code> loss with <code>mask_prompt: true</code>)</td>
-        </tr>
-        <tr>
-          <td>Promotion gate</td>
-          <td>In-domain metrics only</td>
-          <td><code>cross_format_gate.py</code></td>
-          <td>Automatically rejects checkpoints that leak TCGA template boilerplate or degenerately abstain</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h3>10.1 Paired Base vs. Fine-Tuned Post-Processing Ablation (<code>TCGA-242 dev</code>, <code>n = 20</code>)</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Model</th>
-          <th>Strategy</th>
-          <th class="num">Parse</th>
-          <th class="num">Status Macro-F1</th>
-          <th class="num">Bal. Acc</th>
-          <th class="num">Verified Ext F1</th>
-          <th class="num">Ev. Ground</th>
-          <th class="num">Neg Acc</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="bad"><td><code>gemma_base</code></td><td>All 5 strategies (greedy &rarr; multiprompt_ev_vote3)</td><td class="num">0.050 (raw)</td><td class="num">0.202</td><td class="num">0.333</td><td class="num"><strong>0.000</strong></td><td class="num">0.000</td><td class="num">0.000</td></tr>
-        <tr><td><code>v4_gemma3_1b</code></td><td><code>greedy_p0</code> (1 call)</td><td class="num">0.950</td><td class="num">0.631</td><td class="num">0.619</td><td class="num">0.266</td><td class="num">0.427</td><td class="num"><strong>0.517</strong></td></tr>
-        <tr><td><code>v4_gemma3_1b</code></td><td><code>sample_maj_vote3</code> (unweighted, T=0.7)</td><td class="num">1.000</td><td class="num">0.610</td><td class="num">0.599</td><td class="num">0.207</td><td class="num">0.403</td><td class="num">0.414</td></tr>
-        <tr><td><code>v4_gemma3_1b</code></td><td><code>sample_ev_vote3</code> (verifier-weighted, T=0.7)</td><td class="num">1.000</td><td class="num">0.470</td><td class="num">0.479</td><td class="num">0.307</td><td class="num"><strong>0.854</strong></td><td class="num">0.138</td></tr>
-        <tr><td><code>v4_gemma3_1b</code></td><td><code>multiprompt_maj_vote3</code> (3 paraphrases, T=0.0)</td><td class="num">1.000</td><td class="num"><strong>0.657</strong></td><td class="num"><strong>0.638</strong></td><td class="num">0.238</td><td class="num">0.485</td><td class="num">0.483</td></tr>
-        <tr class="highlight"><td><code>v4_gemma3_1b</code></td><td><code>multiprompt_ev_vote3</code> (3 paraphrases + verifier)</td><td class="num">1.000</td><td class="num">0.542</td><td class="num">0.534</td><td class="num"><strong>0.348 (+31%)</strong></td><td class="num">0.804</td><td class="num">0.207</td></tr>
-      </tbody>
-    </table>
-    <p><em>Tradeoff note:</em> On full <code>TCGA-242 dev</code> (<code>n=120</code>), greedy <code>v4_gemma3_1b_choice_ft</code> scored <code>0.636</code> Macro-F1 / <code>0.342</code> Verified Ext F1 (vs <code>0.670–0.681</code> / <code>0.410–0.436</code> in <code>v3</code>), with the best SLM negation accuracy (<code>0.523</code>). Fine-tuning is strictly required: no post-processing strategy rescued <code>gemma_base</code> from <code>0.000</code>.</p>
-
-    <h3>10.2 Paired Base vs. Fine-Tuned Post-Processing on <code>HANCOCK</code> (<code>n = 20</code> candidate-bearing notes)</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Model</th>
-          <th>Strategy</th>
-          <th class="num">Acc When Stated (n=10)</th>
-          <th class="num">Abstain on Mismatch (n=10)</th>
-          <th class="num">Format Valid</th>
-          <th class="num">Boilerplate Leak &darr;</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><code>gemma_base</code></td><td><code>greedy_p0</code></td><td class="num">0.900</td><td class="num">0.200</td><td class="num">0.900</td><td class="num">0.000</td></tr>
-        <tr><td><code>gemma_base</code></td><td><code>sample_maj_vote3</code></td><td class="num">0.900</td><td class="num"><strong>0.400</strong></td><td class="num">1.000</td><td class="num">0.000</td></tr>
-        <tr><td><code>gemma_base</code></td><td><code>sample_ev_vote3</code></td><td class="num">0.900</td><td class="num"><strong>0.400</strong></td><td class="num">1.000</td><td class="num">0.000</td></tr>
-        <tr><td><code>gemma_base</code></td><td><code>multiprompt_maj_vote3</code></td><td class="num"><strong>1.000</strong></td><td class="num">0.000</td><td class="num">1.000</td><td class="num">0.000</td></tr>
-        <tr><td><code>gemma_base</code></td><td><code>multiprompt_ev_vote3</code></td><td class="num"><strong>1.000</strong></td><td class="num">0.000</td><td class="num">1.000</td><td class="num">0.000</td></tr>
-        <tr class="highlight"><td><code>v4_gemma3_1b</code></td><td>All 5 strategies (greedy &rarr; multiprompt_ev_vote3)</td><td class="num"><strong>1.000</strong></td><td class="num">0.000</td><td class="num"><strong>1.000</strong></td><td class="num"><strong>0.000</strong></td></tr>
-      </tbody>
-    </table>
-    <p><em>Why this matters:</em> On simple candidate-line selection (<code>HANCOCK</code>), <strong>even <code>gemma_base</code> jumped from <code>0.900 &rarr; 1.000</code> with multi-prompt voting</strong> (and doubled mismatch abstention <code>0.200 &rarr; 0.400</code> with sampled voting) — showing how powerful task decomposition is. Meanwhile, on the hard full 13-field extraction task (<code>TCGA-242</code>), <strong><code>gemma_base</code> stayed at <code>0.000</code> across all 5 strategies</strong> while fine-tuned <code>v4_gemma3_1b</code> reached <code>0.348</code> Verified Ext F1 (<code>+31%</code> with multi-prompt evidence voting). On the full 742-note HANCOCK corpus (where 525 notes have no grade text), <code>v4_gemma3_1b</code> achieved <strong><code>0.987</code></strong> accuracy (78/79) and <strong><code>0.954</code></strong> abstention.</p>
-  </section>
-
-  <!-- SECTION 11 -->
+  <!-- 8 -->
   <section id="fundamentals">
-    <h2>11. Core Fundamentals &amp; Empirical Lessons Learned</h2>
+    <h2>8. Core Fundamentals &amp; Empirical Lessons Learned</h2>
     <div class="card-grid">
-      <div class="card">
-        <h4>1. Break Tasks Into Simple Building Blocks</h4>
-        <p>Decomposing complex agent tasks dramatically lifts 1B SLM reliability: candidate line selection (<code>gemma_choice</code>) hit <strong>1.000</strong> on HANCOCK vs <code>0.101</code> for free-form multitask generation, and flat compact lines lifted parse validity from <code>0–2%</code> (nested JSON) to <strong>100%</strong>.</p>
-      </div>
-      <div class="card">
-        <h4>2. Monte Carlo Sampling Helps With More Variables</h4>
-        <p>Sampling / Monte Carlo voting shines when a task has many independent outputs where random errors cancel: <code>vote5</code> jumped <strong>+0.09 F1</strong> on 13-field extraction, whereas single-label QA/uncertainty barely moved (errors were systematic, not random).</p>
-      </div>
-      <div class="card">
-        <h4>3. Multi-Prompting + Evidence Voting &gt; Plain Majority</h4>
-        <p>Slightly different paraphrased prompts generate <em>better diversity</em> than temperature sampling alone. Weighting votes by deterministic evidence verification lifted <code>v4</code> Verified Ext F1 from <code>0.266 &rarr; 0.348</code> (beating <code>sample_ev_vote3</code> <code>0.307</code> and plain majority <code>0.207</code>).</p>
-      </div>
-      <div class="card">
-        <h4>4. Test-Time Scaling (TTS) Works When Grounded</h4>
-        <p>Extra inference compute pays off only with a deterministic verifier. In <code>tts/</code>, evidence-weighted TTS lifted pretrained <code>Qwen2.5-1.5B</code> from <code>0.475 &rarr; 0.600</code> canonical accuracy (<code>p &lt; 0.0001</code>) and cut unsupported claims <code>0.447 &rarr; 0.034</code>.</p>
-      </div>
-      <div class="card">
-        <h4>5. Text Reducers Can Hurt Accuracy</h4>
-        <p>Aggressive compression drops clinical signal: v2 BM25 chunking broke numbers and created a train/eval mismatch; <code>max_seq=768</code> truncated completions to <code>NaN</code> loss; <code>CueTrim</code> masked <code>9.4%</code> of silver fields whose quote fell outside the 2,200-char window.</p>
-      </div>
-      <div class="card">
-        <h4>6. Always Test on Unseen, Out-of-Distribution Data</h4>
-        <p>Evaluating only on TCGA hid two massive failures: v1 TCGA regex collapsed to <strong>0.013</strong> on unseen German hospital notes (<code>HANCOCK</code>), and v1 <code>gemma_sft</code> collapsed to <strong>0.101</strong> due to template overfitting. Cross-dataset testing is non-negotiable.</p>
-      </div>
-      <div class="card">
-        <h4>7. Training Loss &ne; Task Performance</h4>
-        <p>Both archived DPO runs hit <strong>98.3%–98.5%</strong> training preference accuracy and <code>0.002</code> loss yet collapsed downstream (Gemma <code>0.630 &rarr; 0.477</code>, Qwen <code>0.686 &rarr; 0.101</code>). Always select checkpoints on validation task metrics, never loss.</p>
-      </div>
-      <div class="card">
-        <h4>8. Audit Silent Pipeline &amp; Scorer Bugs First</h4>
-        <p>Four bugs masqueraded as &ldquo;model issues&rdquo;: (1) v2 Stage 5 router read <code>adapters</code> instead of <code>routes</code> (ran base model); (2) v4 <code>_cap_conflicts</code> silently dropped all <code>choice</code> rows to <code>0</code>; (3) exact-string matching hid <code>+0.14</code> F1; (4) CPU tests hit Metal <code>SIGABRT</code> on import.</p>
-      </div>
-      <div class="card">
-        <h4>9. Match Training Budget &amp; Regularization</h4>
-        <p>v2's 240 iterations (60 updates) only measured seed noise (<code>0.28–0.68</code> summary F1). Over-strong LoRA (<code>scale=20</code>) overwrote instruction-following. Right-sized 1-epoch SFT + lower <code>scale=10</code> stabilizes both variance and generalization.</p>
-      </div>
-      <div class="card">
-        <h4>10. Missing &ne; Negative &amp; Post-Processing Can't Fix Format Collapse</h4>
-        <p>Never treat omitted documentation as a negative finding, and never report accuracy without balanced accuracy / macro-F1 / false-abstention. Fine-tuning is still required when the base model cannot emit the target schema (<code>gemma_base</code> stayed at <code>0.000</code> across all 5 voting strategies).</p>
-      </div>
+      <div class="card"><h4>1. Break Tasks Into Building Blocks</h4><p>Candidate selection (<code>gemma_choice</code> <code>1.000</code>, <code>v4</code> <code>0.987</code>) and flat compact lines (<code>100%</code> parse) crush monolithic nested JSON (<code>0–2%</code>) on 1B SLMs.</p></div>
+      <div class="card"><h4>2. Monte Carlo Helps With More Variables</h4><p>Sampling/voting gave <strong>+0.09 F1</strong> on 13-field extraction where errors cancel, while single-label QA/uncertainty barely moved (systematic errors repeat).</p></div>
+      <div class="card"><h4>3. Multi-Prompt + Evidence Voting Wins</h4><p>Paraphrased prompts provide better diversity than temperature sampling. <code>multiprompt_ev_vote3</code> hit <strong><code>0.348</code> (+31%)</strong>, beating <code>sample_ev_vote3</code> (<code>0.307</code>) and plain majority (<code>0.207</code>).</p></div>
+      <div class="card"><h4>4. Grounded Test-Time Scaling Works</h4><p>In <code>tts/</code>, evidence-weighted TTS lifted Qwen2.5-1.5B from <code>0.475 &rarr; 0.600</code> (<code>p &lt; 0.0001</code>) and cut unsupported claims <code>0.447 &rarr; 0.034</code>.</p></div>
+      <div class="card"><h4>5. Text Reducers Can Hurt Accuracy</h4><p>BM25 chunking broke numbers &amp; caused train/eval mismatch; <code>max_seq=768</code> truncated completions to <code>NaN</code> loss; <code>CueTrim</code> masked <code>9.4%</code> of silver fields.</p></div>
+      <div class="card"><h4>6. Test on Truly Unseen OOD Data</h4><p><code>HANCOCK</code> exposed v1 regex collapse (<code>0.013</code>) and v1 SFT template overfitting (<code>0.101</code>) that TCGA-only evaluation completely hid.</p></div>
+      <div class="card"><h4>7. Training Loss &ne; Task Performance</h4><p>DPO hit <code>98.5%</code> train preference acc / <code>0.002</code> loss yet collapsed downstream (<code>0.686 &rarr; 0.101</code>). Always select checkpoints on validation metrics.</p></div>
+      <div class="card"><h4>8. Audit Silent Pipeline Bugs First</h4><p>Router key (<code>adapters</code> vs <code>routes</code>), v4 <code>_cap_conflicts</code> dropping all choice rows to <code>0</code>, exact-string matcher hiding <code>+0.14</code> F1, and Metal <code>SIGABRT</code> on CPU import.</p></div>
+      <div class="card"><h4>9. Missing &ne; Negative + Regularization</h4><p>Never treat omitted documentation as absent. Lower LoRA scale (<code>20 &rarr; 10</code>) + 1-epoch budget balances variance and instruction-following.</p></div>
     </div>
+  </section>
+
+  <!-- 9 -->
+  <section id="quickstart">
+    <h2>9. Quickstart &amp; Verification</h2>
+    <pre><code>source .venv/bin/activate
+.venv/bin/python -m pytest -q                                                # 91 CPU-safe unit tests
+.venv/bin/python scripts/run_pipeline.py --config configs/pipeline.yaml      # Audit + dry-run + dev eval
+PYTHONPATH=src .venv/bin/python -m data.build_dataset_v4 --config configs/training/data_v4_robust.yaml
+.venv/bin/python scripts/train.py --config configs/training/sft_v4_gemma3_1b.yaml --execute
+PYTHONPATH=src .venv/bin/python -m evaluation.cross_format_gate --choice-preds results/v4/hancock_grade_v4_choice_ft.jsonl --name v4</code></pre>
   </section>
 
 </main>
 
 <footer>
-  PathologySFT · Apple Mac M1 (16 GB Unified Memory) · MLX 0.32.5 / MLX-LM 0.32.2 · Updated 2026-12-23
+  PathologySFT Final Edition · Apple Mac M1 (16 GB) · MLX 0.32.5 / MLX-LM 0.32.2 · Companion: <a href="pathology-sft-complete-story.html" style="color:var(--accent)">pathology-sft-complete-story.html</a> · Updated 2026-12-23
 </footer>
 
 <script>
