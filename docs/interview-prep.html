@@ -384,6 +384,7 @@
         <li><strong>Multi-station lymph node double-counting:</strong> All 5 multi-station triggers on <code>TCGA-242</code> were wrong (e.g., <code>2 of 13 lymph nodes</code> matched twice → <code>4/26</code>). Adding parenthetical matching + same-line/context deduplication lifted <code>lymph_nodes_examined</code> EM from <code>0.2397 → 0.3802</code> and <code>lymph_nodes_positive</code> from <code>0.2934 → 0.4380</code>.</li>
         <li><strong>Raw schema echoing on zero-shot MLX:</strong> Without <code>apply_chat_template()</code>, all four 1B–3B models echoed the JSON schema definition back instead of answering (<code>EM = 0.0000</code>). Fixing the chat template + output-shape example jumped them to <code>0.2364–0.2909</code> immediately.</li>
         <li><strong><code>'3.0 CM'</code> numeric crash:</strong> <code>Gemma-3-1B</code> put units inside numeric strings, crashing <code>float()</code>. Fixed with unit-stripping regex + unit tests.</li>
+        <li><strong>Snippet-wrapper prefix dropping <code>t_stage = pT3</code>:</strong> On <code>tcga3_33</code>, all 3 voters predicted <code>pT3</code>, yet final vote returned <code>&lt;not_reported&gt;</code> because Voters A &amp; B copied our formatted wrapper (<code>t_stage: "pT3"</code>) instead of just <code>pT3</code>. Added <code>_unwrap_evidence_quote()</code> in <code>_weighted_vote()</code> (34/34 tests passing); replay recovered <code>t_stage='pT3'</code> (<code>status='reported'</code>, <code>ev='pT3'</code>).</li>
         <li><strong><code>CAND_RE</code> / <code>pick_first_cand</code> check:</strong> Caught that Approach #2's <code>0.7241</code> tied always picking <code>[A]</code> (LLM picked <code>[A]</code> 29/29 times when <code>n_cands &ge; 2</code> was 0).</li>
       </ul>
     </div>
@@ -420,9 +421,18 @@
   </details>
 
   <details class="qa">
-    <summary>Q5. Why did your evidence gate drop <code>t_stage = pT3</code> on <code>tcga3_33</code> even though all 3 voters got it right?</summary>
+    <summary>Q5. Why did your evidence gate drop <code>t_stage = pT3</code> on <code>tcga3_33</code> even though all 3 voters got it right — and how did you fix it?</summary>
     <div class="ans">
-      In our real trace (see <code>qwen-evidence-agent-story.html</code>), all 3 voters predicted <code>pT3</code>, yet the strict substring gate assigned weight <code>0.0</code> because the quote string returned by the voters didn't match <code>report.original_text</code> character-for-character (e.g., extra whitespace/prefix/missing quote). That's a classic <strong>precision-vs-recall tradeoff</strong>: strict gating guarantees <code>1.00</code> evidence precision and prevents hallucinations, but can drop valid answers. Fix: whitespace-normalized substring matching (still auditable, much fewer false rejections).
+      In our real trace (see <code>qwen-evidence-agent-story.html</code>), all 3 voters predicted <code>pT3</code>, yet the strict substring gate assigned weight <code>0.0</code> to every voter:
+      <ul>
+        <li><strong>Voters A &amp; B</strong> echoed our own snippet-formatting wrapper (<code>'t_stage: "pT3"'</code>), which literally isn't in <code>report.original_text</code>.</li>
+        <li><strong>Voter C</strong> returned a paraphrased AJCC definition instead of the verbatim quote.</li>
+      </ul>
+      <strong>Fix applied:</strong> Added <code>_unwrap_evidence_quote()</code> in <code>llm_extractor.py</code> to strip leading <code>- </code> / <code>&lt;var&gt;:</code> prefixes and surrounding quotes before running the exact-substring check (covered by regression test in <code>test_extraction.py</code>; <strong>34/34 tests passing</strong>). Replaying the exact saved <code>tcga3_33</code> voter outputs recovered:
+      <ul>
+        <li><code>t_stage</code>: <code>&lt;not_reported&gt;</code> → <strong><code>pT3</code></strong> (<code>status='reported'</code>, <code>ev='pT3'</code> — matches gold!).</li>
+        <li><code>tumor_size</code>: <code>&lt;not_reported&gt;</code> → <strong><code>11.5 cm</code></strong> (now properly verified against the report text; the gold JSON omitted it).</li>
+      </ul>
     </div>
   </details>
 

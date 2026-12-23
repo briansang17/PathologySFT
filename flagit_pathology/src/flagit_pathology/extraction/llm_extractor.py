@@ -443,6 +443,19 @@ class LLMExtractor:
         }
         return merged, stats
 
+    @staticmethod
+    def _unwrap_evidence_quote(var: str, evidence: str) -> str:
+        """Strip snippet-wrapper prefixes like `t_stage: "pT3"` copied from Stage 1's formatted doc."""
+        s = evidence.strip()
+        if s.startswith("- "):
+            s = s[2:].strip()
+        prefix = f"{var}:"
+        if s.lower().startswith(prefix.lower()):
+            s = s[len(prefix) :].strip()
+        if len(s) >= 2 and s[0] in ('"', "'") and s[-1] == s[0]:
+            s = s[1:-1].strip()
+        return s
+
     def _weighted_vote(
         self,
         voters: list[tuple[str, dict[str, VariablePrediction], float]],
@@ -462,12 +475,17 @@ class LLMExtractor:
                     continue
                 if p.status == MissingnessStatus.NOT_REPORTED:
                     w = 0.5 * base_w
-                elif p.evidence and p.evidence.strip().lower() in raw_text_low:
-                    w = 1.0 * base_w
+                    clean_ev = p.evidence
+                elif p.evidence:
+                    clean_ev = self._unwrap_evidence_quote(var, p.evidence)
+                    w = 1.0 * base_w if (len(clean_ev) >= 2 and clean_ev.lower() in raw_text_low) else 0.0
                 else:
                     w = 0.0
+                    clean_ev = None
                 if w <= 0.0:
                     continue
+                if clean_ev != p.evidence:
+                    p = p.model_copy(update={"evidence": clean_ev})
                 key = (p.status.value, "" if p.value is None else str(p.value).lower())
                 scores[key] = scores.get(key, 0.0) + w
                 total_weight += w

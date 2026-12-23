@@ -1539,6 +1539,23 @@ text: M. Facility: Specimen(s) Received. 1. Lymph-Node: Para Esophageal. 2. Stom
     </div>
   </div>
 
+  <div class="card" style="border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.06);margin-bottom:18px;">
+    <h3 style="color:var(--green);margin-bottom:6px;">Follow-Up Bug Fix Caught in <code>tcga3_33</code>: <code>_unwrap_evidence_quote()</code></h3>
+    <p style="margin:0 0 8px;font-size:13.5px;">
+      In the original <code>tcga3_33</code> trace above, all 3 voters predicted <strong><code>t_stage = pT3</code></strong> and
+      <strong><code>tumor_size = 11.5</code></strong>, yet the final vote returned <code>&lt;not_reported&gt;</code> because Voters A &amp; B
+      copied our formatted snippet wrapper (<code>'t_stage: "pT3"'</code>, <code>'tumor_size: "11.5 cm"'</code>), which literally isn't
+      in <code>report.original_text</code> (while Voter C paraphrased / copied the schema description).
+    </p>
+    <p style="margin:0;font-size:13.5px;">
+      <strong>Fix applied</strong> in <code>llm_extractor.py</code> (covered by regression test in <code>test_extraction.py</code>; <strong>34/34 tests passing</strong>):
+      stripping leading <code>- </code> / <code>&lt;var&gt;:</code> prefixes and surrounding quotes before exact-substring verification.
+      Replaying the exact saved <code>tcga3_33</code> voter outputs recovered <strong><code>t_stage = 'pT3'</code></strong>
+      (<code>status='reported'</code>, <code>ev='pT3'</code> — matches gold) and verified <strong><code>tumor_size = 11.5 cm</code></strong>
+      (gold JSON omitted it).
+    </p>
+  </div>
+
   <div class="caveat">
     <strong>Honest Scientific Caveats:</strong>
     <ul style="margin:6px 0 0;padding-left:20px;">

@@ -259,3 +259,34 @@ def test_evidence_agent_voting_gates_hallucinated_quotes():
     assert "2.4 cm" in seen_prompts[1]
     assert merged["tumor_size"].value == 2.4
     assert merged["tumor_size"].method == "llm_evidence_agent_vote"
+
+
+def test_weighted_vote_unwraps_snippet_prefix_like_t_stage_pT3():
+    import json
+    from flagit_pathology.extraction.llm_extractor import LLMExtractor
+
+    text = "Final Diagnosis:\nGastric adenocarcinoma, pT3, pN2."
+    schema = load_ontology("common")
+    report = preprocess_report("rtstage", text)
+
+    outputs = [
+        json.dumps({"t_stage": ["pT3"]}),
+        # Voter A echoes snippet wrapper `t_stage: "pT3"`
+        json.dumps({"t_stage": {"value": "pT3", "status": "reported", "evidence": 't_stage: "pT3"'}}),
+        # Voter B echoes snippet wrapper `t_stage: "pT3"`
+        json.dumps({"t_stage": {"evidence": 't_stage: "pT3"', "status": "reported", "value": "pT3"}}),
+        # Voter C paraphrases -> gets weight 0.0
+        json.dumps({"t_stage": {"value": "pT3", "status": "reported", "evidence": "invades subserosal tissue"}}),
+    ]
+    i = {"n": 0}
+
+    def fake_gen(_: str) -> str:
+        out = outputs[i["n"]]
+        i["n"] += 1
+        return out
+
+    llm = LLMExtractor(generate_fn=fake_gen)
+    merged, _ = llm.extract_with_evidence_agent_voting(report, schema, target_variables=["t_stage"])
+    assert merged["t_stage"].value == "pT3"
+    assert merged["t_stage"].evidence == "pT3"
+    assert merged["t_stage"].status == MissingnessStatus.REPORTED
