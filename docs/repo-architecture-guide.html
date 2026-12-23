@@ -263,9 +263,9 @@
         <div class="note">v3 SLM (vote5) vs Rules v2 (in-domain)</div>
       </div>
       <div class="kpi good">
-        <div class="label">HANCOCK External Grade</div>
-        <div class="value">1.000 vs 0.013</div>
-        <div class="note">gemma_choice SLM vs v1 TCGA regex (n=79)</div>
+        <div class="label">v4 HANCOCK Generalization</div>
+        <div class="value">0.101 &rarr; 0.987</div>
+        <div class="note">Multitask SFT after v4 fixes (0.000 leak)</div>
       </div>
       <div class="kpi good">
         <div class="label">Patient-Level Leakage</div>
@@ -288,6 +288,9 @@
     <a href="#training">3. How Training Was Done</a>
     <a href="#design">4. Design Considerations</a>
     <a href="#hancock">5. Cross-Dataset (HANCOCK vs TCGA)</a>
+    <a href="#results">6. Results</a>
+    <a href="#v4-changes">10. v3 &rarr; v4 Changes</a>
+    <a href="#fundamentals">11. Core Fundamentals</a>
     <a href="#results">6. Complete Results</a>
     <a href="#errors">7. Error Analysis</a>
     <a href="#quickstart">8. Quickstart</a>
@@ -740,10 +743,159 @@ source .venv/bin/activate
 .venv/bin/python scripts/evaluate.py --split final --error-system v3_seed42_vote5</code></pre>
   </section>
 
+  <!-- SECTION 9 -->
+  <section id="ensemble-benchmark">
+    <h2>9. Ensemble Benchmark Module (<code>ensemble_benchmark/</code>)</h2>
+    <p>Isolated, non-destructive benchmark testing whether ensembling improves structured extraction over the best single small model (<code>TCGA-242 dev</code> complete &amp; frozen; locked <code>final</code> test pending). All comparisons use a <strong>10,000-resample paired patient-level bootstrap 95% CI</strong> + <strong>10,000-iteration sign-flip permutation test</strong> + <strong>Holm&ndash;Bonferroni correction</strong> (16/16 unit tests passing).</p>
+    <ul>
+      <li><code>src/normalize.py</code> &mdash; deterministic units (<code>mm &rarr; cm</code>), WHO synonyms, strict JSON validation, 4 distinct statuses (<code>present</code> / <code>absent</code> / <code>unknown</code> / <code>indeterminate</code>), and multi-specimen merge rules.</li>
+      <li><code>src/voting.py</code> &mdash; majority/weighted voting, deterministic tie-breaking, abstention curve, pairwise disagreement &amp; error correlation.</li>
+      <li><code>src/stats.py</code> &mdash; patient-clustered permutation &amp; bootstrap (realizations averaged inside resamples so sample size is never inflated), Holm correction, exact McNemar &amp; Cochran's Q on one preselected report per patient.</li>
+      <li><code>src/run_mlx_inference.py</code> &amp; <code>src/run_evidence_agent.py</code> &mdash; resumable Apple M1 Metal runners logging every raw generation, seed, prompt SHA-256, latency, tokens, and git commit.</li>
+      <li><code>configs/FROZEN_CONFIG.json</code> &mdash; frozen validation winners: <code>E0 = qwen25_3b_base</code> (<code>0.5228</code> Macro-F1), <code>E3_hybrid_wgt</code> (<code>0.5839</code>, <code>p_holm = 0.0011</code> vs <code>E0</code>), and <code>B1_all_routed</code> (<code>0.5917</code>).</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 10 -->
+  <section id="v4-changes">
+    <h2>10. What Changed from <code>v3 &rarr; v4</code> (Cross-Dataset Generalization)</h2>
+    <p>
+      <strong>Zero test-set contamination:</strong> <code>v4</code> was trained <strong>exclusively</strong> on internal <code>TCGA-Reports</code> <code>train</code> (<code>6,132</code> patients), with all <code>237</code> patients overlapping <code>TCGA-242</code> quarantined before splitting, all <code>486</code> <code>THCA</code> patients held out, and <strong>0</strong> <code>HANCOCK</code> notes ever used in training or validation.
+    </p>
+
+    <div class="diagram-box">
+      <div class="mermaid">
+flowchart LR
+    V3["v3 Multitask SFT&lt;br/&gt;Fixed prompts (1/task)&lt;br/&gt;No choice replay&lt;br/&gt;LoRA scale=20, lr=2e-5, drop=0.05&lt;br/&gt;Great in-domain TCGA"] --&gt; CHANGE["v4 Modeling Upgrades"]
+    CHANGE --&gt; C1["1. Prompt Paraphrasing&lt;br/&gt;40% canonical / 60% reworded&lt;br/&gt;(src/data/prompts_v4.py)"]
+    CHANGE --&gt; C2["2. Curated Line-Choice Replay&lt;br/&gt;484 TCGA train rows (grade/size/nodes)&lt;br/&gt;Teaches candidate selection"]
+    CHANGE --&gt; C3["3. Regularized LoRA&lt;br/&gt;scale=10, lr=1.5e-5, drop=0.08&lt;br/&gt;Preserves instruction-following"]
+    CHANGE --&gt; C4["4. NaN-Free Context &amp; Gate&lt;br/&gt;max_seq=1024 (no target truncation)&lt;br/&gt;cross_format_gate.py"]
+    C1 &amp; C2 &amp; C3 &amp; C4 --&gt; OUT["v4 Result&lt;br/&gt;HANCOCK: 0.101 -&gt; 0.987 (78/79)&lt;br/&gt;Boilerplate leak: 0.901 -&gt; 0.000&lt;br/&gt;TCGA dev: 0.636 Macro-F1&lt;br/&gt;+ Multi-Prompt Ev Vote: +31% Ext F1"]
+      </div>
+      <div class="diagram-caption">Figure 5 &mdash; Modeling changes from v3 to v4 designed to preserve general instruction-following across unseen hospital formats.</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th><code>v1</code> / <code>v3</code></th>
+          <th><code>v4</code> Format-Robust</th>
+          <th>Why It Improves Cross-Dataset Generalization</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Prompt diversity</td>
+          <td>1 fixed prompt string per task</td>
+          <td><code>40%</code> canonical + <code>60%</code> paraphrased (<code>prompts_v4.py</code>)</td>
+          <td>Prevents memorizing one exact header; model learns the underlying <em>task</em></td>
+        </tr>
+        <tr>
+          <td>Candidate-selection replay</td>
+          <td>None in multitask mix</td>
+          <td><code>484</code> curated TCGA <code>choice</code> rows (<code>250</code> grade, <code>225</code> size, <code>9</code> nodes)</td>
+          <td>Retains ability to answer numbered-line selection prompts (eliminated <code>0.901 &rarr; 0.000</code> boilerplate leak)</td>
+        </tr>
+        <tr>
+          <td>LoRA update strength</td>
+          <td><code>scale=20</code>, <code>lr=2e-5</code>, <code>dropout=0.05</code></td>
+          <td><code>scale=10</code>, <code>lr=1.5e-5</code>, <code>dropout=0.08</code></td>
+          <td>Less aggressive overwrite of pretrained instruction-following (cut leak <code>0.90 &rarr; 0.55</code> even with 0 choice rows)</td>
+        </tr>
+        <tr>
+          <td>Sequence length safety</td>
+          <td><code>--max-seq-length 768</code> crashed to <code>nan</code></td>
+          <td>Strict <code>max_seq_length=1024</code> matching token check</td>
+          <td>Prevents truncating completion tokens to 0 (which produces <code>0/0 = NaN</code> loss with <code>mask_prompt: true</code>)</td>
+        </tr>
+        <tr>
+          <td>Promotion gate</td>
+          <td>In-domain metrics only</td>
+          <td><code>cross_format_gate.py</code></td>
+          <td>Automatically rejects checkpoints that leak TCGA template boilerplate or degenerately abstain</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>10.1 Paired Base vs. Fine-Tuned Post-Processing Ablation (<code>TCGA-242 dev</code>, <code>n = 20</code>)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Strategy</th>
+          <th class="num">Parse</th>
+          <th class="num">Status Macro-F1</th>
+          <th class="num">Bal. Acc</th>
+          <th class="num">Verified Ext F1</th>
+          <th class="num">Ev. Ground</th>
+          <th class="num">Neg Acc</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="bad"><td><code>gemma_base</code></td><td>All 5 strategies (greedy &rarr; multiprompt_ev_vote3)</td><td class="num">0.050 (raw)</td><td class="num">0.202</td><td class="num">0.333</td><td class="num"><strong>0.000</strong></td><td class="num">0.000</td><td class="num">0.000</td></tr>
+        <tr><td><code>v4_gemma3_1b</code></td><td><code>greedy_p0</code> (1 call)</td><td class="num">0.950</td><td class="num">0.631</td><td class="num">0.619</td><td class="num">0.266</td><td class="num">0.427</td><td class="num"><strong>0.517</strong></td></tr>
+        <tr><td><code>v4_gemma3_1b</code></td><td><code>sample_maj_vote3</code> (unweighted, T=0.7)</td><td class="num">1.000</td><td class="num">0.610</td><td class="num">0.599</td><td class="num">0.207</td><td class="num">0.403</td><td class="num">0.414</td></tr>
+        <tr><td><code>v4_gemma3_1b</code></td><td><code>sample_ev_vote3</code> (verifier-weighted, T=0.7)</td><td class="num">1.000</td><td class="num">0.470</td><td class="num">0.479</td><td class="num">0.307</td><td class="num"><strong>0.854</strong></td><td class="num">0.138</td></tr>
+        <tr><td><code>v4_gemma3_1b</code></td><td><code>multiprompt_maj_vote3</code> (3 paraphrases, T=0.0)</td><td class="num">1.000</td><td class="num"><strong>0.657</strong></td><td class="num"><strong>0.638</strong></td><td class="num">0.238</td><td class="num">0.485</td><td class="num">0.483</td></tr>
+        <tr class="highlight"><td><code>v4_gemma3_1b</code></td><td><code>multiprompt_ev_vote3</code> (3 paraphrases + verifier)</td><td class="num">1.000</td><td class="num">0.542</td><td class="num">0.534</td><td class="num"><strong>0.348 (+31%)</strong></td><td class="num">0.804</td><td class="num">0.207</td></tr>
+      </tbody>
+    </table>
+    <p><em>Tradeoff note:</em> On full <code>TCGA-242 dev</code> (<code>n=120</code>), greedy <code>v4_gemma3_1b_choice_ft</code> scored <code>0.636</code> Macro-F1 / <code>0.342</code> Verified Ext F1 (vs <code>0.670–0.681</code> / <code>0.410–0.436</code> in <code>v3</code>), with the best SLM negation accuracy (<code>0.523</code>). Fine-tuning is strictly required: no post-processing strategy rescued <code>gemma_base</code> from <code>0.000</code>.</p>
+  </section>
+
+  <!-- SECTION 11 -->
+  <section id="fundamentals">
+    <h2>11. Core Fundamentals &amp; Empirical Lessons Learned</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h4>1. Break Tasks Into Simple Building Blocks</h4>
+        <p>Decomposing complex agent tasks dramatically lifts 1B SLM reliability: candidate line selection (<code>gemma_choice</code>) hit <strong>1.000</strong> on HANCOCK vs <code>0.101</code> for free-form multitask generation, and flat compact lines lifted parse validity from <code>0–2%</code> (nested JSON) to <strong>100%</strong>.</p>
+      </div>
+      <div class="card">
+        <h4>2. Monte Carlo Sampling Helps With More Variables</h4>
+        <p>Sampling / Monte Carlo voting shines when a task has many independent outputs where random errors cancel: <code>vote5</code> jumped <strong>+0.09 F1</strong> on 13-field extraction, whereas single-label QA/uncertainty barely moved (errors were systematic, not random).</p>
+      </div>
+      <div class="card">
+        <h4>3. Multi-Prompting + Evidence Voting &gt; Plain Majority</h4>
+        <p>Slightly different paraphrased prompts generate <em>better diversity</em> than temperature sampling alone. Weighting votes by deterministic evidence verification lifted <code>v4</code> Verified Ext F1 from <code>0.266 &rarr; 0.348</code> (beating <code>sample_ev_vote3</code> <code>0.307</code> and plain majority <code>0.207</code>).</p>
+      </div>
+      <div class="card">
+        <h4>4. Test-Time Scaling (TTS) Works When Grounded</h4>
+        <p>Extra inference compute pays off only with a deterministic verifier. In <code>tts/</code>, evidence-weighted TTS lifted pretrained <code>Qwen2.5-1.5B</code> from <code>0.475 &rarr; 0.600</code> canonical accuracy (<code>p &lt; 0.0001</code>) and cut unsupported claims <code>0.447 &rarr; 0.034</code>.</p>
+      </div>
+      <div class="card">
+        <h4>5. Text Reducers Can Hurt Accuracy</h4>
+        <p>Aggressive compression drops clinical signal: v2 BM25 chunking broke numbers and created a train/eval mismatch; <code>max_seq=768</code> truncated completions to <code>NaN</code> loss; <code>CueTrim</code> masked <code>9.4%</code> of silver fields whose quote fell outside the 2,200-char window.</p>
+      </div>
+      <div class="card">
+        <h4>6. Always Test on Unseen, Out-of-Distribution Data</h4>
+        <p>Evaluating only on TCGA hid two massive failures: v1 TCGA regex collapsed to <strong>0.013</strong> on unseen German hospital notes (<code>HANCOCK</code>), and v1 <code>gemma_sft</code> collapsed to <strong>0.101</strong> due to template overfitting. Cross-dataset testing is non-negotiable.</p>
+      </div>
+      <div class="card">
+        <h4>7. Training Loss &ne; Task Performance</h4>
+        <p>Both archived DPO runs hit <strong>98.3%–98.5%</strong> training preference accuracy and <code>0.002</code> loss yet collapsed downstream (Gemma <code>0.630 &rarr; 0.477</code>, Qwen <code>0.686 &rarr; 0.101</code>). Always select checkpoints on validation task metrics, never loss.</p>
+      </div>
+      <div class="card">
+        <h4>8. Audit Silent Pipeline &amp; Scorer Bugs First</h4>
+        <p>Four bugs masqueraded as &ldquo;model issues&rdquo;: (1) v2 Stage 5 router read <code>adapters</code> instead of <code>routes</code> (ran base model); (2) v4 <code>_cap_conflicts</code> silently dropped all <code>choice</code> rows to <code>0</code>; (3) exact-string matching hid <code>+0.14</code> F1; (4) CPU tests hit Metal <code>SIGABRT</code> on import.</p>
+      </div>
+      <div class="card">
+        <h4>9. Match Training Budget &amp; Regularization</h4>
+        <p>v2's 240 iterations (60 updates) only measured seed noise (<code>0.28–0.68</code> summary F1). Over-strong LoRA (<code>scale=20</code>) overwrote instruction-following. Right-sized 1-epoch SFT + lower <code>scale=10</code> stabilizes both variance and generalization.</p>
+      </div>
+      <div class="card">
+        <h4>10. Missing &ne; Negative &amp; Post-Processing Can't Fix Format Collapse</h4>
+        <p>Never treat omitted documentation as a negative finding, and never report accuracy without balanced accuracy / macro-F1 / false-abstention. Fine-tuning is still required when the base model cannot emit the target schema (<code>gemma_base</code> stayed at <code>0.000</code> across all 5 voting strategies).</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  PathologySFT · Apple Mac M1 (16 GB Unified Memory) · MLX 0.32.5 / MLX-LM 0.32.2 · Updated 2026-12-22
+  PathologySFT · Apple Mac M1 (16 GB Unified Memory) · MLX 0.32.5 / MLX-LM 0.32.2 · Updated 2026-12-23
 </footer>
 
 <script>

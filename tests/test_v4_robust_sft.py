@@ -41,6 +41,22 @@ def test_cross_format_gate_flags_v1_gemma_sft_vs_gemma_choice():
         assert res_choice["boilerplate_leak_rate"] == 0.0
 
 
+def test_v4_choice_cap_preserves_rows():
+    import random
+
+    from data.choice_sft import _cap_conflicts
+
+    raw = [
+        {"task": "choice", "choice_subtask": "grade", "target": "agree", "prompt": "p1", "completion": "1"},
+        {"task": "choice", "choice_subtask": "grade", "target": "conflict", "prompt": "p2", "completion": "NONE"},
+        {"task": "choice", "choice_subtask": "nodes", "target": "agree", "prompt": "p3", "completion": "1"},
+    ]
+    mapped = [dict(r, task=r["choice_subtask"]) for r in raw]
+    capped = [dict(r, task="choice") for r in _cap_conflicts(mapped, random.Random(42))]
+    assert len(capped) == 3
+    assert all(r["task"] == "choice" for r in capped)
+
+
 def test_v4_sft_configs_pass_mlx_validation(tmp_path):
     dummy_dir = tmp_path / "v4_dummy"
     dummy_dir.mkdir()

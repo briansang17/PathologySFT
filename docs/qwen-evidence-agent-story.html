@@ -1567,6 +1567,19 @@ text: M. Facility: Specimen(s) Received. 1. Lymph-Node: Para Esophageal. 2. Stom
     </ul>
   </div>
 
+  <div class="callout" style="margin:24px 0;padding:16px 18px;border-left:4px solid #38bdf8;background:#0f172a;border-radius:6px;">
+    <h3 style="margin:0 0 8px;color:#38bdf8;">Full Validation Update (<code>TCGA-242 dev</code>, <code>n = 120</code> / <code>119</code> pts &mdash; 10,000-Resample Patient Bootstrap)</h3>
+    <p style="margin:0 0 10px;font-size:13.5px;">
+      We scaled the 2-stage <strong>Qwen Evidence Agent</strong> (<code>E5_qwen25_15b_evidence_agent</code>) to all <code>120</code> <code>TCGA-242 dev</code> reports inside the ensemble benchmark (<code>ensemble_benchmark/results/phase4/phase4_validation_full.json</code>). Every comparison uses a <strong>10,000-resample paired patient-level bootstrap 95% CI</strong> + <strong>10,000-iteration permutation test</strong> + <strong>Holm&ndash;Bonferroni correction</strong>. <em>Locked <code>final</code> test has not been run yet.</em>
+    </p>
+    <ul style="margin:0;padding-left:20px;font-size:13.5px;line-height:1.55;">
+      <li><strong>Stage-1 recall &amp; voter JSON:</strong> Stage-1 found <strong><code>5.34 / 10</code> verbatim quotes/report</strong>; Stage-2 voter validity was <code>0.000</code> strict (no fences) vs <strong><code>0.661</code></strong> lenient (<code>parse_llm_json</code>). Mean latency: <code>56.3 s/report</code> (4 sequential calls).</li>
+      <li><strong>Why native Macro-F1 was conservative (<code>0.2182</code>, hallucination <code>0.050</code>):</strong> The native verifier-weighted vote assigns <code>0.5</code> to <code>unknown</code> and <code>0.0</code> to any slightly non-exact quote, so <code>unknown</code> wins whenever a voter truncates or paraphrases a quote. That crushed hallucinations (<strong><code>0.050</code> vs <code>0.521</code></strong> for <code>qwen25_3b_base</code>!) at the cost of recall.</li>
+      <li><strong>Unweighted 3-voter ablation:</strong> Removing the <code>0.5 vs 0.0</code> gate lifted Macro-F1 <code>0.2182 &rarr; 0.3008</code> (<code>+0.0826</code>), with hallucination rising <code>0.050 &rarr; 0.151</code>.</li>
+      <li><strong>Best role for E5 &mdash; hallucination-reducing ensemble member:</strong> Adding <code>E5_agent_unweighted</code> to the 4-SLM ensemble (<code>E3_plus_E5_unwt_wgt</code>) beat <code>qwen25_3b_base</code> by <strong><code>+0.0462</code> field accuracy</strong> (95% bootstrap CI <code>[+0.0218, +0.0740]</code>, <code>p_holm = 0.0028</code>) while cutting hallucinations from <code>0.521 &rarr; 0.390</code>. Standalone <code>E5_agent_native</code> trailed <code>E0</code> on field accuracy (<code>&minus;0.0874</code>, <code>p_holm = 0.0028</code>).</li>
+    </ul>
+  </div>
+
   <footer>
     Reproducible local artifacts:
     <code>evidence_agent_traces.json</code> ·

@@ -134,7 +134,10 @@ def build_dataset_v4(cfg: dict[str, Any], limit_reports: int | None = None) -> d
                 )
 
     for out_split in ("train", "valid"):
-        pools[out_split]["choice"] = _cap_conflicts(choice_raw[out_split], rng)
+        # _cap_conflicts groups by row["task"] expecting grade/nodes/size, so map temporarily.
+        mapped = [dict(r, task=r["choice_subtask"]) for r in choice_raw[out_split]]
+        capped = _cap_conflicts(mapped, rng)
+        pools[out_split]["choice"] = [dict(r, task="choice") for r in capped]
 
     mix = cfg["task_proportions"]
     ratios = cfg.get("state_ratios") or {}

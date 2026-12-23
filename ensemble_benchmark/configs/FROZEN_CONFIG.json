@@ -1,0 +1,51 @@
+{
+  "frozen_at_utc": "2026-12-23T07:09:37.882841+00:00",
+  "git_commit": "36f3d440e4c4b9856466ef77c919c3d7512d66ec",
+  "selected_e0": "qwen25_3b_base",
+  "selected_ensemble_arm": "E3_hybrid_wgt",
+  "parsing_policy": "lenient_fence_stripped (with strict_json_validity reported alongside every model)",
+  "slm_weights_from_dev": {
+    "gemma3_1b_base": 0.254538,
+    "qwen25_15b_base": 0.419988,
+    "llama32_1b_base": 0.095666,
+    "qwen25_3b_base": 0.522834
+  },
+  "rules_v2_weight_from_dev": 0.53079,
+  "e5_unweighted_weight_from_dev": 0.300805,
+  "b1_slm_routing": {
+    "histologic_grade": "qwen25_3b_base",
+    "histology": "qwen25_3b_base",
+    "laterality": "qwen25_15b_base",
+    "lymph_nodes_examined": "qwen25_3b_base",
+    "lymph_nodes_positive": "qwen25_3b_base",
+    "lymphovascular_invasion": "qwen25_3b_base",
+    "margins": "qwen25_3b_base",
+    "pathologic_stage": "qwen25_15b_base",
+    "perineural_invasion": "qwen25_3b_base",
+    "tumor_size": "qwen25_15b_base"
+  },
+  "b1_all_routing": {
+    "histologic_grade": "qwen25_3b_base",
+    "histology": "rules_v2",
+    "laterality": "rules_v2",
+    "lymph_nodes_examined": "qwen25_3b_base",
+    "lymph_nodes_positive": "qwen25_3b_base",
+    "lymphovascular_invasion": "rules_v2",
+    "margins": "rules_v2",
+    "pathologic_stage": "rules_v2",
+    "perineural_invasion": "rules_v2",
+    "tumor_size": "qwen25_15b_base"
+  },
+  "statistical_plan": {
+    "unit": "patient",
+    "alpha": 0.05,
+    "n_permutations": 10000,
+    "n_bootstrap": 10000,
+    "seed": 42,
+    "primary_comparison": "E3_hybrid_wgt vs E0 (qwen25_3b_base)",
+    "mcnemar_cochran_q_policy": "one preselected report per patient (lexicographically first report_id)",
+    "smallest_adequate_size_margin": -0.01,
+    "nonsignificant_wording": "not shown"
+  },
+  "sha256_phase4_results": "6c315d3620913aee7b2b528309afa0fc80fb08bdbc322adca277a48a4d5af690"
+}

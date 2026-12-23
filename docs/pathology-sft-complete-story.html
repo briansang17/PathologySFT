@@ -290,6 +290,64 @@ vote output: unknown</code></pre>
 </ul></details>
 
 <p class="small" style="margin-top:40px">Source: <code>docs/v3-interview-guide.md</code>, <code>results/v3/eval/all_final/scorecard.md</code>, <code>results/v3/ablation</code>. Written Dec 20, 2026.</p>
+<h2 id="ensemble-benchmark">11. Ensemble Benchmark (Validation, Bootstrapped)</h2>
+<p class="lead">To test whether ensembling improves structured extraction over the best single small model, we benchmarked 4 distinct 4-bit MLX base SLMs, 5 equivalent strict-JSON prompts (<strong>E2</strong>), the 2-stage <strong>Qwen Evidence Agent</strong> (<strong>E5</strong>), deterministic <code>rules_v2</code>, and per-category routing (<strong>B1</strong>) on <code>TCGA-242 dev</code> (<code>n = 120</code> reports / <code>119</code> unique patients). <em>Note: <code>final</code> locked test has NOT been run yet; configuration is frozen at <code>ensemble_benchmark/configs/FROZEN_CONFIG.json</code>.</em></p>
+
+<div class="callout">
+  <strong>Does it bootstrap?</strong> Yes &mdash; every comparison uses a <strong>10,000-resample paired patient-level bootstrap 95% CI</strong> alongside a <strong>10,000-iteration two-sided paired patient-level sign-flip permutation test</strong> and <strong>Holm&ndash;Bonferroni correction</strong> (<code>seed = 42</code>, unit = patient so the 1 exact-duplicate same-patient pair in <code>dev</code> never inflates <code>n</code>). Non-significant results are labeled <em>not shown</em>, never <em>equivalent</em>.
+</div>
+
+<table>
+  <thead>
+    <tr><th>System</th><th>Strict OK</th><th>Lenient OK</th><th>Macro-F1</th><th>Bal. Acc (cat.)</th><th>Halluc. Rate</th><th>Mean Lat (s)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>gemma3_1b_base</code> (1B)</td><td>0.000</td><td>0.858</td><td>0.2545</td><td>0.3210</td><td>0.483</td><td>9.0</td></tr>
+    <tr><td><code>qwen25_15b_base</code> (1.5B)</td><td>0.008</td><td>0.967</td><td>0.4200</td><td>0.4152</td><td>0.465</td><td>13.0</td></tr>
+    <tr><td><code>llama32_1b_base</code> (1B)</td><td>0.292</td><td>0.742</td><td>0.0957</td><td>0.1557</td><td>0.650</td><td>13.6</td></tr>
+    <tr><td><strong><code>qwen25_3b_base</code> (E0, 3B)</strong></td><td>0.208</td><td><strong>0.975</strong></td><td><strong>0.5228</strong></td><td>0.5316</td><td>0.521</td><td>47.3</td></tr>
+    <tr><td><code>rules_v2</code> (deterministic ref)</td><td>&mdash;</td><td>1.000</td><td>0.5308</td><td>0.6351</td><td>0.197</td><td>&lt;0.01</td></tr>
+    <tr><td><code>E2_5prompt_wgt</code> (<code>qwen25_15b</code> P1&ndash;P5)</td><td>&mdash;</td><td>&mdash;</td><td>0.4164</td><td>0.4174</td><td>0.427</td><td>61.3</td></tr>
+    <tr><td><code>E3_4slm_maj</code> (4 SLMs, unweighted)</td><td>&mdash;</td><td>&mdash;</td><td>0.4988</td><td>0.5314</td><td>0.513</td><td>82.7</td></tr>
+    <tr><td><code>E3_4slm_wgt</code> (4 SLMs, weighted)</td><td>&mdash;</td><td>&mdash;</td><td>0.5229</td><td>0.5427</td><td>0.487</td><td>82.7</td></tr>
+    <tr><td><strong><code>E3_hybrid_wgt</code> (4 SLMs + <code>rules_v2</code>)</strong></td><td>&mdash;</td><td>&mdash;</td><td><strong>0.5839</strong></td><td>0.6306</td><td>0.310</td><td>82.7</td></tr>
+    <tr><td><code>E5_agent_native</code> (2-stage Qwen)</td><td>0.000*</td><td>0.661*</td><td>0.2182</td><td>0.2943</td><td><strong>0.050</strong></td><td>56.3</td></tr>
+    <tr><td><code>E5_agent_unweighted</code> (ablation)</td><td>0.000*</td><td>0.661*</td><td>0.3008</td><td>0.3223</td><td>0.151</td><td>56.3</td></tr>
+    <tr><td><code>E3_plus_E5_unwt_wgt</code> (5 SLMs)</td><td>&mdash;</td><td>&mdash;</td><td>0.5181</td><td>0.5088</td><td>0.390</td><td>139.0</td></tr>
+    <tr><td><strong><code>B1_all_routed</code> (per-field routing)</strong></td><td>&mdash;</td><td>&mdash;</td><td><strong>0.5917</strong></td><td><strong>0.6419</strong></td><td>0.262</td><td>&mdash;</td></tr>
+  </tbody>
+</table>
+<p style="font-size:0.88em;color:#666;">*Per-voter JSON validity across the 3 Stage-2 voters; Stage-1 located <strong>5.34/10</strong> verbatim quotes per report. Strict OK = pure JSON with no markdown fences; Lenient OK = fence-stripped JSON.</p>
+
+<div class="callout">
+  <strong>Paired patient-level tests vs E0 (<code>qwen25_3b_base</code>, 10k bootstrap + 10k permutation, Holm-corrected, field accuracy):</strong>
+  <ul>
+    <li><strong><code>E3_hybrid_wgt</code>:</strong> <code>+0.1210</code> [<code>+0.0950, +0.1479</code>], <code>p_holm = 0.0011</code> (significant)</li>
+    <li><strong><code>E3_4slm_wgt</code>:</strong> <code>+0.0311</code> [<code>+0.0118, +0.0529</code>], <code>p_holm = 0.0130</code> (significant)</li>
+    <li><strong><code>E3_plus_E5_unwt_wgt</code>:</strong> <code>+0.0462</code> [<code>+0.0218, +0.0740</code>], <code>p_holm = 0.0028</code> (significant &mdash; cuts hallucinations <code>0.521 &rarr; 0.390</code>)</li>
+    <li><strong><code>B1_all_routed</code>:</strong> <code>+0.1529</code> [<code>+0.1252, +0.1807</code>], <code>p_holm = 0.0011</code> (significant)</li>
+    <li><strong><code>E2_5prompt_wgt</code>:</strong> <code>&minus;0.0353</code> [<code>&minus;0.0672, &minus;0.0017</code>], <code>p_holm = 0.1317</code> (not shown)</li>
+    <li><strong><code>E3_4slm_maj</code>:</strong> <code>+0.0092</code> [<code>&minus;0.0126, +0.0328</code>], <code>p_holm = 0.4798</code> (not shown)</li>
+  </ul>
+</div>
+
+<h3>Why These Results Happened</h3>
+<ul>
+  <li><strong>Cross-paradigm diversity beats same-model repetition:</strong> <code>E3_hybrid_wgt</code> (<code>0.5839</code>) beat both <code>qwen25_3b_base</code> (<code>0.5228</code>) and <code>rules_v2</code> (<code>0.5308</code>) because deterministic rules excel on structured polarity/histology/stage fields while 3B/1.5B SLMs excel on free-text grade, nodes, and tumor size (which is why <code>B1_all_routed</code> reached <code>0.5917</code> by routing 6 fields to <code>rules_v2</code>, 3 to <code>qwen25_3b_base</code>, and 1 to <code>qwen25_15b_base</code>).</li>
+  <li><strong>Unweighted voting gets diluted by weak models:</strong> <code>E3_4slm_maj</code> (<code>0.4988</code>) fell below <code>E0</code> because <code>llama32_1b_base</code> (<code>0.0957</code>, <code>0.650</code> hallucination) outvoted the stronger 3B model; dev-calibrated weighting restored performance and raised field accuracy (<code>+0.0311</code>, <code>p_holm = 0.0130</code>).</li>
+  <li><strong>Prompt disagreement alone is not enough:</strong> <code>E2</code> had <code>40.5%</code> mean pairwise disagreement across <code>P1&ndash;P5</code> yet failed to beat single prompt <code>P1</code> (<code>0.4175</code> vs <code>0.4200</code> Macro-F1), because all 5 prompts share the same underlying 1.5B model blind spots.</li>
+  <li><strong>Why abstention and weighting work:</strong> On <code>E3_hybrid_wgt</code>, filtering by vote agreement lifts accuracy from <code>0.655</code> (<code>100%</code> coverage) to <code>0.798</code> (<code>52%</code>) and <code>0.862</code> (<code>37%</code>). Size ablation selected <code>k = 5</code> as smallest adequate size (lower 95% CI of smaller vs <code>k=5</code> all <code>&lt; &minus;0.01</code>).</li>
+</ul>
+
+<div class="callout">
+  <strong>Does bootstrapping help or is it overkill?</strong>
+  <ul>
+    <li><strong>Statistical bootstrapping (10,000 paired patient-level resamples) &mdash; helps, not overkill.</strong> With <code>n = 119</code> dev / <code>116</code> final patients and sparse fields like <code>pathologic_stage</code> (<code>8</code> dev / <code>5</code> final present), point estimates are noisy. Paired patient-level resampling shrinks variance, keeps duplicate same-patient reports clustered together so <code>n</code> is never inflated, works on non-additive metrics like Macro-F1, and costs &lt;1 second on CPU. (<code>10,000</code> vs <code>2,000</code> just trims Monte Carlo jitter.)</li>
+    <li><strong>What it cannot fix:</strong> small-sample power limits (~1.5&ndash;3.8 pp depending on the comparison) or prior exposure of TCGA-242.</li>
+    <li><strong>Model-level voting / prompt ensembling &mdash; mixed.</strong> Same-model prompt voting (<code>E2</code>: <code>0.4164</code> vs <code>0.4200</code>) is overkill (~5&times; latency, no Macro-F1 gain). Cross-paradigm weighted voting (<code>E3_hybrid_wgt</code>: <code>0.5839</code>) genuinely helps, while per-field routing (<code>B1_all_routed</code>: <code>0.5917</code>) matched/beat it without running all 5 extractors on every field.</li>
+  </ul>
+</div>
+
 </main>
 </body>
 </html>

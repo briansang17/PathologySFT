@@ -481,6 +481,20 @@
     </div>
   </details>
 
+  <details class="qa">
+    <summary>Q11. Does ensembling actually beat the best single small model, and why? (Bootstrapped <code>TCGA-242 dev</code>, <code>n = 120</code>)</summary>
+    <div class="ans">
+      <p><strong>Short answer:</strong> <em>Same-model</em> ensembling did not beat the best single model on Macro-F1, while <strong>cross-paradigm weighted hybrid ensembling did</strong> &mdash; validated with a <strong>10,000-resample paired patient-level bootstrap 95% CI</strong> + 10,000-iteration permutation test + Holm&ndash;Bonferroni correction (locked <code>final</code> test pending):</p>
+      <ul>
+        <li><strong>Hybrid weighted voting (<code>E3_hybrid_wgt</code>: 4 SLMs + <code>rules_v2</code>):</strong> <strong><code>0.5839</code> Macro-F1</strong> (vs <code>0.5228</code> <code>qwen25_3b_base</code> and <code>0.5308</code> <code>rules_v2</code>); field accuracy <code>+0.1210</code> [<code>+0.0950, +0.1479</code>], <code>p_holm = 0.0011</code>. Why: deterministic rules and SLMs make genuinely different errors (rules win structured polarity/stage; SLMs win grade/nodes/size).</li>
+        <li><strong>Per-category routing (<code>B1_all_routed</code>, no voting):</strong> <strong><code>0.5917</code> Macro-F1</strong> (<code>+0.1529</code> field acc vs <code>E0</code>, <code>p_holm = 0.0011</code>) &mdash; routes 6 fields to <code>rules_v2</code>, 3 to <code>qwen25_3b_base</code>, 1 to <code>qwen25_15b_base</code>.</li>
+        <li><strong>Why unweighted voting &amp; prompt voting disappointed:</strong> <code>E3_4slm_maj</code> (<code>0.4988</code>) dropped below <code>E0</code> because weak <code>llama32_1b_base</code> (<code>0.0957</code>, <code>0.650</code> hallucination) outvoted <code>qwen25_3b_base</code>. <code>E2</code> (5 prompts on <code>qwen25_15b_base</code>) had <code>40.5%</code> disagreement yet scored <code>0.4164</code> vs <code>0.4200</code> for <code>P1</code> alone because one model shares the same blind spots across prompts.</li>
+        <li><strong>2-stage Qwen Evidence Agent (<code>E5</code>):</strong> Ultra-low hallucination (<code>0.050</code> native) because its <code>0.5</code>-<code>unknown</code> vs <code>0.0</code>-unverified quote gate abstains aggressively (<code>0.2182</code> Macro-F1 native &rarr; <code>0.3008</code> unweighted). Adding it to the 4-SLM ensemble cut hallucinations <code>0.521 &rarr; 0.390</code> (<code>+0.0462</code> field acc, <code>p_holm = 0.0028</code>).</li>
+      </ul>
+      <p style="margin:8px 0 0;"><strong>Does bootstrapping help or is it overkill?</strong> <em>Statistical bootstrapping</em> (10k paired patient-level resamples) genuinely helps at <code>n = 119/116</code> patients with sparse fields, works on non-additive Macro-F1, prevents duplicate-patient inflation, and costs &lt;1 s on CPU (it just cannot fix small-sample power limits or prior TCGA-242 exposure). <em>Model-level prompt voting</em> (<code>E2</code>) is overkill (~5&times; latency, no Macro-F1 gain), whereas cross-paradigm hybrid voting (<code>E3_hybrid_wgt</code>) and per-field routing (<code>B1_all_routed</code>) actually deliver gains.</p>
+    </div>
+  </details>
+
   <footer>
     Companion docs:
     <a href="qwen-evidence-agent-story.html">qwen-evidence-agent-story.html</a> (4 interactive real traces) ·
