@@ -843,6 +843,29 @@ flowchart LR
       </tbody>
     </table>
     <p><em>Tradeoff note:</em> On full <code>TCGA-242 dev</code> (<code>n=120</code>), greedy <code>v4_gemma3_1b_choice_ft</code> scored <code>0.636</code> Macro-F1 / <code>0.342</code> Verified Ext F1 (vs <code>0.670–0.681</code> / <code>0.410–0.436</code> in <code>v3</code>), with the best SLM negation accuracy (<code>0.523</code>). Fine-tuning is strictly required: no post-processing strategy rescued <code>gemma_base</code> from <code>0.000</code>.</p>
+
+    <h3>10.2 Paired Base vs. Fine-Tuned Post-Processing on <code>HANCOCK</code> (<code>n = 20</code> candidate-bearing notes)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Strategy</th>
+          <th class="num">Acc When Stated (n=10)</th>
+          <th class="num">Abstain on Mismatch (n=10)</th>
+          <th class="num">Format Valid</th>
+          <th class="num">Boilerplate Leak &darr;</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>gemma_base</code></td><td><code>greedy_p0</code></td><td class="num">0.900</td><td class="num">0.200</td><td class="num">0.900</td><td class="num">0.000</td></tr>
+        <tr><td><code>gemma_base</code></td><td><code>sample_maj_vote3</code></td><td class="num">0.900</td><td class="num"><strong>0.400</strong></td><td class="num">1.000</td><td class="num">0.000</td></tr>
+        <tr><td><code>gemma_base</code></td><td><code>sample_ev_vote3</code></td><td class="num">0.900</td><td class="num"><strong>0.400</strong></td><td class="num">1.000</td><td class="num">0.000</td></tr>
+        <tr><td><code>gemma_base</code></td><td><code>multiprompt_maj_vote3</code></td><td class="num"><strong>1.000</strong></td><td class="num">0.000</td><td class="num">1.000</td><td class="num">0.000</td></tr>
+        <tr><td><code>gemma_base</code></td><td><code>multiprompt_ev_vote3</code></td><td class="num"><strong>1.000</strong></td><td class="num">0.000</td><td class="num">1.000</td><td class="num">0.000</td></tr>
+        <tr class="highlight"><td><code>v4_gemma3_1b</code></td><td>All 5 strategies (greedy &rarr; multiprompt_ev_vote3)</td><td class="num"><strong>1.000</strong></td><td class="num">0.000</td><td class="num"><strong>1.000</strong></td><td class="num"><strong>0.000</strong></td></tr>
+      </tbody>
+    </table>
+    <p><em>Why this matters:</em> On simple candidate-line selection (<code>HANCOCK</code>), <strong>even <code>gemma_base</code> jumped from <code>0.900 &rarr; 1.000</code> with multi-prompt voting</strong> (and doubled mismatch abstention <code>0.200 &rarr; 0.400</code> with sampled voting) — showing how powerful task decomposition is. Meanwhile, on the hard full 13-field extraction task (<code>TCGA-242</code>), <strong><code>gemma_base</code> stayed at <code>0.000</code> across all 5 strategies</strong> while fine-tuned <code>v4_gemma3_1b</code> reached <code>0.348</code> Verified Ext F1 (<code>+31%</code> with multi-prompt evidence voting). On the full 742-note HANCOCK corpus (where 525 notes have no grade text), <code>v4_gemma3_1b</code> achieved <strong><code>0.987</code></strong> accuracy (78/79) and <strong><code>0.954</code></strong> abstention.</p>
   </section>
 
   <!-- SECTION 11 -->
